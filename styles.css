@@ -3279,3 +3279,46 @@ html[data-theme="dark"] .cms-ok{background:#123324;color:#7BD9A8;border-color:#1
   .preview-stage{height:300px}
   .cms-card{padding:18px}
 }
+
+/* ===== studio quality + caption/ghost fixes (2026-12-30b) =====
+   Studio: topic-matched diagram meta. Admin: sticky section nav,
+   compact empty panel. Lesson: caption gets its own reserved zone
+   below the diagram (never over node subtitles or the flow line);
+   no washed-out ghost fade-in on first paint / scene change. */
+.cms-diagram-meta{margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.cms-diagram-meta b{color:var(--text);text-transform:uppercase;letter-spacing:.04em}
+.cms-empty{padding:18px 20px;margin-top:16px;text-align:left}
+.cms-empty h3{margin:0 0 4px;font-size:16px}
+.cms-empty p{margin:0}
+.cms-section-nav{position:sticky;top:84px;z-index:5;display:flex;gap:8px;
+  flex-wrap:wrap;padding:10px 0;margin:0 0 6px;background:var(--card)}
+.cms-section-link{height:34px;padding:0 14px;border-radius:999px;
+  border:1px solid var(--border);background:var(--surface,#fff);
+  color:var(--text);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.cms-section-link:hover{border-color:var(--primary);color:var(--primary)}
+.cms-section-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+html[data-theme="dark"] .cms-section-link{background:var(--surface)}
+.cms-editor-section{display:flex;flex-direction:column;gap:14px;
+  scroll-margin-top:140px;padding-top:6px}
+.cms-editor-section>h3{margin:10px 0 0}
+
+/* caption zone: diagram viewport ends above the caption pill, so the
+   pill can never sit on node subtitles ("the model") or the V flow.
+   Caption bottom 42 + footer bottom 12 live in the reserved 108px. */
+.stage-viewport{inset:0 0 108px 0}
+.caption-bar{bottom:42px;max-width:min(840px,94%)}
+@media (max-width:760px){
+  .stage-viewport{inset:0 0 104px 0}
+  .caption-bar{bottom:40px}
+  .caption-bar p{font-size:12.5px;line-height:1.35}
+  .cms-section-nav{top:76px}
+}
+
+/* no ghost fade-in: nodes, metrics, bubble, scene title and caption
+   render at full opacity on first paint (packet motion is the show).
+   Done/upcoming node muting is a state, not an entrance, and stays. */
+.pipe-node,.metric-card,.pipe-bubble,.speech-bubble-html,
+.scene-title.scene-fade,.caption-bar.caption-enter{animation:none}
+.pipe-node:not(.done):not(.upcoming),.metric-card,.pipe-bubble,
+.scene-title,.caption-bar{opacity:1}
+.caption-bar{transform:translateX(-50%)}

@@ -439,3 +439,30 @@ quiz/objectives/simple/takeaways via customContent adapters in
 lessonSteps/lessonQuiz/simpleFor/lessonTakeaways/rail objectives;
 diagram via chosen archetype. Nav Studio/Admin (main + mobile).
 Assets v=20261230a, not pushed at writing.
+
+## Studio quality + caption/ghost fixes (2026-12-30b)
+Live verify of 30a: Studio generated an agent diagram + "Where is order
+8412?" bubble for a vector-search topic, objective read "Why how vector
+search ranking works matters", unsaved draft lost on reload; Admin empty
+panel tall, editor one long unsectioned form; lesson caption overlapped
+node subtitle/flow, stage washed-out ghost fade-in on first paint.
+Fix: archetypeForTopic() keyword match beats track (vector/embedding/
+retrieval/rerank -> rag, injection/guardrail -> security, MCP, LLM,
+prompt, observability, training, pipeline, deploy, agent, sysdesign,
+azure, system; fallback track), topicSubject() strips How/What/Why/
+Understanding framing + gerund for how-to, matter/matters verb agrees,
+topic-aware speech bubble stored on the record (customContent.bubble)
+and used by the player, Studio result shows "Diagram: rag (matched
+from the topic)". Studio autosave layers-studio-autosave-v1 (form +
+draft, on generate/input/edit, restored on reload, Clear autosave
+button); Admin editor autosave layers-admin-autosave-v1 (restored for
+same lesson or blank draft, cleared on save/publish). Admin sticky
+section nav (Basics/Key ideas/Scenes/Quiz/Publish & import) via
+buttons + scrollIntoView — never href="#..." (hash = route, would
+404); sections scroll-margin-top 140; empty panel compact cms-empty.
+Lesson caption: stage-viewport inset bottom 108px reserves a caption
+zone below the diagram so the pill never covers node subtitles or
+the V flow; caption bottom 42, footer bottom 12. No ghost fade-in:
+pipe-node/metric-card/pipe-bubble/scene-title/caption-bar animation
+none, full opacity first paint (done/upcoming muting stays; packet
+motion is the show). Assets v=20261230b, not pushed at writing.

@@ -1219,7 +1219,8 @@
     return '<div class="stage-pipeline" aria-label="Scene diagram: ' +
       esc(source[0]) + " hands off to " + esc(target[0]) + '">' +
       '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
-      esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
+      esc((customContent(lesson) && customContent(lesson).bubble) ||
+        BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
       detailCardHTML(lesson, active) +
       '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Diagram: " + a.nodes.slice(0, count).map(function (x) { return x[0]; }).join(", ")) + '">' +
@@ -1400,7 +1401,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230a" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230b" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -3201,6 +3202,83 @@
     if (/program|algorithm|structure/.test(name)) return "system";
     return "agent";
   }
+  /* Topic beats track: "How vector search ranking works" drafted under
+     AI Agents & LLMs must still draw the retrieval (rag) diagram, not
+     the agent loop. Ordered most-specific first; word-boundary regexes
+     so "search" inside another word cannot hijack the match. */
+  var TOPIC_ARCHETYPES = [
+    ["rag", /\b(vector|embedding|embeddings|retrieval|retriever|rerank|reranker|semantic search|search ranking|rag|chunking|chunks|passages?)\b/],
+    ["mcp", /\b(mcp|model context protocol|tool server)\b/],
+    ["llm", /\b(tokenizer|tokens?|transformer|attention|language model|llm|sampler|context window|next-token)\b/],
+    ["prompt", /\b(prompt engineering|system prompt|few-shot|zero-shot|structured output|prompting)\b/],
+    ["security", /\b(prompt injection|guardrails?|pii|security|cyber|threat|encryption|authentication|authorization|vulnerabilit\w*)\b/],
+    ["observability", /\b(observability|tracing|traces|metrics|logging|logs|incident|monitoring|slo|alerting)\b/],
+    ["training", /\b(fine[ -]?tun\w*|training|dataset|evaluation|evals?|mlops|model registry|hyperparameter\w*)\b/],
+    ["pipeline", /\b(etl|data pipeline|data engineering|warehouse|lakehouse|ingestion|stream processing|batch processing)\b/],
+    ["deploy", /\b(ci\/cd|continuous integration|continuous deployment|deployment|deploying|kubernetes|gitops|canary|rollback|release pipeline)\b/],
+    ["agent", /\b(agents?|agentic|tool use|tool calling|multi-agent|planning loop|agent loop)\b/],
+    ["sysdesign", /\b(system design|scaling|load balancer|sharding|rate limit\w*|distributed|caching|cache|message queue|url shortener|high availability)\b/],
+    ["azure", /\bazure\b/],
+    ["system", /\b(api|apis|microservices?|architecture|networking|http|tcp|dns|backend|database|sql|algorithms?|data structures?)\b/]
+  ];
+  function archetypeForTopic(topic, trackId) {
+    var t = " " + String(topic || "").toLowerCase().replace(/[-_]+/g, " ") + " ";
+    for (var i = 0; i < TOPIC_ARCHETYPES.length; i++) {
+      if (TOPIC_ARCHETYPES[i][1].test(t))
+        return { key: TOPIC_ARCHETYPES[i][0], matched: "topic" };
+    }
+    return { key: archetypeForTrack(trackId), matched: "track" };
+  }
+  /* "How vector search ranking works" -> subject "vector search ranking",
+     so objectives read "Why vector search ranking matters", never
+     "Why how vector search ranking works matters". */
+  function topicSubject(topic) {
+    var clean = String(topic || "").trim().replace(/\s+/g, " ").replace(/[?.!]+$/, "");
+    var m;
+    function gerund(phrase) {
+      var parts = phrase.split(" "), verb = parts[0].toLowerCase();
+      var map = { build: "building", create: "creating", design: "designing",
+        use: "using", deploy: "deploying", train: "training", write: "writing",
+        make: "making", set: "setting", run: "running", add: "adding",
+        scale: "scaling", secure: "securing", test: "testing" };
+      if (map[verb]) parts[0] = map[verb];
+      else if (/e$/.test(verb) && verb.length > 3) parts[0] = verb.slice(0, -1) + "ing";
+      else parts[0] = verb + "ing";
+      return parts.join(" ");
+    }
+    if ((m = clean.match(/^how\s+(.+?)\s+works?$/i))) clean = m[1];
+    else if ((m = clean.match(/^how\s+to\s+(.+)$/i))) clean = gerund(m[1]);
+    else if ((m = clean.match(/^what\s+(?:is|are|does|do)\s+(.+)$/i))) clean = m[1];
+    else if ((m = clean.match(/^why\s+(.+?)(?:\s+matters?)?$/i))) clean = m[1];
+    else if ((m = clean.match(/^(?:introduction|intro|guide)\s+to\s+(.+)$/i))) clean = m[1];
+    else if ((m = clean.match(/^understanding\s+(.+)$/i))) clean = m[1];
+    else if ((m = clean.match(/^the\s+basics\s+of\s+(.+)$/i))) clean = m[1];
+    else if ((m = clean.match(/^(.+?)\s+explained$/i))) clean = m[1];
+    clean = clean.replace(/^the\s+/i, "").trim();
+    /* lower-case the first letter for mid-sentence use, keep acronyms */
+    if (clean && !/^[A-Z]{2,}\b/.test(clean))
+      clean = clean.charAt(0).toLowerCase() + clean.slice(1);
+    return clean || "this topic";
+  }
+  function bubbleForTopic(subject, archKey) {
+    var short = subject.length > 44 ? subject.slice(0, 43).trim() + "\u2026" : subject;
+    var text = {
+      rag: "Find the best passages on " + short,
+      llm: "Explain " + short + " in three lines",
+      prompt: "Answer questions about " + short,
+      mcp: "Look up " + short + " for me",
+      agent: "Help me with " + short,
+      security: "Is this input about " + short + " safe?",
+      observability: "What changed in " + short + "?",
+      training: "Train on data about " + short,
+      pipeline: "Move the records for " + short,
+      deploy: "Ship the change for " + short,
+      sysdesign: "Design " + short + " at scale",
+      azure: "Run " + short + " on Azure",
+      system: "Handle requests for " + short
+    }[archKey] || ("Help me with " + short);
+    return "\u201c" + text + "\u201d";
+  }
   function slugify(s) {
     return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "").slice(0, 48) || "lesson";
@@ -3217,48 +3295,58 @@
   function generateLessonDraft(topic, trackId, level, minutes) {
     var clean = String(topic || "").trim().replace(/\s+/g, " ");
     var title = titleCase(clean);
-    var archKey = archetypeForTrack(trackId);
+    var subject = topicSubject(clean);
+    var lastWord = subject.split(" ").pop().toLowerCase();
+    var matters = (/s$/.test(lastWord) && !/(ss|us|is)$/.test(lastWord) &&
+      ["kubernetes", "analytics", "physics", "mathematics", "devops"].indexOf(lastWord) < 0)
+      ? "matter" : "matters";
+    var arch = archetypeForTopic(clean, trackId);
+    var archKey = arch.key;
     var a = ARCHETYPES[archKey], names = a.nodes.map(function (n) { return n[0]; });
     var track = TRACK_BY_ID[trackId] || TRACKS[0];
-    var lower = clean.charAt(0).toLowerCase() + clean.slice(1);
     var sceneDefs = [
-      ["SETUP", "Why " + lower + " matters",
-        "Start with the real problem behind " + lower + ". Before any tool or diagram, name who feels the pain, what it costs when it goes wrong, and what \"good\" looks like in one plain sentence."],
+      ["SETUP", "Why " + subject + " " + matters,
+        "Start with the real problem behind " + subject + ". Before any tool or diagram, name who feels the pain, what it costs when it goes wrong, and what \"good\" looks like in one plain sentence."],
       ["CONCEPT", "The core idea",
-        "The core idea of " + lower + " is a flow, not a single trick: " + names[0] + " hands work to " + names[1] + ", " + names[2] + " makes the key decision, and " + names[5] + " delivers the result. Every later detail hangs off this spine."],
+        "The core idea of " + subject + " is a flow, not a single trick: " + names[0] + " hands work to " + names[1] + ", " + names[2] + " makes the key decision, and " + names[5] + " delivers the result. Every later detail hangs off this spine."],
       ["FLOW", names[0] + " \u2192 " + names[1],
-        a.steps[0].replace("{lesson}", title) + " For " + lower + ", write down exactly what enters the system here \u2014 shape, size and who is allowed to send it."],
+        a.steps[0].replace("{lesson}", title) + " For " + subject + ", write down exactly what enters the system here \u2014 shape, size and who is allowed to send it."],
       ["EXAMPLE", "A concrete example",
-        "Walk one real example of " + lower + " end to end with numbers attached: one request, one decision at " + names[2] + ", one result at " + names[5] + ". If the example needs hand-waving, the design is not ready yet."],
+        "Walk one real example of " + subject + " end to end with numbers attached: one request, one decision at " + names[2] + ", one result at " + names[5] + ". If the example needs hand-waving, the design is not ready yet."],
       ["FLOW", names[2] + " \u2192 " + names[3],
         a.steps[2].replace("{lesson}", title) + " This handoff is where quality is won or lost, so validate shape, permissions and budget here, in code."],
       ["FAILURE MODES", "What breaks first",
-        "For " + lower + ", expect malformed input, a slow dependency and one confident wrong answer. Decide now what the user sees in each case: a retry, a degraded answer, or an honest error."],
+        "With " + subject + ", expect malformed input, a slow dependency and one confident wrong answer. Decide now what the user sees in each case: a retry, a degraded answer, or an honest error."],
       ["GUARDRAILS", "Checks that hold",
-        "Put the checks for " + lower + " outside the model: input validation at " + names[1] + ", output checks before " + names[5] + ", and a budget that stops runaway cost. A rule in code holds even when a prompt is manipulated."],
+        "Put the checks for " + subject + " outside the model: input validation at " + names[1] + ", output checks before " + names[5] + ", and a budget that stops runaway cost. A rule in code holds even when a prompt is manipulated."],
       ["RECAP", "Recap and next step",
-        names[0] + " in, " + names[5].toLowerCase() + " out, with " + names[2] + " deciding in the middle. You can now explain " + lower + " in one breath \u2014 then run the quiz and replay any scene that felt shaky."]
+        names[0] + " in, " + names[5].toLowerCase() + " out, with " + names[2] + " deciding in the middle. You can now explain " + subject + " in one breath \u2014 then run the quiz and replay any scene that felt shaky."]
     ];
     return {
-      id: newCustomId(title), title: title,
-      blurb: "Understand " + lower + " as one clear flow: what enters, where the key decision happens, what breaks, and which checks keep it safe in production.",
+      id: newCustomId(title), title: title, topic: clean, subject: subject,
+      blurb: "Understand " + subject + " as one clear flow: what enters, where the key decision happens, what breaks, and which checks keep it safe in production.",
       trackId: track.id, moduleTitle: "Your lessons",
       level: level || "Beginner", minutes: Math.max(3, Math.min(30, +minutes || 9)),
-      archetype: archKey, status: "draft", source: "studio",
-      keyIdea: lower.charAt(0).toUpperCase() + lower.slice(1) +
-        " is a flow with one decision point (" + names[2] + "); get that handoff right and the rest is engineering.",
+      archetype: archKey, archetypeMatched: arch.matched,
+      bubble: bubbleForTopic(subject, archKey),
+      status: "draft", source: "studio",
+      keyIdea: "The key to " + subject + " is one decision point (" + names[2] +
+        "); get that handoff right and the rest is engineering.",
       tip: "Validate at the " + names[1] + " \u2192 " + names[2] +
         " boundary first. Bad shape caught there costs milliseconds; caught at " + names[5] + ", it costs trust.",
-      simple: "In simple words: " + lower + " takes something in at " + names[0] +
-        ", decides at " + names[2] + ", and delivers at " + names[5] + ".",
-      analogy: "Think of it as a relay race: " + names[0] + " starts, " + names[2] +
+      simple: "In simple words: something enters at " + names[0] +
+        ", the decision happens at " + names[2] + ", and " + names[5] +
+        " delivers the result. That is " + subject + " in one line.",
+      analogy: "Think of " + subject + " as a relay race: " + names[0] + " starts, " + names[2] +
         " runs the hard leg, and " + names[5] + " crosses the line. Each handoff is a place to check the baton.",
-      glossary: [[lower, "The topic of this lesson, explained as one end-to-end flow."],
+      glossary: [[subject, "The topic of this lesson, explained as one end-to-end flow."],
         ["guardrail", "A check outside the model that blocks unsafe or invalid actions."]],
-      objectives: [["Why " + lower + " matters", 1], ["The core flow, end to end", 3],
-        ["What breaks and what checks hold", 6], ["Recap in one breath", 8]],
-      scenes: sceneDefs.map(function (s) {
-        return { kind: s[0], title: s[1], text: s[2], narration: s[2] };
+      objectives: [["Why " + subject + " " + matters, 1],
+        ["How the flow runs from " + names[0] + " to " + names[5], 3],
+        ["What breaks and which checks hold", 6],
+        ["Explain " + subject + " in one breath", 8]],
+      scenes: sceneDefs.map(function (sc) {
+        return { kind: sc[0], title: sc[1], text: sc[2], narration: sc[2] };
       }),
       quiz: [
         { question: "In this lesson's flow, where does the key decision happen?",
@@ -3267,14 +3355,14 @@
           answer: 0,
           why: names[2] + " is the decision point; " + names[0] + " only starts the flow and " +
             names[5] + " only delivers the result." },
-        { question: "What should you decide before building " + lower + "?",
+        { question: "What should you decide before shipping a system for " + subject + "?",
           options: ["What the user sees when it fails: retry, degrade, or honest error",
             "The exact colour of every diagram block",
             "How to hide failures so nobody notices",
             "Nothing \u2014 failure handling can wait forever"],
           answer: 0,
           why: "Failure behaviour is a design decision, not an afterthought. Pre-deciding it keeps incidents boring." },
-        { question: "Where do the strongest checks for " + lower + " live?",
+        { question: "Where do the strongest checks for " + subject + " live?",
           options: ["In code at the component boundaries, outside the model",
             "Only inside the prompt, as a polite request",
             "In the user's head \u2014 they should double-check everything",
@@ -3379,55 +3467,115 @@
 
   /* ----- Studio ----- */
   var studioDraft = null;
+  var STUDIO_AUTOSAVE_KEY = "layers-studio-autosave-v1";
+  function loadStudioAutosave() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STUDIO_AUTOSAVE_KEY) || "null");
+      if (!raw || typeof raw !== "object") return null;
+      if (raw.draft && !(raw.draft.scenes && raw.draft.scenes.length)) raw.draft = null;
+      return raw;
+    } catch (e) { return null; }
+  }
+  function saveStudioAutosave(form) {
+    try {
+      localStorage.setItem(STUDIO_AUTOSAVE_KEY, JSON.stringify({
+        form: form || null, draft: studioDraft, savedAt: new Date().toISOString()
+      }));
+    } catch (e) { /* storage full/blocked: draft still lives in memory */ }
+  }
+  function studioFormValues() {
+    var topic = document.getElementById("studio-topic");
+    if (!topic) return null;
+    return { topic: topic.value,
+      trackId: document.getElementById("studio-track").value,
+      level: document.getElementById("studio-level").value,
+      minutes: document.getElementById("studio-minutes").value };
+  }
   function viewStudio() {
-    var saved = loadCustomLessons().filter(function (r) { return r.source === "studio"; })[0];
-    if (!studioDraft && saved) studioDraft = saved;
+    var autosave = loadStudioAutosave();
+    var restored = false;
+    if (!studioDraft && autosave && autosave.draft) {
+      studioDraft = autosave.draft; restored = true;
+    }
+    if (!studioDraft) {
+      var saved = loadCustomLessons().filter(function (r) { return r.source === "studio"; })[0];
+      if (saved) studioDraft = saved;
+    }
+    var form = (autosave && autosave.form) || {};
+    if (!form.topic && studioDraft) form.topic = studioDraft.topic || studioDraft.title;
     app.innerHTML = '<div class="wrap cms-wrap"><div class="page-head">' +
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Studio</span></nav>' +
       "<h1>AI Content Studio</h1><p>Give a topic; the local template engine drafts the outline, " +
-      "8 scenes, narration and a 3-question quiz. Edit anything, save the draft, export JSON, " +
-      "then publish from Admin. No account, nothing leaves this browser.</p></div>" +
+      "8 scenes, narration and a 3-question quiz, and picks the diagram from the topic itself. " +
+      "Edit anything, save the draft, export JSON, then publish from Admin. " +
+      "Your draft autosaves in this browser and survives a reload. No account, nothing leaves this browser.</p></div>" +
       '<section class="card cms-card"><h2>1 \u00b7 Generate a lesson draft</h2>' +
       '<form id="studio-form" class="cms-form">' +
       '<label>Topic<input id="studio-topic" required maxlength="90" placeholder="e.g. How vector search ranking works" value="' +
-      esc(studioDraft ? studioDraft.title : "") + '"></label>' +
+      esc(form.topic || "") + '"></label>' +
       '<label>Track<select id="studio-track">' +
-      trackOptions(studioDraft ? studioDraft.trackId : TRACKS[1].id) + "</select></label>" +
+      trackOptions(form.trackId || (studioDraft ? studioDraft.trackId : TRACKS[1].id)) + "</select></label>" +
       '<label>Level<select id="studio-level">' +
-      levelOptions(studioDraft ? studioDraft.level : "Beginner") + "</select></label>" +
+      levelOptions(form.level || (studioDraft ? studioDraft.level : "Beginner")) + "</select></label>" +
       '<label>Minutes<input id="studio-minutes" type="number" min="3" max="30" value="' +
-      (studioDraft ? studioDraft.minutes : 9) + '"></label>' +
+      esc(form.minutes || (studioDraft ? studioDraft.minutes : 9)) + '"></label>' +
       '<div class="cms-actions"><button class="btn btn-primary" type="submit">Generate draft</button>' +
-      '<a class="btn" href="#/admin">Open Admin CMS</a></div></form>' +
-      '<p class="muted small" id="studio-status" role="status"></p></section>' +
+      '<a class="btn" href="#/admin">Open Admin CMS</a>' +
+      '<button class="btn btn-sm" id="studio-clear" type="button">Clear autosave</button></div></form>' +
+      '<p class="muted small" id="studio-status" role="status">' +
+      (restored ? "Restored your autosaved draft from this browser." :
+        (studioDraft ? "Draft autosaves as you type and survives a reload." : "")) +
+      "</p></section>" +
       '<section class="card cms-card" id="studio-result" ' + (studioDraft ? "" : "hidden") + ">" +
       (studioDraft ? studioResultHTML(studioDraft) : "") + "</section></div>";
+    ["studio-topic", "studio-track", "studio-level", "studio-minutes"].forEach(function (id) {
+      document.getElementById(id).addEventListener("input", function () {
+        saveStudioAutosave(studioFormValues());
+      });
+      document.getElementById(id).addEventListener("change", function () {
+        saveStudioAutosave(studioFormValues());
+      });
+    });
+    document.getElementById("studio-clear").addEventListener("click", function () {
+      try { localStorage.removeItem(STUDIO_AUTOSAVE_KEY); } catch (e) {}
+      studioDraft = null;
+      viewStudio();
+      document.getElementById("studio-status").textContent =
+        "Autosave cleared. Saved/published lessons in Admin are untouched.";
+    });
     document.getElementById("studio-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      var topic = document.getElementById("studio-topic").value.trim();
+      var values = studioFormValues();
+      var topic = values.topic.trim();
       if (topic.length < 3) {
         document.getElementById("studio-status").textContent = "Give a topic with at least 3 characters.";
         return;
       }
-      studioDraft = generateLessonDraft(topic,
-        document.getElementById("studio-track").value,
-        document.getElementById("studio-level").value,
-        document.getElementById("studio-minutes").value);
+      studioDraft = generateLessonDraft(topic, values.trackId, values.level, values.minutes);
+      saveStudioAutosave(values);
       var box = document.getElementById("studio-result");
       box.hidden = false; box.innerHTML = studioResultHTML(studioDraft);
       bindStudioResult();
       document.getElementById("studio-status").textContent =
-        "Draft generated: 8 scenes, narration and 3 quiz questions. Edit below, then save.";
+        "Draft generated and autosaved: 8 scenes, narration, 3 quiz questions, " +
+        studioDraft.archetype + " diagram (matched from the " +
+        (studioDraft.archetypeMatched === "topic" ? "topic" : "track") + ").";
       box.scrollIntoView({ behavior: "smooth", block: "start" });
     });
     if (studioDraft) bindStudioResult();
   }
   function studioResultHTML(r) {
+    var nodes = (ARCHETYPES[r.archetype] || ARCHETYPES.agent).nodes
+      .map(function (n) { return n[0]; }).join(" \u2192 ");
     return "<h2>2 \u00b7 Outline, scenes, narration, quiz</h2>" +
+      '<p class="cms-diagram-meta">Diagram: <b>' + esc(r.archetype) + "</b> \u00b7 " +
+      esc(nodes) + (r.archetypeMatched
+        ? ' <span class="muted">(matched from the ' + esc(r.archetypeMatched) + ")</span>" : "") +
+      "</p>" +
       '<div class="cms-form"><label>Title<input id="studio-title" value="' + esc(r.title) + '"></label>' +
       '<label>Blurb<textarea id="studio-blurb" rows="2">' + esc(r.blurb) + "</textarea></label>" +
       '<label>Key idea<textarea id="studio-key" rows="2">' + esc(r.keyIdea) + "</textarea></label></div>" +
-      "<h3>Objectives</h3><ol>" + r.objectives.map(function (o) {
+      "<h3>Objectives</h3><ol>" + (r.objectives || []).map(function (o) {
         return "<li>" + esc(o[0]) + ' <span class="muted small">(scene ' + o[1] + ")</span></li>";
       }).join("") + "</ol>" +
       "<h3>Player preview</h3>" + lessonPreviewHTML(r) +
@@ -3441,14 +3589,26 @@
   }
   function readStudioEdits() {
     if (!studioDraft) return null;
-    studioDraft.title = document.getElementById("studio-title").value.trim();
-    studioDraft.blurb = document.getElementById("studio-blurb").value.trim();
-    studioDraft.keyIdea = document.getElementById("studio-key").value.trim();
+    var title = document.getElementById("studio-title");
+    if (title) {
+      studioDraft.title = title.value.trim();
+      studioDraft.blurb = document.getElementById("studio-blurb").value.trim();
+      studioDraft.keyIdea = document.getElementById("studio-key").value.trim();
+    }
     return studioDraft;
   }
   function bindStudioResult() {
     var saveBtn = document.getElementById("studio-save");
     if (!saveBtn) return;
+    ["studio-title", "studio-blurb", "studio-key"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener("input", function () {
+        readStudioEdits();
+        saveStudioAutosave(studioFormValues());
+        var status = document.getElementById("studio-status");
+        if (status) status.textContent = "Autosaved in this browser \u2014 safe to reload.";
+      });
+    });
     saveBtn.addEventListener("click", function () {
       var r = readStudioEdits();
       var errors = validateLessonDraft(r, false);
@@ -3456,12 +3616,14 @@
       if (errors.length) return;
       r.status = r.status === "published" ? "published" : "draft";
       upsertCustomLesson(r);
+      saveStudioAutosave(studioFormValues());
       toast("Draft saved in this browser");
       document.getElementById("studio-validation").innerHTML =
         '<p class="cms-ok" role="status">Draft saved. Open Admin CMS to edit scenes/quiz and publish.</p>';
     });
     document.getElementById("studio-export").addEventListener("click", function () {
       var r = readStudioEdits();
+      saveStudioAutosave(studioFormValues());
       downloadJSON(slugify(r.title) + ".lesson.json", r);
     });
   }
@@ -3477,6 +3639,12 @@
     var list = loadCustomLessons();
     var editing = list.filter(function (r) { return r.id === (editId || adminEditingId); })[0] ||
       list[0] || blankLesson();
+    try {
+      var adminAuto = JSON.parse(localStorage.getItem("layers-admin-autosave-v1") || "null");
+      if (adminAuto && adminAuto.scenes &&
+          (adminAuto.id === editing.id || (!list.length && !editId)))
+        editing = Object.assign({}, editing, adminAuto);
+    } catch (e) { /* ignore corrupt autosave */ }
     adminEditingId = editing.id;
     app.innerHTML = '<div class="wrap cms-wrap"><div class="page-head">' +
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Admin</span></nav>' +
@@ -3504,7 +3672,7 @@
           '<button class="btn btn-sm cms-danger" data-admin-delete="' + esc(r.id) + '" type="button">Delete</button>' +
           "</div></div>";
       }).join("") + "</div>"
-      : '<div class="empty"><h3>No custom lessons yet</h3><p>Generate one in Studio or start blank here.</p></div>') +
+      : '<div class="empty cms-empty"><h3>No custom lessons yet</h3><p>Generate one in Studio or start blank here.</p></div>') +
       '<div id="admin-list-msg"></div></section>' +
       '<section class="card cms-card" id="admin-editor">' + adminEditorHTML(editing) + "</section>" +
       '<section class="card cms-card" id="admin-preview" hidden></section></div>';
@@ -3513,7 +3681,15 @@
   function adminEditorHTML(r) {
     var kinds = ["SETUP", "CONCEPT", "FLOW", "EXAMPLE", "FAILURE MODES", "GUARDRAILS", "PRODUCTION", "RECAP"];
     return "<h2>" + (r.title ? "Edit: " + esc(r.title) : "New lesson") + "</h2>" +
+      '<nav class="cms-section-nav" aria-label="Editor sections">' +
+      [["admin-sec-basics", "Basics"], ["admin-sec-ideas", "Key ideas"],
+       ["admin-sec-scenes", "Scenes"], ["admin-sec-quiz", "Quiz"],
+       ["admin-sec-publish", "Publish & import"]].map(function (sec) {
+        return '<button class="cms-section-link" type="button" data-admin-jump="' +
+          sec[0] + '">' + sec[1] + "</button>";
+      }).join("") + "</nav>" +
       '<form id="admin-form" class="cms-form" novalidate>' +
+      '<section class="cms-editor-section" id="admin-sec-basics"><h3>Basics</h3>' +
       '<label>Title<input id="admin-title" value="' + esc(r.title) + '" maxlength="90"></label>' +
       '<label>Blurb<textarea id="admin-blurb" rows="2">' + esc(r.blurb) + "</textarea></label>" +
       '<div class="cms-grid">' +
@@ -3522,11 +3698,12 @@
       '<label>Level<select id="admin-level">' + levelOptions(r.level) + "</select></label>" +
       '<label>Minutes<input id="admin-minutes" type="number" min="1" max="60" value="' + r.minutes + '"></label>' +
       '<label>Diagram archetype<select id="admin-archetype">' + archetypeOptions(r.archetype) + "</select></label>" +
-      '<label>Status<input value="' + esc(r.status) + '" disabled></label></div>' +
+      '<label>Status<input value="' + esc(r.status) + '" disabled></label></div></section>' +
+      '<section class="cms-editor-section" id="admin-sec-ideas"><h3>Key ideas</h3>' +
       '<label>Key idea<textarea id="admin-key" rows="2">' + esc(r.keyIdea || "") + "</textarea></label>" +
       '<label>Tip<textarea id="admin-tip" rows="2">' + esc(r.tip || "") + "</textarea></label>" +
-      '<label>Simple words<textarea id="admin-simple" rows="2">' + esc(r.simple || "") + "</textarea></label>" +
-      "<h3>Scenes</h3><div id=\"admin-scenes\">" + (r.scenes || []).map(function (sc, i) {
+      '<label>Simple words<textarea id="admin-simple" rows="2">' + esc(r.simple || "") + "</textarea></label></section>" +
+      '<section class="cms-editor-section" id="admin-sec-scenes"><h3>Scenes</h3><div id="admin-scenes">' + (r.scenes || []).map(function (sc, i) {
         return '<fieldset class="cms-scene"><legend>Scene ' + (i + 1) + "</legend>" +
           '<label>Kind<select data-scene-kind>' + kinds.map(function (k) {
             return '<option' + (k === sc.kind ? " selected" : "") + ">" + k + "</option>";
@@ -3535,8 +3712,8 @@
           '<label>Text / narration<textarea data-scene-text rows="3">' + esc(sc.text) + "</textarea></label>" +
           '<button class="btn btn-sm cms-danger" data-scene-remove="' + i + '" type="button">Remove scene</button></fieldset>';
       }).join("") + "</div>" +
-      '<button class="btn btn-sm" id="admin-add-scene" type="button">+ Add scene</button>' +
-      "<h3>Quiz</h3><div id=\"admin-quiz\">" + (r.quiz || []).map(function (q, i) {
+      '<button class="btn btn-sm" id="admin-add-scene" type="button">+ Add scene</button></section>' +
+      '<section class="cms-editor-section" id="admin-sec-quiz"><h3>Quiz</h3><div id="admin-quiz">' + (r.quiz || []).map(function (q, i) {
         return '<fieldset class="cms-scene"><legend>Question ' + (i + 1) + "</legend>" +
           '<label>Question<input data-quiz-q value="' + esc(q.question) + '"></label>' +
           q.options.map(function (o, oi) {
@@ -3548,7 +3725,8 @@
           '<label>Why<textarea data-quiz-why rows="2">' + esc(q.why || "") + "</textarea></label>" +
           '<button class="btn btn-sm cms-danger" data-quiz-remove="' + i + '" type="button">Remove question</button></fieldset>';
       }).join("") + "</div>" +
-      '<button class="btn btn-sm" id="admin-add-quiz" type="button">+ Add question</button>' +
+      '<button class="btn btn-sm" id="admin-add-quiz" type="button">+ Add question</button></section>' +
+      '<section class="cms-editor-section" id="admin-sec-publish"><h3>Publish &amp; import</h3>' +
       '<div id="admin-validation"></div>' +
       '<div class="cms-actions">' +
       '<button class="btn" id="admin-save" type="button">Save draft</button>' +
@@ -3558,7 +3736,7 @@
       '<button class="btn" id="admin-export" type="button">Export JSON</button></div>' +
       '<label>Import JSON (paste a Studio export)<textarea id="admin-import" rows="3" ' +
       'placeholder="{&quot;title&quot;: &quot;...&quot;, &quot;scenes&quot;: [...]}"></textarea></label>' +
-      '<div class="cms-actions"><button class="btn btn-sm" id="admin-import-btn" type="button">Import into editor</button></div>' +
+      '<div class="cms-actions"><button class="btn btn-sm" id="admin-import-btn" type="button">Import into editor</button></div></section>' +
       "</form>";
   }
   function readAdminForm(base) {
@@ -3688,9 +3866,24 @@
     });
     bindAdminEditor(editing);
   }
+  var ADMIN_AUTOSAVE_KEY = "layers-admin-autosave-v1";
   function bindAdminEditor(base) {
     var form = document.getElementById("admin-form");
     if (!form) return;
+    /* Section nav uses buttons + scrollIntoView, never href="#..." —
+       a bare hash would be read as a route and 404 the editor. */
+    app.querySelectorAll("[data-admin-jump]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var target = document.getElementById(b.getAttribute("data-admin-jump"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+    form.addEventListener("input", function () {
+      try {
+        localStorage.setItem(ADMIN_AUTOSAVE_KEY,
+          JSON.stringify(readAdminForm(base)));
+      } catch (e) { /* autosave is best-effort */ }
+    });
     function rerender(r) {
       document.getElementById("admin-editor").innerHTML = adminEditorHTML(r);
       bindAdminEditor(r);
@@ -3728,6 +3921,7 @@
       }
       if (r.status !== "published") r.status = "draft";
       upsertCustomLesson(r);
+      try { localStorage.removeItem(ADMIN_AUTOSAVE_KEY); } catch (e) {}
       toast("Draft saved");
       viewAdmin(r.id);
     });
@@ -3744,6 +3938,7 @@
       var errors = publishRecord(r);
       document.getElementById("admin-validation").innerHTML = validationHTML(errors);
       if (errors.length) return;
+      try { localStorage.removeItem(ADMIN_AUTOSAVE_KEY); } catch (e) {}
       toast("Published \u2014 open it from the list or find it in Lessons search");
       viewAdmin(r.id);
     });
