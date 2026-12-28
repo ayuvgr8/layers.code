@@ -392,11 +392,14 @@
     var f = flagship(lesson);
     if (f && f.scenes) {
       var diagramFor = [0, 0, 1, 2, 3, 4, 4, 4];
+      var spec = f.diagram && f.diagram.scenes;
       return f.scenes.map(function (sc, i) {
+        var sp = spec && spec[i] ? spec[i] : null;
         return { kind: sc[0], title: sc[1], text: sc[2],
-          diagram: diagramFor[Math.min(i, diagramFor.length - 1)],
-          from: diagramFor[Math.min(i, diagramFor.length - 1)],
-          to: diagramFor[Math.min(i, diagramFor.length - 1)] + 1 };
+          name: sp ? sp.name : null, spec: sp,
+          diagram: sp ? sp.active[0] : diagramFor[Math.min(i, diagramFor.length - 1)],
+          from: sp ? sp.active[0] : diagramFor[Math.min(i, diagramFor.length - 1)],
+          to: sp ? sp.active[1] : diagramFor[Math.min(i, diagramFor.length - 1)] + 1 };
       });
     }
     var a = archetypeOf(lesson), names = a.nodes.map(function (n) { return n[0]; });
@@ -491,7 +494,7 @@
     "Goal": "target", "Instructions": "rulebook", "Context": "context",
     "Model": "model", "Validator": "shield", "Result": "result",
     "User": "person", "Agent": "robot", "Planner": "planner", "Tool": "wrench",
-    "Memory": "memory", "Answer": "answer",
+    "Memory": "memory", "Answer": "answer", "Observation": "eye", "LLM": "model",
     "Host App": "laptop", "MCP Client": "plug", "MCP Server": "server",
     "External System": "globe",
     "Question": "question", "Retriever": "magnifier", "Vector Index": "vectorindex",
@@ -997,7 +1000,97 @@
     system: ["request", "response"], sysdesign: ["request", "redirect"],
     pipeline: ["records", "clean rows"]
   };
-  function diagramSVG(lesson, activeStep) {
+
+  /* Progressive diagram (Agent Loop quality proof): nodes appear only when
+     the scene introduces them. Scene 1 = small User + big green LLM cube,
+     deep V connector, 'question' packet at the dip. Original art/copy. */
+  function specDiagramSVG(lesson, spec, sc) {
+    var visible = sc.visible, pair = sc.packet || ["request", "result"];
+    var pos = {};
+    if (visible.length === 2) {
+      pos[visible[0]] = [300, 150]; pos[visible[1]] = [700, 150];
+    } else {
+      visible.forEach(function (ni, vi) {
+        pos[ni] = [Math.round(92 + vi * (816 / (visible.length - 1))), vi % 2 ? 150 : 178];
+      });
+    }
+    function edgePath(i, j, dipExtra) {
+      var a = pos[i], b = pos[j], mx = Math.round((a[0] + b[0]) / 2);
+      var dip = Math.max(a[1], b[1]) + (dipExtra || 80);
+      var dir = b[0] >= a[0] ? 1 : -1;
+      return "M" + (a[0] + 34 * dir) + " " + (a[1] + 34) + " L" + mx + " " + dip +
+        " L" + (b[0] - 34 * dir) + " " + (b[1] + 34);
+    }
+    var edges = "";
+    for (var vi = 0; vi < visible.length - 1; vi++) {
+      var i = visible[vi], j = visible[vi + 1];
+      var isActive = (sc.active[0] === i && sc.active[1] === j) ||
+                     (sc.active[0] === j && sc.active[1] === i);
+      if (isActive) continue; /* active edge drawn last, in travel direction */
+      var doneEdge = Math.max(i, j) <= Math.max(sc.active[0], sc.active[1]);
+      edges += '<path class="pipe-edge ' + (doneEdge ? "done" : "upcoming") +
+        '" d="' + edgePath(i, j) + '"/>';
+    }
+    if (visible.indexOf(sc.active[0]) < 0 || visible.indexOf(sc.active[1]) < 0) {
+      /* active pair not both visible: no travelling packet this scene */
+    } else {
+      edges += '<path class="pipe-edge active" id="scene-edge-0" data-edge="0" data-active="1" d="' +
+        edgePath(sc.active[0], sc.active[1], sc.dip) + '"/>';
+    }
+    var nodes = visible.map(function (ni, vi) {
+      var node = spec.nodes[ni], kind = node[2] || nodeKind(node[0]);
+      var state = ni === sc.active[0] ? "source" : (ni === sc.active[1] ? "target" :
+        (ni < Math.max(sc.active[0], sc.active[1]) ? "done" : "upcoming"));
+      var f = KIND_FILLS[kind] || NODE_PASTELS[ni % NODE_PASTELS.length];
+      if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
+      var scale = sc.scales && sc.scales[vi] ? sc.scales[vi] :
+        (state === "target" ? 1.38 : (state === "source" ? 1.3 : 1.16));
+      var badge = "";
+      if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
+        '<rect x="-34" y="-88" width="68" height="26" rx="13"/>' +
+        '<circle cx="-14" cy="-75" r="4"/><circle cx="0" cy="-75" r="4"/><circle cx="14" cy="-75" r="4"/></g>';
+      return '<g class="pipe-node ' + state + '" data-node="' + ni + '" data-art="' + kind +
+        '" transform="translate(' + pos[ni][0] + " " + pos[ni][1] + ')" tabindex="0" role="img" aria-label="' +
+        esc(node[0] + " \u2014 " + node[1]) + '" style="--node-scale:' + scale +
+        ";animation-delay:" + (vi * 90) + 'ms"><g class="pipe-art">' + isoBlock(kind, f[0], f[1]) +
+        "</g>" + badge +
+        '<text class="pipe-name" x="0" y="134" text-anchor="middle">' + esc(node[0]) + "</text>" +
+        '<text class="pipe-sub" x="0" y="156" text-anchor="middle">' + esc(node[1]) + "</text></g>";
+    }).join("");
+    var pillW = Math.min(116, Math.max(pair[0].length, pair[1].length) * 7.2 + 38);
+    var trail = "";
+    for (var t = 0; t < 3; t++) {
+      trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
+        '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.13) + '"></circle>';
+    }
+    function packetPill(id) {
+      return '<g class="packet-pill" data-packet="' + id + '" data-morph="0.62" data-label-before="' +
+        esc(pair[0]) + '" data-label-after="' + esc(pair[1]) +
+        '" transform="translate(-80 -80)"><g data-packet-scale>' +
+        '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
+        '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
+        '<text data-packet-label x="8" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
+    }
+    var src = spec.nodes[sc.active[0]], tgt = spec.nodes[sc.active[1]];
+    var bubble = sc.bubble
+      ? '<div class="speech-bubble-html pipe-bubble" style="left:' +
+        Math.round(pos[sc.active[0]][0] / 10) + '%">' + esc(sc.bubble) + "</div>" : "";
+    var detail = sc.detail
+      ? '<div class="pipe-detail" aria-hidden="true"><span class="focus-detail-title">' +
+        esc(sc.detail[0]) + "</span>" + sc.detail[1].map(function (r) {
+          return '<span class="focus-detail-row">' + esc(r) + "</span>";
+        }).join("") + "</div>" : "";
+    return '<div class="stage-pipeline spec-pipeline" aria-label="Scene diagram: ' +
+      esc(src[0]) + " hands off to " + esc(tgt[0]) + '">' + bubble + detail +
+      '<svg class="pipeline-svg" viewBox="0 0 1000 348" role="img" aria-label="' +
+      esc("Diagram: " + visible.map(function (ni) { return spec.nodes[ni][0]; }).join(", ")) + '">' +
+      edges + nodes +
+      '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
+      packetPill(0) + packetPill(1) + "</svg></div>";
+  }
+  function diagramSVG(lesson, activeStep, step) {
+    var fl = flagship(lesson);
+    if (fl && fl.diagram && step && step.spec) return specDiagramSVG(lesson, fl.diagram, step.spec);
     var a = archetypeOf(lesson);
     var n = a.nodes.length;
     var active = Math.max(0, Math.min(activeStep, n - 2));
@@ -1090,7 +1183,16 @@
     sysdesign: [["REQUESTS/S", 5200, ""], ["P99 LATENCY", 180, " ms"], ["CACHE HIT", 84, "%"], ["STORAGE", 2.4, " TB"]],
     pipeline: [["RECORDS/S", 18000, ""], ["LAG", 45, " s"], ["QUALITY", 99.2, "%"], ["COST/DAY", 36, " $"]]
   };
-  function metricCards(lesson, stepIdx) {
+  function metricCards(lesson, stepIdx, step) {
+    if (step && step.spec && step.spec.metrics) {
+      return step.spec.metrics.map(function (m, i) {
+        var shown = (m[1] % 1 !== 0) ? (Math.round(m[1] * 10) / 10).toString()
+          : Math.round(m[1]).toLocaleString("en-US");
+        return '<div class="metric-card" style="--enter-delay:' + (i * 90) + 'ms"><span>' + m[0] +
+          '</span><b data-metric="' + m[1] + '" data-suffix="' + esc(m[2]) + '">' + shown + esc(m[2]) +
+          "</b></div>";
+      }).join("");
+    }
     var set = METRICS[lesson.archetype] || METRICS.system;
     return set.map(function (m, i) {
       var grow = [1, 0.35, -0.08, 0.05][i % 4];
@@ -1245,7 +1347,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229n" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229o" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1383,8 +1485,8 @@
   function trackSection(track) {
     return '<section class="block catalog-track"><div class="section-head"><div>' +
       '<span class="eyebrow">' + esc((SHORT_TRACK[track.name] || track.name).toUpperCase()) + "</span>" +
-      "<h2>" + esc(track.name) + "</h2><p>" + esc(track.description) + "</p></div>" +
-      '<a class="btn btn-sm" href="#/track/' + esc(track.id) + '">Track page</a></div>' +
+      '<h2><a class="track-section-link" href="#/track/' + esc(track.id) + '">' + esc(track.name) + '</a></h2><p>' + esc(track.description) + "</p></div>" +
+      '<a class="btn btn-sm" href="#/track/' + esc(track.id) + '">Open track \u2192</a></div>' +
       '<div class="module-grid">' + track.modules.map(function (m, i) {
         return moduleCard(track, m, i);
       }).join("") + "</div></section>";
@@ -1566,14 +1668,15 @@
   }
   function viewTracks() {
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Tracks</span></nav>' +
       "<h1>Learning tracks</h1><p>" + TRACKS.length + " tracks, " + LESSONS.length +
       " lessons. Follow a track end to end, or dip into the exact layer you need.</p></div>" +
-      milestoneBanner() +
-      '<div class="catalog-search"><div class="search-box search-pill">' +
+      continueCard() + milestoneBanner() +
+      '<div class="filter-bar"><div class="catalog-search"><div class="search-box search-pill">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="cat-q" type="search" placeholder="Search lessons" aria-label="Search lessons"><kbd>/</kbd></div></div>' +
       topicChips("", true) +
-      '<p class="muted small showing-line">Showing ' + LESSONS.length + " of " + LESSONS.length + " lessons below</p>" +
+      '<p class="muted small showing-line">Showing ' + LESSONS.length + " of " + LESSONS.length + " lessons below</p></div>" +
       TRACKS.map(trackSection).join("") + "</div>";
     var catQ = document.getElementById("cat-q");
     catQ.addEventListener("keydown", function (e) {
@@ -1586,7 +1689,7 @@
     if (!track) return viewNotFound();
     var p = trackProgress(track);
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
-      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/tracks">Tracks</a> / ' + esc(track.name) + "</nav>" +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <a href="#/tracks">Tracks</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">' + esc(track.name) + "</span></nav>" +
       '<div class="track-top" style="margin-top:14px"><span class="track-tile tile-' + esc(track.tile || "lavender") + '">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true">' + (TRACK_ICONS[track.icon] || TRACK_ICONS.spark) + "</svg></span>" +
       (track.badge ? '<span class="new-badge">' + esc(track.badge) + "</span>" : "") + "</div>" +
@@ -1594,7 +1697,17 @@
       '<div class="meta-row" style="margin:16px 0 6px"><span class="chip">' + track.modules.length + ' modules</span>' +
       '<span class="chip">' + p.total + ' lessons</span><span class="chip">' + p.done + ' completed</span>' +
       '<span class="chip">' + p.pct + '%</span></div>' +
-      '<div class="progress-bar" style="max-width:420px"><i style="width:' + p.pct + '%"></i></div></div>' +
+      '<div class="progress-bar" style="max-width:420px"><i style="width:' + p.pct + '%"></i></div>' +
+      (function () {
+        var nxt = track.lessons.filter(function (l) { return !isDone(l.id); })[0] || track.lessons[0];
+        return '<p class="track-cta"><a class="btn btn-primary" href="#/lesson/' + esc(nxt.id) + '">' +
+          (p.done ? "Continue: " : "Start: ") + esc(nxt.title) + '</a> ' +
+          '<a class="btn" href="#/lessons?track=' + esc(track.id) + '">All lessons in this track</a></p>';
+      })() +
+      '<nav class="other-tracks" aria-label="Other tracks"><span>Other tracks:</span>' +
+      TRACKS.filter(function (t) { return t.id !== track.id; }).map(function (t) {
+        return '<a href="#/track/' + esc(t.id) + '">' + esc(SHORT_TRACK[t.name] || t.name) + "</a>";
+      }).join("") + "</nav></div>" +
       '<section class="block"><div class="module-grid">' +
       track.modules.map(function (mod, i) { return moduleCard(track, mod, i); }).join("") +
       "</div></section></div>";
@@ -1615,9 +1728,10 @@
         '="' + esc(value) + '" aria-pressed="' + !!selected + '">' + esc(label) + "</button>";
     }
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Lessons</span></nav>' +
       "<h1>All lessons</h1><p>Search " + LESSONS.length + " visual lessons across " + TRACKS.length + " tracks.</p></div>" +
-      milestoneBanner() +
-      '<div class="catalog-search"><div class="search-box combobox search-pill">' +
+      continueCard() + milestoneBanner() +
+      '<div class="filter-bar"><div class="catalog-search"><div class="search-box combobox search-pill">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="f-q" type="search" role="combobox" aria-expanded="false" aria-controls="f-listbox" aria-autocomplete="list" ' +
       'placeholder="Search lessons" value="' + esc(q) + '" aria-label="Search lessons">' +
@@ -1631,7 +1745,7 @@
       chip("level", "", "All levels", !level) +
       ["Beginner", "Intermediate", "Advanced"].map(function (lv) { return chip("level", lv, lv, lv === level); }).join("") +
       "</div>" +
-      '<p class="muted small showing-line" id="f-count" role="status"></p><div id="f-results"></div></div>';
+      '<p class="muted small showing-line" id="f-count" role="status"></p></div><div id="f-results"></div></div>';
     var activeTrack = trackId, activeLevel = level, highlight = -1, suggestions = [];
     function matches() {
       var query = document.getElementById("f-q").value.trim().toLowerCase();
@@ -1760,14 +1874,20 @@
       LESSONS.length + " lessons complete</span></div>" +
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="outline-search"><input id="outline-q" type="search" placeholder="Search concepts" aria-label="Search concepts in outline"><kbd>/</kbd></div>' +
+      '<p class="outline-search-status muted small" id="outline-search-status" role="status" hidden></p>' +
       TRACKS.slice().sort(function (a, b) { return (b.id === current.trackId) - (a.id === current.trackId); }).map(function (t) {
         var trackLessons = t.modules.reduce(function (n, m) { return n + m.lessons.length; }, 0);
-        return '<div class="outline-track' + (t.id === current.trackId ? " current-track" : "") + '"><div class="outline-track-head"><span class="outline-track-eyebrow">' +
+        var trackDone = t.lessons.filter(function (l) { return isDone(l.id); }).length;
+        return '<details class="outline-track' + (t.id === current.trackId ? " current-track" : "") + '"' +
+          (t.id === current.trackId ? " open" : "") + '><summary class="outline-track-summary">' +
+          '<span class="outline-track-head"><span class="outline-track-eyebrow">' +
           (t.id === current.trackId ? "Current track" : "Track") + '</span><span class="outline-track-count">' +
-          t.modules.length + " modules \u00b7 " + trackLessons + ' lessons</span></div><div class="outline-track-name"><span class="track-tile sm tile-' +
+          trackDone + "/" + trackLessons + " done</span></span>" +
+          '<span class="outline-track-name"><span class="track-tile sm tile-' +
           esc(t.tile || "lavender") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           (TRACK_ICONS[t.icon] || TRACK_ICONS.spark) + "</svg></span><span>" + esc(t.name) + "</span>" +
-          (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") + "</div>" +
+          (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") +
+          '<span class="outline-chevron" aria-hidden="true">\u25be</span></span></summary>' +
           t.modules.map(function (mod, mi) {
             var isCurrentModule = current.trackId === t.id && current.moduleTitle === mod.title;
             var modDone = mod.lessons.filter(function (l) { return isDone(l.id); }).length;
@@ -1775,16 +1895,18 @@
               '<span class="outline-mod-tile mod-tile-' + (mi % 6) + '">' + String(mi + 1).padStart(2, "0") + "</span>" +
               '<span class="outline-mod-main"><span class="outline-mod-title">' + esc(mod.title) +
               (mod.badge ? ' <span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") + "</span>" +
-              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + ' complete</span></span><span class="outline-chevron" aria-hidden="true">\u25be</span></summary>' +
+              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + ' complete</span>' +
+              '<span class="outline-mod-bar" aria-hidden="true"><i style="width:' +
+              (mod.lessons.length ? Math.round(modDone / mod.lessons.length * 100) : 0) + '%"></i></span></span><span class="outline-chevron" aria-hidden="true">\u25be</span></summary>' +
               mod.lessons.map(function (l) {
                 var full = BY_ID[l.id];
                 return '<a class="outline-lesson' + (l.id === current.id ? " current" : "") +
-                  '" data-outline-title="' + esc(full.title.toLowerCase()) + '" href="#/lesson/' + esc(l.id) + '"' +
+                  '" data-outline-title="' + esc((full.title + " " + full.moduleTitle + " " + full.trackName).toLowerCase()) + '" href="#/lesson/' + esc(l.id) + '"' +
                   (l.id === current.id ? ' aria-current="page"' : "") + ">" +
                   '<span class="check-badge sm' + (isDone(l.id) ? " done" : "") + '" aria-hidden="true">' + ICON.check + "</span>" +
                   "<span>" + esc(full.title) + " " + coreBadge(full) + " " + newBadge(full) + '</span><span class="outline-mins">' + full.minutes + "m</span></a>";
               }).join("") + "</details>";
-          }).join("") + "</div>";
+          }).join("") + "</details>";
       }).join("");
   }
   /* Distinct original stroke glyph per scene kind (1.8px, round caps).
@@ -1843,8 +1965,10 @@
     var seen = seenScenes(lesson.id);
     app.innerHTML = '<div class="wrap wrap-wide"><div class="lesson-head">' +
       '<div class="lesson-head-top"><div class="lesson-crumb-row"><span class="module-chip">MODULE</span>' +
-      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/tracks">Learn</a> <span aria-hidden="true">\u203a</span> <a href="#/track/' +
-      esc(lesson.trackId) + '">' + esc(lesson.trackName) + '</a> <span aria-hidden="true">\u203a</span> <span>' + esc(lesson.moduleTitle) + "</span></nav></div>" +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <a href="#/tracks">Tracks</a> <span aria-hidden="true">\u203a</span> <a href="#/track/' +
+      esc(lesson.trackId) + '">' + esc(lesson.trackName) + '</a> <span aria-hidden="true">\u203a</span> <a href="#/track/' +
+      esc(lesson.trackId) + '">' + esc(lesson.moduleTitle) + '</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">' + esc(lesson.title) + "</span></nav>" +
+      '<a class="back-to-track" href="#/track/' + esc(lesson.trackId) + '">\u2190 Back to ' + esc(lesson.trackName) + "</a></div>" +
       '<div class="lesson-head-pills">' + chips(lesson) +
       '<span class="chip" id="lesson-progress-chip">Seen ' + seen.length + "/" + steps.length + '</span></div></div>' +
       '<div class="lesson-head-main">' +
@@ -1865,7 +1989,7 @@
       '<p class="sr-only" id="scene-announcer" aria-live="polite"></p>' +
       '<div class="stage-canvas"><div class="stage-viewport" id="stage-viewport" tabindex="0" ' +
       'aria-label="Scene diagram. Drag to pan, Control or Command plus scroll to zoom, double-click to reset.">' +
-      '<div id="stage-diagram">' + diagramSVG(lesson, initialStep) + "</div>" +
+      '<div id="stage-diagram">' + diagramSVG(lesson, initialStep, steps[initialStep]) + "</div>" +
       '<button type="button" class="camera-reset" id="camera-reset" hidden>Reset view</button></div>' +
       '<div class="caption-bar" id="caption-line"' + (state.captions ? "" : " hidden") +
       ' aria-live="polite"><p id="step-text"></p><span class="paused-pill" id="paused-pill" hidden>Paused</span></div></div>' +
@@ -1884,10 +2008,10 @@
           '"><span class="segment-circle">' + sceneGlyph(st.kind) +
           '<span class="segment-check">' + ICON.check + "</span></span>" +
           '<span class="segment-label"><span class="segment-num">' + (i + 1) + '</span>' +
-          '<span class="segment-name">' + esc(sceneShortName(st, seenNames)) + "</span></span></button>";
+          '<span class="segment-name">' + esc(st.name || sceneShortName(st, seenNames)) + "</span></span></button>";
       }).join(""); })() + "</div>" +
       '<div class="controls transport" role="group" aria-label="Lesson controls">' +
-      '<button class="ctrl-btn" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "<span>Previous</span></button>" +
+      '<button class="ctrl-btn" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "<span>Previous scene</span></button>" +
       '<span class="scene-count" id="scene-count"></span>' +
       '<span class="transport-spacer"></span>' +
       '<button class="ctrl-btn pause-circle" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
@@ -1898,7 +2022,8 @@
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
       '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
       '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
-      '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next</span>' + ICON.next + "</button>" +
+      '<button class="ctrl-btn icon-only" id="btn-shortcuts" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>' +
+      '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next scene</span>' + ICON.next + "</button>" +
       (canSpeak ? "" : '<span class="voice-note">Narration is not available in this browser \u2014 captions have every step.</span>') +
       "</div></div>" +
 
@@ -1950,10 +2075,17 @@
       '<h4 class="you-will-head">TAKEAWAYS</h4><ul class="rail-takeaways">' +
       lessonTakeaways(lesson).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
       '</ul></div><div id="objectives-block"><h4 class="you-will-head">IN THIS LESSON YOU WILL</h4><ol class="you-will">' +
-      steps.slice(1, 6).map(function (st, i) {
-        return '<li><button type="button" class="objective-jump" data-jump-step="' + (i + 1) +
-          '" title="Jump to scene ' + (i + 2) + '">' + esc(st.title) + "</button></li>";
-      }).join("") + "</ol></div>" +
+      (flagship(lesson) && flagship(lesson).objectives
+        ? flagship(lesson).objectives.map(function (o) {
+            return '<li><button type="button" class="objective-jump" data-jump-step="' + (o[1] - 1) +
+              '" title="Jump to scene ' + o[1] + '"><span class="objective-chip" aria-hidden="true">' + o[1] +
+              "</span>" + esc(o[0]) + "</button></li>";
+          }).join("")
+        : steps.slice(1, 6).map(function (st, i) {
+            return '<li><button type="button" class="objective-jump" data-jump-step="' + (i + 1) +
+              '" title="Jump to scene ' + (i + 2) + '"><span class="objective-chip" aria-hidden="true">' + (i + 2) +
+              "</span>" + esc(st.title) + "</button></li>";
+          }).join("")) + "</ol></div>" +
       '<div class="explain-nav"><button type="button" class="ctrl-btn" id="btn-explain-prev">' + ICON.prev + " Previous scene</button>" +
       '<button type="button" class="ctrl-btn primary" id="btn-explain-next">Next scene ' + ICON.next + "</button></div>" +
       '<div class="progress-bar explain-progress"><i id="explain-progress-bar"></i></div>' +
@@ -1991,10 +2123,22 @@
       })() +
       "</div></aside></div>" +
 
+      '<p class="prev-next-label">Lesson navigation</p>' +
       '<nav class="prev-next" aria-label="Lesson navigation">' +
-      (prev ? '<a href="#/lesson/' + esc(prev.id) + '"><span>Previous lesson</span><b>' + esc(prev.title) + "</b></a>" : "<span></span>") +
-      (next ? '<a class="next" href="#/lesson/' + esc(next.id) + '"><span>Next lesson</span><b>' + esc(next.title) + "</b></a>" : "<span></span>") +
-      "</nav></div>";
+      (prev ? '<a href="#/lesson/' + esc(prev.id) + '"><span>\u2190 Previous lesson</span><b>' + esc(prev.title) + "</b><small>" + esc(prev.trackName) + " \u00b7 " + esc(prev.moduleTitle) + " \u00b7 " + prev.minutes + " min</small></a>" : "<span></span>") +
+      (next ? '<a class="next" href="#/lesson/' + esc(next.id) + '"><span>Next lesson \u2192</span><b>' + esc(next.title) + "</b><small>" + esc(next.trackName) + " \u00b7 " + esc(next.moduleTitle) + " \u00b7 " + next.minutes + " min</small></a>" : "<span></span>") +
+      "</nav>" +
+      '<div class="shortcuts-backdrop" id="shortcuts-dialog" hidden><div class="shortcuts-card" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">' +
+      '<div class="shortcuts-head"><h3 id="shortcuts-title">Keyboard shortcuts</h3>' +
+      '<button type="button" class="ctrl-btn icon-only" id="btn-shortcuts-close" aria-label="Close shortcuts">\u2715</button></div>' +
+      "<dl class=\"shortcuts-list\">" +
+      "<div><dt><kbd>Space</kbd></dt><dd>Play / pause guided narration</dd></div>" +
+      "<div><dt><kbd>\u2190</kbd> <kbd>\u2192</kbd></dt><dd>Previous / next scene</dd></div>" +
+      "<div><dt><kbd>/</kbd> or <kbd>Ctrl K</kbd></dt><dd>Search lessons</dd></div>" +
+      "<div><dt><kbd>?</kbd></dt><dd>This shortcuts help</dd></div>" +
+      "<div><dt><kbd>Esc</kbd></dt><dd>Close menu or dialog</dd></div>" +
+      "<div><dt><kbd>+</kbd> <kbd>\u2212</kbd> <kbd>0</kbd></dt><dd>Zoom / reset diagram (when diagram focused)</dd></div>" +
+      "</dl></div></div></div>";
 
     /* outline stays in track/module order; scroll it (not the page) so the
        current lesson is visible in place */
@@ -2106,7 +2250,7 @@
           });
         }
         /* label morphs as the packet crosses mid-path */
-        if (tp >= 0.5 && !packet.__morphed) {
+        if (tp >= (parseFloat(packet.getAttribute("data-morph")) || 0.5) && !packet.__morphed) {
           packet.__morphed = true; setPacketLabel(packet, true);
         } else if (tp < 0.2 && packet.__morphed) {
           /* loop reset happens while the pill fades in at the source:
@@ -2268,7 +2412,7 @@
     function renderStep() {
       var s = steps[player.step];
       markSceneSeen(lesson.id, player.step);
-      document.getElementById("stage-diagram").innerHTML = diagramSVG(lesson, s.diagram == null ? player.step : s.diagram);
+      document.getElementById("stage-diagram").innerHTML = diagramSVG(lesson, s.diagram == null ? player.step : s.diagram, s);
       document.getElementById("step-label").textContent =
         "Scene " + (player.step + 1) + " of " + steps.length + " \u2014 " + s.title;
       player.captionSentences = s.text.split(/(?<=\.)\s+/).filter(Boolean);
@@ -2286,7 +2430,7 @@
       document.getElementById("scene-title").textContent = s.title;
       var ann = document.getElementById("scene-announcer");
       if (ann) ann.textContent = "Scene " + (player.step + 1) + " of " + steps.length + ": " + s.title;
-      document.getElementById("metric-cards").innerHTML = metricCards(lesson, player.step);
+      document.getElementById("metric-cards").innerHTML = metricCards(lesson, player.step, s);
       animateMetrics();
       var sentences = s.text.split(/(?<=\.)\s+/);
       var mid = Math.max(1, Math.ceil(sentences.length / 2));
@@ -2311,7 +2455,12 @@
         : lessonTakeaways(lesson)[Math.min(player.step, 3)];
       var arch = archetypeOf(lesson);
       var flowIdx = Math.max(0, Math.min(s.diagram == null ? player.step : s.diagram, arch.nodes.length - 2));
-      var changed = [
+      var specNodes = flagship(lesson) && flagship(lesson).diagram && flagship(lesson).diagram.nodes;
+      var changed = s.spec && specNodes ? [
+        specNodes[s.spec.active[0]][0] + " handed off to " + specNodes[s.spec.active[1]][0],
+        "Packet: " + s.spec.packet[0] + " \u2192 " + s.spec.packet[1],
+        "Scene " + (player.step + 1) + " of " + steps.length + " marked seen"
+      ] : [
         arch.nodes[flowIdx][0] + " handed off to " + arch.nodes[flowIdx + 1][0],
         "Packet became: " + ((PACKET_TRANSFORM[lesson.archetype] || ["", ""])[1] || "output"),
         "Scene " + (player.step + 1) + " of " + steps.length + " marked seen"
@@ -2363,7 +2512,7 @@
         });
       }
       /* legend updates per scene with the packet/context types + colours */
-      var pairLabels = PACKET_TRANSFORM[lesson.archetype] || ["request", "response"];
+      var pairLabels = (s.spec && s.spec.packet) || PACKET_TRANSFORM[lesson.archetype] || ["request", "response"];
       var lp = document.getElementById("legend-packet");
       var lc = document.getElementById("legend-context");
       if (lp) lp.textContent = "Packet · " + pairLabels[0];
@@ -2460,13 +2609,68 @@
     document.getElementById("btn-explain-prev").addEventListener("click", function () { goStep(player.step - 1); });
     document.getElementById("btn-explain-next").addEventListener("click", function () { goStep(player.step + 1); });
     var outlineQ = document.getElementById("outline-q");
-    if (outlineQ) outlineQ.addEventListener("input", function () {
-      var q = outlineQ.value.trim().toLowerCase();
-      app.querySelectorAll(".outline-lesson").forEach(function (a) {
-        var hit = !q || (a.getAttribute("data-outline-title") || "").indexOf(q) >= 0;
-        a.style.display = hit ? "" : "none";
-        if (q && hit) { var d = a.closest("details"); if (d) d.open = true; }
+    if (outlineQ) {
+      var savedOpen = null;
+      outlineQ.addEventListener("input", function () {
+        var q = outlineQ.value.trim().toLowerCase();
+        var status = document.getElementById("outline-search-status");
+        if (q && !savedOpen) {
+          savedOpen = Array.prototype.map.call(
+            app.querySelectorAll(".outline-track, .outline-module"),
+            function (d) { return d.open; });
+        }
+        var hits = 0;
+        app.querySelectorAll(".outline-lesson").forEach(function (a) {
+          var hit = !q || (a.getAttribute("data-outline-title") || "").indexOf(q) >= 0;
+          a.style.display = hit ? "" : "none";
+          if (q && hit) {
+            hits++;
+            var d = a.closest(".outline-module"); if (d) d.open = true;
+            var tr = a.closest(".outline-track"); if (tr) tr.open = true;
+          }
+        });
+        app.querySelectorAll(".outline-module").forEach(function (d) {
+          var any = Array.prototype.some.call(d.querySelectorAll(".outline-lesson"),
+            function (a) { return a.style.display !== "none"; });
+          d.style.display = (!q || any) ? "" : "none";
+        });
+        app.querySelectorAll(".outline-track").forEach(function (d) {
+          var any = Array.prototype.some.call(d.querySelectorAll(".outline-lesson"),
+            function (a) { return a.style.display !== "none"; });
+          d.style.display = (!q || any) ? "" : "none";
+        });
+        if (status) {
+          status.hidden = !q;
+          status.textContent = q ? (hits ? hits + " lesson" + (hits === 1 ? "" : "s") + " match \u2014 clear search to restore the outline"
+                                          : "No lessons match that search") : "";
+        }
+        if (!q && savedOpen) {
+          app.querySelectorAll(".outline-track, .outline-module").forEach(function (d, i) {
+            d.open = !!savedOpen[i];
+          });
+          savedOpen = null;
+        }
       });
+      outlineQ.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") { outlineQ.value = ""; outlineQ.dispatchEvent(new Event("input")); }
+        if (e.key === "ArrowDown") {
+          var first = app.querySelector('.outline-lesson:not([style*="none"])');
+          if (first) { e.preventDefault(); first.focus(); }
+        }
+      });
+    }
+    var outlineEl = app.querySelector(".outline");
+    if (outlineEl) outlineEl.addEventListener("keydown", function (e) {
+      if (["ArrowDown", "ArrowUp", "Home", "End"].indexOf(e.key) < 0) return;
+      var items = Array.prototype.filter.call(
+        outlineEl.querySelectorAll(".outline-track > summary, .outline-module > summary, .outline-lesson"),
+        function (el) { return el.offsetParent !== null; });
+      var idx = items.indexOf(document.activeElement);
+      if (idx < 0) return;
+      e.preventDefault();
+      var nextIdx = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 :
+        Math.max(0, Math.min(items.length - 1, idx + (e.key === "ArrowDown" ? 1 : -1)));
+      items[nextIdx].focus();
     });
     document.getElementById("speed").addEventListener("change", function (e) {
       player.speed = parseFloat(e.target.value) || 1; animatePacket();
@@ -2583,6 +2787,19 @@
       });
       if (resetBtn) resetBtn.addEventListener("click", reset);
       player.cameraApply = apply;
+    })();
+    (function () {
+      var dlg = document.getElementById("shortcuts-dialog");
+      var openBtn = document.getElementById("btn-shortcuts");
+      var closeBtn = document.getElementById("btn-shortcuts-close");
+      if (!dlg || !openBtn) return;
+      function open() { dlg.hidden = false; if (closeBtn) closeBtn.focus(); }
+      function close() { dlg.hidden = true; openBtn.focus(); }
+      openBtn.addEventListener("click", open);
+      if (closeBtn) closeBtn.addEventListener("click", close);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+      dlg.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+      player.openShortcuts = open;
     })();
     document.getElementById("btn-fullscreen").addEventListener("click", function () {
       var stage = document.getElementById("stage-card");
@@ -2721,7 +2938,8 @@
     var bookmarked = state.bookmarks.map(function (id) { return BY_ID[id]; }).filter(Boolean);
     var last = state.lastLesson && BY_ID[state.lastLesson];
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
-      "<h1>My Progress</h1><p>Progress is stored only in this browser \u2014 no account needed, free forever. " +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Progress</span></nav>' +
+      "<h1>Progress</h1><p>Progress is stored only in this browser \u2014 no account needed, free forever. " +
       (done.length === 0 ? "Finish one core lesson today and the ring starts moving." :
        done.length < 10 ? "Good start \u2014 small steps, real understanding." :
        done.length < LESSONS.length ? "Strong progress. Keep the streak of curiosity going." :
@@ -2756,20 +2974,36 @@
     });
   }
   function viewNotFound() {
-    app.innerHTML = '<div class="wrap"><div class="page-head"><h1>Page not found</h1>' +
-      "<p>That layer does not exist yet. The lesson may have moved, or the link has a typo.</p>" +
-      '<p style="margin-top:18px"><a class="btn btn-primary" href="#/">Back home</a> ' +
-      '<a class="btn" href="#/lessons">Browse all ' + LESSONS.length + ' free lessons</a></p></div></div>';
+    var firstCore = CORE_ORDER[0] && BY_ID[CORE_ORDER[0]];
+    app.innerHTML = '<div class="wrap"><div class="page-head">' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Not found</span></nav>' +
+      "<h1>Page not found</h1>" +
+      "<p>That page does not exist. The lesson may have moved, or the link has a typo. Everything here is free \u2014 pick a way back in:</p>" +
+      '<p class="notfound-actions"><a class="btn btn-primary" href="#/">Back home</a> ' +
+      '<a class="btn" href="#/lessons">Browse all ' + LESSONS.length + ' lessons</a> ' +
+      '<a class="btn" href="#/tracks">Learning tracks</a> ' +
+      '<a class="btn" href="#/progress">My progress</a>' +
+      (firstCore ? ' <a class="btn" href="#/lesson/' + esc(firstCore.id) + '">Start the core path</a>' : "") +
+      "</p></div></div>";
   }
 
   /* ---------- routing & chrome ---------- */
   function setNav(name) {
     document.querySelectorAll("[data-nav]").forEach(function (a) {
-      a.classList.toggle("active", a.getAttribute("data-nav") === name);
+      var on = a.getAttribute("data-nav") === name;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+  }
+  function closeMobileNav() {
+    var nav = document.getElementById("mobile-nav");
+    var btn = document.getElementById("menu-btn");
+    if (nav) nav.hidden = true;
+    if (btn) { btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Open navigation menu"); }
   }
   function route(keepScroll) {
     stopPlayer();
+    closeMobileNav();
     var raw = location.hash.replace(/^#/, "") || "/";
     var parts = raw.split("?");
     var path = parts[0], params = new URLSearchParams(parts[1] || "");
@@ -2818,6 +3052,27 @@
     try { localStorage.setItem(THEME_KEY, state.theme); } catch (e) {}
     save(); syncThemeSwitch();
   });
+  (function () {
+    var menuBtn = document.getElementById("menu-btn");
+    var mobileNav = document.getElementById("mobile-nav");
+    if (!menuBtn || !mobileNav) return;
+    menuBtn.addEventListener("click", function () {
+      var open = mobileNav.hidden;
+      mobileNav.hidden = !open;
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      if (open) { var first = mobileNav.querySelector("a"); if (first) first.focus(); }
+    });
+    mobileNav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) closeMobileNav();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !mobileNav.hidden) { closeMobileNav(); menuBtn.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860) closeMobileNav();
+    });
+  })();
   document.getElementById("search-btn").addEventListener("click", function () {
     window.__layersFocusSearch = true;
     if (location.hash.indexOf("#/lessons") === 0) {
@@ -2836,6 +3091,9 @@
     }
     if (e.key === "/" && !typing) {
       e.preventDefault(); document.getElementById("search-btn").click(); return;
+    }
+    if (e.key === "?" && !typing && player && player.openShortcuts) {
+      e.preventDefault(); player.openShortcuts(); return;
     }
     if (!player || typing) return;
     if (e.key === " " && tag !== "button" && tag !== "a") {

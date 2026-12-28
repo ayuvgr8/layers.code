@@ -205,3 +205,26 @@ Sticky layout (29n): header opaque z-100; outline + right rail sticky
 top:76px (header 60 + 16), own overflow-y auto, max-height
 calc(100dvh - 92px); center column scrolls the page. Rail static
 <=1100px, outline static <=760px.
+
+## Navigation overhaul + Agent Loop proof (2026-12-29o)
+Ayush: "navigation should be much better, this is bad" + Agent Loop first to
+reference quality. Header: brand left, pill nav centered (Home/Tracks/
+Lessons/Progress, active filled, aria-current), search+theme right, mobile
+hamburger with full menu (Esc/resize/route close), sticky opaque. Breadcrumbs
+clickable every level (Home>Tracks>Track>Module>Lesson) + back-to-track.
+Outline: tracks collapsible <details> (current auto-open), modules collapsible
+with progress bar + x/y, live search filters lessons/modules/tracks with count
+and restores open state, ArrowUp/Down/Home/End keyboard nav, sticky kept.
+Lesson nav: scene prev/next labelled as scenes, lesson prev/next separated
+with track/module/minutes, up-next card, "?" shortcuts dialog, stepper +
+deep links kept. Catalog/tracks: sticky filter bar (search/chips/level/count),
+continue-learning prominent, track title links, track page continue/start CTA
++ other-tracks chips. Footer Learn/Tracks/Continue columns, helpful 404,
+focus-visible + skip link kept.
+Agent Loop = quality proof: 9 scenes Chatbot/Agent/Think/Act/Observe/Finish/
+Runaway/Guards/Recap (original copy), per-lesson diagram spec in content.js
+(nodes + per-scene visible/active/packet/bubble/detail/metrics/objectives),
+progressive node reveal (2,3,3,4,5,6...), scene 1 ONLY small User + big green
+LLM cube, deep V (dip 150), 'question' packet (morph at 0.62), metrics
+Iteration/Tokens/Elapsed/Cost top-right, stepper names as above, right rail
+SETUP/key idea/objectives with scene-number chips. Assets v=20261229o.

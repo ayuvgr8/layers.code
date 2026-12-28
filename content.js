@@ -140,23 +140,61 @@ window.LAYERS_CONTENT = {
 "the-agent-loop-think-act-observe": {
   simple: "An agent works in a loop: think about the goal, act with a tool, observe the result, and repeat until done.",
   analogy: "It is like cooking with tasting. You stir, taste, adjust the salt, and taste again instead of serving blind.",
-  glossary: [["agent loop", "the repeating think, act, observe cycle"], ["step budget", "the maximum number of loop rounds allowed"], ["stopping condition", "the rule that ends the loop, like task done or budget spent"], ["trace", "a record of every step the agent took"]],
+  glossary: [["agent loop", "the repeating think, act, observe cycle"], ["tool call", "the model asking your code to run a function"], ["observation", "the result a tool sends back"], ["step budget", "the maximum number of loop rounds allowed"], ["stopping condition", "the rule that ends the loop, like task done or budget spent"]],
   keyIdea: "The loop turns one guess into progress, but it needs firm limits or it can spin forever.",
   tip: "Set a step budget and a cost budget before the first run, not after the first surprise bill.",
+  objectives: [["Chatbot vs agent", 1], ["Think, act, observe", 3], ["Knowing when to stop", 6], ["Guards against runaway loops", 8]],
+  diagram: {
+    nodes: [["User", "asks the question", "person"], ["LLM", "the model", "model"],
+      ["Agent", "loop + tools", "robot"], ["Tool", "acts in the world", "wrench"],
+      ["Observation", "what came back", "eye"], ["Answer", "checked, then sent", "answer"]],
+    scenes: [
+      { name: "Chatbot", visible: [0, 1], active: [0, 1], packet: ["question", "answer"], dip: 150,
+        scales: [0.95, 1.7], bubble: "\u201cWhere is order 8412?\u201d",
+        detail: ["ONE SHOT", ["question in", "answer out", "no tools \u00b7 no check"]],
+        metrics: [["ITERATION", 0, ""], ["TOKENS", 420, ""], ["ELAPSED", 1.2, " s"], ["COST", 0.4, "\u00a2"]] },
+      { name: "Agent", visible: [0, 1, 2], active: [1, 2], packet: ["goal", "plan"],
+        bubble: "\u201cWhere is order 8412?\u201d",
+        detail: ["THE LOOP", ["goal: find order 8412", "tools: orders, policy", "budget: 8 steps"]],
+        metrics: [["ITERATION", 1, ""], ["TOKENS", 900, ""], ["ELAPSED", 2.1, " s"], ["COST", 0.9, "\u00a2"]] },
+      { name: "Think", visible: [0, 1, 2], active: [2, 1], packet: ["goal + state", "next step"],
+        detail: ["THINK", ["known: order id 8412", "missing: status", "next: call get_order"]],
+        metrics: [["ITERATION", 1, ""], ["TOKENS", 1450, ""], ["ELAPSED", 3.4, " s"], ["COST", 1.5, "\u00a2"]] },
+      { name: "Act", visible: [0, 1, 2, 3], active: [2, 3], packet: ["tool call", "running"],
+        detail: ["TOOL CALL", ['{"tool": "get_order",', ' "args": {"id": 8412}}']],
+        metrics: [["ITERATION", 1, ""], ["TOKENS", 1600, ""], ["ELAPSED", 4.2, " s"], ["COST", 1.7, "\u00a2"]] },
+      { name: "Observe", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["result", "observation"],
+        detail: ["OBSERVATION", ["status: shipped", "eta: Thursday", "\u2192 back to Think"]],
+        metrics: [["ITERATION", 2, ""], ["TOKENS", 2300, ""], ["ELAPSED", 6.8, " s"], ["COST", 2.4, "\u00a2"]] },
+      { name: "Finish", visible: [0, 1, 2, 3, 4, 5], active: [2, 5], packet: ["draft", "answer"],
+        detail: ["STOP CHECK", ["goal met \u2713", "facts cited \u2713", "steps used: 3 of 8"]],
+        metrics: [["ITERATION", 3, ""], ["TOKENS", 3100, ""], ["ELAPSED", 9.5, " s"], ["COST", 3.2, "\u00a2"]] },
+      { name: "Runaway", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["tool call", "again\u2026"],
+        detail: ["LOOPING", ["same call \u00d7 14", "no new facts", "bill still growing"]],
+        metrics: [["ITERATION", 27, ""], ["TOKENS", 18400, ""], ["ELAPSED", 96, " s"], ["COST", 42, "\u00a2"]] },
+      { name: "Guards", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["tool call", "checked"],
+        detail: ["GUARDS", ["max 8 steps", "repeat-call break", "approval before spend"]],
+        metrics: [["ITERATION", 8, ""], ["TOKENS", 5200, ""], ["ELAPSED", 21, " s"], ["COST", 6, "\u00a2"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["answer", "done"],
+        detail: ["THE LOOP", ["think \u2192 act \u2192 observe", "repeat with evidence", "stop on purpose"]],
+        metrics: [["ITERATION", 3, ""], ["TOKENS", 3100, ""], ["ELAPSED", 9.5, " s"], ["COST", 3.2, "\u00a2"]] }
+    ]
+  },
   scenes: [
-    ["SETUP", "One shot is rarely enough", "A real task needs facts the model does not have \u2014 today\u2019s price, whether something is in stock, or what a file says. One reply cannot go and fetch them. The loop fetches, checks, then answers."],
-    ["ANALOGY", "Tasting while cooking", "A cook tastes as they go. Too bland? Add salt, taste again. Each check tells them what to do next \u2014 the agent loop works the same way."],
-    ["FLOW", "Think, act, observe", "Think: the model picks the next step. Act: your code runs that tool. Observe: the result comes back where the model can see it. Then it thinks again, knowing more than before."],
-    ["EXAMPLE", "Booking research in steps", "Goal: cheapest flight under 8,000 rupees. Step 1: search flights, observe 12 options. Step 2: filter under 8,000, observe 3 left. Step 3: check baggage fees, observe the cheapest total is 7,450. Step 4: report it and stop. Four steps, each using the last result."],
-    ["FLOW", "Knowing when to stop", "Stop when the job is done, when the model is stuck, or when a limit runs out. Set the limits first: at most 15 rounds, and a cap on cost. That stops the loop retrying the same failing call forever."],
-    ["FAILURE MODES", "Loops that spin", "Common failures: repeating the same search, chasing a tool error forever, or declaring done without checking. Each extra step costs time and tokens, so a stuck loop is also a growing bill."],
-    ["GUARDRAILS", "Limits and checkpoints", "Cap steps, time, and spend. Detect repeated identical calls and break. Save a trace of each step so a human can see where it went wrong, and ask for approval before costly actions."],
-    ["RECAP", "Progress with a brake", "Think, act, observe, repeat, then stop on purpose. In production, the trace and the budgets are as important as the model; they keep autonomy affordable."]
+    ["SETUP", "Chatbot: one question, one answer", "A chatbot takes your question and writes one reply. It cannot fetch today's price, check whether something is in stock, or read a file. If the fact is not already in the model, the answer is a guess."],
+    ["CONCEPT", "Agent: a loop around the model", "An agent wraps the same model in a loop. It gets a goal, a set of tools it may use, and a budget. Now it can gather facts before it answers, instead of guessing in one shot."],
+    ["FLOW", "Think: choose the next step", "First, think. The model looks at the goal and what it knows so far, then picks one next step. Here it knows the order number but not the status, so the next step is to look the order up."],
+    ["FLOW", "Act: run one tool", "Next, act. Your code runs the tool the model asked for \u2014 here, get_order with the order number. The model proposes; your code decides what is allowed to run."],
+    ["FLOW", "Observe: read the result", "Then observe. The tool sends back a result: shipped, arriving Thursday. That observation goes into the model's context, and the loop returns to Think, knowing more than before."],
+    ["SOLUTION", "Finish: stop on purpose", "The loop ends when the goal is met and the answer can cite what it found. Three rounds, each using the last result. Finishing is a decision, not an accident."],
+    ["FAILURE MODES", "Runaway: loops that spin", "Without limits, an agent can repeat the same search, chase a tool error forever, or declare done without checking. Every extra round costs time and tokens, so a stuck loop is a growing bill."],
+    ["GUARDRAILS", "Guards: budgets and brakes", "Cap the steps, the time, and the spend before the first run. Break out if the same call repeats. Save a trace of every step, and ask a human before costly or destructive actions."],
+    ["RECAP", "Recap: progress with a brake", "Think, act, observe, repeat \u2014 then stop on purpose. In production, the trace and the budgets matter as much as the model. They are what keep autonomy affordable."]
   ],
   quiz: [
     ["What is the correct order of the agent loop?", ["Act, think, observe", "Think, act, observe, repeat", "Observe, stop, think", "Think once, then act forever"], 1, "Each observation feeds the next round of thinking."],
     ["Why set a step budget?", ["To make answers longer", "To hide tool errors", "To train the model", "To stop endless loops and cap cost"], 3, "Budgets stop a stuck agent from spinning and spending."],
-    ["In the flight example, why check baggage fees before reporting?", ["Fees change the true cheapest total", "The model likes extra steps", "Search results exclude prices", "Baggage is always free"], 0, "The lowest fare is not always the lowest total cost."]
+    ["In the order example, why call get_order before answering?", ["The model likes extra steps", "The status is a fact the model does not have", "Tools make answers longer", "Chatbots cannot read numbers"], 1, "The loop fetches facts the model cannot know on its own."]
   ]
 },
 "mcp-architecture-host-client-server": {
