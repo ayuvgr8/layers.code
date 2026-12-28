@@ -569,8 +569,7 @@
         '<path d="M' + (cx - 7) + ' 13h14l-7 9Z" fill="' + W + '" ' + thin + "/>" +
         '<circle cx="' + cx + '" cy="-4" r="15" fill="' + skin + '" ' + ink + "/>" +
         '<path d="M' + (cx - 15) + ' -8 a15 15 0 0 1 30 0 l-4 -1 a11 9 0 0 0 -22 0Z" fill="#33415e" ' + thin + "/>" +
-        '<circle cx="' + (cx - 5) + '" cy="-2" r="1.9" fill="#16203c"/><circle cx="' + (cx + 5) + '" cy="-2" r="1.9" fill="#16203c"/>' +
-        '<path d="M' + (cx - 4) + ' 5 a5 4 0 0 0 8 0" fill="none" ' + thin + "/>";
+        '<circle cx="' + (cx - 5) + '" cy="-2" r="1.4" fill="#16203c"/><circle cx="' + (cx + 5) + '" cy="-2" r="1.4" fill="#16203c"/>';
       if (headset) o += '<path d="M' + (cx - 16) + ' -4 a16 16 0 0 1 32 0" fill="none" stroke="' + OR +
         '" stroke-width="3.4" stroke-linecap="round"/><rect x="' + (cx - 20) + '" y="-8" width="7" height="13" rx="3.5" fill="' + OR + '" ' + thin +
         '/><path d="M' + (cx + 15) + ' 6 q-2 8 -11 9" fill="none" ' + thin + '/><circle cx="' + (cx + 3) + '" cy="15" r="2.6" fill="' + OR + '"/>';
@@ -600,8 +599,7 @@
     }
     var g = "";
     switch (kind) {
-      case "person": g = personFigure(0, "#fdeeda", fill, false) +
-        '<circle cx="27" cy="-24" r="11" fill="' + W + '" ' + ink + '/><path d="M22 -24h10M27 -29v10" ' + thin + ' opacity=".6"/>'; break;
+      case "person": g = personFigure(0, "#fdeeda", fill, false); break;
       case "responder": g = personFigure(0, "#f6dcc4", fill, true); break;
       case "clients": g = personFigure(-17, "#fdeeda", shade, false) + personFigure(18, "#f6dcc4", fill, false); break;
       case "consumers": g = '<rect x="-38" y="-26" width="34" height="26" rx="6" fill="' + fill + '" ' + ink +
@@ -656,8 +654,8 @@
       case "robot": g = '<path d="M0 -40v9" ' + ink + '/><circle cx="0" cy="-44" r="5" fill="' + OR + '" ' + ink +
         '/><rect x="-32" y="-31" width="64" height="52" rx="16" fill="' + fill + '" ' + ink +
         '/><rect x="-23" y="-22" width="46" height="30" rx="11" fill="' + W + '" ' + thin +
-        '/><circle cx="-10" cy="-8" r="5" fill="#16203c"/><circle cx="10" cy="-8" r="5" fill="#16203c"/>' +
-        '<path d="M-9 3 a11 8 0 0 0 18 0" fill="none" ' + ink +
+        '/><circle cx="-10" cy="-8" r="3.2" fill="#16203c"/><circle cx="10" cy="-8" r="3.2" fill="#16203c"/>' +
+        '<path d="M-8 3h16" fill="none" ' + thin +
         '/><rect x="-41" y="-16" width="9" height="20" rx="4.5" fill="' + shade + '" ' + ink +
         '/><rect x="32" y="-16" width="9" height="20" rx="4.5" fill="' + shade + '" ' + ink +
         '/><path d="M-14 21 v9 M14 21 v9" ' + ink + "/>"; break;
@@ -887,8 +885,6 @@
     var roleLabel = role === "source" ? "Source" : "Next";
     return '<figure class="focus-node ' + role + '" data-node="' + idx + '" data-art="' + kind +
       '" tabindex="0" aria-label="' + esc(roleLabel + ": " + node[0] + " — " + node[1]) + '">' +
-      '<span class="focus-badge" aria-hidden="true">' + esc(roleLabel) + "</span>" +
-      '<span class="focus-tooltip" aria-hidden="true">' + esc(roleLabel + " · " + node[1]) + "</span>" +
       '<svg class="focus-art" viewBox="-66 -62 132 132" aria-hidden="true">' +
       nodeArt(kind, 0, -2, 1.12, f[0], f[1]) + "</svg>" +
       '<figcaption><b class="focus-name">' + esc(node[0]) + '</b>' +
@@ -1059,8 +1055,7 @@
   ];
   function fiveLayersSection() {
     return '<section class="block five-layers"><div class="section-head"><div>' +
-      "<h2>The Five Layers path</h2><p>Agent engineering stacks: each layer fixes what the one below it cannot. " +
-      "Work through them in order, or jump to the layer where your system hurts.</p></div></div>" +
+      "<h2>The Five Layers path</h2><p>Five things you control when building an agent, from the prompt up to multi-agent coordination.</p></div></div>" +
       '<div class="five-stack">' + FIVE_LAYERS.map(function (layer, i) {
         var links = layer.lessons.map(function (id) { return BY_ID[id]; }).filter(Boolean).map(function (l) {
           return '<a class="five-lesson" href="#/lesson/' + esc(l.id) + '">' + esc(l.title) +
@@ -1078,11 +1073,10 @@
     var doneCore = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
     return '<section class="block core-section" id="core-section"><div class="section-head"><div>' +
       "<h2>Start here: " + CORE_ORDER.length + " core lessons</h2>" +
-      "<p>The most important ideas in the whole course, in learning order. " +
-      "Finish these and the rest will make sense. " + doneCore + " of " + CORE_ORDER.length + " done \u2014 " +
-      (doneCore === 0 ? "start with number 1, it takes minutes." :
-       doneCore === CORE_ORDER.length ? "all core lessons complete. Outstanding." :
-       "keep going, you are building the real mental model.") + "</p></div></div>" +
+      "<p>The 28 ideas the rest of the course builds on, in order. " + doneCore + " of " + CORE_ORDER.length + " done \u2014 " +
+      (doneCore === 0 ? "Start with number 1." :
+       doneCore === CORE_ORDER.length ? "All 28 complete." :
+       "Keep going.") + "</p></div></div>" +
       '<ol class="core-grid">' + CORE_ORDER.map(function (id, i) {
         var l = BY_ID[id];
         return '<li class="core-item' + (isDone(id) ? " done" : "") + '">' +
@@ -1149,13 +1143,13 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229h" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229j" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
       '<p class="lede">' + (weekMins > 0
-        ? "You have studied <b>" + fmtMins(weekMins) + "</b> in the last 7 days. Small scenes, stacked daily, become real skill."
-        : "Animated diagrams, narrated scenes and quick checks — see how AI systems really work, layer by layer.") + "</p>" +
+        ? "You have studied <b>" + fmtMins(weekMins) + "</b> in the last 7 days."
+        : "152 animated lessons on agents, LLMs and system design. Each one is a diagram that moves, with narration and a short check at the end.") + "</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary" href="#/lesson/' + esc(next.id) + '">' +
       ((state.completed.length || state.lastLesson) ? "Continue learning" : "Start your first lesson") + "</a>" +
       '<a class="btn" href="#/lessons">Browse lessons</a>' +
@@ -1163,7 +1157,7 @@
       '<p class="muted small greeting-next">Next up: <b>' + esc(next.title) + "</b> · " + esc(next.moduleTitle) +
       " · " + next.minutes + ' min</p></div>' +
       '<div class="dash-diagram">' + heroDiagram() +
-      '<p class="hd-caption">Every lesson is a living diagram: packets move, scenes narrate, you check understanding.</p></div></section>';
+      '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model.</p></div></section>';
   }
   function constellationBanner(doneIds) {
     var doneSet = {};
@@ -1191,8 +1185,8 @@
     return '<section class="constellation card"><svg class="constellation-stars" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       lines + stars + '</svg><div class="constellation-copy"><span class="eyebrow light">Your constellation</span>' +
       "<h2>" + doneIds.length + " of " + LESSONS.length + " stars lit</h2>" +
-      "<p>Every lesson you finish lights one more star. The whole sky is free — no sign-up, no paywall, ever.</p>" +
-      '<button type="button" class="btn btn-light" data-scroll-to="core-section">Light the next star</button></div></section>';
+      "<p>One star per finished lesson. Free forever, no sign-up, no paywall.</p>" +
+      '<button type="button" class="btn btn-light" data-scroll-to="core-section">Continue</button></div></section>';
   }
   function activityPanel(days) {
     var max = Math.max.apply(null, days.map(function (d) { return d.mins; }).concat([10]));
@@ -1240,9 +1234,9 @@
         inProgressLessons().length + " in progress", pct) +
       statCard("clock", "tile-sky", fmtMins(weekMins), "Study time", "last 7 days") +
       statCard("flame", "tile-peach", dayStreak() + (dayStreak() === 1 ? " day" : " days"), "Day streak",
-        dayStreak() ? "keep it burning" : "study today to start") +
+        dayStreak() ? "study today to keep it" : "study today to start") +
       statCard("trophy", "tile-green", coreDone + " / " + CORE_ORDER.length, "Core lessons",
-        "earn your Core badge", corePct) +
+        "start-here path", corePct) +
       statCard("award", "tile-pink", String(bookmarks), "Bookmarks", "saved for later") +
       "</section>" +
       constellationBanner(done) +
@@ -1263,8 +1257,8 @@
       '<text x="44" y="49" text-anchor="middle" font-size="16" font-weight="850" fill="var(--text)">' +
       coreDone + " of " + total + '</text></svg></div>' +
       '<div class="milestone-copy"><span class="eyebrow">Core milestone</span>' +
-      "<h2>Finish the " + total + " core lessons, earn your Core badge</h2>" +
-      "<p>The shortest path from curious to confident: the ideas every AI builder reaches for first.</p>" +
+      "<h2>The " + total + " core lessons</h2>" +
+      "<p>Start here if you are new. These are the ideas every other lesson assumes.</p>" +
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
       '<p class="muted small">Free forever: no ads, no paywall.</p></div>' +
       '<a class="btn btn-primary" href="#/lesson/' + esc(nextCore) + '">Keep learning</a></section>';
@@ -1588,18 +1582,12 @@
       LESSONS.length + " lessons complete</span></div>" +
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="outline-search"><input id="outline-q" type="search" placeholder="Search concepts" aria-label="Search concepts in outline"><kbd>/</kbd></div>' +
-      TRACKS.slice().sort(function (a, b) {
-        return (b.id === current.trackId) - (a.id === current.trackId);
-      }).map(function (t) {
+      TRACKS.map(function (t) {
         return '<div class="outline-track"><div class="outline-track-name"><span class="track-tile sm tile-' +
           esc(t.tile || "lavender") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           (TRACK_ICONS[t.icon] || TRACK_ICONS.spark) + "</svg></span><span>" + esc(t.name) + "</span>" +
           (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") + "</div>" +
-          t.modules.map(function (mod, mi) { return { mod: mod, mi: mi }; })
-          .sort(function (a, b) {
-            var cur = function (x) { return t.id === current.trackId && x.mod.title === current.moduleTitle; };
-            return cur(b) - cur(a);
-          }).map(function (entry) { var mod = entry.mod, mi = entry.mi;
+          t.modules.map(function (mod, mi) {
             var isCurrentModule = current.trackId === t.id && current.moduleTitle === mod.title;
             var modDone = mod.lessons.filter(function (l) { return isDone(l.id); }).length;
             return '<details class="outline-module"' + (isCurrentModule ? " open" : "") + "><summary>" +
@@ -1666,9 +1654,7 @@
       '<div id="stage-diagram">' + diagramSVG(lesson, initialStep) + "</div>" +
       '<button type="button" class="camera-reset" id="camera-reset" hidden>Reset view</button></div>' +
       '<div class="caption-bar" id="caption-line"' + (state.captions ? "" : " hidden") +
-      ' aria-live="polite"><span class="thinking-pill" id="thinking-pill">' +
-      '<span class="spinner" aria-hidden="true"></span><span class="thinking-label" id="thinking-label">Ready</span></span>' +
-      '<p id="step-text"></p><span class="paused-pill" id="paused-pill" hidden>Paused</span></div></div>' +
+      ' aria-live="polite"><p id="step-text"></p><span class="paused-pill" id="paused-pill" hidden>Paused</span></div></div>' +
       '<div class="stage-footer"><span class="legend" aria-label="Diagram colour legend">' +
       '<span class="legend-item"><span class="legend-dot packet"></span><span id="legend-packet">Packet</span></span>' +
       '<span class="legend-item"><span class="legend-dot context"></span><span id="legend-context">Context</span></span>' +
@@ -1686,33 +1672,29 @@
           '<span class="segment-label" title="' + esc(st.title) + '">' + (i + 1) + ". " +
           esc(sceneShortLabel(st)) + "</span></button>";
       }).join("") + "</div>" +
-      '<div class="controls transport">' +
-      '<button class="ctrl-btn" id="btn-restart" type="button" aria-label="Restart lesson">\u21ba Restart</button>' +
-      '<button class="ctrl-btn" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "</button>" +
+      '<div class="controls transport" role="group" aria-label="Lesson controls">' +
+      '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
+      '<button class="ctrl-btn icon-only" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "</button>" +
       '<button class="ctrl-btn primary" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
       ICON.play + "<span>Play lesson</span></button>" +
-      '<button class="ctrl-btn" id="btn-next-step" type="button" aria-label="Next scene">' + ICON.next + "</button>" +
+      '<button class="ctrl-btn icon-only" id="btn-next-step" type="button" aria-label="Next scene">' + ICON.next + "</button>" +
       '<span class="scene-count" id="scene-count"></span>' +
+      '<span class="transport-spacer"></span>' +
       '<label class="small muted speed-label">Speed <select id="speed" aria-label="Playback speed">' +
-      '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label></div>' +
-      '<div class="controls-secondary">' +
-      '<button class="ctrl-btn chip-btn' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" aria-pressed="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene">Guided</button>' +
-      '<button class="ctrl-btn chip-btn" id="btn-captions" type="button" aria-pressed="' + !!state.captions + '" title="Captions (CC) — independent of narration">CC Captions</button>' +
-      '<button class="ctrl-btn chip-btn" id="btn-fullscreen" type="button">Fullscreen</button>' +
-      '<button class="ctrl-btn chip-btn" id="btn-listen" type="button" ' + (canSpeak ? "" : "disabled") + ">" + ICON.voice + "<span>Listen to lesson</span></button>" +
-      '<button class="ctrl-btn chip-btn" id="btn-voice-pause" type="button" disabled>' + ICON.pause + "<span>Pause voice</span></button>" +
-      '<button class="ctrl-btn chip-btn" id="btn-voice-stop" type="button" disabled>' + ICON.stop + "<span>Stop</span></button>" +
-      (canSpeak ? '<span class="voice-note">Guided narration uses your browser\u2019s built-in voice.</span>'
-                : '<span class="voice-note">Narration is not available in this browser \u2014 captions and the Scenes tab have every step.</span>') +
+      '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
+      '<span class="transport-divider" aria-hidden="true"></span>' +
+      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided</button>' +
+      '<button class="toggle-switch' + (state.captions ? " on" : "") + '" id="btn-captions" type="button" role="switch" aria-checked="' + !!state.captions + '" title="Captions (CC) — independent of narration"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>CC</button>' +
+      '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
+      (canSpeak ? "" : '<span class="voice-note">Narration is not available in this browser \u2014 captions have every step.</span>') +
       "</div></div>" +
 
       '<div class="lesson-actions">' +
-      '<button class="btn ' + (isDone(lesson.id) ? "" : "btn-primary") + '" id="btn-complete" type="button" aria-pressed="' + isDone(lesson.id) + '">' +
+      '<button class="btn btn-sm ' + (isDone(lesson.id) ? "" : "btn-primary") + '" id="btn-complete" type="button" aria-pressed="' + isDone(lesson.id) + '">' +
       (isDone(lesson.id) ? "Completed \u2713 \u2014 undo" : "Mark complete") + "</button>" +
-      '<button class="btn" data-bookmark="' + esc(lesson.id) + '" type="button" aria-pressed="' + isBookmarked(lesson.id) + '">' +
-      (isBookmarked(lesson.id) ? "Bookmarked" : "Bookmark lesson") + "</button>" +
-      '<button class="btn" id="btn-video-script" type="button">Download video script (JSON)</button>' +
-      '<span class="muted small" style="align-self:center">Shortcuts: <kbd>Space</kbd> play/pause \u00b7 <kbd>\u2190</kbd><kbd>\u2192</kbd> scenes</span></div>' +
+      '<button class="btn btn-sm" data-bookmark="' + esc(lesson.id) + '" type="button" aria-pressed="' + isBookmarked(lesson.id) + '">' +
+      (isBookmarked(lesson.id) ? "Bookmarked" : "Bookmark") + "</button>" +
+      '<button class="text-link" id="btn-video-script" type="button">Download video script (JSON)</button></div>' +
 
       '<section class="card final-card" id="final-card" hidden aria-label="Lesson takeaways and up next">' +
       '<span class="scene-eyebrow">TAKEAWAYS</span><h3>What to remember</h3><ul class="takeaway-list">' +
@@ -1790,16 +1772,17 @@
       (next ? '<a class="next" href="#/lesson/' + esc(next.id) + '"><span>Next lesson</span><b>' + esc(next.title) + "</b></a>" : "<span></span>") +
       "</nav></div>";
 
+    /* outline stays in track/module order; scroll it (not the page) so the
+       current lesson is visible in place */
+    requestAnimationFrame(function () {
+      var outline = app.querySelector(".outline"), cur = app.querySelector(".outline-lesson.current");
+      if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
+    });
+
     /* --- player behaviour --- */
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var PHASES = ["Listening", "Thinking", "Speaking"], phaseIdx = 0, phaseTimer = null;
-    function setPhase(label, settled) {
-      var pill = document.getElementById("thinking-pill");
-      var lab = document.getElementById("thinking-label");
-      if (!pill || !lab) return;
-      pill.classList.toggle("settled", !!settled);
-      lab.textContent = settled ? "\u2713 " + label : label + "\u2026";
-    }
+    function setPhase() { /* caption bar carries text only; no status chip */ }
     function startPhaseCycle() {
       stopPhaseCycle();
       if (reduced) { setPhase("Speaking", false); return; }
@@ -2259,13 +2242,14 @@
     document.getElementById("btn-captions").addEventListener("click", function () {
       state.captions = !state.captions; save();
       document.getElementById("caption-line").hidden = !state.captions;
-      this.setAttribute("aria-pressed", !!state.captions);
+      this.classList.toggle("on", !!state.captions);
+      this.setAttribute("aria-checked", !!state.captions);
     });
     document.getElementById("btn-guided").addEventListener("click", function () {
       player.guided = !player.guided;
       state.guided = player.guided; save();
       this.classList.toggle("on", player.guided);
-      this.setAttribute("aria-pressed", player.guided);
+      this.setAttribute("aria-checked", player.guided);
       if (!player.guided && player.playing) setPlaying(false);
       toast(player.guided ? "Guided mode on — narration auto-advances"
                           : "Guided mode off — move at your own pace");
@@ -2387,15 +2371,7 @@
     });
 
     /* narration */
-    var listenBtn = document.getElementById("btn-listen"),
-        pauseBtn = document.getElementById("btn-voice-pause"),
-        stopBtn = document.getElementById("btn-voice-stop");
-    function voiceUI() {
-      var active = canSpeak && (speechSynthesis.speaking || speechSynthesis.paused);
-      pauseBtn.disabled = !active; stopBtn.disabled = !active;
-      pauseBtn.innerHTML = ICON.pause + "<span>" + (canSpeak && speechSynthesis.paused ? "Resume voice" : "Pause voice") + "</span>";
-      listenBtn.querySelector("span").textContent = active ? "Restart narration" : "Listen to lesson";
-    }
+    function voiceUI() { /* Play/Pause is the only narration control */ }
     function speakStep(i) {
       if (!canSpeak || !player) return;
       goStep(i, true);
@@ -2416,25 +2392,6 @@
       };
       speechSynthesis.speak(utter); voiceUI();
     }
-    if (canSpeak) {
-      listenBtn.addEventListener("click", function () {
-        speechSynthesis.cancel(); player.narrateAll = true;
-        player.playing = true;
-        document.getElementById("btn-play").innerHTML = ICON.pause + "<span>Pause</span>";
-        speakStep(player.step);
-      });
-      pauseBtn.addEventListener("click", function () {
-        if (speechSynthesis.paused) speechSynthesis.resume(); else speechSynthesis.pause();
-        setTimeout(voiceUI, 60);
-      });
-      stopBtn.addEventListener("click", function () {
-        player.narrateAll = false; speechSynthesis.cancel();
-        clearTimeout(player.timer); player.timer = null;
-        if (player.playing) setPlaying(false);
-        voiceUI();
-      });
-    }
-
     document.getElementById("btn-video-script").addEventListener("click", function () {
       var a = archetypeOf(lesson);
       var script = {

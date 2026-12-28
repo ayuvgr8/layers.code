@@ -110,3 +110,23 @@ animation or content work. Ayush's direction, consolidated 29 Dec 2026.
 - Content: original plain sentences, jargon defined on first use, concrete
   numbers in examples, key idea + tip, 3 quiz questions, simple-words line,
   analogy, glossary. No template filler, no transcript text wall.
+
+## De-vibe pass (2026-12-29i)
+Ayush: "looks soo vibe coded". Strict system now in final CSS layer:
+one type scale, two radii (8/12), hairlines over shadows, one primary
+accent (#1d4ed8), gradients only constellation + logo, flat pastel tiles
+(no gradient app-icon tiles), plain header/text nav, left-aligned catalog,
+quiet border-darken hovers (no lift), plain product copy (no "layer by
+layer" / badge / gamification cliches). Keep future work inside this system.
+
+## Lesson-player alignment pass (2026-12-29j)
+Ayush screenshot: outline modules out of order, giant mascot figures,
+bubble/detail overlap, caption selection highlight, two rows of control
+pills. Fixed: outline always track/module order + auto-scrolls in place;
+focus art 112-144px, subtler faces, no SOURCE/NEXT badges; bubble/detail
+share a fixed-height row under the ghost strip; caption text-only dark bar
+(no Ready chip, no selection styling); ONE transport bar (restart/prev/
+play/next/count/speed + Guided/CC switches + fullscreen; Listen/Pause/Stop
+removed, Play drives narration); flat metric grid; hairline key-idea;
+quiet lesson actions with download as text link. Agent Loop copy rewritten
+plainer. Assets v=20261229j, not yet pushed at time of writing.

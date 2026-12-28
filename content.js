@@ -144,11 +144,11 @@ window.LAYERS_CONTENT = {
   keyIdea: "The loop turns one guess into progress, but it needs firm limits or it can spin forever.",
   tip: "Set a step budget and a cost budget before the first run, not after the first surprise bill.",
   scenes: [
-    ["SETUP", "One shot is rarely enough", "Real tasks need information you do not have yet: prices, availability, file contents. A single model reply cannot fetch them. The loop lets each result shape the next step."],
-    ["ANALOGY", "Tasting while cooking", "A cook does not follow a recipe blindfolded. They taste, notice it needs salt, add some, and taste again. Each observation improves the next action."],
-    ["FLOW", "Think, act, observe", "Think: the model decides the next step. Act: your code runs the chosen tool. Observe: the result goes back into context. The model then thinks again, now knowing more than before."],
+    ["SETUP", "One shot is rarely enough", "A real task needs facts the model does not have \u2014 today\u2019s price, whether something is in stock, or what a file says. One reply cannot go and fetch them. The loop fetches, checks, then answers."],
+    ["ANALOGY", "Tasting while cooking", "A cook tastes as they go. Too bland? Add salt, taste again. Each check tells them what to do next \u2014 the agent loop works the same way."],
+    ["FLOW", "Think, act, observe", "Think: the model picks the next step. Act: your code runs that tool. Observe: the result comes back where the model can see it. Then it thinks again, knowing more than before."],
     ["EXAMPLE", "Booking research in steps", "Goal: cheapest flight under 8,000 rupees. Step 1: search flights, observe 12 options. Step 2: filter under 8,000, observe 3 left. Step 3: check baggage fees, observe the cheapest total is 7,450. Step 4: report it and stop. Four steps, each using the last result."],
-    ["FLOW", "Knowing when to stop", "Stop when the goal is met, when the model says it cannot proceed, or when budgets run out. A step budget like 15 rounds and a token or money cap protect you from loops that retry the same failing call."],
+    ["FLOW", "Knowing when to stop", "Stop when the job is done, when the model is stuck, or when a limit runs out. Set the limits first: at most 15 rounds, and a cap on cost. That stops the loop retrying the same failing call forever."],
     ["FAILURE MODES", "Loops that spin", "Common failures: repeating the same search, chasing a tool error forever, or declaring done without checking. Each extra step costs time and tokens, so a stuck loop is also a growing bill."],
     ["GUARDRAILS", "Limits and checkpoints", "Cap steps, time, and spend. Detect repeated identical calls and break. Save a trace of each step so a human can see where it went wrong, and ask for approval before costly actions."],
     ["RECAP", "Progress with a brake", "Think, act, observe, repeat, then stop on purpose. In production, the trace and the budgets are as important as the model; they keep autonomy affordable."]
