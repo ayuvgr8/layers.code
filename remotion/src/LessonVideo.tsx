@@ -46,29 +46,36 @@ const GRAD = "linear-gradient(135deg,#8b5cf6,#4f46e5 52%,#2563eb)";
 const FONT =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Arial, sans-serif";
 
-/* App-icon style tile: rounded square, soft gradient, inner highlight. */
+/* Original Layers mark: dark ink tile, three overlapping glass layers. */
 const LogoTile: React.FC<{size: number}> = ({size}) => (
-  <div
-    style={{
-      width: size,
-      height: size,
-      borderRadius: size * 0.28,
-      background: GRAD,
-      boxShadow:
-        "inset 0 2px 0 rgba(255,255,255,.55), inset 0 -10px 18px rgba(0,0,0,.12), 0 10px 24px rgba(79,125,249,.35)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      flexShrink: 0,
-    }}
-  >
-    <svg width={size * 0.86} height={size * 0.86} viewBox="0 0 64 64">
-      <path d="M34 12.5 51 21.5 34 30.5 17 21.5Z" fill="#fff7e8" />
-      <path d="M17 32.5 32 40.5 47 32.5" fill="none" stroke="#fff7e8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.94" />
-      <path d="M15 42.5 30 50.5 45 42.5" fill="none" stroke="#fdba74" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="50.5" cy="13.5" r="4.4" fill="#fb923c" stroke="#fff7e8" strokeWidth="1.8" />
-    </svg>
-  </div>
+  <svg width={size} height={size} viewBox="0 0 64 64" style={{flexShrink: 0, filter: "drop-shadow(0 10px 24px rgba(11,16,38,.35))"}}>
+    <defs>
+      <linearGradient id="layersInk" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#232c52" /><stop offset=".55" stopColor="#131a36" /><stop offset="1" stopColor="#0b1026" />
+      </linearGradient>
+      <linearGradient id="layersGlassV" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#c4b5fd" stopOpacity=".85" /><stop offset="1" stopColor="#7c3aed" stopOpacity=".45" />
+      </linearGradient>
+      <linearGradient id="layersGlassB" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#bae6fd" stopOpacity=".85" /><stop offset="1" stopColor="#2563eb" stopOpacity=".5" />
+      </linearGradient>
+      <linearGradient id="layersGlassO" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#fff7e8" stopOpacity=".95" /><stop offset="1" stopColor="#fb923c" stopOpacity=".65" />
+      </linearGradient>
+      <clipPath id="layersClip"><rect x="2" y="2" width="60" height="60" rx="16" /></clipPath>
+    </defs>
+    <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#layersInk)" />
+    <g clipPath="url(#layersClip)">
+      <ellipse cx="18" cy="8" rx="30" ry="16" fill="#7c3aed" opacity=".28" />
+      <ellipse cx="54" cy="58" rx="28" ry="16" fill="#2563eb" opacity=".22" />
+    </g>
+    <rect x="11" y="10" width="29" height="29" rx="9" fill="url(#layersGlassV)" stroke="#e9e4ff" strokeOpacity=".95" strokeWidth="3" transform="rotate(-7 25.5 24.5)" />
+    <rect x="19" y="18" width="29" height="29" rx="9" fill="url(#layersGlassB)" stroke="#e0f2fe" strokeOpacity=".95" strokeWidth="3" transform="rotate(5 33.5 32.5)" />
+    <rect x="27" y="26" width="27" height="27" rx="9" fill="url(#layersGlassO)" stroke="#fff7e8" strokeWidth="3" transform="rotate(-3 40.5 39.5)" />
+    <path d="M32 31.5h13" stroke="#fff" strokeOpacity=".75" strokeWidth="3" strokeLinecap="round" />
+    <circle cx="52.5" cy="11.5" r="3.6" fill="#fb923c" stroke="#fff7e8" strokeWidth="1.6" />
+    <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" fill="none" stroke="#fff" strokeOpacity=".22" strokeWidth="1.5" />
+  </svg>
 );
 
 const Header: React.FC<{props: LessonProps; vertical: boolean}> = ({

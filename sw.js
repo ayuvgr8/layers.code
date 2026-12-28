@@ -2,11 +2,15 @@
    HTML/JS/CSS: network-first (fresh after every deploy, cache only as
    offline fallback). Icons/images: cache-first. Versioned caches are
    cleaned on activate. */
-var VERSION = "layers-v20261229e";
+var VERSION = "layers-v20261229f";
 var SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "content.js",
   "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(SHELL); })
+  e.waitUntil(caches.open(VERSION).then(function (c) {
+      return Promise.all(SHELL.map(function (u) {
+        return fetch(u, { cache: "no-store" }).then(function (r) { if (r.ok) return c.put(u, r); });
+      }));
+    })
     .then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
@@ -31,10 +35,14 @@ self.addEventListener("fetch", function (e) {
     }));
     return;
   }
-  /* network-first for documents and code: a deploy is never masked */
-  e.respondWith(fetch(req, { cache: "no-store" }).then(function (res) {
-    var copy = res.clone();
-    caches.open(VERSION).then(function (c) { c.put(req, copy); });
+  /* network-first for documents and code: a deploy is never masked.
+     NOTE: fetch(navigateRequest, {cache}) throws in browsers, which used to
+     drop us into the stale-cache fallback on plain reload — fetch by URL. */
+  e.respondWith(fetch(url.href, { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+    if (res.ok) {
+      var copy = res.clone();
+      caches.open(VERSION).then(function (c) { c.put(req, copy); });
+    }
     return res;
   }).catch(function () {
     return caches.match(req, { ignoreSearch: true })

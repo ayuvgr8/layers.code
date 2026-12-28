@@ -1120,7 +1120,8 @@
     var greet = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
-    return '<section class="card greeting-card"><div class="greeting-main">' +
+    return '<section class="card greeting-card"><div class="hero-two" id="hero-two" aria-hidden="true"></div><div class="greeting-main">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229f" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1192,8 +1193,7 @@
     var bookmarks = state.bookmarks.filter(function (id) { return BY_ID[id]; }).length;
     var pct = LESSONS.length ? Math.round(done.length / LESSONS.length * 100) : 0;
     var corePct = CORE_ORDER.length ? Math.round(coreDone / CORE_ORDER.length * 100) : 0;
-    return '<div class="hero-two" id="hero-two" aria-hidden="true"></div>' +
-      greetingCard(next, weekMins) +
+    return greetingCard(next, weekMins) +
       '<section class="dash-stats" aria-label="Your progress">' +
       statCard("book", "tile-lavender", done.length + " / " + LESSONS.length, "Lessons completed",
         inProgressLessons().length + " in progress", pct) +
@@ -2280,7 +2280,15 @@
       var tl = AnimeLib.createTimeline({ defaults: { ease: "inOutQuad" } });
       /* Anime.js draws the connector on */
       var drawable = AnimeLib.svg.createDrawable(opts.path);
-      tl.add(drawable, { draw: ["0 0", "0 1"], duration: Math.min(700, dur) }, 0);
+      /* createDrawable leaves an inline stroke-dasharray; clear it once the
+         draw-on finishes so the connector rests as a solid 5px line */
+      var clearDash = function () {
+        opts.path.style.strokeDasharray = "none";
+        opts.path.style.strokeDashoffset = "0";
+        opts.path.removeAttribute("stroke-dasharray");
+      };
+      tl.add(drawable, { draw: ["0 0", "0 1"], duration: Math.min(700, dur),
+        onComplete: clearDash }, 0);
       /* Anime.js drives packet + trail along the path, resting at midpoint */
       var len = opts.path.getTotalLength();
       var progress = { t: 0 };
@@ -2300,7 +2308,7 @@
       tl.add(progress, { t: 0.52, duration: dur, ease: "inOutQuad",
         onUpdate: function () { placeAll(progress.t); } }, 0);
       diagramTimeline = tl;
-      if (!opts.playing && tl.seek) { try { tl.seek(tl.duration); tl.pause(); placeAll(0.52); } catch (e) {} }
+      if (!opts.playing && tl.seek) { try { tl.seek(tl.duration); tl.pause(); placeAll(0.52); clearDash(); } catch (e) {} }
       return true;
     } catch (e) { return false; }
   };
@@ -2612,7 +2620,9 @@
   route();
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register("sw.js").catch(function () { /* offline is a bonus, never a blocker */ });
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" })
+        .then(function (reg) { return reg.update(); })
+        .catch(function () { /* offline is a bonus, never a blocker */ });
     });
   }
   loadAnimLibs();
