@@ -757,3 +757,53 @@ html[data-theme="dark"] .key-idea.tip span{color:#4ade80}
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
   mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
 @media (prefers-reduced-motion:reduce){.detail-card{animation:none}}
+
+/* ---------- visual fix pass (2026-12-28c) ----------
+   Root cause of the broken hero: `.dashboard>*{position:relative}` had equal
+   specificity to `.hero-two{position:absolute}` and came later, so the
+   Two.js host became a real grid column and squeezed the text. The canvas /
+   Lume layers are now explicitly out of flow, behind content, and cannot
+   affect grid sizing. */
+.dashboard{grid-template-columns:150px minmax(480px,1.25fr) minmax(320px,.9fr)}
+.dashboard>.hero-two{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.dashboard>.dash-ring,.dashboard>.dash-main,.dashboard>.dash-diagram{position:relative;z-index:1;min-width:0}
+.dash-main{min-width:0}
+.dash-main h1{max-width:15ch}
+.dash-ring .ring .track{stroke:#d7e0f2}
+html[data-theme="dark"] .dash-ring .ring .track{stroke:#2c3763}
+.dash-diagram{overflow:hidden}
+.dash-diagram>.hero-lume{position:absolute;inset:0;z-index:0;pointer-events:none}
+.dash-diagram>svg,.dash-diagram>.hd-caption{position:relative;z-index:1}
+@media (max-width:1150px){
+  .dashboard{grid-template-columns:140px minmax(420px,1fr)}
+  .dashboard>.dash-diagram{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .dashboard{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:20px;justify-items:stretch}
+  .dash-ring{justify-items:start}
+  .dash-main h1{max-width:none;font-size:clamp(1.9rem,8vw,2.5rem)}
+  .hero-ctas .btn{flex:1 1 auto;justify-content:center;text-align:center}
+}
+/* caption bar: in flow below the diagram, never covering nodes */
+.stage-canvas{padding:6px 6px 12px}
+.caption-bar{position:relative;left:auto;bottom:auto;transform:none;
+  margin:10px auto 2px;width:min(700px,96%)}
+.caption-bar[hidden]{display:none!important}
+/* packet pill: larger, always horizontal (JS drops path rotation) */
+.packet-pill text{font-size:16px}
+.packet-pill{pointer-events:none}
+/* stage node labels: bigger, ink contrast; pastel stays as node fill only */
+.node-name{font-size:18px;fill:#16203c}
+html[data-theme="dark"] .node-name{fill:#eef2ff}
+.node .sub{font-size:13px;fill:#4b5878;font-weight:700}
+html[data-theme="dark"] .node .sub{fill:#aebadd}
+.edge-label text{font-size:12px;fill:#4b5878}
+.edge-label.active text{fill:var(--primary)}
+/* outline header: count never wraps awkwardly */
+.outline-head{flex-wrap:wrap;gap:2px 10px}
+.outline-head .muted{white-space:nowrap;font-size:.8rem}
+/* stepper labels: single line with ellipsis */
+.segment{min-width:0}
+.segment span:last-child{display:block;width:100%;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-size:.7rem}
+@media (max-width:820px){.segment span:last-child{display:none}}

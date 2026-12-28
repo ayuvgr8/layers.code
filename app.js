@@ -24,8 +24,11 @@
 
   /* ---------- state ---------- */
   var KEY = "layers-state-v1";
+  var THEME_KEY = "layers-theme-v2"; /* v2: stale dark prefs from old builds are ignored; light is the default */
   var state = { completed: [], bookmarks: [], theme: "light", lastLesson: null, quiz: {}, seen: {}, captions: true };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* fresh start */ }
+  try { state.theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
+  catch (e) { state.theme = "light"; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   function isDone(id) { return state.completed.indexOf(id) >= 0; }
   function isBookmarked(id) { return state.bookmarks.indexOf(id) >= 0; }
@@ -532,12 +535,14 @@
         '<mpath href="#scene-edge-' + active + '"/></animateMotion></circle>';
     }
     var pair = PACKET_TRANSFORM[lesson.archetype] || [packetLabel, packetLabel];
-    var pillW = Math.max(pair[0].length, pair[1].length) * 7.4 + 30;
+    var pillW = Math.max(pair[0].length, pair[1].length) * 9.2 + 42;
+    /* outer g is moved along the path (never rotated); inner g offsets the
+       pill below the connector so it stays horizontal and clear of labels */
     var packet = '<g class="packet-pill" data-packet data-label-before="' + esc(pair[0]) +
-      '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)">' +
-      '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
-      '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
-      '<text data-packet-label x="7" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g>";
+      '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g transform="translate(0 30)">' +
+      '<rect x="' + (-pillW / 2) + '" y="-19" width="' + pillW + '" height="38" rx="19"/>' +
+      '<circle cx="' + (-pillW / 2 + 18) + '" cy="0" r="5" fill="#fff"/>' +
+      '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
     return '<svg viewBox="0 0 980 400" role="img" aria-label="Animated diagram for ' + esc(lesson.title) + '">' +
       edges + labels + nodes + bubble + detailCard(lesson, active) + trail + packet + "</svg>";
   }
@@ -915,12 +920,18 @@
       LESSONS.length + " lessons complete</span></div>" +
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="outline-search"><input id="outline-q" type="search" placeholder="Search concepts" aria-label="Search concepts in outline"><kbd>/</kbd></div>' +
-      TRACKS.map(function (t) {
+      TRACKS.slice().sort(function (a, b) {
+        return (b.id === current.trackId) - (a.id === current.trackId);
+      }).map(function (t) {
         return '<div class="outline-track"><div class="outline-track-name"><span class="track-tile sm tile-' +
           esc(t.tile || "lavender") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           (TRACK_ICONS[t.icon] || TRACK_ICONS.spark) + "</svg></span><span>" + esc(t.name) + "</span>" +
           (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") + "</div>" +
-          t.modules.map(function (mod, mi) {
+          t.modules.map(function (mod, mi) { return { mod: mod, mi: mi }; })
+          .sort(function (a, b) {
+            var cur = function (x) { return t.id === current.trackId && x.mod.title === current.moduleTitle; };
+            return cur(b) - cur(a);
+          }).map(function (entry) { var mod = entry.mod, mi = entry.mi;
             var isCurrentModule = current.trackId === t.id && current.moduleTitle === mod.title;
             var modDone = mod.lessons.filter(function (l) { return isDone(l.id); }).length;
             return '<details class="outline-module"' + (isCurrentModule ? " open" : "") + "><summary>" +
@@ -1424,6 +1435,12 @@
       });
     });
     renderStep();
+    /* keep the current lesson visible inside the outline pane (not the page) */
+    requestAnimationFrame(function () {
+      var outline = app.querySelector(".outline");
+      var cur = app.querySelector(".outline-lesson.current");
+      if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
+    });
   }
 
   function viewProgress() {
@@ -1518,7 +1535,9 @@
   }
   themeBtn.addEventListener("click", function () {
     state.theme = state.theme === "light" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", state.theme); save(); syncThemeSwitch();
+    document.documentElement.setAttribute("data-theme", state.theme);
+    try { localStorage.setItem(THEME_KEY, state.theme); } catch (e) {}
+    save(); syncThemeSwitch();
   });
   document.getElementById("search-btn").addEventListener("click", function () {
     window.__layersFocusSearch = true;
@@ -1600,7 +1619,7 @@
       var mp = AnimeLib.svg.createMotionPath(opts.path);
       opts.packet.removeAttribute("transform");
       var packetAnim = { duration: dur, ease: "inOutQuad" };
-      Object.keys(mp).forEach(function (k) { packetAnim[k] = mp[k]; });
+      Object.keys(mp).forEach(function (k) { if (k !== "rotate") packetAnim[k] = mp[k]; });
       tl.add(opts.packet, packetAnim, 0);
       if (opts.tokens && opts.tokens.length) {
         opts.tokens.forEach(function (tok) {
