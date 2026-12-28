@@ -1143,7 +1143,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229j" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229k" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1274,7 +1274,7 @@
     }
     return '<div class="topic-chips" role="group" aria-label="Filter by topic">' +
       chip("", "All topics", LESSONS.length, "", !activeTrackId) +
-      TRACKS.map(function (t) {
+      TRACKS.slice().sort(function (a, b) { return (b.id === current.trackId) - (a.id === current.trackId); }).map(function (t) {
         return chip(t.id, SHORT_TRACK[t.name] || t.name, t.lessons.length, t.color, t.id === activeTrackId);
       }).join("") + "</div>";
   }
@@ -1583,7 +1583,10 @@
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="outline-search"><input id="outline-q" type="search" placeholder="Search concepts" aria-label="Search concepts in outline"><kbd>/</kbd></div>' +
       TRACKS.map(function (t) {
-        return '<div class="outline-track"><div class="outline-track-name"><span class="track-tile sm tile-' +
+        var trackLessons = t.modules.reduce(function (n, m) { return n + m.lessons.length; }, 0);
+        return '<div class="outline-track' + (t.id === current.trackId ? " current-track" : "") + '"><div class="outline-track-head"><span class="outline-track-eyebrow">' +
+          (t.id === current.trackId ? "Current track" : "Track") + '</span><span class="outline-track-count">' +
+          t.modules.length + " modules \u00b7 " + trackLessons + ' lessons</span></div><div class="outline-track-name"><span class="track-tile sm tile-' +
           esc(t.tile || "lavender") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           (TRACK_ICONS[t.icon] || TRACK_ICONS.spark) + "</svg></span><span>" + esc(t.name) + "</span>" +
           (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") + "</div>" +
@@ -1594,7 +1597,7 @@
               '<span class="outline-mod-tile mod-tile-' + (mi % 6) + '">' + String(mi + 1).padStart(2, "0") + "</span>" +
               '<span class="outline-mod-title">' + esc(mod.title) +
               (mod.badge ? ' <span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") + "</span>" +
-              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + " complete</span></summary>" +
+              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + ' complete</span><span class="outline-chevron" aria-hidden="true">\u25be</span></summary>' +
               mod.lessons.map(function (l) {
                 var full = BY_ID[l.id];
                 return '<a class="outline-lesson' + (l.id === current.id ? " current" : "") +
@@ -1628,16 +1631,17 @@
 
     var seen = seenScenes(lesson.id);
     app.innerHTML = '<div class="wrap wrap-wide"><div class="lesson-head">' +
-      '<div class="lesson-head-main"><span class="eyebrow module-eyebrow-pill">' + esc(lesson.moduleTitle) + "</span>" +
-      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/tracks">Tracks</a> / <a href="#/track/' +
-      esc(lesson.trackId) + '">' + esc(lesson.trackName) + "</a> / " + esc(lesson.moduleTitle) + "</nav>" +
+      '<div class="lesson-head-top"><div class="lesson-crumb-row"><span class="module-chip">MODULE</span>' +
+      '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/tracks">Learn</a> <span aria-hidden="true">\u203a</span> <a href="#/track/' +
+      esc(lesson.trackId) + '">' + esc(lesson.trackName) + '</a> <span aria-hidden="true">\u203a</span> <span>' + esc(lesson.moduleTitle) + "</span></nav></div>" +
+      '<div class="lesson-head-pills">' + chips(lesson) +
+      '<span class="chip" id="lesson-progress-chip">' + seen.length + "/" + steps.length + ' scenes seen</span></div></div>' +
+      '<div class="lesson-head-main">' +
       "<h1>" + esc(lesson.title) + "</h1><p>" + esc(lesson.blurb) + "</p>" +
       '<p class="prereq">' + (lesson.prevInModule && BY_ID[lesson.prevInModule]
         ? 'Before this: <a href="#/lesson/' + esc(lesson.prevInModule) + '">' + esc(BY_ID[lesson.prevInModule].title) + "</a>"
         : "Good starting point \u2014 no lesson needed before this one.") +
-      " \u00b7 " + esc(lesson.level) + " \u00b7 Free forever</p></div>" +
-      '<div class="lesson-head-pills">' + chips(lesson) +
-      '<span class="chip" id="lesson-progress-chip">' + seen.length + "/" + steps.length + ' scenes seen</span></div></div>' +
+      " \u00b7 Free forever</p></div></div>" +
 
       '<div class="player-shell">' +
       '<aside class="outline card" aria-label="Course outline">' + outlineHTML(lesson) + "</aside>" +
@@ -1660,7 +1664,7 @@
       '<span class="legend-item"><span class="legend-dot context"></span><span id="legend-context">Context</span></span>' +
       '<span class="legend-item"><span class="legend-dot answer"></span>Answer</span>' +
       '<span class="legend-item"><span class="legend-line"></span>Flow</span></span>' +
-      '<span class="stage-hint"><kbd>Space</kbd> play/pause \u00b7 <kbd>\u2190</kbd><kbd>\u2192</kbd> scenes</span></div>' +
+      '<span class="stage-hint">Drag to pan \u00b7 Ctrl+scroll to zoom \u00b7 double-click resets</span></div>' +
       '<span class="step-label" id="step-label" hidden></span>' +
       '<div class="segments" id="segments" role="tablist" aria-label="Lesson scenes">' +
       steps.map(function (st, i) {
@@ -1673,19 +1677,18 @@
           esc(sceneShortLabel(st)) + "</span></button>";
       }).join("") + "</div>" +
       '<div class="controls transport" role="group" aria-label="Lesson controls">' +
-      '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
-      '<button class="ctrl-btn icon-only" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "</button>" +
-      '<button class="ctrl-btn primary" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
-      ICON.play + "<span>Play lesson</span></button>" +
-      '<button class="ctrl-btn icon-only" id="btn-next-step" type="button" aria-label="Next scene">' + ICON.next + "</button>" +
+      '<button class="ctrl-btn" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "<span>Previous</span></button>" +
       '<span class="scene-count" id="scene-count"></span>' +
       '<span class="transport-spacer"></span>' +
+      '<button class="ctrl-btn pause-circle" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
+      ICON.play + "</button>" +
+      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided mode</button>' +
+      '<button class="toggle-switch' + (state.captions ? " on" : "") + '" id="btn-captions" type="button" role="switch" aria-checked="' + !!state.captions + '" title="Captions (CC) \u2014 independent of narration"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>CC</button>' +
       '<label class="small muted speed-label">Speed <select id="speed" aria-label="Playback speed">' +
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
-      '<span class="transport-divider" aria-hidden="true"></span>' +
-      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided</button>' +
-      '<button class="toggle-switch' + (state.captions ? " on" : "") + '" id="btn-captions" type="button" role="switch" aria-checked="' + !!state.captions + '" title="Captions (CC) — independent of narration"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>CC</button>' +
+      '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
       '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
+      '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next</span>' + ICON.next + "</button>" +
       (canSpeak ? "" : '<span class="voice-note">Narration is not available in this browser \u2014 captions have every step.</span>') +
       "</div></div>" +
 
@@ -1720,6 +1723,7 @@
       '<button type="button" role="tab" data-rail-tab="ask" aria-selected="false" class="rail-tab" aria-label="Explain simply">Simply</button></div>' +
       '<div class="rail-pane" data-rail-pane="explain">' +
       '<div class="tool-head"><span class="scene-eyebrow" id="explain-eyebrow">SETUP</span>' +
+      '<span class="explain-scene-of" id="explain-scene-of"></span>' +
       '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation">Copy</button></div>' +
       '<h3 class="explain-headline" id="explain-title"></h3>' +
       '<div class="explain-body" id="explain-text"></div>' +
@@ -1776,7 +1780,9 @@
        current lesson is visible in place */
     requestAnimationFrame(function () {
       var outline = app.querySelector(".outline"), cur = app.querySelector(".outline-lesson.current");
-      if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
+      var mod = cur && cur.closest(".outline-module");
+      if (outline && mod) outline.scrollTop = Math.max(0, mod.offsetTop - 132);
+      else if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
     });
 
     /* --- player behaviour --- */
@@ -1892,6 +1898,8 @@
         if (processing) processing.classList.toggle("active", inside);
         player.packetElapsed = phase * cycleMs;
       }
+      /* rest state: one labelled pill always mid-path, never just a dot */
+      if (!reduced && len) placePhase(0.22);
       if (reduced || !len) { /* static: one packet mid-path, transformed */
         packets.forEach(function (packet, i) {
           packet.style.opacity = i === 0 ? "1" : "0";
@@ -1915,10 +1923,7 @@
         startDelayMs: startDelayMs, resumeAt: resumeAt,
         onPhase: function (phase) {
           if (!player || player.packetGen !== gen) return;
-          if (phase == null) {
-            packets.forEach(function (p) { p.style.opacity = "0"; });
-            return;
-          }
+          if (phase == null) { placePhase(0.22); return; }
           placePhase(phase);
         }
       })) return;
@@ -1942,9 +1947,8 @@
         if (!document.body.contains(packets[0])) return;
         if (last == null) last = now;
         elapsed += Math.min(80, now - last); last = now;
-        if (elapsed < 0) {
-          packets.forEach(function (p) { p.style.opacity = "0"; });
-        } else placePhase((elapsed % cycleMs) / cycleMs);
+        if (elapsed < 0) placePhase(0.22);
+        else placePhase((elapsed % cycleMs) / cycleMs);
         player.raf = requestAnimationFrame(frame);
       }
       player.raf = requestAnimationFrame(frame);
@@ -2035,11 +2039,12 @@
       player.captionSentences = s.text.split(/(?<=\.)\s+/).filter(Boolean);
       player.captionIdx = 0;
       showCaptionSentence(0);
-      document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
+      document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length + " \u00b7 " + s.title;
       document.getElementById("explain-title").textContent = s.title;
       document.getElementById("scene-eyebrow").textContent = s.kind || "FLOW";
       document.getElementById("explain-eyebrow").textContent = s.kind || "FLOW";
       document.getElementById("scene-of").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
+      var eso = document.getElementById("explain-scene-of"); if (eso) eso.textContent = "Scene " + (player.step + 1) + " / " + steps.length;
       document.getElementById("scene-title").textContent = s.title;
       var ann = document.getElementById("scene-announcer");
       if (ann) ann.textContent = "Scene " + (player.step + 1) + " of " + steps.length + ": " + s.title;
@@ -2169,7 +2174,7 @@
       if (on) { player.sceneStartedAt = Date.now(); setPhase("Listening", false); startPhaseCycle(); }
       else { stopPhaseCycle(); setPhase(player.step === steps.length - 1 ? "Lesson complete" : "Paused", true); }
       var btn = document.getElementById("btn-play");
-      btn.innerHTML = (on ? ICON.pause : ICON.play) + "<span>" + (on ? "Pause" : "Play lesson") + "</span>";
+      btn.innerHTML = on ? ICON.pause : ICON.play; btn.setAttribute("aria-label", on ? "Pause the guided lesson" : "Play the guided lesson"); btn.title = on ? "Pause" : "Play lesson";
       clearTimeout(player.timer); player.timer = null;
       if (on && canSpeak && player.guided) {
         if (speechSynthesis.paused && player.narrateAll) { speechSynthesis.resume(); voiceUI(); }

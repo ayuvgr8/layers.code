@@ -130,3 +130,18 @@ play/next/count/speed + Guided/CC switches + fullscreen; Listen/Pause/Stop
 removed, Play drives narration); flat metric grid; hairline key-idea;
 quiet lesson actions with download as text link. Agent Loop copy rewritten
 plainer. Assets v=20261229j, not yet pushed at time of writing.
+
+## Final polish + reference alignment (2026-12-29k)
+Ayush reference screenshot targets applied (original Layers): outline module
+cards (number tile/title/x-y complete/chevron), current track first then
+others in order, current module expanded, soft current-row highlight, track
+eyebrow+count; breadcrumb row MODULE chip + Learn > Track > Module with
+level/duration chips right; spacious stage, diagram centered, legend
+bottom-left, camera hint bottom-right; transport Previous | Scene x of y ·
+name | pause circle, Guided mode, CC, speed, restart, fullscreen, Next
+primary; right rail scene chip + Scene x/y, numbered objective chips,
+completed strip, keyboard hints. Fixes: detail-card text never clips
+(width/box-sizing/wrap), module titles never break mid-word, labelled packet
+pill always visible at rest (phase 0.22 during start delay), ghost labels
+legible (art ghosted, label contrast raised), hero right column spacing.
+Assets v=20261229k.
