@@ -881,21 +881,103 @@
     sysdesign: "\u201cMake this link short\u201d",
     pipeline: "\u201c18,000 records a second\u201d"
   };
-  function focusNode(node, idx, role) {
-    var kind = nodeKind(node[0]);
-    var f = KIND_FILLS[kind] || NODE_PASTELS[idx % NODE_PASTELS.length];
-    var roleLabel = role === "source" ? "Source" : "Next";
-    return '<figure class="focus-node ' + role + '" data-node="' + idx + '" data-art="' + kind +
-      '" tabindex="0" aria-label="' + esc(roleLabel + ": " + node[0] + " — " + node[1]) + '">' +
-      '<svg class="focus-art" viewBox="-66 -62 132 132" aria-hidden="true">' +
-      nodeArt(kind, 0, -2, 1.12, f[0], f[1]) + "</svg>" +
-      '<figcaption><b class="focus-name">' + esc(node[0]) + '</b>' +
-      '<span class="focus-sub">' + esc(node[1]) + "</span></figcaption></figure>";
+  /* Full-pipeline stage (2026-12-29m): the WHOLE flow in one row like the
+     reference — 6 isometric blocks (cube / slab / cylinder / small person)
+     on shallow zigzag connectors, name + sublabel under each. Active pair
+     full colour (target slightly larger), done nodes muted, upcoming nodes
+     grey ghosts. Packet pills travel the active segment; dashed segments
+     are not-yet-reached. Original artwork/content. */
+  var GLYPH_PATHS = {
+    plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0Z"/><path d="M12 17v4"/>',
+    shield: '<path d="M12 3l7 3v6a7 8 0 0 1-7 9 7 8 0 0 1-7-9V6Z"/><path d="m9 12 2 2 4-4"/>',
+    gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+    doc: '<path d="M7 3h7l4 4v14H7Z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+    bolt: '<path d="M13 2 4 14h6l-1 8 9-12h-6Z"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8 12.4 2.7 2.7L16.2 9.4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    chart: '<path d="M4 4v16h16"/><path d="m7 15 4-5 3 3 5-7"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    rocket: '<path d="M12 3c3 2 4.5 6 4 10l-4 3-4-3c-.5-4 1-8 4-10Z"/><circle cx="12" cy="9" r="1.8"/><path d="M8 14c-2 .6-3 2.4-3 5l3-1M16 14c2 .6 3 2.4 3 5l-3-1"/>',
+    eye: '<path d="M2.5 12Q12 4 21.5 12Q12 20 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+    flag: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>',
+    cloud: '<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8a4.2 4.2 0 0 1-1 10Z"/>',
+    code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>',
+    spark: '<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6Z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',
+    alert: '<path d="M12 3 2.5 20h19Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>',
+    route: '<circle cx="6" cy="18" r="2.6"/><circle cx="18" cy="6" r="2.6"/><path d="M8 16.5C12 13 10 10 15.5 7.5" stroke-dasharray="2.5 3"/>',
+    db: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13a7.5 3 0 0 0 15 0v-13M4.5 12a7.5 3 0 0 0 15 0"/>',
+    box: '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+    robot: '<rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5"/><circle cx="12" cy="4" r="1.4"/><circle cx="9.3" cy="14" r=".9" fill="currentColor"/><circle cx="14.7" cy="14" r=".9" fill="currentColor"/>'
+  };
+  var KIND_GLYPH = { plug: "plug", server: "plug", laptop: "code", phone: "code",
+    shield: "shield", guard: "shield", sandbox: "lock", attacker: "alert",
+    wrench: "gear", cipipeline: "gear", transform: "gear", training: "gear",
+    magnifier: "search", retriever: "search", radar: "search", observe: "eye",
+    clipboard: "doc", rulebook: "doc", ledger: "doc", output: "doc", result: "check",
+    answer: "check", safeoutput: "check", resolution: "flag", target: "target",
+    model: "spark", robotmodel: "spark", sampler: "chart", evaluation: "chart",
+    telemetry: "chart", quality: "check", planner: "route", commit: "route",
+    globe: "globe", edgegateway: "globe", cloud: "cloud", rocket: "rocket",
+    deploy: "rocket", door: "lock", gateway: "lock", apilayer: "layers",
+    context: "layers", memory: "layers", vectors: "target", vectorindex: "db",
+    cylinder: "db", datastore: "db", datalayer: "db", storage: "db",
+    queuecache: "bolt", cachequeue: "bolt", conveyor: "box", artifact: "box",
+    registry: "box", runtime: "box", service: "box", services: "box",
+    systems: "box", sources: "layers", ingestion: "bolt", triage: "route",
+    tokenizer: "code", question: "search", response: "check", robot: "robot" };
+  var CYL_KINDS = { cylinder: 1, datastore: 1, vectorindex: 1, datalayer: 1, storage: 1 };
+  var SLAB_KINDS = { plug: 1, tokenizer: 1, sampler: 1, queuecache: 1, cachequeue: 1,
+    clipboard: 1, rulebook: 1, ledger: 1, planner: 1, evaluation: 1, telemetry: 1,
+    context: 1, apilayer: 1, memory: 1 };
+  var PERSON_KINDS = { person: 1, clients: 1, consumers: 1, responder: 1, attacker: 1 };
+  function topGlyph(kind, cx, cy, ink) {
+    var g = GLYPH_PATHS[KIND_GLYPH[kind] || "box"];
+    return '<g transform="translate(' + (cx - 13) + " " + (cy - 13) + ') scale(1.08)" fill="none" stroke="' +
+      ink + '" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity=".72">' + g + "</g>";
+  }
+  /* One isometric primitive, three-tone faces, thin ink outline.
+     Local origin = centre of the top face. */
+  function isoBlock(kind, fill, shade) {
+    var ink = 'stroke="#26304d" stroke-width="1.7" stroke-linejoin="round"';
+    var shadow = '<ellipse cx="0" cy="96" rx="54" ry="9" fill="#16203c" opacity=".10"/>';
+    if (PERSON_KINDS[kind]) {
+      var shirt = kind === "attacker" ? "#4b5878" : shade;
+      return shadow +
+        '<path d="M-9 88 L-6 34 M9 88 L6 34" stroke="#26304d" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M-17 38 a17 20 0 0 1 34 0 l-3 16 h-28Z" fill="' + shirt + '" ' + ink + "/>" +
+        '<circle cx="0" cy="2" r="14" fill="#f6dcc4" ' + ink + "/>" +
+        '<path d="M-14 -2 a14 14 0 0 1 28 0 l-4-1 a10 8 0 0 0-20 0Z" fill="#33415e"/>' +
+        (kind === "responder" ? '<path d="M-15 2 a15 15 0 0 1 30 0" fill="none" stroke="#ea580c" stroke-width="3.4" stroke-linecap="round"/>' : "") +
+        (kind === "clients" || kind === "consumers"
+          ? '<circle cx="26" cy="14" r="10" fill="#fdeeda" ' + ink + '/><path d="M14 52 a13 15 0 0 1 24 0 l-2 12 h-20Z" fill="' + fill + '" ' + ink + "/>" : "");
+    }
+    if (CYL_KINDS[kind]) {
+      return shadow +
+        '<path d="M-46 -34 V34 a46 16 0 0 0 92 0 V-34" fill="' + shade + '" ' + ink + "/>" +
+        '<path d="M0 -34 h46 V34 a46 16 0 0 1 -46 16Z" fill="#16203c" opacity=".13"/>' +
+        '<path d="M-46 0 a46 16 0 0 0 92 0 M-46 34 a46 16 0 0 0 92 0" fill="none" ' + ink + ' opacity=".45"/>' +
+        '<ellipse cx="0" cy="-34" rx="46" ry="16" fill="' + fill + '" ' + ink + "/>" +
+        topGlyph(kind, 0, -34, "#26304d");
+    }
+    var slab = !!SLAB_KINDS[kind];
+    var w = slab ? 64 : 58, th = slab ? 25 : 31, depth = slab ? 22 : 54;
+    return shadow +
+      '<path d="M' + (-w) + ' 0 L0 ' + th + ' V' + (th + depth) + ' L' + (-w) + ' ' + depth + 'Z" fill="' + shade + '" ' + ink + "/>" +
+      '<path d="M' + w + ' 0 L0 ' + th + ' V' + (th + depth) + ' L' + w + ' ' + depth + 'Z" fill="' + shade + '" ' + ink + "/>" +
+      '<path d="M' + w + ' 0 L0 ' + th + ' V' + (th + depth) + ' L' + w + ' ' + depth + 'Z" fill="#16203c" opacity=".16"/>' +
+      '<path d="M0 ' + (-th) + ' L' + w + ' 0 L0 ' + th + ' L' + (-w) + ' 0Z" fill="' + fill + '" ' + ink + "/>" +
+      (kind === "robot" || kind === "robotmodel"
+        ? '<path d="M0 ' + (-th) + ' V' + (-th - 14) + '" stroke="#26304d" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="' + (-th - 18) + '" r="4.5" fill="#ea580c" ' + ink + "/>" : "") +
+      topGlyph(kind, 0, 0, "#26304d");
   }
   function detailCardHTML(lesson, active) {
     var set = DETAIL_CARDS[lesson.archetype] || DETAIL_CARDS.system;
     var card = active === 0 ? set[0] : (set[Math.min(active, set.length - 1)] || set[0]);
-    return '<div class="focus-detail" aria-hidden="true"><span class="focus-detail-title">' +
+    return '<div class="pipe-detail" aria-hidden="true"><span class="focus-detail-title">' +
       esc(card[0]) + "</span>" + card[1].map(function (r) {
         return '<span class="focus-detail-row">' + esc(r) + "</span>";
       }).join("") + "</div>";
@@ -911,67 +993,77 @@
   };
   function diagramSVG(lesson, activeStep) {
     var a = archetypeOf(lesson);
-    var active = Math.max(0, Math.min(activeStep, a.nodes.length - 2));
+    var n = a.nodes.length;
+    var active = Math.max(0, Math.min(activeStep, n - 2));
     var source = a.nodes[active], target = a.nodes[active + 1];
-    /* Ghost-then-fill skeleton: the WHOLE pipeline pre-drawn small along a
-       shallow arc in the stage background. Upcoming nodes are faint ghost
-       outlines (15% opacity) in their final positions with faint labels;
-       done nodes sit at half strength; the active pair fills to full
-       colour and is highlighted, while the large focus pair below carries
-       the scene. It occupies its own strip, clear of bubble/detail/caption. */
-    var arcY = [16, 6, 0, 0, 6, 16];
-    var ghostArc = '<svg class="ghost-arc" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">' +
-      '<path class="ghost-arc-line" d="M83 46 Q500 -14 917 46"/>' +
-      '<path class="ghost-arc-active" pathLength="100" d="M' +
-      Math.round((active + 0.5) / a.nodes.length * 1000) + " " + (30 + (arcY[active] || 0)) +
-      " Q500 " + (8 + ((arcY[active] || 0) + (arcY[active + 1] || 0)) / 2) + " " +
-      Math.round((active + 1.5) / a.nodes.length * 1000) + " " + (30 + (arcY[active + 1] || 0)) + '"/></svg>';
-    var ghost = '<div class="ghost-pipeline" aria-hidden="true">' + ghostArc +
-      '<ol class="ghost-nodes">' + a.nodes.map(function (n, i) {
-        var cls = i < active ? "done" : (i === active || i === active + 1 ? "current" : "upcoming");
-        var mk = nodeKind(n[0]), mf = KIND_FILLS[mk] || NODE_PASTELS[i % NODE_PASTELS.length];
-        return '<li class="ghost-node ' + cls + '" style="--ghost-y:' + (arcY[i] || 0) + 'px">' +
-          '<span class="ghost-art"><svg viewBox="-66 -62 132 132">' +
-          nodeArt(mk, 0, -2, 1.12, mf[0], mf[1]) + '</svg></span>' +
-          '<span class="ghost-dot"></span>' +
-          '<span class="ghost-label">' + esc(n[0]) + "</span></li>";
-      }).join("") + "</ol></div>";
+    var xs = a.nodes.map(function (_, i) { return Math.round(92 + i * (816 / (n - 1))); });
+    var ys = a.nodes.map(function (_, i) { return i % 2 ? 202 : 232; });
+    function segPath(i) {
+      var mx = Math.round((xs[i] + xs[i + 1]) / 2);
+      var dip = Math.max(ys[i], ys[i + 1]) + 92;
+      return "M" + (xs[i] + 34) + " " + (ys[i] + 34) + " L" + mx + " " + dip +
+        " L" + (xs[i + 1] - 34) + " " + (ys[i + 1] + 34);
+    }
+    var edges = "";
+    for (var i = 0; i < n - 1; i++) {
+      var cls = i < active ? "done" : (i === active ? "active" : "upcoming");
+      edges += '<path class="pipe-edge ' + cls + '"' +
+        (i === active ? ' id="scene-edge-' + active + '" data-edge="' + active + '" data-active="1"' : "") +
+        ' d="' + segPath(i) + '"/>';
+      if (i === active + 1) { /* status badge on the next, still-closed hop */
+        var qx = Math.round((xs[i] + xs[i + 1]) / 2), qy = Math.max(ys[i], ys[i + 1]) + 92;
+        edges += '<g class="pipe-badge queued"><rect x="' + (qx - 34) + '" y="' + (qy - 13) +
+          '" width="68" height="26" rx="13"/><text x="' + qx + '" y="' + (qy + 5) +
+          '" text-anchor="middle">queued</text></g>';
+      }
+    }
+    var nodes = a.nodes.map(function (node, i) {
+      var kind = nodeKind(node[0]);
+      var state = i < active ? "done" : (i === active ? "source" :
+        (i === active + 1 ? "target" : "upcoming"));
+      var f = KIND_FILLS[kind] || NODE_PASTELS[i % NODE_PASTELS.length];
+      if (state === "upcoming") f = ["#eef1f6", "#dde3ec"];
+      var scale = state === "target" ? 1.1 : (state === "source" ? 1.04 : 0.94);
+      var badge = "";
+      if (state === "done") badge = '<g class="pipe-badge done"><rect x="-30" y="-86" width="60" height="24" rx="12"/>' +
+        '<text x="0" y="-70" text-anchor="middle">done</text></g>';
+      if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
+        '<rect x="-34" y="-92" width="68" height="26" rx="13"/>' +
+        '<circle cx="-14" cy="-79" r="4"/><circle cx="0" cy="-79" r="4"/><circle cx="14" cy="-79" r="4"/></g>';
+      return '<g class="pipe-node ' + state + '" data-node="' + i + '" data-art="' + kind +
+        '" transform="translate(' + xs[i] + " " + ys[i] + ')" tabindex="0" role="img" aria-label="' +
+        esc(node[0] + " — " + node[1] + (state === "upcoming" ? " (upcoming)" : "")) +
+        '" style="--node-scale:' + scale + ";animation-delay:" + (i * 90) + 'ms">' +
+        '<g class="pipe-art">' + isoBlock(kind, f[0], f[1]) + "</g>" + badge +
+        '<text class="pipe-name" x="0" y="126" text-anchor="middle">' + esc(node[0]) + "</text>" +
+        '<text class="pipe-sub" x="0" y="148" text-anchor="middle">' + esc(node[1]) + "</text></g>";
+    }).join("");
     var pair = PACKET_TRANSFORM[lesson.archetype] ||
       [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
-    var pillW = Math.min(158, Math.max(pair[0].length, pair[1].length) * 8.2 + 42);
-    /* internal hops degrade to small coloured dots trailing each packet */
+    var pillW = Math.min(150, Math.max(pair[0].length, pair[1].length) * 7.6 + 40);
     var trail = "";
     for (var t = 0; t < 3; t++) {
-      trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (6.5 - t * 1.6) + '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.13) + '"></circle>';
+      trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
+        '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.13) + '"></circle>';
     }
     function packetPill(id) {
       return '<g class="packet-pill" data-packet="' + id + '" data-label-before="' + esc(pair[0]) +
-        '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g data-packet-scale><g transform="translate(0 36)">' +
-        '<rect x="' + (-pillW / 2) + '" y="-19" width="' + pillW + '" height="38" rx="19"/>' +
-        '<circle cx="' + (-pillW / 2 + 18) + '" cy="0" r="5" fill="#fff"/>' +
-        '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g></g>";
+        '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g data-packet-scale>' +
+        '<rect x="' + (-pillW / 2) + '" y="-16" width="' + pillW + '" height="32" rx="16"/>' +
+        '<circle cx="' + (-pillW / 2 + 16) + '" cy="0" r="4.5" fill="#fff"/>' +
+        '<text data-packet-label x="8" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
     }
-    /* packet: outer g travels the path (never rotated); inner g offsets the
-       pill below the connector, clear of the detail card above the target.
-       The dot+pill loops source -> target while the scene is active. */
-    var connector = '<div class="focus-connector"><svg viewBox="0 0 320 190" aria-hidden="true">' +
-      '<defs><marker id="focus-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
-      '<path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>' +
-      '<path class="edge active focus-edge" id="scene-edge-' + active + '" data-edge="' + active +
-      '" data-active="1" marker-end="url(#focus-arrow)" d="M8 36 L160 148 L308 36"/>' +
+    var srcPct = Math.round(xs[active] / 10), shift = active >= 3 ? " shift-left" : "";
+    return '<div class="stage-pipeline" aria-label="Scene diagram: ' +
+      esc(source[0]) + " hands off to " + esc(target[0]) + '">' +
+      '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
+      esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
+      detailCardHTML(lesson, active) +
+      '<svg class="pipeline-svg" viewBox="0 0 1000 430" role="img" aria-label="' +
+      esc("Pipeline: " + a.nodes.map(function (x) { return x[0]; }).join(", ")) + '">' +
+      edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
       packetPill(0) + packetPill(1) + "</svg></div>";
-    return '<div class="stage-focus" aria-label="Scene diagram: ' +
-      esc(source[0]) + " hands off to " + esc(target[0]) + '">' + ghost +
-      '<div class="focus-grid">' +
-      '<div class="focus-side source"><div class="speech-bubble-html">' +
-      esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
-      focusNode(source, active, "source") + "</div>" +
-      connector +
-      '<div class="focus-side target">' + detailCardHTML(lesson, active) +
-      '<div class="processing-bubble" data-processing aria-hidden="true"><span></span><span></span><span></span></div>' +
-      focusNode(target, active + 1, "target") + "</div>" +
-      "</div></div>";
   }
   /* per-archetype metric mini-cards, values derived per scene */
   var METRICS = {
@@ -1013,10 +1105,10 @@
       '<path class="hd-edge" d="M344 182 Q375 150 450 196"/>';
     nodes.forEach(function (n, i) {
       var f = KIND_FILLS[n[2]] || NODE_PASTELS[i % NODE_PASTELS.length];
-      boxes += '<g class="hd-node">' +
-        nodeArt(n[2], pos[i][0], pos[i][1], 1.28, f[0], f[1]) +
-        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 104) + '" text-anchor="middle">' + n[0] + "</text>" +
-        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 128) + '" text-anchor="middle">' + n[1] + "</text></g>";
+      boxes += '<g class="hd-node" transform="translate(' + pos[i][0] + " " + pos[i][1] + ')">' +
+        isoBlock(n[2], f[0], f[1]) + "</g>" +
+        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 116) + '" text-anchor="middle">' + n[0] + "</text>" +
+        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 138) + '" text-anchor="middle">' + n[1] + "</text>";
     });
     var packet = '<path id="hd-path" d="' + pathD + '" fill="none" stroke="none"/>' +
       '<g class="hd-packet-pill"><rect x="-48" y="-17" width="96" height="34" rx="17"/>' +
@@ -1145,7 +1237,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229l" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229m" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1342,7 +1434,8 @@
       '">Start free</a><a class="btn btn-lg" href="#/lessons">Browse lessons</a></div>' +
       '<p class="landing-proof">Free forever \u00b7 No sign-up \u00b7 No paywall \u00b7 Progress stays in your browser</p>' +
       '</div><div class="dash-diagram landing-diagram">' + heroDiagram() +
-      '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model, and the label changes as it moves.</p></div></section>' +
+      '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model, and the label changes as it moves.</p>' +
+      '<div class="landing-diagram-foot"><span>' + CORE_ORDER.length + ' core lessons first</span><span>Guided narration</span><span>Explain simply on every scene</span></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
       [[LESSONS.length, "lessons"], [TRACKS.length, "tracks"], ["~" + hours + " hours", "of guided scenes"],
        [CORE_ORDER.length, "core lessons to start"], ["Free", "forever, no account"]].map(function (x) {
@@ -1745,7 +1838,7 @@
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/tracks">Learn</a> <span aria-hidden="true">\u203a</span> <a href="#/track/' +
       esc(lesson.trackId) + '">' + esc(lesson.trackName) + '</a> <span aria-hidden="true">\u203a</span> <span>' + esc(lesson.moduleTitle) + "</span></nav></div>" +
       '<div class="lesson-head-pills">' + chips(lesson) +
-      '<span class="chip" id="lesson-progress-chip">' + seen.length + "/" + steps.length + ' scenes seen</span></div></div>' +
+      '<span class="chip" id="lesson-progress-chip">Seen ' + seen.length + "/" + steps.length + '</span></div></div>' +
       '<div class="lesson-head-main">' +
       "<h1>" + esc(lesson.title) + "</h1><p>" + esc(lesson.blurb) + "</p>" +
       '<p class="prereq">' + (lesson.prevInModule && BY_ID[lesson.prevInModule]
@@ -2210,7 +2303,7 @@
       document.getElementById("btn-explain-next").disabled = player.step === steps.length - 1;
       var seenNow = seenScenes(lesson.id);
       document.getElementById("lesson-progress-chip").textContent =
-        seenNow.length + "/" + steps.length + " scenes seen";
+        "Seen " + seenNow.length + "/" + steps.length;
       app.querySelectorAll(".segment").forEach(function (d, i) {
         d.className = "segment" + (i === player.step ? " on" : (seenNow.indexOf(i) >= 0 ? " seen" : ""));
         d.setAttribute("aria-selected", i === player.step);

@@ -173,3 +173,17 @@ selected/correct/wrong + inline explanation + score header (no fold-away);
 neutral tiles everywhere (no rainbow), key-idea hairline only, plain text
 nav + quiet count pill (high-specificity), compact prev/next, single clean
 footer. Assets v=20261229l, not pushed at time of writing.
+
+## Full-pipeline stage (2026-12-29m)
+Ayush: "Build exactly same like this" (reference MCP lesson). Stage is now
+ONE row: all 6 pipeline nodes as isometric primitives (cube/slab/cylinder/
+small person, three-tone faces, thin ink outline, pastel semantic fills,
+small top-face glyph) on shallow zigzag connectors (solid done/active,
+dashed upcoming), bold name + sublabel under each, packet pills on the
+active segment, done nodes muted with "done" badge, upcoming grey ghosts,
+"queued" badge on next hop, processing dots above target. Focus-pair giant
+figures + ghost strip removed. Speech bubble floats above source, detail
+card top-right. Hero diagram uses same primitives. Also: stepper seen =
+distinct icon kept + small green check badge corner/ring (no uniform green
+checks), quiz empty feedback bars hidden, landing hero columns balanced
+with diagram foot row, progress chip labelled "Seen x/y". Assets v=20261229m.

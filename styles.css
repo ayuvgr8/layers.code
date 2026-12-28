@@ -2019,3 +2019,74 @@ html[data-theme="dark"] .mod-tile-4,html[data-theme="dark"] .mod-tile-5{color:va
 .footer-inner nav{display:flex;gap:20px;flex-wrap:wrap;align-content:flex-start}
 .footer-inner nav a{color:var(--muted);font-weight:600}
 .footer-inner nav a:hover{color:var(--text)}
+
+/* ===== full-pipeline stage (2026-12-29m) ===== */
+.stage-pipeline{position:relative;max-width:1040px;margin:0 auto}
+.pipeline-svg{width:100%;height:auto;display:block}
+.pipe-edge{fill:none;stroke:#8b98b0;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pipe-edge.done{stroke:#7c8aa5}
+.pipe-edge.upcoming{stroke:#c3cbdb;stroke-dasharray:6 7}
+.pipe-edge.active{stroke:#4f46e5;stroke-width:3}
+html[data-theme="dark"] .pipe-edge.active{stroke:#818cf8}
+.pipe-node{outline:none;animation:pipe-enter .55s cubic-bezier(.22,.61,.36,1) backwards}
+@keyframes pipe-enter{from{opacity:0}to{opacity:1}}
+.pipe-art{transform:scale(var(--node-scale,1));transform-box:fill-box;transform-origin:50% 62%;
+  transition:transform .18s ease-out}
+.pipe-node:hover .pipe-art,.pipe-node:focus-visible .pipe-art{
+  transform:translateY(-4px) scale(var(--node-scale,1))}
+.pipe-node:focus-visible .pipe-name{text-decoration:underline}
+.pipe-node.done{opacity:.62}
+.pipe-node.upcoming{opacity:.78}
+.pipe-name{font:700 17px var(--font);fill:var(--text)}
+.pipe-sub{font:550 13px var(--font);fill:var(--muted)}
+.pipe-node.upcoming .pipe-name{fill:var(--faint)}
+.pipe-node.upcoming .pipe-sub{fill:var(--faint);opacity:.75}
+.pipe-node.target .pipe-name{fill:var(--primary)}
+.pipe-badge rect{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.pipe-badge text{font:650 12.5px var(--font);fill:var(--muted)}
+.pipe-badge.done rect{stroke:var(--green)}
+.pipe-badge.done text{fill:var(--green)}
+.pipe-processing{opacity:0;transition:opacity .25s ease-out}
+.pipe-processing rect{fill:var(--surface);stroke:var(--border);stroke-width:1.4}
+.pipe-processing circle{fill:var(--primary);opacity:.35}
+.pipe-processing.active{opacity:1}
+.pipe-processing.active circle{animation:proc-pulse 1s ease-in-out infinite}
+.pipe-processing.active circle:nth-child(3){animation-delay:.15s}
+.pipe-processing.active circle:nth-child(4){animation-delay:.3s}
+@keyframes proc-pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.pipe-bubble{position:absolute;top:2px;transform:translateX(-50%);z-index:3;pointer-events:none}
+.pipe-bubble.shift-left{transform:translateX(-88%)}
+.pipe-detail{position:absolute;top:2px;right:6px;z-index:3;width:min(232px,42%);
+  display:flex;flex-direction:column;gap:1px;background:var(--surface);
+  border:1px solid var(--border);border-radius:var(--radius);padding:10px 13px 11px;
+  box-shadow:0 10px 28px rgba(22,32,60,.10);animation:block-enter .7s cubic-bezier(.22,.61,.36,1) .15s backwards}
+.pipe-detail .focus-detail-row{white-space:normal;overflow-wrap:break-word}
+.packet-pill text{font-size:13.5px}
+@media (max-width:820px){
+  .stage-viewport{overflow-x:auto}
+  .stage-pipeline{min-width:660px}
+  .pipe-detail{width:200px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pipe-node,.pipe-detail{animation:none}
+  .pipe-art{transition:none}
+  .pipe-processing.active circle{animation:none;opacity:.8}
+}
+/* stepper seen: keep distinct icon, small check badge + green ring */
+.segment.seen .segment-circle{background:var(--surface);border-color:var(--green);color:var(--text)}
+.segment.seen .segment-circle>svg{display:block}
+.segment .segment-check{display:none}
+.segment.seen .segment-check{display:grid;position:absolute;top:-5px;right:-5px;inset:auto;
+  width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;
+  border:2px solid var(--surface);place-items:center;z-index:2}
+.segment.seen .segment-check svg{width:9px;height:9px}
+.segment.on .segment-check{display:none}
+/* quiz: no stray empty feedback/status bars */
+.quiz-feedback[hidden],.status-tag[hidden]{display:none!important}
+.quiz-feedback:empty{display:none}
+/* landing hero: balance columns, no empty right column */
+.landing-hero{align-items:stretch}
+.landing-hero-copy{display:flex;flex-direction:column;justify-content:center}
+.landing-diagram{display:flex;flex-direction:column;justify-content:center}
+.landing-diagram-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:14px;
+  border-top:1px solid var(--border-soft);font-size:var(--fs-small);color:var(--muted);font-weight:600}
