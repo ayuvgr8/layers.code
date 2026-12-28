@@ -187,3 +187,21 @@ card top-right. Hero diagram uses same primitives. Also: stepper seen =
 distinct icon kept + small green check badge corner/ring (no uniform green
 checks), quiz empty feedback bars hidden, landing hero columns balanced
 with diagram foot row, progress chip labelled "Seen x/y". Assets v=20261229m.
+
+## Final polish + side-by-side gaps (2026-12-29n)
+White stage (hairline only, no grey panel/min-height), blocks ~1.3x with
+richer saturated three-tone pastels (violet/peach/blue/green/pink/teal),
+cylinders for data/API/memory nodes, pipeline raised (viewBox 348) so
+stepper fits 1080p. Packet pills: cap 116px, staggered ±17px lanes,
+fade/scale windows, min-separation guard fades younger pill (simulated
+min pos gap 0.359 of path). Bubble sized to content with tail. Caption =
+slim pill below diagram. Title compact (28px, one-line blurb). Metrics
+plain, bars removed. Outline soft pastel number tiles + tighter rows.
+Header subtle pill nav container. Right rail final scene: up-next card +
+green-check takeaways; objectives only scenes 1-2. Ghost sublabels
+contrast raised; done/queued badges white-backed, queued above the line.
+Assets v=20261229n, not pushed at time of writing.
+Sticky layout (29n): header opaque z-100; outline + right rail sticky
+top:76px (header 60 + 16), own overflow-y auto, max-height
+calc(100dvh - 92px); center column scrolls the page. Rail static
+<=1100px, outline static <=760px.

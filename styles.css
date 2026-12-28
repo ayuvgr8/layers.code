@@ -2090,3 +2090,93 @@ html[data-theme="dark"] .pipe-edge.active{stroke:#818cf8}
 .landing-diagram{display:flex;flex-direction:column;justify-content:center}
 .landing-diagram-foot{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;padding-top:14px;
   border-top:1px solid var(--border-soft);font-size:var(--fs-small);color:var(--muted);font-weight:600}
+
+/* ===== final polish + side-by-side gaps (2026-12-29n) ===== */
+/* stage: white, hairline only, no grey panel, no forced min-height */
+.stage{background:#fff;border:1px solid var(--border-soft);padding:18px 20px 14px}
+html[data-theme="dark"] .stage{background:var(--card)}
+.stage-canvas{background:#fff;border:1px solid var(--border-soft);border-radius:var(--radius);
+  min-height:0;padding:8px 12px 2px;justify-content:flex-start}
+html[data-theme="dark"] .stage-canvas{background:var(--surface2)}
+.stage-pipeline{max-width:1060px}
+/* compact title area: breadcrumb, 28px title, one-line blurb, stage next */
+.lesson-head{padding:16px 0 10px}
+.lesson-head-main{margin-top:8px;max-width:none}
+.lesson-head h1{font-size:1.75rem;line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}
+.lesson-blurb{font-size:.9375rem;color:var(--muted);margin:0;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;max-width:72rem}
+/* speech bubble: sized to content, compact, tail to source */
+.pipe-bubble{width:max-content;max-width:min(220px,60%);min-height:0;margin:0;
+  padding:8px 13px;font-size:.875rem;line-height:1.35;font-weight:600;
+  border-radius:12px;text-align:left}
+.pipe-bubble::after{left:50%;bottom:-7px}
+.pipe-bubble.shift-left::after{left:82%}
+.pipe-detail{top:0}
+/* caption: slim pill below the diagram, never a giant block */
+.caption-bar{width:fit-content;max-width:min(760px,96%);margin:4px auto 8px;
+  padding:7px 18px;border-radius:999px}
+.caption-bar p{font-size:.875rem;line-height:1.4}
+/* metrics: plain cards, no bars */
+.metric-card{padding:9px 12px}
+.metric-bar{display:none}
+/* ghost labels readable; badges white-backed, clear of the line */
+.pipe-node.upcoming{opacity:.94}
+.pipe-node.upcoming .pipe-name{fill:#55637e}
+.pipe-node.upcoming .pipe-sub{fill:#66738d;opacity:1}
+.pipe-node.done{opacity:.82}
+.pipe-badge rect{fill:#fff}
+html[data-theme="dark"] .pipe-badge rect{fill:var(--surface)}
+.packet-pill text{font-size:12.5px}
+/* outline: soft pastel number tiles (muted, flat), tighter rows */
+.outline .outline-mod-tile.mod-tile-0{background:var(--pastel-lavender);color:#4c3fa3}
+.outline .outline-mod-tile.mod-tile-1{background:var(--pastel-pink);color:#9d2461}
+.outline .outline-mod-tile.mod-tile-2{background:var(--pastel-sky);color:#1d4ed8}
+.outline .outline-mod-tile.mod-tile-3{background:var(--pastel-peach);color:#92400e}
+.outline .outline-mod-tile.mod-tile-4{background:var(--pastel-green);color:#14663f}
+.outline .outline-mod-tile.mod-tile-5{background:#d9f0f2;color:#0e5a66}
+.outline .outline-module[open] .outline-mod-tile{background:var(--primary);color:#fff}
+.outline-module summary{padding:8px 10px}
+.outline-lesson{padding:5px 8px;font-size:.875rem}
+/* header: subtle pill nav container, reference proportions */
+.site-header .main-nav{background:var(--surface);border:1px solid var(--border-soft);
+  border-radius:999px;padding:4px;gap:2px}
+.site-header .main-nav a{border-radius:999px;padding:7px 16px}
+.site-header .main-nav a:hover{background:var(--surface2)}
+.site-header .main-nav a.active{background:var(--primary);color:#fff;box-shadow:none}
+html[data-theme="dark"] .site-header .main-nav a.active{color:#0e1424}
+/* right rail final scene: up-next card + green-check takeaways */
+.rail-upnext{background:var(--surface2);border:1px solid var(--border-soft);
+  border-left:3px solid var(--primary);border-radius:var(--radius-sm);
+  padding:12px 14px;margin:14px 0 4px}
+.rail-upnext p{margin:6px 0 0;line-height:1.55;color:var(--muted)}
+.rail-upnext b{color:var(--text)}
+.rail-takeaways{list-style:none;margin:0;padding:0}
+.rail-takeaways li{position:relative;padding:5px 0 5px 28px;line-height:1.55;color:var(--muted)}
+.rail-takeaways li::before{content:"✓";position:absolute;left:0;top:5px;width:19px;height:19px;
+  border-radius:50%;background:var(--green);color:#fff;font-size:.68rem;font-weight:800;
+  display:grid;place-items:center}
+.takeaway-list{list-style:none;padding-left:0}
+.takeaway-list li{position:relative;padding:4px 0 4px 28px}
+.takeaway-list li::before{content:"✓";position:absolute;left:0;top:4px;width:19px;height:19px;
+  border-radius:50%;background:var(--green);color:#fff;font-size:.68rem;font-weight:800;
+  display:grid;place-items:center}
+@media (max-width:760px){.lesson-blurb{white-space:normal}}
+
+/* sticky player layout: nothing scrolls under/above the header */
+.site-header{position:sticky;top:0;z-index:100;height:60px;background:var(--bg);
+  border-bottom:1px solid var(--border-soft);box-shadow:0 1px 0 rgba(22,32,60,.04)}
+.site-header.scrolled{background:var(--bg);backdrop-filter:none}
+.player-shell{align-items:start}
+@media (min-width:761px){
+  .player-shell>.outline{position:sticky;top:76px;max-height:calc(100dvh - 92px);
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media (min-width:1101px){
+  .player-shell>.rail{position:sticky;top:76px;max-height:calc(100dvh - 92px);
+    overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+}
+@media (max-width:1100px){.player-shell>.rail{position:static;max-height:none;overflow:visible}}
+@media (max-width:760px){
+  .site-header{height:auto;min-height:56px}
+  .player-shell>.outline{position:static;max-height:340px}
+}

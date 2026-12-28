@@ -477,8 +477,8 @@
   /* Illustrated isometric-style nodes (original SVG artwork): pastel fills,
      dark ink outlines, one clear flow per scene. */
   var NODE_POS = [[95, 215], [255, 125], [415, 215], [575, 125], [735, 215], [885, 125]];
-  var NODE_PASTELS = [["#d9f2e3", "#a7e3c0"], ["#fdeeda", "#fbd9ae"], ["#e7e2fb", "#c9bdf7"],
-    ["#dbeafe", "#b3d0fb"], ["#fce4f1", "#f8c3de"], ["#d9f2e3", "#a7e3c0"]];
+  var NODE_PASTELS = [["#ddd0fd", "#b79cff"], ["#ffe0ba", "#ffb877"], ["#c7defe", "#8fbcfa"],
+    ["#c9f0d8", "#8fdcae"], ["#ffd6e8", "#f9a8cb"], ["#c4ecec", "#8fd4d4"]];
   var PACKET_LABELS = { llm: "text", prompt: "prompt", agent: "goal", mcp: "tool call",
     rag: "question", training: "batch", azure: "request", observability: "signal",
     security: "input", deploy: "commit", system: "request", sysdesign: "request", pipeline: "records" };
@@ -525,12 +525,18 @@
     if (/search|retriev/.test(n)) return "magnifier";
     return "cube";
   }
-  var KIND_FILLS = { tokenizer: ["#f3e2c7", "#e6c795"], model: ["#cdeeda", "#9fdcbc"],
-    robot: ["#dbeafe", "#b3d0fb"], phone: ["#fce4f1", "#f8c3de"], server: ["#e7e2fb", "#c9bdf7"],
-    queuecache: ["#fdeeda", "#fbd9ae"], cachequeue: ["#d9f2e3", "#a7e3c0"],
-    target: ["#fdeeda", "#fbd9ae"], shield: ["#dbeafe", "#b3d0fb"], guard: ["#dbeafe", "#b3d0fb"],
-    person: ["#dbeafe", "#b3d0fb"], answer: ["#d9f2e3", "#a7e3c0"], result: ["#d9f2e3", "#a7e3c0"],
-    clipboard: ["#e7e2fb", "#c9bdf7"], rulebook: ["#fce4f1", "#f8c3de"], cloud: ["#dbeafe", "#b3d0fb"] };
+  var KIND_FILLS = { tokenizer: ["#ffe0ba", "#ffb877"], model: ["#c9f0d8", "#8fdcae"],
+    robot: ["#c7defe", "#8fbcfa"], phone: ["#ffd6e8", "#f9a8cb"], server: ["#e6e2f8", "#c6bdf0"],
+    laptop: ["#ddd0fd", "#b79cff"], plug: ["#ffe0ba", "#ffb877"],
+    cylinder: ["#c7defe", "#8fbcfa"], datastore: ["#c7defe", "#8fbcfa"],
+    storage: ["#c7defe", "#8fbcfa"], vectorindex: ["#c7defe", "#8fbcfa"],
+    datalayer: ["#c7defe", "#8fbcfa"], memory: ["#c7defe", "#8fbcfa"],
+    apilayer: ["#c4ecec", "#8fd4d4"], gateway: ["#c4ecec", "#8fd4d4"],
+    edgegateway: ["#c4ecec", "#8fd4d4"],
+    queuecache: ["#ffe0ba", "#ffb877"], cachequeue: ["#c9f0d8", "#8fdcae"],
+    target: ["#ffe0ba", "#ffb877"], shield: ["#c7defe", "#8fbcfa"], guard: ["#c7defe", "#8fbcfa"],
+    person: ["#c7defe", "#8fbcfa"], answer: ["#c9f0d8", "#8fdcae"], result: ["#c9f0d8", "#8fdcae"],
+    clipboard: ["#ddd0fd", "#b79cff"], rulebook: ["#ffd6e8", "#f9a8cb"], cloud: ["#c7defe", "#8fbcfa"] };
   /* Original isometric illustrations: every kind stands on the same pastel
      platform slab (diamond top face + two side faces, ink outline, soft
      shadow) with a distinct glyph above it. Glyphs are hand-drawn SVG in a
@@ -929,10 +935,10 @@
     registry: "box", runtime: "box", service: "box", services: "box",
     systems: "box", sources: "layers", ingestion: "bolt", triage: "route",
     tokenizer: "code", question: "search", response: "check", robot: "robot" };
-  var CYL_KINDS = { cylinder: 1, datastore: 1, vectorindex: 1, datalayer: 1, storage: 1 };
+  var CYL_KINDS = { cylinder: 1, datastore: 1, vectorindex: 1, datalayer: 1, storage: 1, memory: 1, apilayer: 1, gateway: 1, edgegateway: 1 };
   var SLAB_KINDS = { plug: 1, tokenizer: 1, sampler: 1, queuecache: 1, cachequeue: 1,
     clipboard: 1, rulebook: 1, ledger: 1, planner: 1, evaluation: 1, telemetry: 1,
-    context: 1, apilayer: 1, memory: 1 };
+    context: 1 };
   var PERSON_KINDS = { person: 1, clients: 1, consumers: 1, responder: 1, attacker: 1 };
   function topGlyph(kind, cx, cy, ink) {
     var g = GLYPH_PATHS[KIND_GLYPH[kind] || "box"];
@@ -997,10 +1003,10 @@
     var active = Math.max(0, Math.min(activeStep, n - 2));
     var source = a.nodes[active], target = a.nodes[active + 1];
     var xs = a.nodes.map(function (_, i) { return Math.round(92 + i * (816 / (n - 1))); });
-    var ys = a.nodes.map(function (_, i) { return i % 2 ? 202 : 232; });
+    var ys = a.nodes.map(function (_, i) { return i % 2 ? 150 : 178; });
     function segPath(i) {
       var mx = Math.round((xs[i] + xs[i + 1]) / 2);
-      var dip = Math.max(ys[i], ys[i + 1]) + 92;
+      var dip = Math.max(ys[i], ys[i + 1]) + 80;
       return "M" + (xs[i] + 34) + " " + (ys[i] + 34) + " L" + mx + " " + dip +
         " L" + (xs[i + 1] - 34) + " " + (ys[i + 1] + 34);
     }
@@ -1011,7 +1017,7 @@
         (i === active ? ' id="scene-edge-' + active + '" data-edge="' + active + '" data-active="1"' : "") +
         ' d="' + segPath(i) + '"/>';
       if (i === active + 1) { /* status badge on the next, still-closed hop */
-        var qx = Math.round((xs[i] + xs[i + 1]) / 2), qy = Math.max(ys[i], ys[i + 1]) + 92;
+        var qx = Math.round((xs[i] + xs[i + 1]) / 2), qy = Math.max(ys[i], ys[i + 1]) + 80 - 30; /* badge floats above the line */
         edges += '<g class="pipe-badge queued"><rect x="' + (qx - 34) + '" y="' + (qy - 13) +
           '" width="68" height="26" rx="13"/><text x="' + qx + '" y="' + (qy + 5) +
           '" text-anchor="middle">queued</text></g>';
@@ -1022,25 +1028,25 @@
       var state = i < active ? "done" : (i === active ? "source" :
         (i === active + 1 ? "target" : "upcoming"));
       var f = KIND_FILLS[kind] || NODE_PASTELS[i % NODE_PASTELS.length];
-      if (state === "upcoming") f = ["#eef1f6", "#dde3ec"];
-      var scale = state === "target" ? 1.1 : (state === "source" ? 1.04 : 0.94);
+      if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
+      var scale = state === "target" ? 1.38 : (state === "source" ? 1.3 : 1.16);
       var badge = "";
-      if (state === "done") badge = '<g class="pipe-badge done"><rect x="-30" y="-86" width="60" height="24" rx="12"/>' +
-        '<text x="0" y="-70" text-anchor="middle">done</text></g>';
+      if (state === "done") badge = '<g class="pipe-badge done"><rect x="-30" y="-84" width="60" height="24" rx="12"/>' +
+        '<text x="0" y="-68" text-anchor="middle">done</text></g>';
       if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
-        '<rect x="-34" y="-92" width="68" height="26" rx="13"/>' +
-        '<circle cx="-14" cy="-79" r="4"/><circle cx="0" cy="-79" r="4"/><circle cx="14" cy="-79" r="4"/></g>';
+         '<rect x="-34" y="-88" width="68" height="26" rx="13"/>' +
+        '<circle cx="-14" cy="-75" r="4"/><circle cx="0" cy="-75" r="4"/><circle cx="14" cy="-75" r="4"/></g>';
       return '<g class="pipe-node ' + state + '" data-node="' + i + '" data-art="' + kind +
         '" transform="translate(' + xs[i] + " " + ys[i] + ')" tabindex="0" role="img" aria-label="' +
         esc(node[0] + " — " + node[1] + (state === "upcoming" ? " (upcoming)" : "")) +
         '" style="--node-scale:' + scale + ";animation-delay:" + (i * 90) + 'ms">' +
         '<g class="pipe-art">' + isoBlock(kind, f[0], f[1]) + "</g>" + badge +
-        '<text class="pipe-name" x="0" y="126" text-anchor="middle">' + esc(node[0]) + "</text>" +
-        '<text class="pipe-sub" x="0" y="148" text-anchor="middle">' + esc(node[1]) + "</text></g>";
+        '<text class="pipe-name" x="0" y="134" text-anchor="middle">' + esc(node[0]) + "</text>" +
+        '<text class="pipe-sub" x="0" y="156" text-anchor="middle">' + esc(node[1]) + "</text></g>";
     }).join("");
     var pair = PACKET_TRANSFORM[lesson.archetype] ||
       [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
-    var pillW = Math.min(150, Math.max(pair[0].length, pair[1].length) * 7.6 + 40);
+    var pillW = Math.min(116, Math.max(pair[0].length, pair[1].length) * 7.2 + 38);
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
@@ -1049,9 +1055,12 @@
     function packetPill(id) {
       return '<g class="packet-pill" data-packet="' + id + '" data-label-before="' + esc(pair[0]) +
         '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g data-packet-scale>' +
-        '<rect x="' + (-pillW / 2) + '" y="-16" width="' + pillW + '" height="32" rx="16"/>' +
-        '<circle cx="' + (-pillW / 2 + 16) + '" cy="0" r="4.5" fill="#fff"/>' +
-        '<text data-packet-label x="8" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
+         '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
+        '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
+        '<text data-packet-label x="8" y="5" text-anchor="middle"' +
+        (Math.max(pair[0].length, pair[1].length) * 7.2 > pillW - 36
+          ? ' textLength="' + (pillW - 36) + '" lengthAdjust="spacingAndGlyphs"' : "") +
+        ">" + esc(pair[0]) + "</text></g></g>";
     }
     var srcPct = Math.round(xs[active] / 10), shift = active >= 3 ? " shift-left" : "";
     return '<div class="stage-pipeline" aria-label="Scene diagram: ' +
@@ -1059,7 +1068,7 @@
       '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
       esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
       detailCardHTML(lesson, active) +
-      '<svg class="pipeline-svg" viewBox="0 0 1000 430" role="img" aria-label="' +
+      '<svg class="pipeline-svg" viewBox="0 0 1000 348" role="img" aria-label="' +
       esc("Pipeline: " + a.nodes.map(function (x) { return x[0]; }).join(", ")) + '">' +
       edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
@@ -1090,10 +1099,9 @@
       var decimalMetric = /COST|LOSS|ERRORS|QUALITY|STORAGE|GPU/.test(m[0]) && Math.abs(val) < 100;
       var shown = decimalMetric ? (Math.round(val * 10) / 10).toString()
         : Math.round(val).toLocaleString("en-US");
-      var barPct = Math.max(8, Math.min(96, 34 + stepIdx * 9 + i * 7));
       return '<div class="metric-card" style="--enter-delay:' + (i * 90) + 'ms"><span>' + m[0] +
         '</span><b data-metric="' + val + '" data-suffix="' + esc(m[2]) + '">' + shown + esc(m[2]) +
-        '</b><span class="metric-bar" aria-hidden="true"><i style="--metric-pct:' + barPct + '%"></i></span></div>';
+        "</b></div>";
     }).join("");
   }
   function heroDiagram() {
@@ -1237,7 +1245,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229m" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229n" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1840,11 +1848,10 @@
       '<div class="lesson-head-pills">' + chips(lesson) +
       '<span class="chip" id="lesson-progress-chip">Seen ' + seen.length + "/" + steps.length + '</span></div></div>' +
       '<div class="lesson-head-main">' +
-      "<h1>" + esc(lesson.title) + "</h1><p>" + esc(lesson.blurb) + "</p>" +
-      '<p class="prereq">' + (lesson.prevInModule && BY_ID[lesson.prevInModule]
-        ? 'Before this: <a href="#/lesson/' + esc(lesson.prevInModule) + '">' + esc(BY_ID[lesson.prevInModule].title) + "</a>"
-        : "Good starting point \u2014 no lesson needed before this one.") +
-      " \u00b7 Free forever</p></div></div>" +
+      "<h1>" + esc(lesson.title) + '</h1><p class="lesson-blurb" title="' + esc(lesson.blurb) + '">' +
+      esc(lesson.blurb) + (lesson.prevInModule && BY_ID[lesson.prevInModule]
+        ? ' \u00b7 Before this: <a href="#/lesson/' + esc(lesson.prevInModule) + '">' + esc(BY_ID[lesson.prevInModule].title) + "</a>"
+        : "") + "</p></div></div>" +
 
       '<div class="player-shell">' +
       '<aside class="outline card" aria-label="Course outline">' + outlineHTML(lesson) + "</aside>" +
@@ -1936,11 +1943,17 @@
       '<div class="explain-body" id="explain-text"></div>' +
       '<div class="key-idea" id="key-idea"><span id="key-idea-label">KEY IDEA</span><p id="key-idea-text"></p></div>' +
       '<h4 class="you-will-head">WHAT CHANGED IN THIS SCENE</h4><ul class="changed-list" id="changed-list"></ul>' +
-      '<h4 class="you-will-head">IN THIS LESSON YOU WILL</h4><ol class="you-will">' +
+      '<div id="rail-final" hidden>' +
+      (next ? '<div class="rail-upnext"><span class="eyebrow">\u2192 Up next</span><p>Next: <b>' +
+        esc(next.title) + "</b> (" + esc(next.moduleTitle) + ", " + next.minutes + ' min).</p></div>'
+        : '<div class="rail-upnext"><span class="eyebrow">\u2192 Up next</span><p>You reached the end of the course.</p></div>') +
+      '<h4 class="you-will-head">TAKEAWAYS</h4><ul class="rail-takeaways">' +
+      lessonTakeaways(lesson).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+      '</ul></div><div id="objectives-block"><h4 class="you-will-head">IN THIS LESSON YOU WILL</h4><ol class="you-will">' +
       steps.slice(1, 6).map(function (st, i) {
         return '<li><button type="button" class="objective-jump" data-jump-step="' + (i + 1) +
           '" title="Jump to scene ' + (i + 2) + '">' + esc(st.title) + "</button></li>";
-      }).join("") + "</ol>" +
+      }).join("") + "</ol></div>" +
       '<div class="explain-nav"><button type="button" class="ctrl-btn" id="btn-explain-prev">' + ICON.prev + " Previous scene</button>" +
       '<button type="button" class="ctrl-btn primary" id="btn-explain-next">Next scene ' + ICON.next + "</button></div>" +
       '<div class="progress-bar explain-progress"><i id="explain-progress-bar"></i></div>' +
@@ -2067,14 +2080,19 @@
         var tp = Math.min(1, phase * cycleMs / traverseMs);
         var pos = 0.08 + smoothstep(tp) * 0.84;
         var alpha = 1, scale = 1;
-        if (tp < 0.09) { var fi = tp / 0.09; alpha = fi; scale = 0.72 + 0.28 * fi; }
+        if (tp < 0.16) { var fi = tp / 0.16; alpha = fi; scale = 0.55 + 0.45 * fi; }
+        if (tp > 0.92) { var fo2 = (tp - 0.92) / 0.08; alpha = Math.min(alpha, 1 - fo2); scale = Math.min(scale, 1 - 0.3 * fo2); }
         if (phase * cycleMs > traverseMs) { /* inside target: shrink out */
           var fo = (phase * cycleMs - traverseMs) / (cycleMs - traverseMs);
           alpha = 1 - fo; scale = 1 - 0.45 * fo; pos = 0.92;
         }
         if (!len) return;
+        /* staggered lanes: the two pills never share a line, so labels
+           cannot stack even where smoothstep ends bunch them */
+        var lane = packet.getAttribute("data-packet") === "0" ? -17 : 17;
         var pt = path.getPointAtLength(pos * len);
-        packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+        packet.__pos = pos; packet.__alpha = alpha; packet.__tp = tp;
+        packet.setAttribute("transform", "translate(" + pt.x + " " + (pt.y + lane) + ")");
         packet.style.opacity = String(Math.max(0, Math.min(1, alpha)));
         var scaler = packet.querySelector("[data-packet-scale]");
         if (scaler) scaler.setAttribute("transform", "scale(" + scale.toFixed(3) + ")");
@@ -2084,7 +2102,7 @@
           group.style.opacity = String(Math.max(0, Math.min(1, alpha)));
           group.querySelectorAll("[data-token]").forEach(function (tok, i) {
             var back = path.getPointAtLength(Math.max(0, pos - 0.035 * (i + 1)) * len);
-            tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y);
+            tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y + lane);
           });
         }
         /* label morphs as the packet crosses mid-path */
@@ -2102,6 +2120,16 @@
         packets.forEach(function (packet, i) {
           if (placePacket(packet, (phase + i * 0.5) % 1)) inside = true;
         });
+        /* min separation: if the pills ever get within 30% of the path,
+           fade the younger (spawning) one out instead of stacking labels */
+        if (packets.length === 2 && packets[0].__pos != null && packets[1].__pos != null) {
+          var dist = Math.abs(packets[0].__pos - packets[1].__pos);
+          if (dist < 0.3 && packets[0].__alpha > 0 && packets[1].__alpha > 0) {
+            var young = packets[0].__tp < packets[1].__tp ? packets[0] : packets[1];
+            var keep = Math.max(0, (dist - 0.12) / 0.18);
+            young.style.opacity = String(Math.min(1, young.__alpha * keep));
+          }
+        }
         if (processing) processing.classList.toggle("active", inside);
         player.packetElapsed = phase * cycleMs;
       }
@@ -2343,6 +2371,10 @@
       /* final scene: takeaways + up-next card */
       var finalCard = document.getElementById("final-card");
       if (finalCard) finalCard.hidden = player.step !== steps.length - 1;
+      var railFinal = document.getElementById("rail-final");
+      if (railFinal) railFinal.hidden = player.step !== steps.length - 1;
+      var objBlock = document.getElementById("objectives-block");
+      if (objBlock) objBlock.hidden = player.step >= 2; /* objectives: early scenes only */
       player.sceneStartedAt = Date.now();
       setPhase(player.playing ? "Speaking" : "Ready", false);
       document.getElementById("btn-prev-step").disabled = player.step === 0;
