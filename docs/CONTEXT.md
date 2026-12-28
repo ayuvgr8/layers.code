@@ -145,3 +145,31 @@ completed strip, keyboard hints. Fixes: detail-card text never clips
 pill always visible at rest (phase 0.22 during start delay), ghost labels
 legible (art ghosted, label contrast raised), hero right column spacing.
 Assets v=20261229k.
+
+## Reference video (Ayush, 29 Dec 2026)
+Drive: https://drive.google.com/file/d/1D2VHrDgr_xZbkpN-kcYE0r2z-9_lmjmJ/view?usp=sharing
+3:02 screen recording of reference lesson app (3 lessons). Studied end to end
+29 Dec 2026; spec in "Animation type" above: living diagram, ghost-then-fill,
+looping transforming packet, metric tweens, caption pill, calm ease-out.
+Re-watch before major player/animation changes. Do not copy its content/assets.
+
+## Production-grade stepper + landing (2026-12-29l)
+Ayush: stepper repeated loop glyph + "Flow" x5 = bad; "usi tarah banao,
+kyun AI slop ki tarah lag raha hai". Fixed: distinct original 1.8px stroke
+glyph per scene kind (flag/bulb/route/hash/alert/shield/rocket/trophy/
+sparkle/help/check/scale), short scene names derived from titles (max 2
+words/~12 chars, unique per lesson, arrow titles name destination), number +
+name two-line labels, progress-fill connecting line, hover tooltip = full
+title. Generated lessons vary kinds (CONCEPT/FLOW/EXAMPLE/FLOW/SOLUTION).
+Landing: #/ = landing for new visitors (hero + live diagram demo, stats,
+4 tracks, 28 core, how-it-works, Five Layers, FAQ, CTA), dashboard once any
+progress exists; #/welcome always landing, #/dashboard always dashboard.
+Reference metrics: outline 280 / stage ~61% / explain 386, 16px gutters,
+small source + larger target, V connector, legend/hint corners, ONE-row
+transport (wrap only <1100px), white pause glyph on primary disc. Outline:
+current track first in DOM, module title full-width with count below,
+eyebrow single line. De-slop: quiz = compact A-D decision cards with
+selected/correct/wrong + inline explanation + score header (no fold-away);
+neutral tiles everywhere (no rainbow), key-idea hairline only, plain text
+nav + quiet count pill (high-specificity), compact prev/next, single clean
+footer. Assets v=20261229l, not pushed at time of writing.

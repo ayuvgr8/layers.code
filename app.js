@@ -404,8 +404,10 @@
       title: "Why this matters", diagram: 0, kind: "SETUP",
       text: lesson.blurb
     }];
+    var flowKinds = ["CONCEPT", "FLOW", "EXAMPLE", "FLOW", "SOLUTION"];
     a.steps.forEach(function (text, i) {
-      steps.push({ title: names[i] + " \u2192 " + names[i + 1], diagram: i, kind: "FLOW",
+      steps.push({ title: names[i] + " \u2192 " + names[i + 1], diagram: i,
+        kind: flowKinds[i] || "FLOW",
         text: text.replace("{lesson}", lesson.title), from: i, to: i + 1 });
     });
     var extras = [
@@ -956,7 +958,7 @@
       '<defs><marker id="focus-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
       '<path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>' +
       '<path class="edge active focus-edge" id="scene-edge-' + active + '" data-edge="' + active +
-      '" data-active="1" marker-end="url(#focus-arrow)" d="M8 104 Q160 22 308 104"/>' +
+      '" data-active="1" marker-end="url(#focus-arrow)" d="M8 36 L160 148 L308 36"/>' +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
       packetPill(0) + packetPill(1) + "</svg></div>";
     return '<div class="stage-focus" aria-label="Scene diagram: ' +
@@ -1143,7 +1145,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229k" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229l" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1296,6 +1298,81 @@
         var open = card.classList.toggle("expanded");
         btn.setAttribute("aria-expanded", open);
         btn.textContent = open ? "Show less" : "View all " + card.querySelectorAll(".mod-row").length + " lessons";
+      });
+    });
+  }
+
+  /* ---------- landing (new visitors) vs dashboard (returning) ----------
+     #/ shows the landing page until the visitor has any progress
+     (completed, bookmarked, seen a scene, or opened a lesson); after
+     that #/ is their dashboard. #/welcome always shows the landing,
+     #/dashboard always shows the dashboard. */
+  function hasProgress() {
+    if (state.completed.length || state.bookmarks.length || state.lastLesson) return true;
+    var seen = state.seen || {};
+    return Object.keys(seen).some(function (id) { return (seen[id] || []).length > 0; });
+  }
+  function viewLanding() {
+    var firstCore = CORE_ORDER[0] || (LESSONS[0] && LESSONS[0].id);
+    var hours = Math.round(TOTAL_MINUTES / 60);
+    var how = [
+      ["Watch the diagram move", "Every lesson is one diagram that builds scene by scene. A labelled packet travels the path, so you see the request move instead of reading about it.",
+       '<circle cx="5" cy="19" r="2.4" /><circle cx="19" cy="5" r="2.4" /><path d="M5 16.6V9a4 4 0 0 1 4-4h7.6" /><path d="m14 2.5 2.6 2.5L14 7.5" />'],
+      ["Guided narration", "Press play and each scene is read aloud while the diagram animates. Captions carry the same words if you would rather read.",
+       '<path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16.5 8.5a5 5 0 0 1 0 7" />'],
+      ["Explain simply", "Any scene can be restated in plain words, with an everyday analogy and a glossary for the jargon. No term is used before it is defined.",
+       '<path d="M4 6h16M4 12h10M4 18h13" />'],
+      ["Check, then continue", "Three questions close every lesson. Progress, streaks and bookmarks are saved in your browser \u2014 no account, nothing to install.",
+       '<circle cx="12" cy="12" r="9" /><path d="m8 12.4 2.7 2.7L16.2 9.4" />']
+    ];
+    var faq = [
+      ["What does it cost?", "Nothing, ever. All " + LESSONS.length + " lessons are free, with no paywall, no ads and no Pro tier."],
+      ["Do I need an account?", "No. There is no sign-up. Open a lesson and start; your progress is saved in this browser."],
+      ["Where is my progress saved?", "In your browser's local storage, on this device. Clearing site data resets it; nothing is sent to a server."],
+      ["Does it work offline?", "Yes, after the first visit. Lessons you have loaded keep working without a connection; narration uses your browser's built-in voice."],
+      ["Where should I start?", "With the " + CORE_ORDER.length + " core lessons below, in order. They cover the ideas every other lesson assumes."]
+    ];
+    app.innerHTML = '<div class="wrap landing">' +
+      '<section class="landing-hero"><div class="landing-hero-copy">' +
+      '<span class="eyebrow">Free visual course \u00b7 No sign-up</span>' +
+      "<h1>See how AI systems actually work.</h1>" +
+      '<p class="lede">' + LESSONS.length + " animated, narrated lessons on agents, LLMs, " +
+      "AIOps and system design. Each lesson is a diagram that moves, explained in plain words.</p>" +
+      '<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) +
+      '">Start free</a><a class="btn btn-lg" href="#/lessons">Browse lessons</a></div>' +
+      '<p class="landing-proof">Free forever \u00b7 No sign-up \u00b7 No paywall \u00b7 Progress stays in your browser</p>' +
+      '</div><div class="dash-diagram landing-diagram">' + heroDiagram() +
+      '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model, and the label changes as it moves.</p></div></section>' +
+      '<section class="landing-stats" aria-label="Course facts">' +
+      [[LESSONS.length, "lessons"], [TRACKS.length, "tracks"], ["~" + hours + " hours", "of guided scenes"],
+       [CORE_ORDER.length, "core lessons to start"], ["Free", "forever, no account"]].map(function (x) {
+        return '<div class="landing-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>";
+      }).join("") + "</section>" +
+      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>Four tracks</h2>' +
+      "<p>Follow one end to end, or open the exact module you need.</p></div></div>" +
+      '<div class="bento">' + TRACKS.map(function (t, i) { return trackCard(t, i === 0); }).join("") +
+      "</div></section>" +
+      coreSection() +
+      '<section class="block"><div class="section-head"><div><h2>How a lesson works</h2>' +
+      "<p>Eight scenes, one idea each. Nothing to install, nothing to configure.</p></div></div>" +
+      '<div class="landing-how">' + how.map(function (h, i) {
+        return '<article class="how-step"><span class="how-step-num">' + (i + 1) + "</span>" +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          h[2] + "</svg><h3>" + h[0] + "</h3><p>" + h[1] + "</p></article>";
+      }).join("") + "</div></section>" +
+      fiveLayersSection() +
+      '<section class="block landing-faq"><div class="section-head"><div><h2>Questions</h2></div></div>' +
+      faq.map(function (q) {
+        return '<details class="faq-item"><summary>' + q[0] + "</summary><p>" + q[1] + "</p></details>";
+      }).join("") + "</section>" +
+      '<section class="landing-cta"><div><h2>Start with lesson one.</h2>' +
+      "<p>How a language model predicts text \u2014 eight scenes, about nine minutes.</p></div>" +
+      '<a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) + '">Start free</a></section>' +
+      "</div>";
+    app.querySelectorAll("[data-scroll-to]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-scroll-to"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
   }
@@ -1582,7 +1659,7 @@
       LESSONS.length + " lessons complete</span></div>" +
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="outline-search"><input id="outline-q" type="search" placeholder="Search concepts" aria-label="Search concepts in outline"><kbd>/</kbd></div>' +
-      TRACKS.map(function (t) {
+      TRACKS.slice().sort(function (a, b) { return (b.id === current.trackId) - (a.id === current.trackId); }).map(function (t) {
         var trackLessons = t.modules.reduce(function (n, m) { return n + m.lessons.length; }, 0);
         return '<div class="outline-track' + (t.id === current.trackId ? " current-track" : "") + '"><div class="outline-track-head"><span class="outline-track-eyebrow">' +
           (t.id === current.trackId ? "Current track" : "Track") + '</span><span class="outline-track-count">' +
@@ -1595,9 +1672,9 @@
             var modDone = mod.lessons.filter(function (l) { return isDone(l.id); }).length;
             return '<details class="outline-module"' + (isCurrentModule ? " open" : "") + "><summary>" +
               '<span class="outline-mod-tile mod-tile-' + (mi % 6) + '">' + String(mi + 1).padStart(2, "0") + "</span>" +
-              '<span class="outline-mod-title">' + esc(mod.title) +
+              '<span class="outline-mod-main"><span class="outline-mod-title">' + esc(mod.title) +
               (mod.badge ? ' <span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") + "</span>" +
-              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + ' complete</span><span class="outline-chevron" aria-hidden="true">\u25be</span></summary>' +
+              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + ' complete</span></span><span class="outline-chevron" aria-hidden="true">\u25be</span></summary>' +
               mod.lessons.map(function (l) {
                 var full = BY_ID[l.id];
                 return '<a class="outline-lesson' + (l.id === current.id ? " current" : "") +
@@ -1609,10 +1686,43 @@
           }).join("") + "</div>";
       }).join("");
   }
-  function sceneShortLabel(st) {
-    var map = { "SETUP": "Setup", "ANALOGY": "Analogy", "FLOW": "Flow", "EXAMPLE": "Example",
-      "FAILURE MODES": "Failure", "GUARDRAILS": "Guardrails", "PRODUCTION": "Production", "RECAP": "Recap" };
-    return map[st.kind] || (st.kind ? st.kind.charAt(0) + st.kind.slice(1).toLowerCase() : "Scene");
+  /* Distinct original stroke glyph per scene kind (1.8px, round caps).
+     No repeated loop glyph, no generic labels. */
+  var SCENE_GLYPHS = {
+    "SETUP": '<path d="M6 21V4" /><path d="M6 5h11l-2.5 3.5L17 12H6" />',
+    "ANALOGY": '<path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z" />',
+    "FLOW": '<circle cx="5" cy="19" r="2.4" /><circle cx="19" cy="5" r="2.4" /><path d="M5 16.6V9a4 4 0 0 1 4-4h7.6" /><path d="m14 2.5 2.6 2.5L14 7.5" />',
+    "EXAMPLE": '<path d="M9 4 7 20M17 4l-2 16M4.5 9h16M3.5 15h16" />',
+    "FAILURE MODES": '<path d="M12 4 2.8 20h18.4Z" /><path d="M12 10v4.5" /><circle cx="12" cy="17.2" r=".4" fill="currentColor" />',
+    "GUARDRAILS": '<path d="M12 3l7 2.8V11c0 4.8-3 8.6-7 10-4-1.4-7-5.2-7-10V5.8Z" /><path d="m9 11.8 2.2 2.2 4-4.2" />',
+    "PRODUCTION": '<path d="M12 15.5c-3.5-.8-5.5-3-6-6.5C8 6 10 4 12 3c2 1 4 3 6 5.5-.5 3.5-2.5 5.7-6 7Z" /><circle cx="12" cy="9" r="1.8" /><path d="M6.5 13 4 18l4-1M17.5 13 20 18l-4-1" />',
+    "RECAP": '<path d="M8 21h8M12 17v4" /><path d="M7 4h10v5a5 5 0 0 1-10 0Z" /><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4" />',
+    "CONCEPT": '<path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6Z" /><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z" />',
+    "PROBLEM": '<circle cx="12" cy="12" r="9" /><path d="M9.5 9.3A2.7 2.7 0 1 1 12 12.6V14" /><circle cx="12" cy="17" r=".4" fill="currentColor" />',
+    "SOLUTION": '<circle cx="12" cy="12" r="9" /><path d="m8 12.4 2.7 2.7L16.2 9.4" />',
+    "TRADE-OFF": '<path d="M12 4v13M8 21h8" /><path d="M5 7h14" /><path d="M5 7 2.8 12a3.4 3.4 0 0 0 4.4 0Z" /><path d="M19 7l-2.2 5a3.4 3.4 0 0 0 4.4 0Z" />'
+  };
+  function sceneGlyph(kind) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      (SCENE_GLYPHS[kind] || SCENE_GLYPHS.CONCEPT) + "</svg>";
+  }
+  /* Short scene name from the scene title: max 2 words / ~12 chars, never a
+     repeated generic kind. Arrow titles name the destination node. */
+  function sceneShortName(st, seen) {
+    var title = String(st.title || "").trim();
+    if (title.indexOf("\u2192") >= 0) title = title.split("\u2192").pop().trim();
+    title = title.replace(/^(the|a|an)\s+/i, "").replace(/[:.,!?]+$/, "");
+    var words = title.split(/\s+/).map(function (w) { return w.replace(/[,;:]+$/, ""); }).filter(Boolean);
+    var name = words[0] || "Scene";
+    if (words[1] && (name + " " + words[1]).length <= 12) name += " " + words[1];
+    if (name.length > 13) name = name.slice(0, 12).replace(/\s+\S*$/, "") || name.slice(0, 12);
+    if (seen) {
+      var base = name, n = 2;
+      while (seen[name.toLowerCase()]) { name = base + " " + n; n++; }
+      seen[name.toLowerCase()] = 1;
+    }
+    return name;
   }
   function viewLesson(id, sceneParam) {
     var lesson = BY_ID[id];
@@ -1666,25 +1776,25 @@
       '<span class="legend-item"><span class="legend-line"></span>Flow</span></span>' +
       '<span class="stage-hint">Drag to pan \u00b7 Ctrl+scroll to zoom \u00b7 double-click resets</span></div>' +
       '<span class="step-label" id="step-label" hidden></span>' +
-      '<div class="segments" id="segments" role="tablist" aria-label="Lesson scenes">' +
-      steps.map(function (st, i) {
-        return '<button type="button" class="segment" data-step="' + i + '" role="tab" aria-label="Scene ' +
-          (i + 1) + ": " + esc(st.title) + '"><span class="segment-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' +
-          MODULE_GLYPHS[{ "SETUP": "sparkle", "ANALOGY": "eye", "FLOW": "loop", "EXAMPLE": "search",
-            "FAILURE MODES": "bolt", "GUARDRAILS": "shield", "PRODUCTION": "rocket",
-            "RECAP": "trophy" }[st.kind] || "layers"] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
-          '<span class="segment-label" title="' + esc(st.title) + '">' + (i + 1) + ". " +
-          esc(sceneShortLabel(st)) + "</span></button>";
-      }).join("") + "</div>" +
+      '<div class="segments" id="segments" role="tablist" aria-label="Lesson scenes" style="--seg-n:' +
+      steps.length + ";--seg-fill:" + (steps.length > 1 ? initialStep / (steps.length - 1) : 0) + '">' +
+      (function () { var seenNames = {}; return steps.map(function (st, i) {
+        return '<button type="button" class="segment" data-step="' + i + '" role="tab" title="' +
+          esc(st.title) + '" aria-label="Scene ' + (i + 1) + ": " + esc(st.title) +
+          '"><span class="segment-circle">' + sceneGlyph(st.kind) +
+          '<span class="segment-check">' + ICON.check + "</span></span>" +
+          '<span class="segment-label"><span class="segment-num">' + (i + 1) + '</span>' +
+          '<span class="segment-name">' + esc(sceneShortName(st, seenNames)) + "</span></span></button>";
+      }).join(""); })() + "</div>" +
       '<div class="controls transport" role="group" aria-label="Lesson controls">' +
       '<button class="ctrl-btn" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "<span>Previous</span></button>" +
       '<span class="scene-count" id="scene-count"></span>' +
       '<span class="transport-spacer"></span>' +
       '<button class="ctrl-btn pause-circle" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
       ICON.play + "</button>" +
-      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided mode</button>' +
+      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided</button>' +
       '<button class="toggle-switch' + (state.captions ? " on" : "") + '" id="btn-captions" type="button" role="switch" aria-checked="' + !!state.captions + '" title="Captions (CC) \u2014 independent of narration"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>CC</button>' +
-      '<label class="small muted speed-label">Speed <select id="speed" aria-label="Playback speed">' +
+      '<label class="small muted speed-label"><span class="sr-only">Speed</span><select id="speed" aria-label="Playback speed">' +
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
       '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
       '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
@@ -1708,14 +1818,18 @@
         : '<div class="up-next"><div><span class="eyebrow">Up next</span><b>You reached the end of the course</b></div>' +
         '<a class="btn btn-primary" href="#/lessons">Browse lessons</a></div>') +
       "</section>" +
-      '<div class="card panel" style="margin-top:18px"><h3>Check your understanding</h3><div id="quiz">' +
+      '<section class="card panel quiz-panel" aria-label="Lesson quiz">' +
+      '<div class="quiz-head"><div><span class="eyebrow">Quiz</span><h3>Check your understanding</h3></div>' +
+      '<p class="quiz-score" id="quiz-score" role="status">0 / ' + quiz.length + '</p></div><div id="quiz">' +
       quiz.map(function (q, qi) {
-        return '<div class="quiz-q" data-q="' + qi + '"><p><span class="status-dot" aria-hidden="true"></span>' +
-          (qi + 1) + ". " + esc(q.question) + ' <span class="status-tag" hidden></span></p><div class="quiz-opts">' +
+        return '<div class="quiz-q" data-q="' + qi + '"><p class="quiz-question"><span class="quiz-qnum">' +
+          (qi + 1) + '</span>' + esc(q.question) + ' <span class="status-tag" hidden></span></p><div class="quiz-opts">' +
           q.options.map(function (opt, oi) {
-            return '<button type="button" class="quiz-opt" data-q="' + qi + '" data-opt="' + oi + '">' + esc(opt) + "</button>";
+            return '<button type="button" class="quiz-opt" data-q="' + qi + '" data-opt="' + oi +
+              '" aria-pressed="false"><span class="quiz-letter" aria-hidden="true">' +
+              "ABCD"[oi] + '</span><span class="quiz-opt-text">' + esc(opt) + "</span></button>";
           }).join("") + '</div><p class="quiz-feedback" hidden></p></div>';
-      }).join("") + '</div><p class="quiz-score" id="quiz-score" role="status"></p></div></div>' +
+      }).join("") + "</div></section></div>" +
 
       '<aside class="rail card"><div class="rail-tabs" role="tablist" aria-label="Lesson panel">' +
       '<button type="button" role="tab" data-rail-tab="explain" aria-selected="true" class="rail-tab on">Explain</button>' +
@@ -2039,7 +2153,10 @@
       player.captionSentences = s.text.split(/(?<=\.)\s+/).filter(Boolean);
       player.captionIdx = 0;
       showCaptionSentence(0);
-      document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length + " \u00b7 " + s.title;
+      document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
+      var segBox = document.getElementById("segments");
+      if (segBox) segBox.style.setProperty("--seg-fill",
+        steps.length > 1 ? player.step / (steps.length - 1) : 0);
       document.getElementById("explain-title").textContent = s.title;
       document.getElementById("scene-eyebrow").textContent = s.kind || "FLOW";
       document.getElementById("explain-eyebrow").textContent = s.kind || "FLOW";
@@ -2439,6 +2556,7 @@
         answered[qi] = true;
         var q = quiz[qi], right = oi === q.answer;
         if (right) correctCount++;
+        btn.classList.add("selected"); btn.setAttribute("aria-pressed", "true");
         app.querySelectorAll('.quiz-opt[data-q="' + qi + '"]').forEach(function (b, i) {
           b.disabled = true;
           if (i === q.answer) b.classList.add("correct");
@@ -2446,7 +2564,7 @@
         });
         var qEl = app.querySelector('.quiz-q[data-q="' + qi + '"]');
         qEl.classList.add("answered");
-        qEl.querySelector(".status-dot").classList.add(right ? "done" : "wrong");
+        var qDot = qEl.querySelector(".status-dot"); if (qDot) qDot.classList.add(right ? "done" : "wrong");
         var tag = qEl.querySelector(".status-tag");
         tag.hidden = false;
         tag.textContent = right ? "Correct" : "Not quite";
@@ -2456,7 +2574,7 @@
         fb.textContent = (right ? "Correct. " : "Not quite. ") + q.why;
         var doneCount = Object.keys(answered).length;
         document.getElementById("quiz-score").textContent =
-          "Score: " + correctCount + " / " + quiz.length + (doneCount === quiz.length
+          correctCount + " / " + quiz.length + (doneCount === quiz.length
             ? (correctCount === quiz.length ? " — perfect. Mark the lesson complete when ready." : " — revisit the steps above, then try the next lesson.")
             : "");
         if (doneCount === quiz.length) { state.quiz[lesson.id] = correctCount; save(); }
@@ -2531,7 +2649,9 @@
     var parts = raw.split("?");
     var path = parts[0], params = new URLSearchParams(parts[1] || "");
     var seg = path.split("/").filter(Boolean);
-    if (seg.length === 0) { setNav("home"); viewHome(); }
+    if (seg.length === 0) { setNav("home"); if (hasProgress()) viewHome(); else viewLanding(); }
+    else if (seg[0] === "welcome") { setNav("home"); viewLanding(); }
+    else if (seg[0] === "dashboard") { setNav("home"); viewHome(); }
     else if (seg[0] === "tracks") { setNav("tracks"); viewTracks(); }
     else if (seg[0] === "track" && seg[1]) { setNav("tracks"); viewTrack(decodeURIComponent(seg[1])); }
     else if (seg[0] === "lessons") { setNav("lessons"); viewLessons(params); }
