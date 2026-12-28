@@ -377,3 +377,22 @@ display:block rules re-showed both sun+moon, stacking two svgs in the
 22px knob; now exactly one icon per theme, knob overflow hidden.
 Per-track pastel tint: track/module cards 5-6% track-colour wash,
 module tile uses track tile (not rotating). Assets v=20261229x.
+
+## Landing production startup redesign (2026-12-29y)
+Ayush: study reference end to end, landing production-grade modern startup,
+NOT AI slop (his "It should Look like AI SLOP" read as NOT slop per history).
+Landing (#/welcome + new visitor #/): split hero 585 text / 640x445 visual
+card r24 with live lesson preview (heroDiagram in stage panel, preview head
+lesson title + scene chip, caption, pastel foot chips), H1 54/1.05 original
+copy with one accent word, sub 17, buttons 52 r14, free-forever badge +
+check proof row, stats strip (one card r20, hairline dividers), 14 track
+cards 4-col, how-it-works 4 cards, Five Layers, FAQ, CTA dark navy band
+#101E3C r24 with white button. Container 1285, radii 20/18/14/12, pastel
+chips, no gradient overload / fake logos / testimonials. Scoped .landing
+CSS final layer; dashboard/catalog untouched. Assets v=20261229y.
+Fixes same version: lesson H1 root cause fixed 88px head + justify
+flex-end clipped 32px title under player shell (only breadcrumb read
+live) — head auto-height min96, H1 block 32px below breadcrumb.
+NEW badge inline-flex nowrap. Dash stat label/sub contrast raised.
+Skip-link fully off-canvas until keyboard focus; #app focus outline none
+(stray blue line top removed).

@@ -1351,7 +1351,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229x" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229y" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1540,42 +1540,52 @@
       ["Does it work offline?", "Yes, after the first visit. Lessons you have loaded keep working without a connection; narration uses your browser's built-in voice."],
       ["Where should I start?", "Pick a track below and open its first module. Starred core lessons are the ideas every other lesson assumes."]
     ];
+    var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     app.innerHTML = '<div class="wrap landing">' +
       '<section class="landing-hero"><div class="landing-hero-copy">' +
-      '<span class="eyebrow">Free visual course \u00b7 No sign-up</span>' +
-      "<h1>See how AI systems actually work.</h1>" +
-      '<p class="lede">' + LESSONS.length + " animated, narrated lessons across " + TRACKS.length + " tracks. " +
-      "Each lesson is a diagram that moves, explained in plain words.</p>" +
+      '<span class="landing-badge"><i></i>Free forever \u00b7 No sign-up \u00b7 No paywall</span>' +
+      "<h1>See how AI systems <em>actually</em> work.</h1>" +
+      '<p class="lede">' + LESSONS.length + " animated, narrated lessons across " + TRACKS.length + " tracks \u2014 " +
+      "from agent loops to system design. Every lesson is a living diagram, explained in plain words.</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) +
-      '">Start free</a><a class="btn btn-lg" href="#/lessons">Browse lessons</a></div>' +
-      '<p class="landing-proof">Free forever \u00b7 No sign-up \u00b7 No paywall \u00b7 Progress stays in your browser</p>' +
-      '</div><div class="dash-diagram landing-diagram">' + heroDiagram() +
-      '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model, and the label changes as it moves.</p>' +
-      '<div class="landing-diagram-foot"><span>' + TRACKS.length + ' tracks to explore</span><span>Guided narration</span><span>Explain simply on every scene</span></div></div></section>' +
+      '">Start learning free <span aria-hidden="true">\u2192</span></a><a class="btn btn-lg" href="#/lessons">Browse ' + LESSONS.length + ' lessons</a></div>' +
+      '<ul class="landing-proof"><li>' + check + 'No account needed</li><li>' + check +
+      'Progress saved in your browser</li><li>' + check + 'Works offline after first visit</li></ul>' +
+      '</div><div class="landing-preview" aria-label="Preview of a Layers lesson">' +
+      '<div class="landing-preview-head"><span class="landing-preview-title">The Agent Loop</span>' +
+      '<span class="landing-preview-chip">Scene 3 of 9 \u00b7 Think</span></div>' +
+      '<div class="landing-preview-stage">' + heroDiagram() + '</div>' +
+      '<p class="hd-caption">The packet carries your request to the model \u2014 and its label changes as it moves.</p>' +
+      '<div class="landing-diagram-foot"><span>Guided narration</span><span>Explain simply</span><span>3-question check</span></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
-      [[LESSONS.length, "lessons"], [TRACKS.length, "tracks"], ["~" + hours + " hours", "of guided scenes"],
-       [CORE_ORDER.length, "core lessons, starred"], ["Free", "forever, no account"]].map(function (x) {
+      [[LESSONS.length, "animated lessons"], [TRACKS.length, "learning tracks"], ["~" + hours + " hrs", "of guided scenes"],
+       [CORE_ORDER.length, "starred core lessons"], ["\u20b90", "forever, no account"]].map(function (x) {
         return '<div class="landing-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>";
       }).join("") + "</section>" +
-      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>' + TRACKS.length + ' tracks</h2>' +
-      "<p>Follow one end to end, or open the exact module you need.</p></div></div>" +
+      '<section class="block landing-tracks" id="tracks-section"><div class="section-head"><div>' +
+      '<span class="landing-eyebrow">Curriculum</span><h2>Pick a track. Follow it end to end.</h2>' +
+      "<p>Or open the exact module you need \u2014 every lesson stands on its own.</p></div>" +
+      '<a class="btn" href="#/tracks">All tracks \u2192</a></div>' +
       '<div class="bento">' + TRACKS.map(function (t) { return trackCard(t, false); }).join("") +
       "</div></section>" +
-      '<section class="block"><div class="section-head"><div><h2>How a lesson works</h2>' +
-      "<p>Eight scenes, one idea each. Nothing to install, nothing to configure.</p></div></div>" +
+      '<section class="block landing-how-wrap"><div class="section-head"><div>' +
+      '<span class="landing-eyebrow">How it works</span><h2>One diagram. Eight scenes. One idea each.</h2>' +
+      "<p>Nothing to install, nothing to configure. Press play and watch the system move.</p></div></div>" +
       '<div class="landing-how">' + how.map(function (h, i) {
         return '<article class="how-step"><span class="how-step-num">' + (i + 1) + "</span>" +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
           h[2] + "</svg><h3>" + h[0] + "</h3><p>" + h[1] + "</p></article>";
       }).join("") + "</div></section>" +
       fiveLayersSection() +
-      '<section class="block landing-faq"><div class="section-head"><div><h2>Questions</h2></div></div>' +
+      '<section class="block landing-faq"><div class="section-head"><div>' +
+      '<span class="landing-eyebrow">Questions</span><h2>Before you start</h2></div></div>' +
       faq.map(function (q) {
         return '<details class="faq-item"><summary>' + q[0] + "</summary><p>" + q[1] + "</p></details>";
       }).join("") + "</section>" +
-      '<section class="landing-cta"><div><h2>Start with lesson one.</h2>' +
-      "<p>How a language model predicts text \u2014 eight scenes, about nine minutes.</p></div>" +
-      '<a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) + '">Start free</a></section>' +
+      '<section class="landing-cta"><div><span class="landing-eyebrow light">Free forever</span>' +
+      "<h2>Start with lesson one.</h2>" +
+      "<p>How a language model predicts text \u2014 eight scenes, about nine minutes, no sign-up.</p></div>" +
+      '<a class="btn btn-light btn-lg" href="#/lesson/' + esc(firstCore) + '">Start learning free \u2192</a></section>' +
       "</div>";
     app.querySelectorAll("[data-scroll-to]").forEach(function (btn) {
       btn.addEventListener("click", function () {

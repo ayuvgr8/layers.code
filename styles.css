@@ -2989,3 +2989,163 @@ html[data-theme="dark"] .theme-switch .icon-moon{display:block}
 .module-card{background:linear-gradient(180deg,
   color-mix(in srgb,var(--track-color,#2456E6) 5%,#fff),#fff 58%)}
 html[data-theme="dark"] .track-card,html[data-theme="dark"] .module-card{background:var(--card)}
+
+/* ===== landing production startup redesign (2026-12-29y) =====
+   Split hero 585 text / 640x445 visual card r24, H1 54/1.05, sub 17,
+   buttons 52, container 1285, radii 20/18/14/12, pastel chips,
+   dark navy CTA band. No gradient overload, no fake logos/testimonials.
+   Original copy. Scoped to .landing so dashboard/catalog untouched. */
+.landing{padding-bottom:8px}
+.landing .block{margin-top:72px}
+.landing .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.landing .section-head h2{font-size:32px;line-height:1.15;font-weight:780;letter-spacing:-.025em;margin:6px 0 6px;text-wrap:balance}
+.landing .section-head p{font-size:16px;line-height:1.55;color:var(--muted);margin:0;max-width:640px}
+.landing-eyebrow{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary,#2456E6)}
+.landing-eyebrow.light{color:#A9C2FF}
+
+/* hero split */
+.landing .landing-hero{display:grid;grid-template-columns:585px 640px;gap:60px;align-items:center;
+  background:none;border:none;border-radius:0;padding:56px 0 8px;margin-top:0}
+.landing-hero-copy{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.landing-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:32px;padding:0 14px;
+  border-radius:999px;background:var(--tile-green);color:var(--ink-green);font-size:13px;font-weight:750;
+  border:1px solid color-mix(in srgb,var(--ink-green) 18%,transparent)}
+.landing-badge i{width:8px;height:8px;border-radius:50%;background:var(--ink-green);flex:none}
+.landing .landing-hero-copy h1{font-size:54px;line-height:1.05;font-weight:820;letter-spacing:-.032em;
+  margin:22px 0 18px;text-wrap:balance}
+.landing .landing-hero-copy h1 em{font-style:normal;color:var(--primary,#2456E6)}
+.landing .landing-hero-copy .lede{font-size:17px;line-height:1.6;color:var(--muted);margin:0 0 30px;max-width:540px}
+.landing .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.landing .hero-ctas .btn-lg,.landing-cta .btn-lg{min-height:52px;height:52px;padding:0 26px;border-radius:14px;
+  font-size:16px;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.landing-proof{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin:26px 0 0;padding:0;
+  font-size:13.5px;font-weight:650;color:var(--muted)}
+.landing-proof li{display:inline-flex;align-items:center;gap:7px}
+.landing-proof svg{width:16px;height:16px;color:var(--ink-green);flex:none}
+
+/* visual preview card 640x445 */
+.landing-preview{width:640px;height:445px;border-radius:24px;background:var(--card);
+  border:1px solid var(--border);padding:20px 22px 18px;display:flex;flex-direction:column;
+  box-shadow:0 18px 44px rgba(20,35,55,.09),0 2px 8px rgba(20,35,55,.05)}
+.landing-preview-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+.landing-preview-title{font-size:15px;font-weight:780;letter-spacing:-.01em}
+.landing-preview-chip{font-size:12px;font-weight:750;padding:5px 11px;border-radius:999px;
+  background:var(--tile-tan);color:var(--ink-tan);white-space:nowrap}
+.landing-preview-stage{flex:1 1 auto;min-height:0;border-radius:18px;background:var(--stage-bg,#F7F9FB);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:10px 18px}
+.landing-preview-stage svg{width:100%;height:100%;max-height:100%}
+.landing-preview .hd-caption{margin:14px 2px 0;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.landing .landing-diagram-foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:0;border-top:none}
+.landing .landing-diagram-foot span{font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;
+  background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.landing .landing-diagram-foot span:nth-child(1){background:var(--tile-sky);color:var(--ink-sky);border-color:transparent}
+.landing .landing-diagram-foot span:nth-child(2){background:var(--tile-lavender);color:var(--ink-lavender);border-color:transparent}
+.landing .landing-diagram-foot span:nth-child(3){background:var(--tile-green);color:var(--ink-green);border-color:transparent}
+
+/* stats strip */
+.landing .landing-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:56px;
+  background:var(--card);border:1px solid var(--border);border-radius:20px;padding:8px 0}
+.landing .landing-stat{border:none;border-left:1px solid var(--border);border-radius:0;padding:18px 22px;background:none}
+.landing .landing-stat:first-child{border-left:none}
+.landing .landing-stat b{font-size:30px;font-weight:800;letter-spacing:-.025em}
+.landing .landing-stat span{font-size:13.5px;color:var(--muted);font-weight:650}
+
+/* track cards: 14 in 4-col grid */
+.landing .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.landing .track-card{min-height:216px;border-radius:18px;padding:20px}
+.landing .track-card h3{font-size:18px;line-height:1.3;margin:14px 0 6px}
+.landing .track-card p{font-size:14px;line-height:1.55;color:var(--muted)}
+
+/* how it works */
+.landing .landing-how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.landing .how-step{position:relative;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px}
+.landing .how-step svg{width:26px;height:26px;color:var(--primary,#2456E6);margin-bottom:14px}
+.landing .how-step:nth-child(2) svg{color:var(--ink-violet)}
+.landing .how-step:nth-child(3) svg{color:var(--ink-teal)}
+.landing .how-step:nth-child(4) svg{color:var(--ink-green)}
+.landing .how-step-num{position:absolute;top:18px;right:20px;font-size:13px;font-weight:800;color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.landing .how-step h3{font-size:17px;font-weight:760;margin:0 0 8px;letter-spacing:-.01em}
+.landing .how-step p{font-size:14.5px;line-height:1.6;color:var(--muted);margin:0}
+
+/* five layers + faq inside landing rhythm */
+.landing .five-layers .section-head{margin-bottom:24px}
+.landing .five-layer{border-radius:18px}
+.landing .landing-faq .faq-item{border-top:1px solid var(--border)}
+.landing .landing-faq .faq-item:last-child{border-bottom:1px solid var(--border)}
+.landing .faq-item summary{padding:20px 2px;font-size:16.5px;font-weight:730}
+.landing .faq-item p{font-size:15px;line-height:1.65;max-width:760px}
+
+/* CTA dark navy band */
+.landing .landing-cta{margin-top:72px;background:#101E3C;color:#fff;border-radius:24px;
+  padding:44px 48px;display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.landing .landing-cta h2{font-size:34px;line-height:1.15;font-weight:800;letter-spacing:-.025em;margin:8px 0 8px;color:#fff}
+.landing .landing-cta p{font-size:16px;line-height:1.55;color:#C3CFE8;margin:0;max-width:560px}
+.landing .landing-cta .btn-light{background:#fff;color:#101E3C;border-color:#fff;flex:none}
+.landing .landing-cta .btn-light:hover{background:#E8EEFB}
+
+html[data-theme="dark"] .landing-preview{box-shadow:0 18px 44px rgba(0,0,0,.4)}
+html[data-theme="dark"] .landing-badge{background:#123324;color:#7BD9A8;border-color:transparent}
+html[data-theme="dark"] .landing-badge i{background:#7BD9A8}
+html[data-theme="dark"] .landing-preview-chip{background:#3A2F14;color:#F0C36D}
+html[data-theme="dark"] .landing .landing-diagram-foot span{background:var(--surface2);color:var(--muted);border-color:var(--border)}
+
+@media (max-width:1340px){
+  .landing .landing-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:44px}
+  .landing-preview{width:100%}
+}
+@media (max-width:1080px){
+  .landing .bento{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .landing .landing-how{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .landing .landing-hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:40px}
+  .landing-preview{height:auto;min-height:380px}
+  .landing .landing-hero-copy h1{font-size:44px}
+  .landing .landing-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .landing .landing-stat{border-left:none}
+}
+@media (max-width:700px){
+  .landing .block{margin-top:48px}
+  .landing .landing-hero-copy h1{font-size:36px}
+  .landing .landing-hero-copy .lede{font-size:16px}
+  .landing .hero-ctas .btn-lg{flex:1 1 auto}
+  .landing .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .landing .section-head{flex-direction:column;align-items:flex-start}
+  .landing .section-head h2{font-size:26px}
+  .landing .landing-cta{padding:32px 24px;margin-top:48px}
+  .landing .landing-cta h2{font-size:27px}
+  .landing .landing-cta .btn-lg{width:100%}
+}
+@media (max-width:560px){
+  .landing .bento,.landing .landing-how{grid-template-columns:minmax(0,1fr)}
+  .landing .landing-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .landing-preview{padding:16px;min-height:340px}
+}
+
+/* lesson H1 prominent + badge/stat/focus fixes (2026-12-29y)
+   Root cause H1: fixed 88px head + justify flex-end clipped the 32px
+   title under the player shell; only breadcrumb read live. Head now
+   auto-height (min 96), title always rendered below breadcrumb. */
+body.route-lesson .lesson-head{height:auto;min-height:96px;flex:none;
+  display:flex;flex-direction:column;justify-content:flex-start;gap:8px;padding:2px 0 14px}
+.lesson-head-main{display:block;margin:0;max-width:none}
+.lesson-head h1{display:block;font-size:32px;line-height:1.12;font-weight:800;
+  letter-spacing:-.025em;margin:0;text-align:left;color:var(--text)}
+@media (max-width:760px){.lesson-head h1{font-size:26px}
+  body.route-lesson .lesson-head{min-height:0}}
+/* NEW badge inline, never wraps or breaks */
+.new-badge{display:inline-flex;align-items:center;white-space:nowrap;flex:none;
+  vertical-align:middle;line-height:1}
+.track-card h3 .new-badge,.mod-row-title .new-badge{margin-left:6px}
+/* bookmarks (and all dash stats) contrast: label/sub darker, value ink */
+.dash-stat-body b{color:var(--text)}
+.dash-stat-body span{color:#3D4F68;font-weight:700}
+.dash-stat-body small{color:#52637C;font-weight:650}
+html[data-theme="dark"] .dash-stat-body span{color:#C3CFE8}
+html[data-theme="dark"] .dash-stat-body small{color:#9FB0CC}
+/* stray blue focus line at top: skip-link fully off-canvas until
+   keyboard focus; programmatic route focus shows no outline */
+.skip-link{top:-80px;transform:translateY(-8px)}
+.skip-link:focus{top:12px;transform:none}
+#app:focus,#app:focus-visible{outline:none}
