@@ -559,9 +559,9 @@
     var card = set[Math.min(active, set.length - 1)] || set[0];
     if (active === 0) card = set[0];
     var target = NODE_POS[Math.min(active + 1, NODE_POS.length - 1)];
-    var w = 196, rowH = 19, h = 34 + card[1].length * rowH;
+    var w = 182, rowH = 17, h = 30 + card[1].length * rowH;
     var x = Math.max(8, Math.min(980 - w - 8, target[0] - w / 2));
-    var y = Math.max(6, target[1] - 150 - h + 60);
+    var y = Math.max(4, target[1] - 196 - h + 60);
     var rows = card[1].map(function (r, i) {
       return '<text class="detail-row" x="' + (x + 14) + '" y="' + (y + 52 + i * rowH) + '">' + esc(r) + "</text>";
     }).join("");
@@ -600,7 +600,7 @@
       var p = NODE_POS[i];
       var isActive = i === active || i === active + 1;
       var cls = "node" + (isActive ? " active" : (i < active ? " done" : " dim"));
-      var s = isActive ? 1.12 : 0.92;
+      var s = isActive ? 1.28 : 1.04;
       nodes += '<g class="' + cls + '" data-node="' + i + '">' +
         '<ellipse class="node-shadow" cx="' + p[0] + '" cy="' + (p[1] + 52) + '" rx="46" ry="9"/>' +
         (function () { var k = nodeKind(n[0]), f = KIND_FILLS[k] || NODE_PASTELS[i];
@@ -618,7 +618,7 @@
         '<mpath href="#scene-edge-' + active + '"/></animateMotion></circle>';
     }
     var pair = PACKET_TRANSFORM[lesson.archetype] || [packetLabel, packetLabel];
-    var pillW = Math.max(pair[0].length, pair[1].length) * 9.2 + 42;
+    var pillW = Math.min(190, Math.max(pair[0].length, pair[1].length) * 8.6 + 40);
     /* outer g is moved along the path (never rotated); inner g offsets the
        pill below the connector so it stays horizontal and clear of labels */
     var packet = '<g class="packet-pill" data-packet data-label-before="' + esc(pair[0]) +
@@ -626,7 +626,7 @@
       '<rect x="' + (-pillW / 2) + '" y="-19" width="' + pillW + '" height="38" rx="19"/>' +
       '<circle cx="' + (-pillW / 2 + 18) + '" cy="0" r="5" fill="#fff"/>' +
       '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
-    return '<svg viewBox="0 0 980 400" role="img" aria-label="Animated diagram for ' + esc(lesson.title) + '">' +
+    return '<svg viewBox="0 0 980 342" role="img" aria-label="Animated diagram for ' + esc(lesson.title) + '">' +
       edges + labels + nodes + bubble + detailCard(lesson, active) + trail + packet + "</svg>";
   }
   /* per-archetype metric mini-cards, values derived per scene */
@@ -661,23 +661,24 @@
   function heroDiagram() {
     var nodes = [["User", "goal"], ["Agent", "plans"], ["MCP Tool", "acts"], ["Memory", "recalls"], ["Answer", "grounded"]];
     var kinds = ["person", "bot", "gear", "cylinder", "chat"];
-    var pos = [[92, 92], [252, 168], [412, 92], [572, 168], [722, 92]], edges = "", packets = "", boxes = "";
+    var pos = [[78, 108], [188, 252], [300, 108], [412, 252], [522, 108]], edges = "", boxes = "";
+    var pathD = "M" + pos.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
     for (var i = 0; i < pos.length - 1; i++) {
-      var d = "M" + pos[i][0] + " " + pos[i][1] + " Q" + ((pos[i][0] + pos[i + 1][0]) / 2) + " " +
-        (Math.min(pos[i][1], pos[i + 1][1]) - 42) + " " + pos[i + 1][0] + " " + pos[i + 1][1];
-      edges += '<path class="hd-edge" id="hd-edge-' + i + '" d="' + d + '"/>';
-      packets += '<circle class="hd-packet" r="7"><animateMotion dur="' + (2.6 + i * 0.35) +
-        's" repeatCount="indefinite" begin="' + (i * 0.55) + 's"><mpath href="#hd-edge-' + i + '"/></animateMotion></circle>';
+      edges += '<path class="hd-edge" d="M' + pos[i][0] + " " + pos[i][1] + " L" + pos[i + 1][0] + " " + pos[i + 1][1] + '"/>';
     }
     nodes.forEach(function (n, i) {
       var f = NODE_PASTELS[i % NODE_PASTELS.length];
-      boxes += '<g class="hd-node"><ellipse class="node-shadow" cx="' + pos[i][0] + '" cy="' + (pos[i][1] + 52) + '" rx="46" ry="9"/>' +
-        nodeArt(kinds[i], pos[i][0], pos[i][1], 1.08, f[0], f[1]) +
-        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 80) + '" text-anchor="middle">' + n[0] + "</text>" +
-        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 99) + '" text-anchor="middle">' + n[1] + "</text></g>";
+      boxes += '<g class="hd-node"><ellipse class="node-shadow" cx="' + pos[i][0] + '" cy="' + (pos[i][1] + 74) + '" rx="58" ry="10"/>' +
+        nodeArt(kinds[i], pos[i][0], pos[i][1], 1.55, f[0], f[1]) +
+        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 104) + '" text-anchor="middle">' + n[0] + "</text>" +
+        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 128) + '" text-anchor="middle">' + n[1] + "</text></g>";
     });
-    return '<svg viewBox="0 0 814 292" role="img" aria-label="Diagram of a request moving from user through agent, tool and memory to an answer">' +
-      edges + packets + boxes + "</svg>";
+    var packet = '<path id="hd-path" d="' + pathD + '" fill="none" stroke="none"/>' +
+      '<g class="hd-packet-pill"><rect x="-46" y="-17" width="92" height="34" rx="17"/>' +
+      '<circle cx="-30" cy="0" r="5" fill="#fff"/><text x="7" y="6" text-anchor="middle">request</text>' +
+      '<animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#hd-path"/></animateMotion></g>';
+    return '<svg viewBox="0 0 600 392" role="img" aria-label="Diagram of a request moving from user through agent, tool and memory to an answer">' +
+      edges + boxes + packet + "</svg>";
   }
   /* ---------- views ---------- */
   function continueCard() {
@@ -728,6 +729,8 @@
   function coreSection() {
     if (!CORE_ORDER.length) return "";
     var doneCore = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
+    var SHORT_TRACK = { "Advanced AI: Engineering, Agents & Security": "Advanced AI",
+      "AI Agents & LLMs": "Agents & LLMs", "AIOps & MLOps": "AIOps & MLOps", "System Design": "System Design" };
     return '<section class="block core-section"><div class="section-head"><div>' +
       "<h2>Start here: " + CORE_ORDER.length + " core lessons</h2>" +
       "<p>The most important ideas in the whole course, in learning order. " +
@@ -739,8 +742,8 @@
         var l = BY_ID[id];
         return '<li class="core-item' + (isDone(id) ? " done" : "") + '">' +
           '<span class="core-num">' + (isDone(id) ? "\u2713" : i + 1) + "</span>" +
-          '<span class="core-body"><a href="#/lesson/' + esc(id) + '">' + esc(l.title) + "</a>" +
-          '<span class="core-meta">' + esc(l.trackName) + " \u00b7 " + l.minutes + " min</span></span></li>";
+          '<a class="core-title" href="#/lesson/' + esc(id) + '">' + esc(l.title) + "</a>" +
+          '<span class="core-meta">' + esc(SHORT_TRACK[l.trackName] || l.trackName) + " \u00b7 " + l.minutes + " min</span></li>";
       }).join("") + "</ol></section>";
   }
   function viewHome() {
@@ -764,7 +767,7 @@
       '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/>' +
       '<text x="64" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">' + pct + "%</text></svg>" +
       '<span class="muted small">of ' + LESSONS.length + " lessons complete</span></div>" +
-      '<div class="dash-main"><div class="hero-brand-row"><img class="hero-logo" src="icon.svg?v=20261229b" alt="" width="44" height="44"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span></div>' +
+      '<div class="dash-main"><div class="hero-brand-row"><img class="hero-logo" src="icon.svg?v=20261229c" alt="" width="44" height="44"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span></div>' +
       "<h1>See how AI systems really work, <span class=\"grad-text\">layer by layer.</span></h1>" +
       '<p class="lede">Animated diagrams, narrated scenes and quick checks across four tracks: ' +
       "advanced AI engineering, agents and security; the friendly on-ramp to agents and LLMs; AIOps & MLOps for running it all; and system design at scale.</p>" +
@@ -1055,6 +1058,11 @@
           }).join("") + "</div>";
       }).join("");
   }
+  function sceneShortLabel(st) {
+    var map = { "SETUP": "Setup", "ANALOGY": "Analogy", "FLOW": "Flow", "EXAMPLE": "Example",
+      "FAILURE MODES": "Failure", "GUARDRAILS": "Guardrails", "PRODUCTION": "Production", "RECAP": "Recap" };
+    return map[st.kind] || (st.kind ? st.kind.charAt(0) + st.kind.slice(1).toLowerCase() : "Scene");
+  }
   function viewLesson(id) {
     var lesson = BY_ID[id];
     if (!lesson) return viewNotFound();
@@ -1100,8 +1108,8 @@
         return '<button type="button" class="segment" data-step="' + i + '" role="tab" aria-label="Scene ' +
           (i + 1) + ": " + esc(st.title) + '"><span class="segment-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           MODULE_ICONS[i % MODULE_ICONS.length] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
-          '<span title="' + esc(st.title) + '">' + (i + 1) + ". " +
-          esc(st.title.split(/\s+/)[0].replace(/[,:]$/, "")) + "</span></button>";
+          '<span class="segment-label" title="' + esc(st.title) + '">' + (i + 1) + ". " +
+          esc(sceneShortLabel(st)) + "</span></button>";
       }).join("") + "</div>" +
       '<div class="controls transport">' +
       '<button class="ctrl-btn" id="btn-restart" type="button" aria-label="Restart lesson">\u21ba Restart</button>' +
@@ -1110,14 +1118,14 @@
       ICON.play + "<span>Play lesson</span></button>" +
       '<button class="ctrl-btn" id="btn-next-step" type="button" aria-label="Next scene">' + ICON.next + "</button>" +
       '<span class="scene-count" id="scene-count"></span>' +
-      '<label class="small muted">Speed <select id="speed" aria-label="Playback speed" style="padding:7px 9px">' +
-      '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
-      '<button class="ctrl-btn" id="btn-captions" type="button" aria-pressed="' + !!state.captions + '">Captions</button>' +
-      '<button class="ctrl-btn" id="btn-fullscreen" type="button">Fullscreen</button></div>' +
-      '<div class="voice-row">' +
-      '<button class="ctrl-btn" id="btn-listen" type="button" ' + (canSpeak ? "" : "disabled") + ">" + ICON.voice + "<span>Listen to lesson</span></button>" +
-      '<button class="ctrl-btn" id="btn-voice-pause" type="button" disabled>' + ICON.pause + "<span>Pause voice</span></button>" +
-      '<button class="ctrl-btn" id="btn-voice-stop" type="button" disabled>' + ICON.stop + "<span>Stop</span></button>" +
+      '<label class="small muted speed-label">Speed <select id="speed" aria-label="Playback speed">' +
+      '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label></div>' +
+      '<div class="controls-secondary">' +
+      '<button class="ctrl-btn chip-btn" id="btn-captions" type="button" aria-pressed="' + !!state.captions + '">Captions</button>' +
+      '<button class="ctrl-btn chip-btn" id="btn-fullscreen" type="button">Fullscreen</button>' +
+      '<button class="ctrl-btn chip-btn" id="btn-listen" type="button" ' + (canSpeak ? "" : "disabled") + ">" + ICON.voice + "<span>Listen to lesson</span></button>" +
+      '<button class="ctrl-btn chip-btn" id="btn-voice-pause" type="button" disabled>' + ICON.pause + "<span>Pause voice</span></button>" +
+      '<button class="ctrl-btn chip-btn" id="btn-voice-stop" type="button" disabled>' + ICON.stop + "<span>Stop</span></button>" +
       (canSpeak ? '<span class="voice-note">Guided narration uses your browser\u2019s built-in voice.</span>'
                 : '<span class="voice-note">Narration is not available in this browser \u2014 captions and the Scenes tab have every step.</span>') +
       "</div></div>" +
