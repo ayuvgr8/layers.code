@@ -37,7 +37,7 @@
   /* ---------- state ---------- */
   var KEY = "layers-state-v1";
   var THEME_KEY = "layers-theme-v2"; /* v2: stale dark prefs from old builds are ignored; light is the default */
-  var state = { completed: [], bookmarks: [], theme: "light", lastLesson: null, quiz: {}, seen: {}, captions: true };
+  var state = { completed: [], bookmarks: [], theme: "light", lastLesson: null, quiz: {}, seen: {}, captions: true, activity: [], name: "" };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* fresh start */ }
   try { state.theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
   catch (e) { state.theme = "light"; }
@@ -48,7 +48,13 @@
   function markSceneSeen(id, i) {
     if (!state.seen) state.seen = {};
     var list = state.seen[id] || (state.seen[id] = []);
-    if (list.indexOf(i) < 0) { list.push(i); save(); }
+    if (list.indexOf(i) < 0) {
+      list.push(i); save();
+      var l = BY_ID[id];
+      if (l && typeof logActivity === "function") {
+        logActivity(l, l.minutes / Math.max(1, sceneCount(l)), "scene");
+      }
+    }
   }
   function inProgressLessons() {
     return LESSONS.filter(function (l) { return !isDone(l.id) && seenScenes(l.id).length > 0; });
@@ -184,14 +190,69 @@
     spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="18.5" cy="17.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/>',
     grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 13.5v7M13.5 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
   };
-  var MODULE_ICONS = [
-    '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z" fill="currentColor"/>',
-    '<path d="M12 3l9 5-9 5-9-5Z" fill="currentColor"/><path d="M4.5 13.5 12 17.5l7.5-4M4.5 17.5 12 21.5l7.5-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
-    '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/>',
-    '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z" fill="currentColor"/>',
-    '<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
-    '<rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" opacity=".65"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor" opacity=".65"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/>'
-  ];
+  /* Distinct small glyph per module topic (original stroke artwork in a
+     Lucide-like style; no icon-library paths copied). */
+  var MODULE_GLYPHS = {
+    sparkle: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z" fill="currentColor"/><circle cx="19" cy="18" r="1.8" fill="currentColor"/>',
+    robot: '<rect x="5" y="9" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9V5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="4" r="1.6" fill="currentColor"/><circle cx="9.5" cy="13.5" r="1.4" fill="currentColor"/><circle cx="14.5" cy="13.5" r="1.4" fill="currentColor"/><path d="M9.5 17a3.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    plug: '<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 17v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    memory: '<rect x="4" y="6" width="16" height="4" rx="2" fill="currentColor"/><rect x="4" y="12" width="16" height="4" rx="2" fill="currentColor" opacity=".6"/><rect x="4" y="18" width="10" height="3" rx="1.5" fill="currentColor" opacity=".35"/>',
+    loop: '<path d="M20 12a8 8 0 1 1-2.3-5.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20.5 3.5v4h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    cloud: '<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 11a4 4 0 0 1-1 7.9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    layout: '<rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M10 10v10" stroke="currentColor" stroke-width="2"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5Z" fill="currentColor"/><path d="M4.5 13.5 12 17.5l7.5-4M4.5 17.5 12 21.5l7.5-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+    shield: '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    code: '<path d="m8 7-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    check: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.5 2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    brain: '<circle cx="9" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="15" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.6" fill="currentColor"/><circle cx="16" cy="15" r="1.6" fill="currentColor"/>',
+    search: '<circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    eye: '<path d="M2.5 12Q12 4 21.5 12Q12 20 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>',
+    pulse: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    rocket: '<path d="M12 2.5q5 4 4.5 11L12 16l-4.5-2.5Q7 6.5 12 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9" r="2" fill="currentColor"/><path d="M7.5 13.5 5 19l4-1.5M16.5 13.5 19 19l-4-1.5M10.5 17.5q1.5 3 3 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    scale: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+    door: '<path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M3 21h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.5" cy="12" r="1.5" fill="currentColor"/>',
+    database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 5.5v13a7.5 3 0 0 0 15 0v-13M4.5 12a7.5 3 0 0 0 15 0" fill="none" stroke="currentColor" stroke-width="2"/>',
+    bolt: '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" fill="currentColor"/>',
+    queue: '<rect x="3" y="7" width="6" height="10" rx="2" fill="currentColor"/><rect x="11" y="7" width="6" height="10" rx="2" fill="currentColor" opacity=".6"/><path d="M20 10v4M18.5 12.5 20 14l1.5-1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    heart: '<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    globe: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="2"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    image: '<rect x="3.5" y="5" width="17" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="m5 17 4.5-4.5 3 3L16 12l3 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    app: '<rect x="4" y="4" width="7" height="7" rx="2" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2" fill="currentColor" opacity=".6"/><rect x="4" y="13" width="7" height="7" rx="2" fill="currentColor" opacity=".6"/><rect x="13" y="13" width="7" height="7" rx="2" fill="currentColor"/>'
+  };
+  function moduleGlyph(mod) {
+    var t = mod.title.toLowerCase();
+    if (/multimodal/.test(t)) return "image";
+    if (/application/.test(t)) return "app";
+    if (/agentic systems|ai agents/.test(t)) return "robot";
+    if (/security|governance/.test(t)) return "shield";
+    if (/software engineering/.test(t)) return "code";
+    if (/quality|testing/.test(t)) return "check";
+    if (/transformer/.test(t)) return "layers";
+    if (/reasoning|reinforcement/.test(t)) return "brain";
+    if (/retrieval|context|search/.test(t)) return "search";
+    if (/llm foundations|llm engineering/.test(t)) return "sparkle";
+    if (/protocol/.test(t)) return "plug";
+    if (/memory/.test(t)) return "memory";
+    if (/patterns/.test(t)) return "loop";
+    if (/azure/.test(t)) return "cloud";
+    if (/together/.test(t)) return "layout";
+    if (/telemetry/.test(t)) return "pulse";
+    if (/detect|diagnose/.test(t)) return "eye";
+    if (/predict|heal/.test(t)) return "heart";
+    if (/build and track/.test(t)) return "database";
+    if (/ship and run/.test(t)) return "rocket";
+    if (/decisions/.test(t)) return "scale";
+    if (/thinking at scale/.test(t)) return "scale";
+    if (/requests in/.test(t)) return "door";
+    if (/storing data/.test(t)) return "database";
+    if (/caching/.test(t)) return "bolt";
+    if (/asynchronous|event/.test(t)) return "queue";
+    if (/reliability|resilience/.test(t)) return "shield";
+    if (/distributed/.test(t)) return "globe";
+    if (/case studies/.test(t)) return "trophy";
+    return "sparkle";
+  }
   function trackCard(track, featured) {
     var p = trackProgress(track);
     var mins = track.lessons.reduce(function (sum, l) { return sum + l.minutes; }, 0);
@@ -211,15 +272,16 @@
     var lessons = mod.lessons.map(function (l) { return BY_ID[l.id]; });
     var done = lessons.filter(function (l) { return isDone(l.id); }).length;
     var rows = lessons.map(function (l, li) {
-      return '<a class="mod-row' + (li >= 4 ? " mod-extra" : "") + '" href="#/lesson/' + esc(l.id) + '">' +
+      return '<a class="mod-row' + (li >= 4 ? " mod-extra" : "") + '" href="#/lesson/' + esc(l.id) +
+        '" title="' + esc(l.title) + '">' +
         '<span class="check-badge sm' + (isDone(l.id) ? " done" : "") + '" aria-hidden="true">' + ICON.check + "</span>" +
         '<span class="mod-row-title">' + esc(l.title) + " " + newBadge(l) + "</span>" +
-        '<span class="mod-row-meta">' + l.minutes + " min \u00b7 " + sceneCount(l) + " scenes</span></a>";
+        '<span class="mod-row-meta">' + sceneCount(l) + " scenes</span></a>";
     }).join("");
+    var eyebrow = (SHORT_TRACK[track.name] || track.name) + " " + String(i + 1).padStart(2, "0");
     return '<article class="card module-card"><div class="meta-row"><span class="mod-tile mod-tile-' + (i % 6) +
-      '" aria-hidden="true"><svg viewBox="0 0 24 24">' + MODULE_ICONS[i % MODULE_ICONS.length] + "</svg></span>" +
-      '<span class="module-eyebrow">' +
-      esc(mod.eyebrow || ("Module " + String(i + 1).padStart(2, "0"))) + "</span>" +
+      '" aria-hidden="true"><svg viewBox="0 0 24 24">' + MODULE_GLYPHS[moduleGlyph(mod)] + "</svg></span>" +
+      '<span class="module-eyebrow">' + esc(eyebrow.toUpperCase()) + "</span>" +
       (mod.badge ? '<span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") +
       '<span style="margin-left:auto" class="count-badge" aria-label="' + done + " of " + lessons.length +
       ' lessons complete">' + done + "/" + lessons.length + "</span></div><h3>" + esc(mod.title) + "</h3>" +
@@ -418,109 +480,354 @@
   var PACKET_LABELS = { llm: "text", prompt: "prompt", agent: "goal", mcp: "tool call",
     rag: "question", training: "batch", azure: "request", observability: "signal",
     security: "input", deploy: "commit", system: "request", sysdesign: "request", pipeline: "records" };
+  /* Exact node-name -> illustration mapping. Every one of the 69 node names
+     used across the 13 archetypes maps to a distinct kind, and no archetype
+     repeats a kind, so source and target in a scene never share a glyph. */
+  var NODE_KINDS = {
+    "Prompt": "clipboard", "Tokenizer": "tokenizer", "Embeddings": "vectors",
+    "Transformer": "model", "Sampler": "sampler", "Output": "output",
+    "Goal": "target", "Instructions": "rulebook", "Context": "context",
+    "Model": "model", "Validator": "shield", "Result": "result",
+    "User": "person", "Agent": "robot", "Planner": "planner", "Tool": "wrench",
+    "Memory": "memory", "Answer": "answer",
+    "Host App": "laptop", "MCP Client": "plug", "MCP Server": "server",
+    "External System": "globe",
+    "Question": "question", "Retriever": "magnifier", "Vector Index": "vectorindex",
+    "Data": "cylinder", "Pipeline": "conveyor", "Training": "training",
+    "Evaluation": "evaluation", "Registry": "registry", "Deploy": "rocket",
+    "Client": "phone", "Front Door": "door", "API Layer": "apilayer",
+    "Azure Service": "cloud", "Data Store": "datastore", "Response": "response",
+    "Systems": "systems", "Telemetry": "telemetry", "Detection": "radar",
+    "Triage": "triage", "Responder": "responder", "Resolution": "resolution",
+    "Attacker": "attacker", "Input Guard": "guard", "Model / Agent": "robotmodel",
+    "Tool Sandbox": "sandbox", "Audit Log": "ledger", "Safe Output": "safeoutput",
+    "Commit": "commit", "CI Pipeline": "cipipeline", "Artifact": "artifact",
+    "Runtime": "runtime", "Observe": "observe",
+    "Clients": "clients", "Gateway": "gateway", "Service": "service",
+    "Queue / Cache": "queuecache", "Model / Data": "modeldata",
+    "Edge / Gateway": "edgegateway", "Services": "services",
+    "Data Layer": "datalayer", "Cache / Queue": "cachequeue",
+    "Sources": "sources", "Ingestion": "ingestion", "Transform": "transform",
+    "Storage": "storage", "Quality": "quality", "Consumers": "consumers"
+  };
   function nodeKind(name) {
-    var n = name.toLowerCase();
-    if (/user|responder|human/.test(n)) return "person";
-    if (/client|browser|phone|host app/.test(n)) return "phone";
-    if (/agent|planner|copilot/.test(n)) return "bot";
-    if (/tokenizer/.test(n)) return "tokenizer";
-    if (/transformer|model/.test(n)) return "model";
-    if (/prompt|question|goal|instructions/.test(n)) return "chat";
-    if (/queue/.test(n)) return "queue";
-    if (/cache/.test(n)) return "cache";
-    if (/server|service|runtime|edge|gateway|front door/.test(n)) return "server";
-    if (/data|memory|index|store|registry|storage|context/.test(n)) return "cylinder";
-    if (/guard|validator|sandbox|audit/.test(n)) return "shield";
-    if (/pipeline|training|ci |deploy|ingestion|transform|sampler/.test(n)) return "gear";
-    if (/detection|evaluation|quality|telemetry|observe|triage/.test(n)) return "chart";
-    if (/embedding|artifact/.test(n)) return "layers";
+    if (NODE_KINDS[name]) return NODE_KINDS[name];
+    var n = String(name || "").toLowerCase();
+    if (/user|human/.test(n)) return "person";
+    if (/agent|planner/.test(n)) return "robot";
+    if (/model|transformer/.test(n)) return "model";
+    if (/queue/.test(n)) return "queuecache";
+    if (/cache/.test(n)) return "cachequeue";
+    if (/data|memory|index|store|storage/.test(n)) return "cylinder";
+    if (/guard|validator/.test(n)) return "shield";
+    if (/search|retriev/.test(n)) return "magnifier";
     return "cube";
   }
   var KIND_FILLS = { tokenizer: ["#f3e2c7", "#e6c795"], model: ["#cdeeda", "#9fdcbc"],
-    bot: ["#dbeafe", "#b3d0fb"], phone: ["#fce4f1", "#f8c3de"], server: ["#e7e2fb", "#c9bdf7"],
-    queue: ["#fdeeda", "#fbd9ae"], cache: ["#d9f2e3", "#a7e3c0"] };
+    robot: ["#dbeafe", "#b3d0fb"], phone: ["#fce4f1", "#f8c3de"], server: ["#e7e2fb", "#c9bdf7"],
+    queuecache: ["#fdeeda", "#fbd9ae"], cachequeue: ["#d9f2e3", "#a7e3c0"],
+    target: ["#fdeeda", "#fbd9ae"], shield: ["#dbeafe", "#b3d0fb"], guard: ["#dbeafe", "#b3d0fb"],
+    person: ["#dbeafe", "#b3d0fb"], answer: ["#d9f2e3", "#a7e3c0"], result: ["#d9f2e3", "#a7e3c0"],
+    clipboard: ["#e7e2fb", "#c9bdf7"], rulebook: ["#fce4f1", "#f8c3de"], cloud: ["#dbeafe", "#b3d0fb"] };
+  /* Original isometric illustrations: every kind stands on the same pastel
+     platform slab (diamond top face + two side faces, ink outline, soft
+     shadow) with a distinct glyph above it. Glyphs are hand-drawn SVG in a
+     Lucide-like stroke style; no icon-library paths are copied. */
   function nodeArt(kind, x, y, s, fill, shade) {
-    var ink = 'stroke="#26304d" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"';
-    var g = '<g transform="translate(' + x + " " + y + ") scale(" + s + ')">';
-    if (kind === "cube") {
-      g += '<path d="M0 -34 L34 -17 L0 0 L-34 -17Z" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-34 -17 L0 0 L0 36 L-34 19Z" fill="' + shade + '" ' + ink + "/>" +
-        '<path d="M34 -17 L0 0 L0 36 L34 19Z" fill="' + fill + '" ' + ink + "/>" +
-        '<circle cx="0" cy="-17" r="5" fill="#fff" ' + ink + "/>";
-    } else if (kind === "cylinder") {
-      g += '<path d="M-30 -24 V24 a30 11 0 0 0 60 0 V-24" fill="' + shade + '" ' + ink + "/>" +
-        '<ellipse cx="0" cy="-24" rx="30" ry="11" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-30 0 a30 11 0 0 0 60 0" fill="none" ' + ink + ' opacity=".45"/>';
-    } else if (kind === "person") {
-      g += '<circle cx="-6" cy="-22" r="14" fill="#fdeeda" ' + ink + "/>" +
-        '<path d="M-30 34 a24 24 0 0 1 48 0Z" fill="' + fill + '" ' + ink + "/>" +
-        '<rect x="12" y="-40" width="34" height="24" rx="8" fill="#fff" ' + ink + "/>" +
-        '<path d="M20 -24 l-4 10 12-6" fill="#fff" ' + ink + "/>" +
-        '<path d="M19 -32h20M19 -25h13" stroke="#26304d" stroke-width="2.6" stroke-linecap="round"/>';
-    } else if (kind === "chat") {
-      g += '<rect x="-36" y="-30" width="72" height="50" rx="14" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-14 20 l-6 16 22-16" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-22 -14h44M-22 -2h32M-22 10h38" stroke="#26304d" stroke-width="3" stroke-linecap="round" opacity=".65"/>';
-    } else if (kind === "shield") {
-      g += '<path d="M0 -38 L32 -26 V6 a34 34 0 0 1 -32 32 a34 34 0 0 1 -32 -32 V-26Z" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="m-13 0 9 9 18-19" fill="none" stroke="#26304d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
-    } else if (kind === "gear") {
-      var teeth = "";
-      for (var i = 0; i < 8; i++) teeth += '<rect x="-6" y="-40" width="12" height="16" rx="3" fill="' + shade + '" ' + ink + ' transform="rotate(' + (i * 45) + ')"/>';
-      g += teeth + '<circle r="27" fill="' + fill + '" ' + ink + '/><circle r="11" fill="#fff" ' + ink + "/>";
-    } else if (kind === "chart") {
-      g += '<rect x="-38" y="-32" width="76" height="62" rx="12" fill="#fff" ' + ink + "/>" +
-        '<path d="M-26 18 L-8 -6 L6 6 L24 -18" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<circle cx="-8" cy="-6" r="4.5" fill="#ea580c"/><circle cx="24" cy="-18" r="4.5" fill="#ea580c"/>' +
-        '<path d="M-26 24h52" stroke="#26304d" stroke-width="2.6" stroke-linecap="round" opacity=".4"/>';
-    } else if (kind === "layers") {
-      g += '<path d="M0 -30 L38 -14 L0 2 L-38 -14Z" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-38 2 L0 18 L38 2" fill="none" ' + ink + "/>" +
-        '<path d="M-38 16 L0 32 L38 16" fill="none" ' + ink + ' opacity=".55"/>';
-    } else if (kind === "model") {
-      g += '<path d="M0 -36 L36 -18 L0 0 L-36 -18Z" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-36 -18 L0 0 L0 38 L-36 20Z" fill="' + shade + '" ' + ink + "/>" +
-        '<path d="M36 -18 L0 0 L0 38 L36 20Z" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-18 -9 L0 0 L18 -9M0 0 V20" fill="none" ' + ink + ' opacity=".5"/>' +
-        '<circle cx="0" cy="-18" r="5.5" fill="#fff" ' + ink + "/>";
-    } else if (kind === "tokenizer") {
-      g += '<rect x="-38" y="-30" width="76" height="58" rx="13" fill="' + fill + '" ' + ink + "/>" +
-        '<path d="M-38 -12h76" ' + ink + ' opacity=".45"/>' +
-        '<rect x="-28" y="0" width="16" height="13" rx="4" fill="#fff" ' + ink + "/>" +
-        '<rect x="-6" y="0" width="20" height="13" rx="4" fill="#fff" ' + ink + "/>" +
-        '<rect x="20" y="0" width="12" height="13" rx="4" fill="#fff" ' + ink + "/>" +
-        '<path d="M-28 -21h34" stroke="#26304d" stroke-width="3" stroke-linecap="round" opacity=".6"/>';
-    } else if (kind === "bot") {
-      g += '<path d="M0 -42v10" ' + ink + '/><circle cx="0" cy="-45" r="5" fill="#ea580c" ' + ink + "/>" +
-        '<rect x="-34" y="-32" width="68" height="54" rx="16" fill="' + fill + '" ' + ink + "/>" +
-        '<circle cx="-13" cy="-8" r="6" fill="#26304d"/><circle cx="13" cy="-8" r="6" fill="#26304d"/>' +
-        '<path d="M-13 9a15 10 0 0 0 26 0" fill="none" ' + ink + "/>" +
-        '<rect x="-42" y="-16" width="8" height="20" rx="4" fill="' + shade + '" ' + ink + "/>" +
-        '<rect x="34" y="-16" width="8" height="20" rx="4" fill="' + shade + '" ' + ink + "/>";
-    } else if (kind === "phone") {
-      g += '<rect x="-24" y="-42" width="48" height="82" rx="12" fill="' + fill + '" ' + ink + "/>" +
-        '<rect x="-17" y="-32" width="34" height="52" rx="6" fill="#fff" ' + ink + ' opacity=".95"/>' +
-        '<path d="M-11 -20h22M-11 -9h15" stroke="#26304d" stroke-width="3" stroke-linecap="round" opacity=".55"/>' +
-        '<circle cx="0" cy="30" r="4" fill="#26304d"/>';
-    } else if (kind === "server") {
-      g += '<rect x="-36" y="-34" width="72" height="26" rx="9" fill="' + fill + '" ' + ink + "/>" +
-        '<rect x="-36" y="-4" width="72" height="26" rx="9" fill="' + shade + '" ' + ink + "/>" +
-        '<rect x="-36" y="26" width="72" height="14" rx="7" fill="' + fill + '" ' + ink + "/>" +
-        '<circle cx="-24" cy="-21" r="4" fill="#15803d"/><circle cx="-24" cy="9" r="4" fill="#ea580c"/>' +
-        '<path d="M-12 -21h34M-12 9h34" stroke="#26304d" stroke-width="3" stroke-linecap="round" opacity=".5"/>';
-    } else if (kind === "queue") {
-      g += '<rect x="-40" y="-26" width="24" height="52" rx="9" fill="' + shade + '" ' + ink + "/>" +
-        '<rect x="-12" y="-26" width="24" height="52" rx="9" fill="' + fill + '" ' + ink + "/>" +
-        '<rect x="16" y="-26" width="24" height="52" rx="9" fill="#fff" ' + ink + "/>" +
-        '<path d="M-32 -10h8M-4 -10h8M24 -10h8M-32 4h8M-4 4h8" stroke="#26304d" stroke-width="3" stroke-linecap="round" opacity=".55"/>';
-    } else if (kind === "cache") {
-      g += '<path d="M6 -40 L-26 8 H-4 L-10 40 L28 -10 H4Z" fill="' + fill + '" ' + ink + "/>" +
-        '<circle cx="26" cy="-28" r="13" fill="#fff" ' + ink + "/>" +
-        '<path d="m20 -28 4.5 4.5L33 -32" fill="none" stroke="#15803d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';
-    } else {
-      g += '<path d="M6 -38 L-22 6 H-2 L-8 38 L26 -8 H4Z" fill="' + fill + '" ' + ink + "/>";
+    var ink = 'stroke="#16203c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"';
+    var thin = 'stroke="#16203c" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+    var W = "#ffffff", OR = "#ea580c", GR = "#15803d", BL = "#2563eb", VI = "#7c3aed";
+    function lines(x1, y1, x2, gap, n, op) {
+      var o = "";
+      for (var i = 0; i < n; i++) o += '<path d="M' + x1 + " " + (y1 + i * gap) + "H" + (x2 - (i % 2) * 8) +
+        '" fill="none" ' + thin + ' opacity="' + (op || .55) + '"/>';
+      return o;
     }
-    return g + "</g>";
+    function check(cx, cy, r, col) {
+      return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + W + '" ' + ink + "/>" +
+        '<path d="m' + (cx - r * .45) + " " + cy + " " + (r * .32) + " " + (r * .34) + " " + (r * .62) +
+        " " + (-r * .66) + '" fill="none" stroke="' + (col || GR) + '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    function cube(cx, cy, w, h, f, sh) {
+      return '<path d="M' + cx + " " + (cy - h) + " L" + (cx + w) + " " + (cy - h / 2) + " L" + cx + " " + cy +
+        " L" + (cx - w) + " " + (cy - h / 2) + 'Z" fill="' + f + '" ' + ink + "/>" +
+        '<path d="M' + (cx - w) + " " + (cy - h / 2) + " L" + cx + " " + cy + " V" + (cy + h) + " L" + (cx - w) +
+        " " + (cy + h / 2) + 'Z" fill="' + sh + '" ' + ink + "/>" +
+        '<path d="M' + (cx + w) + " " + (cy - h / 2) + " L" + cx + " " + cy + " V" + (cy + h) + " L" + (cx + w) +
+        " " + (cy + h / 2) + 'Z" fill="' + f + '" ' + ink + "/>";
+    }
+    function cyl(cx, cy, rx, h, f, sh) {
+      var ry = rx * .36;
+      return '<path d="M' + (cx - rx) + " " + cy + " V" + (cy + h) + " a" + rx + " " + ry + " 0 0 0 " + (rx * 2) +
+        ' 0 V' + cy + '" fill="' + sh + '" ' + ink + "/>" +
+        '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + f + '" ' + ink + "/>" +
+        '<path d="M' + (cx - rx) + " " + (cy + h / 2) + " a" + rx + " " + ry + " 0 0 0 " + (rx * 2) +
+        ' 0" fill="none" ' + thin + ' opacity=".45"/>';
+    }
+    function personFigure(cx, skin, shirt, headset) {
+      var o = '<path d="M' + (cx - 20) + ' 30 a20 19 0 0 1 40 0Z" fill="' + shirt + '" ' + ink + "/>" +
+        '<path d="M' + (cx - 7) + ' 13h14l-7 9Z" fill="' + W + '" ' + thin + "/>" +
+        '<circle cx="' + cx + '" cy="-4" r="15" fill="' + skin + '" ' + ink + "/>" +
+        '<path d="M' + (cx - 15) + ' -8 a15 15 0 0 1 30 0 l-4 -1 a11 9 0 0 0 -22 0Z" fill="#33415e" ' + thin + "/>" +
+        '<circle cx="' + (cx - 5) + '" cy="-2" r="1.9" fill="#16203c"/><circle cx="' + (cx + 5) + '" cy="-2" r="1.9" fill="#16203c"/>' +
+        '<path d="M' + (cx - 4) + ' 5 a5 4 0 0 0 8 0" fill="none" ' + thin + "/>";
+      if (headset) o += '<path d="M' + (cx - 16) + ' -4 a16 16 0 0 1 32 0" fill="none" stroke="' + OR +
+        '" stroke-width="3.4" stroke-linecap="round"/><rect x="' + (cx - 20) + '" y="-8" width="7" height="13" rx="3.5" fill="' + OR + '" ' + thin +
+        '/><path d="M' + (cx + 15) + ' 6 q-2 8 -11 9" fill="none" ' + thin + '/><circle cx="' + (cx + 3) + '" cy="15" r="2.6" fill="' + OR + '"/>';
+      return o;
+    }
+    function gear(cx, cy, r, f, sh) {
+      var o = "";
+      for (var i = 0; i < 8; i++) o += '<rect x="' + (cx - 4.5) + '" y="' + (cy - r - 7) + '" width="9" height="13" rx="3" fill="' +
+        sh + '" ' + thin + ' transform="rotate(' + (i * 45) + " " + cx + " " + cy + ')"/>';
+      return o + '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f + '" ' + ink +
+        '/><circle cx="' + cx + '" cy="' + cy + '" r="' + (r * .42) + '" fill="' + W + '" ' + ink + "/>";
+    }
+    function bolt(cx, cy, sc, f) {
+      return '<path d="M' + (cx + 6 * sc) + " " + (cy - 24 * sc) + " L" + (cx - 15 * sc) + " " + (cy + 4 * sc) +
+        " H" + (cx - 2 * sc) + " L" + (cx - 6 * sc) + " " + (cy + 24 * sc) + " L" + (cx + 16 * sc) + " " +
+        (cy - 6 * sc) + " H" + (cx + 3 * sc) + 'Z" fill="' + f + '" ' + ink + "/>";
+    }
+    function bubble(cx, cy, w, h, f) {
+      return '<rect x="' + (cx - w / 2) + '" y="' + (cy - h / 2) + '" width="' + w + '" height="' + h +
+        '" rx="13" fill="' + f + '" ' + ink + '/><path d="M' + (cx - 14) + " " + (cy + h / 2 - 2) + " l-5 14 20-14" +
+        '" fill="' + f + '" ' + ink + "/>";
+    }
+    function shieldShape(cx, cy, w, h, f) {
+      return '<path d="M' + cx + " " + (cy - h / 2) + " L" + (cx + w / 2) + " " + (cy - h / 2 + 9) + " V" + (cy + 4) +
+        " a" + (w / 2) + " " + (h / 2) + " 0 0 1 " + (-w / 2) + " " + (h / 2 - 4) + " a" + (w / 2) + " " + (h / 2) +
+        " 0 0 1 " + (-w / 2) + " " + (-(h / 2 - 4)) + " V" + (cy - h / 2 + 9) + 'Z" fill="' + f + '" ' + ink + "/>";
+    }
+    var g = "";
+    switch (kind) {
+      case "person": g = personFigure(0, "#fdeeda", fill, false) +
+        '<circle cx="27" cy="-24" r="11" fill="' + W + '" ' + ink + '/><path d="M22 -24h10M27 -29v10" ' + thin + ' opacity=".6"/>'; break;
+      case "responder": g = personFigure(0, "#f6dcc4", fill, true); break;
+      case "clients": g = personFigure(-17, "#fdeeda", shade, false) + personFigure(18, "#f6dcc4", fill, false); break;
+      case "consumers": g = '<rect x="-38" y="-26" width="34" height="26" rx="6" fill="' + fill + '" ' + ink +
+        '/><path d="M-31 -17h20M-31 -9h13" ' + thin + ' opacity=".55"/><path d="M-21 0v8M-30 8h18" ' + thin + "/>" +
+        personFigure(20, "#fdeeda", shade, false); break;
+      case "attacker": g = '<path d="M-24 30 a24 26 0 0 1 48 0Z" fill="#3b4468" ' + ink +
+        '/><path d="M0 -34 a19 20 0 0 1 19 20 v6 a19 15 0 0 1 -38 0 v-6 a19 20 0 0 1 19-20Z" fill="#4b5878" ' + ink +
+        '/><ellipse cx="0" cy="-6" rx="12" ry="13" fill="#f6dcc4" ' + thin +
+        '/><path d="M-12 -10h24v7h-24Z" fill="#16203c"/><circle cx="-5" cy="-6.5" r="1.8" fill="#fff"/><circle cx="5" cy="-6.5" r="1.8" fill="#fff"/>' +
+        '<path d="M-4 6h8" ' + thin + "/>"; break;
+      case "target": g = '<path d="M-4 30 V-34" ' + ink + '/><path d="M-4 -34 L30 -25 L-4 -15Z" fill="' + OR + '" ' + ink +
+        '/><circle cx="16" cy="14" r="16" fill="' + W + '" ' + ink + '/><circle cx="16" cy="14" r="10" fill="' + fill + '" ' + thin +
+        '/><circle cx="16" cy="14" r="4.5" fill="' + OR + '"/>'; break;
+      case "clipboard": g = '<rect x="-25" y="-34" width="50" height="64" rx="9" fill="' + shade + '" ' + ink +
+        '/><rect x="-19" y="-27" width="38" height="51" rx="5" fill="' + W + '" ' + thin +
+        '/><rect x="-11" y="-41" width="22" height="13" rx="6" fill="' + fill + '" ' + ink + "/>" +
+        lines(-12, -14, 12, 11, 3) + check(10, 16, 8); break;
+      case "rulebook": g = '<path d="M-6 -32 h30 a6 6 0 0 1 6 6 v50 h-36Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-6 -32 v56 M-6 24 h36" fill="none" ' + ink + '/><path d="M-30 -26 h24 v50 h-24Z" fill="' + shade + '" ' + ink +
+        "/>" + lines(2, -18, 22, 10, 3) + '<path d="M14 8 l3 6 6 1 -4.5 4 1 6.5 -5.5-3 -5.5 3 1-6.5 -4.5-4 6-1Z" fill="' + OR + '" ' + thin + "/>"; break;
+      case "ledger": g = '<rect x="-27" y="-34" width="54" height="64" rx="7" fill="' + fill + '" ' + ink +
+        '/><path d="M-16 -34 v64" ' + thin + ' opacity=".6"/>' + lines(-8, -20, 18, 12, 4) +
+        '<circle cx="16" cy="20" r="7" fill="' + W + '" ' + thin + '/><path d="m13 20 2.2 2.2L19.5 18" fill="none" stroke="' + GR + '" stroke-width="2.6" stroke-linecap="round"/>'; break;
+      case "memory": g = '<path d="M-30 -26 h34 a8 8 0 0 1 8 8 v42 h-42Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-30 16 h42 M-30 -26 v42" fill="none" ' + thin + '/><path d="M12 -26 v18 l7-6 7 6 v-18Z" fill="' + OR + '" ' + thin +
+        "/>" + lines(-20, -12, 2, 11, 3); break;
+      case "context": g = '<path d="M-34 8 L0 -8 L34 8 L0 24Z" fill="' + shade + '" ' + ink +
+        '/><path d="M-34 -4 L0 -20 L34 -4 L0 12Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-26 -22 L0 -34 L26 -22 L0 -10Z" fill="' + W + '" ' + ink +
+        '/><circle cx="20" cy="-28" r="7" fill="' + OR + '" ' + thin + '/><path d="M20 -32v8M16 -28h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>'; break;
+      case "tokenizer": g = '<rect x="-36" y="-32" width="72" height="58" rx="12" fill="' + fill + '" ' + ink +
+        '/><path d="M-36 -14h72" ' + thin + ' opacity=".5"/>' + lines(-26, -23, 8, 1, 1) +
+        '<rect x="-28" y="-4" width="17" height="14" rx="4" fill="' + W + '" ' + ink +
+        '/><rect x="-6" y="-4" width="21" height="14" rx="4" fill="' + shade + '" ' + ink +
+        '/><rect x="20" y="-4" width="11" height="14" rx="4" fill="' + W + '" ' + ink +
+        '/><path d="M-28 18h24M2 18h18" ' + thin + ' opacity=".55"/>'; break;
+      case "vectors": g = '<path d="M-30 24 V-30 M-30 24 H32" fill="none" ' + thin + ' opacity=".6"/>' +
+        [[-16, 8], [-6, -6], [4, -16], [14, -24], [-20, -14], [18, 6], [26, -8]].map(function (p, i) {
+          return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i === 3 ? 6 : 4.5) + '" fill="' +
+            (i % 2 ? shade : fill) + '" ' + thin + "/>";
+        }).join("") + '<path d="M-16 8 L-6 -6 L4 -16 L14 -24" fill="none" stroke="' + VI + '" stroke-width="2.6" stroke-dasharray="1 6" stroke-linecap="round"/>'; break;
+      case "model": g = cube(0, -6, 34, 30, fill, shade) +
+        '<circle cx="0" cy="-21" r="7" fill="' + W + '" ' + ink + '/><circle cx="0" cy="-21" r="3" fill="' + VI +
+        '"/><path d="M-17 12 h10 M7 12 h10 M0 8 v12" ' + thin + ' opacity=".6"/>' +
+        '<circle cx="-19" cy="12" r="2.6" fill="' + OR + '"/><circle cx="19" cy="12" r="2.6" fill="' + OR + '"/>'; break;
+      case "robotmodel": g = cube(-8, 2, 27, 24, fill, shade) +
+        '<rect x="8" y="-38" width="34" height="28" rx="10" fill="' + W + '" ' + ink +
+        '/><path d="M25 -38v-7" ' + thin + '/><circle cx="25" cy="-48" r="4" fill="' + OR + '" ' + thin +
+        '/><circle cx="18" cy="-25" r="3.4" fill="#16203c"/><circle cx="32" cy="-25" r="3.4" fill="#16203c"/>' +
+        '<path d="M19 -16 a7 5 0 0 0 12 0" fill="none" ' + thin + "/>"; break;
+      case "modeldata": g = cube(-14, -2, 26, 23, fill, shade) + cyl(20, -14, 17, 34, W, shade); break;
+      case "robot": g = '<path d="M0 -40v9" ' + ink + '/><circle cx="0" cy="-44" r="5" fill="' + OR + '" ' + ink +
+        '/><rect x="-32" y="-31" width="64" height="52" rx="16" fill="' + fill + '" ' + ink +
+        '/><rect x="-23" y="-22" width="46" height="30" rx="11" fill="' + W + '" ' + thin +
+        '/><circle cx="-10" cy="-8" r="5" fill="#16203c"/><circle cx="10" cy="-8" r="5" fill="#16203c"/>' +
+        '<path d="M-9 3 a11 8 0 0 0 18 0" fill="none" ' + ink +
+        '/><rect x="-41" y="-16" width="9" height="20" rx="4.5" fill="' + shade + '" ' + ink +
+        '/><rect x="32" y="-16" width="9" height="20" rx="4.5" fill="' + shade + '" ' + ink +
+        '/><path d="M-14 21 v9 M14 21 v9" ' + ink + "/>"; break;
+      case "planner": g = '<rect x="-36" y="-32" width="72" height="58" rx="11" fill="' + W + '" ' + ink +
+        '/><path d="M-24 14 q14-22 26-12 q10 8 22-14" fill="none" stroke="' + VI + '" stroke-width="3.2" stroke-dasharray="1 7" stroke-linecap="round"/>' +
+        '<circle cx="-24" cy="14" r="6" fill="' + fill + '" ' + ink + '/><path d="M24 -26 v14 l10-4 -10-4" fill="' + OR + '" ' + thin +
+        '/><path d="M-24 -20h20M-24 -11h13" ' + thin + ' opacity=".5"/>'; break;
+      case "wrench": g = gear(14, 8, 19, fill, shade) +
+        '<path d="M-26 -34 a13 13 0 1 0 12 20 L8 12 a7 7 0 0 0 10-10 L-4 -20 a13 13 0 0 0 -16-14 l8 10 -9 3Z" fill="' + W + '" ' + ink + "/>"; break;
+      case "sampler": g = '<path d="M-34 22 a36 36 0 0 1 68 0Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-26 22 a27 27 0 0 1 52 0" fill="none" ' + thin + ' opacity=".5"/>' +
+        '<path d="M0 20 L16 -12" stroke="' + OR + '" stroke-width="4" stroke-linecap="round"/><circle cx="0" cy="20" r="6" fill="' + W + '" ' + ink +
+        '/><path d="M-28 8 l6 3 M28 8 l-6 3 M0 -14 v7" ' + thin + "/>"; break;
+      case "output": g = '<path d="M-22 -36 h32 l14 14 v50 h-46Z" fill="' + W + '" ' + ink +
+        '/><path d="M10 -36 v14 h14" fill="' + fill + '" ' + ink + "/>" + lines(-13, -12, 14, 11, 3) +
+        '<path d="M-34 8 h18 M-24 0 l9 8 -9 8" fill="none" stroke="' + OR + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'; break;
+      case "result": g = '<path d="M-24 -34 h40 l12 12 v48 h-52Z" fill="' + W + '" ' + ink +
+        '/><path d="M16 -34 v12 h12" fill="' + shade + '" ' + ink + "/>" + lines(-15, -14, 16, 11, 3) + check(18, 18, 11); break;
+      case "answer": g = bubble(0, -8, 68, 48, fill) + lines(-22, -20, 14, 11, 2) + check(24, 8, 10); break;
+      case "question": g = bubble(0, -8, 64, 48, fill) +
+        '<text x="0" y="4" text-anchor="middle" font-size="34" font-weight="900" fill="#16203c">?</text>'; break;
+      case "response": g = bubble(-4, -8, 62, 46, fill) +
+        '<path d="M-22 -8 h26 M-4 -19 l12 11 -12 11" fill="none" stroke="' + BL + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="30" cy="-26" r="9" fill="' + OR + '" ' + ink + '/><path d="M26 -26h8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>'; break;
+      case "safeoutput": g = bubble(-6, -6, 60, 46, fill) + lines(-26, -16, 4, 11, 2) + shieldShape(24, 4, 30, 38, shade) +
+        '<path d="m17 4 5 5 9-10" fill="none" stroke="' + GR + '" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'; break;
+      case "shield": g = shieldShape(0, -4, 58, 72, fill) +
+        '<path d="m-13 -4 9 9 18-20" fill="none" stroke="' + GR + '" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>'; break;
+      case "guard": g = '<path d="M-34 30 V-18 a34 22 0 0 1 68 0 V30" fill="none" ' + ink +
+        '/><path d="M-34 -2 h68 M-18 30 V-24 M18 30 V-24" ' + thin + ' opacity=".55"/>' + shieldShape(0, 2, 34, 44, fill) +
+        '<path d="m-8 2 5.5 5.5L8 -4" fill="none" stroke="' + GR + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'; break;
+      case "sandbox": g = '<path d="M-38 6 L0 -10 L38 6 L0 22Z" fill="#f3e2c7" ' + ink +
+        '/><path d="M-38 6 v18 L0 40 V22 M38 6 v18 L0 40" fill="' + shade + '" ' + ink +
+        '/><path d="M-26 -8 v-14 M-9 -14 v-14 M9 -14 v-14 M26 -8 v-14 M-30 -20 h60" ' + thin +
+        '/><circle cx="0" cy="-2" r="7" fill="' + W + '" ' + thin + '/><path d="M-3 -2h6" ' + thin + "/>"; break;
+      case "laptop": g = '<rect x="-32" y="-34" width="64" height="44" rx="8" fill="' + fill + '" ' + ink +
+        '/><rect x="-25" y="-27" width="50" height="30" rx="5" fill="' + W + '" ' + thin + "/>" + lines(-18, -18, 8, 9, 2) +
+        '<path d="M-40 18 h80 l-8 12 h-64Z" fill="' + shade + '" ' + ink + "/>"; break;
+      case "phone": g = '<rect x="-21" y="-40" width="42" height="72" rx="11" fill="' + fill + '" ' + ink +
+        '/><rect x="-15" y="-31" width="30" height="48" rx="5" fill="' + W + '" ' + thin + "/>" + lines(-9, -20, 9, 9, 2) +
+        '<circle cx="0" cy="24" r="3.6" fill="#16203c"/>'; break;
+      case "plug": g = '<path d="M-14 -38 v16 M12 -38 v16" ' + ink +
+        '/><path d="M-26 -22 h50 v10 a25 20 0 0 1 -50 0Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-1 12 v10 q0 12 -16 12" fill="none" ' + ink +
+        '/><circle cx="24" cy="16" r="12" fill="' + W + '" ' + ink + '/><path d="M19 16h10M24 11v10" ' + thin + ' opacity=".6"/>'; break;
+      case "server": g = '<rect x="-34" y="-36" width="68" height="24" rx="8" fill="' + fill + '" ' + ink +
+        '/><rect x="-34" y="-8" width="68" height="24" rx="8" fill="' + shade + '" ' + ink +
+        '/><rect x="-34" y="20" width="68" height="13" rx="6" fill="' + fill + '" ' + ink +
+        '/><circle cx="-23" cy="-24" r="4" fill="' + GR + '"/><circle cx="-23" cy="4" r="4" fill="' + OR +
+        '"/><path d="M-12 -24h32M-12 4h32" ' + thin + ' opacity=".55"/>'; break;
+      case "systems": g = '<rect x="-38" y="-18" width="30" height="46" rx="6" fill="' + shade + '" ' + ink +
+        '/><rect x="-4" y="-36" width="34" height="64" rx="6" fill="' + fill + '" ' + ink +
+        '/><path d="M4 -24h18M4 -12h18M4 0h18M-31 -6h16M-31 6h16" ' + thin + ' opacity=".55"/>' +
+        '<circle cx="13" cy="16" r="4" fill="' + GR + '"/>'; break;
+      case "globe": g = '<circle cx="0" cy="-6" r="32" fill="' + fill + '" ' + ink +
+        '/><ellipse cx="0" cy="-6" rx="15" ry="32" fill="none" ' + thin + ' opacity=".6"/>' +
+        '<path d="M-32 -6h64M-27 -22h54M-27 10h54" fill="none" ' + thin + ' opacity=".6"/>' +
+        '<path d="M0 26 v6 M-14 32h28" ' + ink + "/>"; break;
+      case "magnifier": g = '<rect x="-36" y="-30" width="44" height="54" rx="7" fill="' + W + '" ' + ink + "/>" +
+        lines(-28, -18, 0, 10, 3) + '<circle cx="14" cy="-2" r="19" fill="' + fill + '" fill-opacity=".65" ' + ink +
+        '/><path d="M28 12 L40 26" stroke="#16203c" stroke-width="6" stroke-linecap="round"/>' +
+        '<path d="M7 -8 a10 10 0 0 1 8-5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>'; break;
+      case "vectorindex": g = cyl(0, -26, 30, 48, fill, shade) +
+        [[-14, -18], [0, -24], [14, -16], [-8, -4], [10, -2], [0, 10]].map(function (p) {
+          return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.4" fill="' + VI + '"/>';
+        }).join(""); break;
+      case "cylinder": g = cyl(0, -28, 29, 52, fill, shade); break;
+      case "datastore": g = cyl(-4, -28, 28, 52, fill, shade) +
+        '<rect x="14" y="2" width="24" height="20" rx="5" fill="' + W + '" ' + ink +
+        '/><path d="M20 2 v-5 a6 6 0 0 1 12 0 v5" fill="none" ' + ink + '/><circle cx="26" cy="12" r="3" fill="' + OR + '"/>'; break;
+      case "datalayer": g = cyl(0, -34, 30, 20, W, shade) + cyl(0, -12, 30, 20, fill, shade) + cyl(0, 10, 30, 18, shade, fill); break;
+      case "conveyor": g = '<path d="M-40 14 h80" stroke="#16203c" stroke-width="5" stroke-linecap="round"/>' +
+        '<circle cx="-28" cy="22" r="7" fill="' + W + '" ' + ink + '/><circle cx="0" cy="22" r="7" fill="' + W + '" ' + ink +
+        '/><circle cx="28" cy="22" r="7" fill="' + W + '" ' + ink + "/>" +
+        cube(-24, -8, 15, 13, shade, fill) + cube(4, -12, 17, 15, fill, shade) + cube(30, -6, 13, 11, W, shade); break;
+      case "cipipeline": g = gear(-18, -14, 17, fill, shade) + gear(20, 8, 14, shade, fill) +
+        '<path d="M-34 26 h68" stroke="#16203c" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 8"/>' + check(28, -26, 10); break;
+      case "queuecache": g = '<rect x="-40" y="-8" width="22" height="34" rx="7" fill="' + shade + '" ' + ink +
+        '/><rect x="-14" y="-8" width="22" height="34" rx="7" fill="' + fill + '" ' + ink +
+        '/><rect x="12" y="-8" width="22" height="34" rx="7" fill="' + W + '" ' + ink + "/>" + bolt(0, -26, .72, "#fde68a"); break;
+      case "cachequeue": g = bolt(-18, -4, 1.05, fill) +
+        '<rect x="8" y="-22" width="26" height="18" rx="6" fill="' + shade + '" ' + ink +
+        '/><rect x="8" y="0" width="26" height="18" rx="6" fill="' + W + '" ' + ink +
+        '/><path d="M15 -13h12M15 9h12" ' + thin + ' opacity=".55"/>'; break;
+      case "training": g = '<rect x="-26" y="-26" width="52" height="52" rx="11" fill="' + fill + '" ' + ink +
+        '/><rect x="-13" y="-13" width="26" height="26" rx="6" fill="' + W + '" ' + thin +
+        '/><path d="M-18 -26v-10M0 -26v-10M18 -26v-10M-18 26v8M0 26v8M18 26v8M-26 -16h-10M-26 2h-10M-26 18h-10M26 -16h10M26 2h10M26 18h10" ' + thin +
+        '/><path d="M2 -8 q8 8 0 14 q-8-6 0-14Z" fill="' + OR + '" ' + thin + "/>"; break;
+      case "evaluation": g = '<rect x="-37" y="-32" width="74" height="58" rx="11" fill="' + W + '" ' + ink +
+        '/><path d="M-26 16 L-10 -8 L3 5 L22 -18" fill="none" stroke="' + BL + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="-10" cy="-8" r="4.5" fill="' + OR + '"/><path d="M-26 21h52" ' + thin + ' opacity=".4"/>' + check(27, 18, 10); break;
+      case "telemetry": g = '<rect x="-38" y="-30" width="76" height="52" rx="11" fill="#1e2a4a" ' + ink +
+        '/><path d="M-30 0 h12 l6-14 9 26 7-12 h24" fill="none" stroke="#4ade80" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M0 22 v8 M-16 30h32" ' + ink + "/>"; break;
+      case "radar": g = '<circle cx="0" cy="-6" r="32" fill="' + fill + '" ' + ink +
+        '/><circle cx="0" cy="-6" r="21" fill="none" ' + thin + ' opacity=".55"/><circle cx="0" cy="-6" r="10" fill="none" ' + thin +
+        ' opacity=".55"/><path d="M0 -6 L22 -28 A32 32 0 0 1 30 8Z" fill="' + OR + '" fill-opacity=".55"/>' +
+        '<circle cx="14" cy="6" r="4" fill="' + OR + '" ' + thin + '/><path d="M0 26v6M-14 32h28" ' + ink + "/>"; break;
+      case "observe": g = '<path d="M-38 -4 Q0 -34 38 -4 Q0 26 -38 -4Z" fill="' + W + '" ' + ink +
+        '/><circle cx="0" cy="-4" r="13" fill="' + fill + '" ' + ink + '/><circle cx="0" cy="-4" r="5.5" fill="#16203c"/>' +
+        '<path d="M-24 -24 l-5-8M0 -30v-9M24 -24l5-8" ' + thin + "/>"; break;
+      case "triage": g = '<path d="M-36 -32 h72 L12 2 v24 l-24 8 V2Z" fill="' + fill + '" ' + ink +
+        '/><circle cx="-18" cy="-20" r="5" fill="' + OR + '"/><circle cx="2" cy="-14" r="5" fill="' + BL +
+        '"/><circle cx="18" cy="-22" r="5" fill="' + GR + '"/>'; break;
+      case "ingestion": g = '<path d="M-38 -30 h76 L14 4 v26 h-28 V4Z" fill="' + shade + '" ' + ink +
+        '/><path d="M0 -44 v16 M-8 -36 l8 8 8-8" fill="none" stroke="' + OR + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<circle cx="-18" cy="-16" r="4" fill="' + W + '"/><circle cx="16" cy="-12" r="4" fill="' + W + '"/>'; break;
+      case "transform": g = '<rect x="-38" y="-26" width="26" height="26" rx="6" fill="' + shade + '" ' + ink +
+        '/><path d="M-16 -13 h22 M-4 -22 l10 9 -10 9" fill="none" stroke="' + OR + '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        cube(24, 2, 17, 15, fill, shade) + gear(-20, 18, 11, W, shade); break;
+      case "registry": g = '<path d="M-36 -34 h72 M-36 -6 h72 M-36 22 h72" stroke="#16203c" stroke-width="4" stroke-linecap="round"/>' +
+        '<rect x="-30" y="-30" width="16" height="20" rx="3" fill="' + fill + '" ' + thin +
+        '/><rect x="-8" y="-30" width="16" height="20" rx="3" fill="' + shade + '" ' + thin +
+        '/><rect x="14" y="-30" width="16" height="20" rx="3" fill="' + W + '" ' + thin +
+        '/><rect x="-30" y="-2" width="16" height="20" rx="3" fill="' + shade + '" ' + thin +
+        '/><rect x="-8" y="-2" width="16" height="20" rx="3" fill="' + W + '" ' + thin + "/>" +
+        '<path d="M18 2 l14 6 -6 12 -14-6Z" fill="' + OR + '" ' + thin + '/><circle cx="22" cy="7" r="2.4" fill="#fff"/>'; break;
+      case "rocket": g = '<path d="M0 -44 q20 16 16 44 l-32 0 q-4-28 16-44Z" fill="' + W + '" ' + ink +
+        '/><circle cx="0" cy="-18" r="9" fill="' + fill + '" ' + ink + '/><circle cx="0" cy="-18" r="4" fill="' + BL +
+        '"/><path d="M-16 0 q-14 6-14 22 l16-6 M16 0 q14 6 14 22 l-16-6" fill="' + OR + '" ' + ink +
+        '/><path d="M-7 8 q7 16 14 0 q-3 18-7 24 q-4-6-7-24Z" fill="#fbbf24" ' + thin + "/>"; break;
+      case "door": g = '<path d="M-26 30 V-22 a26 20 0 0 1 52 0 V30" fill="' + fill + '" ' + ink +
+        '/><path d="M-15 30 V-16 a15 13 0 0 1 30 0 V30" fill="' + W + '" ' + thin +
+        '/><circle cx="8" cy="8" r="3.4" fill="' + OR + '"/><path d="M-36 30h72" ' + ink + "/>"; break;
+      case "gateway": g = '<path d="M-38 30 V-10 h14 V30 M24 30 V-10 h14 V30 M-38 -10 h76 v14 h-76Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-10 30 V12 a10 10 0 0 1 20 0 V30" fill="' + W + '" ' + thin +
+        '/><circle cx="0" cy="-3" r="4" fill="' + OR + '"/>'; break;
+      case "edgegateway": g = '<circle cx="-14" cy="-18" r="21" fill="' + fill + '" ' + ink +
+        '/><ellipse cx="-14" cy="-18" rx="9" ry="21" fill="none" ' + thin + ' opacity=".6"/><path d="M-35 -18h42" ' + thin + ' opacity=".6"/>' +
+        '<path d="M6 30 V-2 h12 V30 M-2 -2 h34 v12 H-2Z" fill="' + shade + '" ' + ink +
+        '/><path d="M14 30 V16 a6 6 0 0 1 12 0 V30" fill="' + W + '" ' + thin + "/>"; break;
+      case "apilayer": g = '<path d="M0 -38 L38 -22 L0 -6 L-38 -22Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-38 -8 L0 8 L38 -8" fill="none" ' + ink + '/><path d="M-38 6 L0 22 L38 6" fill="none" ' + ink + ' opacity=".6"/>' +
+        '<path d="M-12 -24 h24 M0 -30 v12" ' + thin + ' opacity=".65"/>'; break;
+      case "cloud": g = '<path d="M-30 18 a16 14 0 0 1 2-28 a22 18 0 0 1 40-4 a15 13 0 0 1 16 14 a13 12 0 0 1 -8 18Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-14 26 l-4 10 M2 26 l-4 10 M18 26 l-4 10" stroke="' + BL + '" stroke-width="3.4" stroke-linecap="round"/>'; break;
+      case "commit": g = '<path d="M-22 28 V-28 M-22 -6 q0 18 20 18 h14" fill="none" ' + ink +
+        '/><circle cx="-22" cy="-28" r="9" fill="' + fill + '" ' + ink + '/><circle cx="-22" cy="28" r="9" fill="' + shade + '" ' + ink +
+        '/><circle cx="20" cy="12" r="9" fill="' + W + '" ' + ink + '/><circle cx="20" cy="12" r="3.4" fill="' + OR + '"/>'; break;
+      case "artifact": g = cube(0, -4, 34, 28, fill, shade) +
+        '<path d="M-34 -18 L0 -4 L34 -18 M0 -4 v28" fill="none" ' + thin + ' opacity=".55"/>' +
+        '<path d="M12 -26 l16 8 -8 14 -16-8Z" fill="' + OR + '" ' + thin + '/><circle cx="17" cy="-20" r="2.6" fill="#fff"/>'; break;
+      case "runtime": g = cube(-18, 4, 21, 18, shade, fill) + cube(18, 4, 21, 18, fill, shade) + cube(0, -22, 21, 18, W, shade) +
+        '<circle cx="0" cy="-31" r="4" fill="' + OR + '"/>'; break;
+      case "service": g = cube(-8, 0, 28, 24, fill, shade) + gear(24, -20, 13, W, shade); break;
+      case "services": g = cube(-20, 6, 20, 17, shade, fill) + cube(20, 6, 20, 17, fill, shade) + cube(0, -20, 20, 17, W, shade); break;
+      case "sources": g = '<rect x="-38" y="-34" width="30" height="30" rx="9" fill="' + fill + '" ' + ink +
+        '/><rect x="8" y="-34" width="30" height="30" rx="9" fill="' + shade + '" ' + ink +
+        '/><rect x="-38" y="4" width="30" height="30" rx="9" fill="' + W + '" ' + ink +
+        '/><rect x="8" y="4" width="30" height="30" rx="9" fill="' + fill + '" ' + ink +
+        '/><circle cx="-23" cy="-19" r="6" fill="' + W + '" ' + thin + '/><path d="M16 -19h14M-30 19h14" ' + thin +
+        ' opacity=".6"/><path d="M23 12 l3 6 6 1 -4.5 4 1 6 -5.5-3 -5.5 3 1-6 -4.5-4 6-1Z" fill="' + OR + '" ' + thin + "/>"; break;
+      case "storage": g = '<path d="M-38 -8 L0 -30 L38 -8 V28 h-76Z" fill="' + fill + '" ' + ink +
+        '/><path d="M-38 -8 h76 M-22 28 V4 h44 v24" fill="none" ' + thin + '/><path d="M-22 12h44M-22 20h44" ' + thin + ' opacity=".55"/>'; break;
+      case "quality": g = '<rect x="-30" y="-36" width="46" height="56" rx="8" fill="' + W + '" ' + ink + "/>" +
+        lines(-21, -22, 6, 11, 3) + '<circle cx="20" cy="14" r="17" fill="' + OR + '" ' + ink +
+        '/><circle cx="20" cy="14" r="11" fill="none" stroke="#fff" stroke-width="2.4" stroke-dasharray="3 4"/>' +
+        '<path d="m13 14 5 5 9-10" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'; break;
+      case "resolution": g = '<path d="M-28 28 V-36" ' + ink + '/><path d="M-28 -36 L8 -27 L-28 -17Z" fill="' + GR + '" ' + ink +
+        '/>' + check(18, 12, 15); break;
+      case "cube": default: g = cube(0, -6, 34, 30, fill, shade) +
+        '<circle cx="0" cy="-21" r="5.5" fill="' + W + '" ' + ink + "/>"; break;
+    }
+    var platform = '<ellipse cx="0" cy="52" rx="46" ry="8" fill="#16203c" opacity=".10"/>' +
+      '<path d="M-52 34 L0 50 L0 60 L-52 44Z" fill="' + shade + '" ' + ink + "/>" +
+      '<path d="M52 34 L0 50 L0 60 L52 44Z" fill="' + fill + '" ' + ink + "/>" +
+      '<path d="M0 18 L52 34 L0 50 L-52 34Z" fill="#ffffff" fill-opacity=".72" ' + ink + "/>" +
+      '<path d="M0 24 L36 34 L0 44 L-36 34Z" fill="none" ' + thin + ' opacity=".28"/>';
+    return '<g class="node-art node-art-' + kind + '" data-art="' + kind +
+      '" transform="translate(' + x + " " + y + ") scale(" + s + ')">' + platform + g + "</g>";
   }
 
   /* Floating detail card above the active target node: one concrete,
@@ -577,10 +884,9 @@
   function focusNode(node, idx, role) {
     var kind = nodeKind(node[0]);
     var f = KIND_FILLS[kind] || NODE_PASTELS[idx % NODE_PASTELS.length];
-    return '<figure class="focus-node ' + role + '" data-node="' + idx + '">' +
-      '<svg class="focus-art" viewBox="-62 -64 124 128" aria-hidden="true">' +
-      '<ellipse class="node-shadow" cx="0" cy="52" rx="44" ry="8"/>' +
-      nodeArt(kind, 0, -4, 1.34, f[0], f[1]) + "</svg>" +
+    return '<figure class="focus-node ' + role + '" data-node="' + idx + '" data-art="' + kind + '">' +
+      '<svg class="focus-art" viewBox="-66 -62 132 132" aria-hidden="true">' +
+      nodeArt(kind, 0, -2, 1.12, f[0], f[1]) + "</svg>" +
       '<figcaption><b class="focus-name">' + esc(node[0]) + '</b>' +
       '<span class="focus-sub">' + esc(node[1]) + "</span></figcaption></figure>";
   }
@@ -607,25 +913,25 @@
     var source = a.nodes[active], target = a.nodes[active + 1];
     var minimap = '<ol class="focus-minimap" aria-hidden="true">' + a.nodes.map(function (n, i) {
       var cls = i < active ? "done" : (i === active || i === active + 1 ? "current" : "");
-      return '<li class="' + cls + '"><span class="mini-dot"></span>' +
+      var mk = nodeKind(n[0]), mf = KIND_FILLS[mk] || NODE_PASTELS[i % NODE_PASTELS.length];
+      return '<li class="' + cls + '"><span class="mini-art"><svg viewBox="-66 -62 132 132">' +
+        nodeArt(mk, 0, -2, 1.12, mf[0], mf[1]) + '</svg></span><span class="mini-dot"></span>' +
         '<span class="mini-label">' + esc(n[0]) + "</span></li>";
     }).join("") + "</ol>";
     var pair = PACKET_TRANSFORM[lesson.archetype] ||
       [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
-    var pillW = Math.min(200, Math.max(pair[0].length, pair[1].length) * 8.6 + 44);
+    var pillW = Math.min(184, Math.max(pair[0].length, pair[1].length) * 8.6 + 44);
     var trail = "";
     for (var t = 0; t < 3; t++) {
-      trail += '<circle class="packet-trail" data-token r="' + (7 - t * 1.8) + '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.14) + '">' +
-        '<animateMotion dur="1.7s" repeatCount="indefinite" begin="' + (0.12 + t * 0.14) + 's">' +
-        '<mpath href="#scene-edge-' + active + '"/></animateMotion></circle>';
+      trail += '<circle class="packet-trail" data-token r="' + (6.5 - t * 1.6) + '" cx="-60" cy="-60" opacity="' + (0.45 - t * 0.13) + '"></circle>';
     }
     /* packet: outer g travels the path (never rotated); inner g offsets the
        pill below the connector, clear of the detail card above the target */
     var connector = '<div class="focus-connector"><svg viewBox="0 0 320 190" aria-hidden="true">' +
       '<defs><marker id="focus-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
-      '<path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker></defs>' +
+      '<path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>' +
       '<path class="edge active focus-edge" id="scene-edge-' + active + '" data-edge="' + active +
-      '" data-active="1" marker-end="url(#focus-arrow)" d="M10 96 Q160 16 306 96"/>' +
+      '" data-active="1" marker-end="url(#focus-arrow)" d="M8 104 Q160 22 308 104"/>' +
       trail +
       '<g class="packet-pill" data-packet data-label-before="' + esc(pair[0]) +
       '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g transform="translate(0 36)">' +
@@ -673,23 +979,24 @@
     }).join("");
   }
   function heroDiagram() {
-    var nodes = [["User", "a goal", "person"], ["Agent", "plans + acts", "bot"], ["Answer", "grounded", "chat"]];
-    var pos = [[108, 168], [300, 132], [492, 168]], edges = "", boxes = "";
-    var pathD = "M108 168 Q204 96 300 132 Q396 96 492 168";
-    edges = '<path class="hd-edge" d="M108 168 Q204 96 300 132"/>' +
-      '<path class="hd-edge" d="M300 132 Q396 96 492 168"/>';
+    var nodes = [["User", "a goal", "person"], ["Agent", "plans + acts", "robot"], ["Answer", "grounded", "answer"]];
+    var pos = [[104, 196], [300, 172], [496, 196]], edges = "", boxes = "";
+    /* packet path arcs well above the figures so the pill never overlaps them */
+    var pathD = "M104 128 Q202 62 300 104 Q398 62 496 128";
+    edges = '<path class="hd-edge" d="M150 196 Q225 150 256 182"/>' +
+      '<path class="hd-edge" d="M344 182 Q375 150 450 196"/>';
     nodes.forEach(function (n, i) {
       var f = KIND_FILLS[n[2]] || NODE_PASTELS[i % NODE_PASTELS.length];
-      boxes += '<g class="hd-node"><ellipse class="node-shadow" cx="' + pos[i][0] + '" cy="' + (pos[i][1] + 96) + '" rx="72" ry="12"/>' +
-        nodeArt(n[2], pos[i][0], pos[i][1], 2.05, f[0], f[1]) +
-        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 138) + '" text-anchor="middle">' + n[0] + "</text>" +
-        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 164) + '" text-anchor="middle">' + n[1] + "</text></g>";
+      boxes += '<g class="hd-node">' +
+        nodeArt(n[2], pos[i][0], pos[i][1], 1.28, f[0], f[1]) +
+        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 104) + '" text-anchor="middle">' + n[0] + "</text>" +
+        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 128) + '" text-anchor="middle">' + n[1] + "</text></g>";
     });
     var packet = '<path id="hd-path" d="' + pathD + '" fill="none" stroke="none"/>' +
-      '<g class="hd-packet-pill"><rect x="-48" y="-18" width="96" height="36" rx="18"/>' +
+      '<g class="hd-packet-pill"><rect x="-48" y="-17" width="96" height="34" rx="17"/>' +
       '<circle cx="-31" cy="0" r="5" fill="#fff"/><text x="7" y="6" text-anchor="middle">request</text>' +
       '<animateMotion dur="5.5s" repeatCount="indefinite" rotate="0"><mpath href="#hd-path"/></animateMotion></g>';
-    return '<svg viewBox="0 0 600 372" role="img" aria-label="Diagram of a request moving from user through an agent to a grounded answer">' +
+    return '<svg viewBox="0 0 600 348" role="img" aria-label="Diagram of a request moving from user through an agent to a grounded answer">' +
       edges + boxes + packet + "</svg>";
   }
   /* ---------- views ---------- */
@@ -741,9 +1048,7 @@
   function coreSection() {
     if (!CORE_ORDER.length) return "";
     var doneCore = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
-    var SHORT_TRACK = { "Advanced AI: Engineering, Agents & Security": "Advanced AI",
-      "AI Agents & LLMs": "Agents & LLMs", "AIOps & MLOps": "AIOps & MLOps", "System Design": "System Design" };
-    return '<section class="block core-section"><div class="section-head"><div>' +
+    return '<section class="block core-section" id="core-section"><div class="section-head"><div>' +
       "<h2>Start here: " + CORE_ORDER.length + " core lessons</h2>" +
       "<p>The most important ideas in the whole course, in learning order. " +
       "Finish these and the rest will make sense. " + doneCore + " of " + CORE_ORDER.length + " done \u2014 " +
@@ -758,6 +1063,207 @@
           '<span class="core-meta">' + esc(SHORT_TRACK[l.trackName] || l.trackName) + " \u00b7 " + l.minutes + " min</span></li>";
       }).join("") + "</ol></section>";
   }
+  /* ---------- dashboard (greeting, stats, constellation, activity) ---------- */
+  var SHORT_TRACK = { "Advanced AI: Engineering, Agents & Security": "Advanced AI",
+    "AI Agents & LLMs": "Agents & LLMs", "AIOps & MLOps": "AIOps & MLOps",
+    "System Design": "System Design" };
+  function dayKey(d) {
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
+      String(d.getDate()).padStart(2, "0");
+  }
+  function activityLog() { return Array.isArray(state.activity) ? state.activity : []; }
+  function logActivity(lesson, minutes, type) {
+    if (!Array.isArray(state.activity)) state.activity = [];
+    state.activity.push({ d: dayKey(new Date()), m: Math.max(1, Math.round(minutes * 10) / 10),
+      id: lesson.id, type: type || "scene", t: Date.now() });
+    if (state.activity.length > 600) state.activity = state.activity.slice(-600);
+    save();
+  }
+  function last7Days() {
+    var out = [], byDay = {};
+    activityLog().forEach(function (a) { byDay[a.d] = (byDay[a.d] || 0) + (a.m || 0); });
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      out.push({ key: dayKey(d), label: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][d.getDay()],
+        mins: Math.round(byDay[dayKey(d)] || 0) });
+    }
+    return out;
+  }
+  function dayStreak() {
+    var days = {};
+    activityLog().forEach(function (a) { days[a.d] = 1; });
+    var streak = 0, d = new Date();
+    if (!days[dayKey(d)]) d.setDate(d.getDate() - 1); /* streak survives until end of today */
+    while (days[dayKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
+    return streak;
+  }
+  function fmtMins(m) {
+    if (m < 60) return m + " min";
+    return Math.floor(m / 60) + "h " + (m % 60 ? (m % 60) + "m" : "").trim();
+  }
+  var STAT_ICONS = {
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    flame: '<path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.8-1.7-2.3-3C4.6 8.6 4 10.6 4 12.5 4 18 7.6 22 12 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    trophy: '<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    award: '<circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9.5 9 2 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function statCard(icon, tile, value, label, sub, pct) {
+    return '<div class="card dash-stat"><span class="dash-stat-tile ' + tile + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+      STAT_ICONS[icon] + '</svg></span><div class="dash-stat-body"><b>' + value + "</b><span>" + label + "</span>" +
+      (sub ? "<small>" + sub + "</small>" : "") +
+      (pct != null ? '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' : "") +
+      "</div></div>";
+  }
+  function greetingCard(next, weekMins) {
+    var now = new Date(), h = now.getHours();
+    var greet = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
+    var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var name = (state.name || "").trim();
+    return '<section class="card greeting-card"><div class="greeting-main">' +
+      '<span class="eyebrow">' + esc(dateLine) + '</span>' +
+      '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
+      'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
+      '<p class="lede">' + (weekMins > 0
+        ? "You have studied <b>" + fmtMins(weekMins) + "</b> in the last 7 days. Small scenes, stacked daily, become real skill."
+        : "Animated diagrams, narrated scenes and quick checks — see how AI systems really work, layer by layer.") + "</p>" +
+      '<div class="hero-ctas"><a class="btn btn-primary" href="#/lesson/' + esc(next.id) + '">' +
+      ((state.completed.length || state.lastLesson) ? "Continue learning" : "Start your first lesson") + "</a>" +
+      '<a class="btn" href="#/lessons">Browse lessons</a>' +
+      '<span class="free-badge">Free forever</span></div>' +
+      '<p class="muted small greeting-next">Next up: <b>' + esc(next.title) + "</b> · " + esc(next.moduleTitle) +
+      " · " + next.minutes + ' min</p></div>' +
+      '<div class="dash-diagram"><div class="hero-lume" id="hero-lume" aria-hidden="true"></div>' + heroDiagram() +
+      '<p class="hd-caption">Every lesson is a living diagram: packets move, scenes narrate, you check understanding.</p></div></section>';
+  }
+  function constellationBanner(doneIds) {
+    var doneSet = {};
+    doneIds.forEach(function (id) { doneSet[id] = 1; });
+    var stars = LESSONS.map(function (l, i) {
+      var seed = hashCode(l.id);
+      var cx = 18 + (seed % 1164), cy = 16 + (Math.floor(seed / 7) % 148);
+      var on = !!doneSet[l.id];
+      return '<circle class="star' + (on ? " lit" : "") + '" cx="' + cx + '" cy="' + cy +
+        '" r="' + (on ? 3.4 : 1.7) + '"><title>' + esc(l.title) + "</title></circle>";
+    }).join("");
+    return '<section class="constellation card"><svg class="constellation-stars" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      stars + '</svg><div class="constellation-copy"><span class="eyebrow light">Your constellation</span>' +
+      "<h2>" + doneIds.length + " of " + LESSONS.length + " stars lit</h2>" +
+      "<p>Every lesson you finish lights one more star. The whole sky is free — no sign-up, no paywall, ever.</p>" +
+      '<button type="button" class="btn btn-light" data-scroll-to="core-section">Light the next star</button></div></section>';
+  }
+  function activityPanel(days) {
+    var max = Math.max.apply(null, days.map(function (d) { return d.mins; }).concat([10]));
+    var bars = days.map(function (d) {
+      var h = Math.max(4, Math.round(d.mins / max * 100));
+      return '<div class="activity-day"><span class="activity-mins">' + (d.mins ? d.mins + "m" : "") + "</span>" +
+        '<span class="activity-bar-wrap"><i class="activity-bar' + (d.mins ? " on" : "") + '" style="height:' + h + '%"></i></span>' +
+        "<span>" + d.label + "</span></div>";
+    }).join("");
+    return '<div class="card activity-card"><div class="section-head"><div><h3>Last 7 days</h3>' +
+      "<p>Study minutes from scenes you actually viewed.</p></div></div>" +
+      '<div class="activity-chart" role="img" aria-label="Study minutes per day for the last seven days">' + bars + "</div></div>";
+  }
+  function continueList() {
+    var items = inProgressLessons().slice(0, 4);
+    if (!items.length && state.lastLesson && BY_ID[state.lastLesson] && !isDone(state.lastLesson)) {
+      items = [BY_ID[state.lastLesson]];
+    }
+    var body = items.length ? items.map(function (l) {
+      var total = sceneCount(l), seen = Math.min(seenScenes(l.id).length, total);
+      var pct = total ? Math.round(seen / total * 100) : 0;
+      return '<div class="continue-row"><div class="continue-main"><span class="eyebrow">' +
+        esc(SHORT_TRACK[l.trackName] || l.trackName) + " · " + esc(l.moduleTitle) + "</span>" +
+        '<b>' + esc(l.title) + '</b><div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
+        '<small>Scene ' + Math.max(1, seen) + " of " + total + " · " + l.minutes + ' min</small></div>' +
+        '<a class="btn btn-primary btn-sm continue-play" href="#/lesson/' + esc(l.id) + '" aria-label="Continue ' +
+        esc(l.title) + '">▶</a></div>';
+    }).join("")
+      : '<div class="empty"><h3>Nothing in progress yet</h3><p>Start your first lesson and it will wait for you here.</p>' +
+        '<a class="btn btn-primary btn-sm" href="#/lesson/' + esc((CORE_ORDER[0] || LESSONS[0].id)) + '">Start your first lesson</a></div>';
+    return '<div class="card continue-card"><div class="section-head"><div><h3>Continue learning</h3>' +
+      "<p>Pick up exactly where you left off.</p></div></div>" + body + "</div>";
+  }
+  function dashboardHome(next) {
+    var done = state.completed.filter(function (id) { return BY_ID[id]; });
+    var days = last7Days();
+    var weekMins = days.reduce(function (s, d) { return s + d.mins; }, 0);
+    var coreDone = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
+    var bookmarks = state.bookmarks.filter(function (id) { return BY_ID[id]; }).length;
+    var pct = LESSONS.length ? Math.round(done.length / LESSONS.length * 100) : 0;
+    var corePct = CORE_ORDER.length ? Math.round(coreDone / CORE_ORDER.length * 100) : 0;
+    return '<div class="hero-two" id="hero-two" aria-hidden="true"></div>' +
+      greetingCard(next, weekMins) +
+      '<section class="dash-stats" aria-label="Your progress">' +
+      statCard("book", "tile-lavender", done.length + " / " + LESSONS.length, "Lessons completed",
+        inProgressLessons().length + " in progress", pct) +
+      statCard("clock", "tile-sky", fmtMins(weekMins), "Study time", "last 7 days") +
+      statCard("flame", "tile-peach", dayStreak() + (dayStreak() === 1 ? " day" : " days"), "Day streak",
+        dayStreak() ? "keep it burning" : "study today to start") +
+      statCard("trophy", "tile-green", coreDone + " / " + CORE_ORDER.length, "Core lessons",
+        "earn your Core badge", corePct) +
+      statCard("award", "tile-pink", String(bookmarks), "Bookmarks", "saved for later") +
+      "</section>" +
+      constellationBanner(done) +
+      '<section class="dash-two">' + activityPanel(days) + continueList() + "</section>";
+  }
+  /* ---------- catalog (milestone, topic chips, module grid) ---------- */
+  function milestoneBanner() {
+    var coreDone = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
+    var total = CORE_ORDER.length || 28;
+    var pct = Math.round(coreDone / total * 100);
+    var circ = 2 * Math.PI * 34;
+    var nextCore = CORE_ORDER.filter(function (id) { return !isDone(id); })[0] || CORE_ORDER[0];
+    return '<section class="card milestone-banner"><div class="milestone-ring">' +
+      '<svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="' + coreDone + " of " + total + ' core lessons complete">' +
+      '<circle class="ring track" cx="44" cy="44" r="34" fill="none" stroke-width="9"/>' +
+      '<circle class="ring fill" cx="44" cy="44" r="34" fill="none" stroke-width="9" stroke-dasharray="' + circ +
+      '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/>' +
+      '<text x="44" y="49" text-anchor="middle" font-size="16" font-weight="850" fill="var(--text)">' +
+      coreDone + " of " + total + '</text></svg></div>' +
+      '<div class="milestone-copy"><span class="eyebrow">Core milestone</span>' +
+      "<h2>Finish the " + total + " core lessons, earn your Core badge</h2>" +
+      "<p>The shortest path from curious to confident: the ideas every AI builder reaches for first.</p>" +
+      '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<p class="muted small">Free forever: no ads, no paywall.</p></div>' +
+      '<a class="btn btn-primary" href="#/lesson/' + esc(nextCore) + '">Keep learning</a></section>';
+  }
+  function topicChips(activeTrackId, asLinks) {
+    function chip(id, label, count, color, on) {
+      var inner = (color ? '<span class="topic-dot" style="background:' + esc(color) + '"></span>' : "") +
+        esc(label) + ' <span class="topic-count">' + count + "</span>";
+      if (asLinks) return '<a class="topic-chip' + (on ? " on" : "") + '" href="#/lessons' +
+        (id ? "?track=" + encodeURIComponent(id) : "") + '">' + inner + "</a>";
+      return '<button type="button" class="topic-chip' + (on ? " on" : "") + '" data-filter-track="' +
+        esc(id) + '" aria-pressed="' + !!on + '">' + inner + "</button>";
+    }
+    return '<div class="topic-chips" role="group" aria-label="Filter by topic">' +
+      chip("", "All topics", LESSONS.length, "", !activeTrackId) +
+      TRACKS.map(function (t) {
+        return chip(t.id, SHORT_TRACK[t.name] || t.name, t.lessons.length, t.color, t.id === activeTrackId);
+      }).join("") + "</div>";
+  }
+  function trackSection(track) {
+    return '<section class="block catalog-track"><div class="section-head"><div>' +
+      '<span class="eyebrow">' + esc((SHORT_TRACK[track.name] || track.name).toUpperCase()) + "</span>" +
+      "<h2>" + esc(track.name) + "</h2><p>" + esc(track.description) + "</p></div>" +
+      '<a class="btn btn-sm" href="#/track/' + esc(track.id) + '">Track page</a></div>' +
+      '<div class="module-grid">' + track.modules.map(function (m, i) {
+        return moduleCard(track, m, i);
+      }).join("") + "</div></section>";
+  }
+  function bindViewAll(scope) {
+    (scope || app).querySelectorAll("[data-view-all]").forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", function () {
+        var card = btn.closest(".module-card");
+        var open = card.classList.toggle("expanded");
+        btn.setAttribute("aria-expanded", open);
+        btn.textContent = open ? "Show less" : "View all " + card.querySelectorAll(".mod-row").length + " lessons";
+      });
+    });
+  }
   function viewHome() {
     var featuredIds = ["the-agent-loop-think-act-observe", "mcp-architecture-host-client-server",
       "hybrid-search-keywords-vectors", "attention-step-by-step", "design-a-url-shortener",
@@ -771,32 +1277,9 @@
     var selTrack = (state.lastLesson && BY_ID[state.lastLesson])
       ? TRACK_BY_ID[BY_ID[state.lastLesson].trackId] : TRACKS[0];
     app.innerHTML =
-      '<div class="wrap"><section class="dashboard card"><div class="hero-two" id="hero-two" aria-hidden="true"></div><div class="dash-ring">' +
-      '<svg width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Overall progress ' + pct + ' percent">' +
-      '<defs><linearGradient id="dashGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f7df9"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>' +
-      '<circle class="ring track" cx="64" cy="64" r="52" fill="none" stroke-width="11"/>' +
-      '<circle class="ring fill" cx="64" cy="64" r="52" fill="none" stroke-width="11" stroke-dasharray="' + circ +
-      '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/>' +
-      '<text x="64" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">' + pct + "%</text></svg>" +
-      '<span class="muted small">of ' + LESSONS.length + " lessons complete</span></div>" +
-      '<div class="dash-main"><div class="hero-brand-row"><img class="hero-logo" src="icon.svg?v=20261229d" alt="" width="44" height="44"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span></div>' +
-      "<h1>See how AI systems really work, <span class=\"grad-text\">layer by layer.</span></h1>" +
-      '<p class="lede">Animated diagrams, narrated scenes and quick checks across four tracks: ' +
-      "advanced AI engineering, agents and security; the friendly on-ramp to agents and LLMs; AIOps & MLOps for running it all; and system design at scale.</p>" +
-      '<div class="stat-chips">' +
-      '<span class="stat-chip"><b data-ticker="' + done.length + '">' + done.length + "</b> completed</span>" +
-      '<span class="stat-chip"><b data-ticker="' + inProgressLessons().length + '">' + inProgressLessons().length + "</b> in progress</span>" +
-      '<span class="stat-chip"><b data-ticker="' + state.bookmarks.filter(function (id) { return BY_ID[id]; }).length + '">' +
-      state.bookmarks.filter(function (id) { return BY_ID[id]; }).length + "</b> bookmarked</span>" +
-      '<span class="stat-chip"><b data-ticker="' + studyMins + '">' + studyMins + "</b> study minutes</span></div>" +
-      '<div class="hero-ctas"><a class="btn btn-primary" href="#/lesson/' + esc(next.id) + '">' +
-      (done.length || state.lastLesson ? "Continue: " : "Start: ") + esc(next.title) + "</a>" +
-      '<a class="btn" href="#/lessons">Browse lessons</a></div></div>' +
-      '<div class="dash-diagram"><div class="hero-lume" id="hero-lume" aria-hidden="true"></div>' + heroDiagram() +
-      '<p class="hd-caption">Every lesson is a living diagram: packets move, scenes narrate, you check understanding.</p></div></section>' +
-
+      '<div class="wrap">' + dashboardHome(next) +
       coreSection() +
-      '<section class="block"><div class="section-head"><div><h2>Learning tracks</h2>' +
+      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>Learning tracks</h2>' +
       "<p>Four structured paths \u2014 go deep, start friendly, learn to operate, or design at scale. All " + LESSONS.length + " lessons are free, forever.</p></div></div>" +
       '<div class="bento">' + TRACKS.map(function (t, i) { return trackCard(t, i === 0); }).join("") +
       '<div class="card bento-stat"><b><span data-ticker="' + LESSONS.length + '">' + LESSONS.length + "</span> lessons</b><p>" + TRACKS.length +
@@ -813,7 +1296,7 @@
       TRACKS.map(function (t) {
         return '<button type="button" role="tab" data-track-tab="' + esc(t.id) + '" aria-selected="' +
           (t.id === selTrack.id) + '" class="track-tab' + (t.id === selTrack.id ? " on" : "") + '">' + esc(t.name) + "</button>";
-      }).join("") + '</div></div><div class="grid grid-2" id="module-grid">' +
+      }).join("") + '</div></div><div class="module-grid" id="module-grid">' +
       selTrack.modules.map(function (m, i) { return moduleCard(selTrack, m, i); }).join("") + "</div></section>" +
 
       '<section class="block"><div class="section-head"><div><h2>Popular lessons</h2>' +
@@ -829,6 +1312,20 @@
       howCard("Check understanding", "A short quiz, key takeaways and progress tracking close every lesson, so knowledge sticks.",
         '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.5 2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>') +
       "</div></section></div>";
+    var nameInput = document.getElementById("learner-name");
+    if (nameInput) {
+      nameInput.addEventListener("change", function () {
+        state.name = nameInput.value.trim().slice(0, 24); save();
+        toast(state.name ? "Nice to meet you, " + state.name : "Name cleared");
+      });
+      nameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") nameInput.blur(); });
+    }
+    app.querySelectorAll("[data-scroll-to]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-scroll-to"));
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
     var homeQ = document.getElementById("home-q");
     homeQ.addEventListener("keydown", function (e) {
       if (e.key === "Enter") location.hash = "#/lessons?q=" + encodeURIComponent(homeQ.value.trim());
@@ -848,17 +1345,7 @@
         bindViewAll();
       });
     });
-    function bindViewAll() {
-      app.querySelectorAll("[data-view-all]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          var card = btn.closest(".module-card");
-          var open = card.classList.toggle("expanded");
-          btn.setAttribute("aria-expanded", open);
-          btn.textContent = open ? "Show less" : "View all " + card.querySelectorAll(".mod-row").length + " lessons";
-        });
-      });
-    }
-    bindViewAll();
+    bindViewAll(app);
   }
   function howCard(title, text, icon, tile) {
     return '<div class="card how-card"><div class="how-icon mod-tile mod-tile-' + (tile || 0) + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + icon +
@@ -868,7 +1355,18 @@
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
       "<h1>Learning tracks</h1><p>" + TRACKS.length + " tracks, " + LESSONS.length +
       " lessons. Follow a track end to end, or dip into the exact layer you need.</p></div>" +
-      '<section class="block"><div class="grid grid-2">' + TRACKS.map(function (t) { return trackCard(t); }).join("") + "</div></section></div>";
+      milestoneBanner() +
+      '<div class="catalog-search"><div class="search-box search-pill">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input id="cat-q" type="search" placeholder="Search lessons" aria-label="Search lessons"><kbd>/</kbd></div></div>' +
+      topicChips("", true) +
+      '<p class="muted small showing-line">Showing ' + LESSONS.length + " of " + LESSONS.length + " lessons below</p>" +
+      TRACKS.map(trackSection).join("") + "</div>";
+    var catQ = document.getElementById("cat-q");
+    catQ.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") location.hash = "#/lessons?q=" + encodeURIComponent(catQ.value.trim());
+    });
+    bindViewAll(app);
   }
   function viewTrack(id) {
     var track = TRACK_BY_ID[id];
@@ -884,7 +1382,7 @@
       '<span class="chip">' + p.total + ' lessons</span><span class="chip">' + p.done + ' completed</span>' +
       '<span class="chip">' + p.pct + '%</span></div>' +
       '<div class="progress-bar" style="max-width:420px"><i style="width:' + p.pct + '%"></i></div></div>' +
-      '<section class="block"><div class="grid grid-2">' +
+      '<section class="block"><div class="module-grid">' +
       track.modules.map(function (mod, i) { return moduleCard(track, mod, i); }).join("") +
       "</div></section></div>";
     app.querySelectorAll("[data-view-all]").forEach(function (btn) {
@@ -905,23 +1403,22 @@
     }
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
       "<h1>All lessons</h1><p>Search " + LESSONS.length + " visual lessons across " + TRACKS.length + " tracks.</p></div>" +
-      '<div class="filters"><div class="search-box combobox">' +
+      milestoneBanner() +
+      '<div class="catalog-search"><div class="search-box combobox search-pill">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="f-q" type="search" role="combobox" aria-expanded="false" aria-controls="f-listbox" aria-autocomplete="list" ' +
       'placeholder="Search lessons" value="' + esc(q) + '" aria-label="Search lessons">' +
-      '<ul class="listbox" id="f-listbox" role="listbox" aria-label="Matching lessons" hidden></ul></div>' +
+      '<kbd>/</kbd><ul class="listbox" id="f-listbox" role="listbox" aria-label="Matching lessons" hidden></ul></div>' +
       '<select id="f-sort" aria-label="Sort lessons">' +
       [["curriculum", "Curriculum order"], ["az", "A\u2013Z"], ["shortest", "Shortest first"]].map(function (o) {
         return '<option value="' + o[0] + '"' + (o[0] === sort ? " selected" : "") + ">" + o[1] + "</option>";
       }).join("") + "</select></div>" +
-      '<div class="chip-row" role="group" aria-label="Filter by track">' +
-      chip("track", "", "All tracks", !trackId) +
-      TRACKS.map(function (t) { return chip("track", t.id, t.name, t.id === trackId); }).join("") + "</div>" +
+      topicChips(trackId, false) +
       '<div class="chip-row" role="group" aria-label="Filter by level">' +
       chip("level", "", "All levels", !level) +
       ["Beginner", "Intermediate", "Advanced"].map(function (lv) { return chip("level", lv, lv, lv === level); }).join("") +
       "</div>" +
-      '<p class="muted small" id="f-count" role="status"></p><div id="f-results"></div></div>';
+      '<p class="muted small showing-line" id="f-count" role="status"></p><div id="f-results"></div></div>';
     var activeTrack = trackId, activeLevel = level, highlight = -1, suggestions = [];
     function matches() {
       var query = document.getElementById("f-q").value.trim().toLowerCase();
@@ -956,11 +1453,16 @@
     }
     function apply() {
       var r = matches(), list = r.list;
-      document.getElementById("f-count").textContent = list.length + (list.length === 1 ? " lesson" : " lessons") + " found";
+      document.getElementById("f-count").textContent =
+        "Showing " + list.length + " of " + LESSONS.length + " lessons below";
+      var grouped = !r.query && !activeLevel;
       document.getElementById("f-results").innerHTML = list.length
-        ? '<div class="grid grid-3">' + list.map(lessonCard).join("") + "</div>"
+        ? (grouped
+          ? TRACKS.filter(function (t) { return !activeTrack || t.id === activeTrack; }).map(trackSection).join("")
+          : '<div class="grid grid-3">' + list.map(lessonCard).join("") + "</div>")
         : '<div class="empty"><h3>No lessons match</h3><p>Nothing fits that search and filter combination yet.</p>' +
           '<button class="btn btn-sm" id="f-clear" type="button">Clear search and filters</button></div>';
+      bindViewAll(document.getElementById("f-results"));
       if (window.__layersEnhance) window.__layersEnhance(document.getElementById("f-results"));
       var clear = document.getElementById("f-clear");
       if (clear) clear.addEventListener("click", function () {
@@ -1119,7 +1621,7 @@
       steps.map(function (st, i) {
         return '<button type="button" class="segment" data-step="' + i + '" role="tab" aria-label="Scene ' +
           (i + 1) + ": " + esc(st.title) + '"><span class="segment-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' +
-          MODULE_ICONS[i % MODULE_ICONS.length] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
+          MODULE_GLYPHS[['sparkle','loop','search','check','shield','layers','brain','trophy'][i % 8]] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
           '<span class="segment-label" title="' + esc(st.title) + '">' + (i + 1) + ". " +
           esc(sceneShortLabel(st)) + "</span></button>";
       }).join("") + "</div>" +
@@ -1270,18 +1772,18 @@
         packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
         trails.forEach(function (tok, i) {
           tok.querySelectorAll("animateMotion").forEach(function (m) { m.remove(); });
-          var back = path.getPointAtLength(Math.max(0, t - 0.045 * (i + 1)) * len);
+          var back = path.getPointAtLength(Math.max(0, t - 0.04 * (i + 1)) * len);
           tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y);
         });
       }
-      if (reduced) { place(0.5); swapPacketLabel(packet, 0); return; }
+      if (reduced) { place(0.52); swapPacketLabel(packet, 0); return; }
       swapPacketLabel(packet, 850 / player.speed);
       var start = performance.now(), dur = 1700 / player.speed;
       function frame(now) {
         if (!player) return;
         var t = Math.min(1, (now - start) / dur);
         var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        place(eased);
+        place(eased * 0.52); /* packet rests at the path midpoint, clear of the arrowhead */
         if (t < 1) player.raf = requestAnimationFrame(frame);
       }
       player.raf = requestAnimationFrame(frame);
@@ -1550,6 +2052,7 @@
     document.getElementById("btn-complete").addEventListener("click", function () {
       toggleIn(state.completed, lesson.id);
       var doneNow = isDone(lesson.id), btn = document.getElementById("btn-complete");
+      if (doneNow) logActivity(lesson, 2, "complete");
       btn.textContent = doneNow ? "Completed \u2713 \u2014 undo" : "Mark complete";
       btn.classList.toggle("btn-primary", !doneNow);
       btn.setAttribute("aria-pressed", doneNow);
@@ -1635,7 +2138,7 @@
       '<button class="btn" id="btn-reset" type="button" style="color:var(--red)">Reset all progress</button></div></section></div>';
     document.getElementById("btn-reset").addEventListener("click", function () {
       if (!window.confirm("Reset all Layers progress in this browser? This cannot be undone.")) return;
-      state.completed = []; state.bookmarks = []; state.quiz = {}; state.seen = {}; state.lastLesson = null;
+      state.completed = []; state.bookmarks = []; state.quiz = {}; state.seen = {}; state.lastLesson = null; state.activity = [];
       save(); route();
     });
   }
@@ -1775,29 +2278,29 @@
       stopTimeline(diagramTimeline);
       var dur = 1700 / (opts.speed || 1);
       var tl = AnimeLib.createTimeline({ defaults: { ease: "inOutQuad" } });
+      /* Anime.js draws the connector on */
       var drawable = AnimeLib.svg.createDrawable(opts.path);
       tl.add(drawable, { draw: ["0 0", "0 1"], duration: Math.min(700, dur) }, 0);
-      var mp = AnimeLib.svg.createMotionPath(opts.path);
-      opts.packet.removeAttribute("transform");
-      var packetAnim = { duration: dur, ease: "inOutQuad" };
-      Object.keys(mp).forEach(function (k) { if (k !== "rotate") packetAnim[k] = mp[k]; });
-      tl.add(opts.packet, packetAnim, 0);
-      if (opts.tokens && opts.tokens.length) {
-        opts.tokens.forEach(function (tok) {
-          tok.querySelectorAll("animateMotion").forEach(function (m) { m.remove(); });
-          tok.setAttribute("cx", 0); tok.setAttribute("cy", 0);
+      /* Anime.js drives packet + trail along the path, resting at midpoint */
+      var len = opts.path.getTotalLength();
+      var progress = { t: 0 };
+      var tokens = opts.tokens ? Array.prototype.slice.call(opts.tokens) : [];
+      tokens.forEach(function (tok) {
+        tok.querySelectorAll("animateMotion").forEach(function (m) { m.remove(); });
+      });
+      function placeAll(t) {
+        var pt = opts.path.getPointAtLength(t * len);
+        opts.packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+        tokens.forEach(function (tok, i) {
+          var back = opts.path.getPointAtLength(Math.max(0, t - 0.04 * (i + 1)) * len);
+          tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y);
         });
-        var tokenAnim = { duration: dur, ease: "inOutQuad",
-          delay: AnimeLib.stagger ? AnimeLib.stagger(160) : 0 };
-        Object.keys(mp).forEach(function (k) { tokenAnim[k] = mp[k]; });
-        tl.add(opts.tokens, tokenAnim, 0);
       }
-      if (opts.nodes && opts.nodes.length) {
-        tl.add(opts.nodes, { scale: [1, 1.045, 1], duration: 520, ease: "outQuad",
-          delay: AnimeLib.stagger ? AnimeLib.stagger(90) : 0 }, 0);
-      }
+      placeAll(0);
+      tl.add(progress, { t: 0.52, duration: dur, ease: "inOutQuad",
+        onUpdate: function () { placeAll(progress.t); } }, 0);
       diagramTimeline = tl;
-      if (!opts.playing && tl.seek) { try { tl.seek(tl.duration); tl.pause(); } catch (e) {} }
+      if (!opts.playing && tl.seek) { try { tl.seek(tl.duration); tl.pause(); placeAll(0.52); } catch (e) {} }
       return true;
     } catch (e) { return false; }
   };
@@ -1889,6 +2392,22 @@
         /* safety: never leave a card hidden */
         setTimeout(function () { if (el.style.opacity === "0") play(); }, 1600);
       } else play();
+    });
+    /* Motion: stage nodes enter with a soft rise (packet is Anime.js) */
+    var focusNodes = Array.prototype.slice.call(root.querySelectorAll(".focus-node"))
+      .filter(function (el) { return !el.dataset.motionDone; });
+    focusNodes.forEach(function (el) { el.dataset.motionDone = "1"; });
+    if (focusNodes.length) {
+      animate(focusNodes, { opacity: [0, 1], y: [18, 0], scale: [0.96, 1] },
+        { duration: 0.45, delay: stagger ? stagger(0.12) : 0, ease: EASE_OUT });
+    }
+    var dashCards = Array.prototype.slice.call(
+      root.querySelectorAll(".greeting-card, .dash-stat, .constellation, .activity-card, .continue-card, .milestone-banner"))
+      .filter(function (el) { return !el.dataset.motionDone; });
+    dashCards.forEach(function (el, i) {
+      el.dataset.motionDone = "1";
+      animate(el, { opacity: [0, 1], y: [14, 0] },
+        { duration: 0.35, delay: Math.min(i, 8) * 0.05, ease: EASE_OUT });
     });
     /* progress bars + ring animate to value */
     root.querySelectorAll(".progress-bar > i").forEach(function (bar) {

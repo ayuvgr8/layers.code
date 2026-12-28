@@ -2,7 +2,7 @@
    HTML/JS/CSS: network-first (fresh after every deploy, cache only as
    offline fallback). Icons/images: cache-first. Versioned caches are
    cleaned on activate. */
-var VERSION = "layers-v20261229d";
+var VERSION = "layers-v20261229e";
 var SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "content.js",
   "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
@@ -32,7 +32,7 @@ self.addEventListener("fetch", function (e) {
     return;
   }
   /* network-first for documents and code: a deploy is never masked */
-  e.respondWith(fetch(req).then(function (res) {
+  e.respondWith(fetch(req, { cache: "no-store" }).then(function (res) {
     var copy = res.clone();
     caches.open(VERSION).then(function (c) { c.put(req, copy); });
     return res;

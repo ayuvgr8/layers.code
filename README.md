@@ -167,12 +167,18 @@ both themes.
 ## Credits
 
 - UI patterns inspired by affectUI (MIT) — adapted in vanilla CSS/JS.
-- Animation: Motion (motiondivision/motion, MIT) via CDN with
-  no-JS/offline fallback — UI transitions, card stagger/inView, hero
-  reveal, number ticker, progress ring, hover/tap.
-- Diagram engine: Anime.js (juliangarnier/anime, MIT) via CDN with
-  fallback to the built-in `getPointAtLength` animation — SVG motion-path
-  packet/token travel, connector line-draw, node pulse, scene timelines.
+- Animation: Motion (motiondivision/motion, MIT, `motion@12.40.0`) via
+  CDN with no-JS/offline fallback — UI transitions, card stagger/inView,
+  hero reveal, number ticker, progress ring, hover/tap, stage-node
+  entrance, dashboard/catalog card entrance.
+- Diagram engine: Anime.js (juliangarnier/anime, MIT, `animejs@4.3.6`)
+  via CDN with fallback to the built-in `getPointAtLength` animation —
+  connector line-draw (`svg.createDrawable`) and packet/trail travel
+  along the scene path, resting at the path midpoint.
+- Node illustrations and small glyphs: original hand-drawn isometric SVG
+  (pastel platform slab + distinct glyph per component) in a Lucide-like
+  stroke style. No Lucide (ISC) paths or other icon-library artwork are
+  copied; the style reference only informed stroke weight and simplicity.
 - Video: Remotion sibling package in `remotion/` (see its README for the
   Remotion license note); Motion Canvas (motion-canvas/motion-canvas, MIT)
   sibling in `motion-canvas/`; Manim Community (ManimCommunity/manim, MIT)
