@@ -1016,13 +1016,12 @@
   function specDiagramSVG(lesson, spec, sc) {
     var visible = sc.visible, pair = sc.packet || ["request", "result"];
     var pos = {};
-    if (visible.length === 2) {
-      pos[visible[0]] = [185, 238]; pos[visible[1]] = [815, 238];
-    } else {
-      visible.forEach(function (ni, vi) {
-        pos[ni] = [Math.round(85 + vi * (830 / (visible.length - 1))), vi % 2 ? 268 : 205];
-      });
-    }
+    var spread = {2:[200,800],3:[170,500,830],4:[140,380,620,860],
+      5:[120,310,500,690,880],6:[105,263,421,579,737,895]}[visible.length] ||
+      visible.map(function (_, vi) { return Math.round(105 + vi * (790 / Math.max(1, visible.length - 1))); });
+    visible.forEach(function (ni, vi) {
+      pos[ni] = [spread[vi], visible.length === 2 ? 232 : (vi % 2 ? 262 : 208)];
+    });
     function edgePath(i, j, dipExtra) {
       var a = pos[i], b = pos[j], mx = Math.round((a[0] + b[0]) / 2);
       var dip = Math.max(a[1], b[1]) + (dipExtra ? dipExtra + 55 : 135);
@@ -1052,10 +1051,9 @@
         (ni < Math.max(sc.active[0], sc.active[1]) ? "done" : "upcoming"));
       var f = KIND_FILLS[kind] || NODE_PASTELS[ni % NODE_PASTELS.length];
       if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
-      var scale = sc.scales && sc.scales[vi] ? sc.scales[vi] :
-        (visible.length === 2
-          ? (state === "target" ? 2.18 : (state === "source" ? 1.98 : 1.6))
-          : (state === "target" ? 1.62 : (state === "source" ? 1.54 : 1.34)));
+      var baseScale = {2:1.9,3:1.48,4:1.32,5:1.18,6:1.06}[visible.length] || 1.1;
+      var scale = sc.scales && sc.scales[vi] ? Math.min(sc.scales[vi], baseScale + 0.22) :
+        baseScale + (state === "target" ? 0.12 : (state === "source" ? 0.06 : 0));
       var badge = "";
       if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
         '<rect x="-34" y="-154" width="68" height="26" rx="13"/>' +
@@ -1068,7 +1066,7 @@
         '<text class="pipe-name" x="0" y="' + Math.round(80 + 59 * scale) + '" text-anchor="middle">' + esc(node[0]) + "</text>" +
         '<text class="pipe-sub" x="0" y="' + Math.round(104 + 59 * scale) + '" text-anchor="middle">' + esc(node[1]) + "</text></g>";
     }).join("");
-    var pillW = Math.min(138, Math.max(pair[0].length, pair[1].length) * 8.4 + 44);
+    var pillW = Math.min(124, Math.max(72, Math.max(pair[0].length, pair[1].length) * 7.6 + 40));
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
@@ -1078,9 +1076,9 @@
       return '<g class="packet-pill" data-packet="' + id + '" data-morph="0.62" data-label-before="' +
         esc(pair[0]) + '" data-label-after="' + esc(pair[1]) +
         '" transform="translate(-80 -80)"><g data-packet-scale>' +
-        '<rect x="' + (-pillW / 2) + '" y="-17" width="' + pillW + '" height="34" rx="17"/>' +
-        '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
-        '<text data-packet-label x="8" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
+        '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
+        '<circle cx="' + (-pillW / 2 + 14) + '" cy="0" r="4.5" fill="#fff"/>' +
+        '<text data-packet-label x="7" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
     }
     var src = spec.nodes[sc.active[0]], tgt = spec.nodes[sc.active[1]];
     var bubble = sc.bubble
@@ -1102,47 +1100,44 @@
   function diagramSVG(lesson, activeStep, step) {
     var fl = flagship(lesson);
     if (fl && fl.diagram && step && step.spec) return specDiagramSVG(lesson, fl.diagram, step.spec);
+    /* Generated lessons: progressive reveal like the core spec lessons.
+       Only nodes introduced so far render (scene 1 = first pair), spread
+       across the full stage at a count-aware scale so end blocks never
+       clip and there are no ghost nodes / dashed ghost V connectors. */
     var a = archetypeOf(lesson);
     var n = a.nodes.length;
     var active = Math.max(0, Math.min(activeStep, n - 2));
     var source = a.nodes[active], target = a.nodes[active + 1];
-    var xs = a.nodes.map(function (_, i) { return Math.round(85 + i * (830 / (n - 1))); });
-    var ys = a.nodes.map(function (_, i) { return i % 2 ? 272 : 208; });
+    var count = Math.min(n, active + 2); /* introduced nodes only */
+    var xs = {2:[200,800],3:[170,500,830],4:[140,380,620,860],
+      5:[120,310,500,690,880],6:[105,263,421,579,737,895]}[count];
+    var ys = xs.map(function (_, i) { return count === 2 ? 232 : (i % 2 ? 262 : 208); });
+    var baseScale = {2:1.9,3:1.48,4:1.32,5:1.18,6:1.06}[count] || 1.1;
     function segPath(i) {
       var mx = Math.round((xs[i] + xs[i + 1]) / 2);
-      var dip = Math.max(ys[i], ys[i + 1]) + 132;
-      return "M" + (xs[i] + 52) + " " + (ys[i] + 58) + " L" + mx + " " + dip +
-        " L" + (xs[i + 1] - 52) + " " + (ys[i + 1] + 58);
+      var dip = Math.max(ys[i], ys[i + 1]) + (count === 2 ? 150 : 128);
+      return "M" + (xs[i] + 64) + " " + (ys[i] + 58) + " L" + mx + " " + dip +
+        " L" + (xs[i + 1] - 64) + " " + (ys[i + 1] + 58);
     }
     var edges = "";
-    for (var i = 0; i < n - 1; i++) {
-      var cls = i < active ? "done" : (i === active ? "active" : "upcoming");
+    for (var i = 0; i < count - 1; i++) {
+      var cls = i < active ? "done" : "active";
       edges += '<path class="pipe-edge ' + cls + '"' +
         (i === active ? ' id="scene-edge-' + active + '" data-edge="' + active + '" data-active="1"' : "") +
         ' d="' + segPath(i) + '"/>';
-      if (i === active + 1) { /* status badge on the next, still-closed hop */
-        var qx = Math.round((xs[i] + xs[i + 1]) / 2), qy = Math.max(ys[i], ys[i + 1]) + 132 - 30; /* badge floats above the line */
-        edges += '<g class="pipe-badge queued"><rect x="' + (qx - 34) + '" y="' + (qy - 13) +
-          '" width="68" height="26" rx="13"/><text x="' + qx + '" y="' + (qy + 5) +
-          '" text-anchor="middle">queued</text></g>';
-      }
     }
-    var nodes = a.nodes.map(function (node, i) {
+    var nodes = a.nodes.slice(0, count).map(function (node, i) {
       var kind = nodeKind(node[0]);
-      var state = i < active ? "done" : (i === active ? "source" :
-        (i === active + 1 ? "target" : "upcoming"));
+      var state = i < active ? "done" : (i === active ? "source" : "target");
       var f = KIND_FILLS[kind] || NODE_PASTELS[i % NODE_PASTELS.length];
-      if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
-      var scale = state === "target" ? 1.62 : (state === "source" ? 1.54 : 1.34);
+      var scale = baseScale + (state === "target" ? 0.12 : (state === "source" ? 0.06 : 0));
       var badge = "";
-      if (state === "done") badge = '<g class="pipe-badge done"><rect x="-30" y="-148" width="60" height="24" rx="12"/>' +
-        '<text x="0" y="-132" text-anchor="middle">done</text></g>';
       if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
          '<rect x="-34" y="-154" width="68" height="26" rx="13"/>' +
         '<circle cx="-14" cy="-141" r="4"/><circle cx="0" cy="-141" r="4"/><circle cx="14" cy="-141" r="4"/></g>';
       return '<g class="pipe-node ' + state + '" data-node="' + i + '" data-art="' + kind +
         '" transform="translate(' + xs[i] + " " + ys[i] + ')" tabindex="0" role="img" aria-label="' +
-        esc(node[0] + " — " + node[1] + (state === "upcoming" ? " (upcoming)" : "")) +
+        esc(node[0] + " \u2014 " + node[1]) +
         '" style="--node-scale:' + scale + ";animation-delay:" + (i * 90) + 'ms">' +
         '<g class="pipe-art">' + isoBlock(kind, f[0], f[1]) + "</g>" + badge +
         '<text class="pipe-name" x="0" y="' + Math.round(80 + 59 * scale) + '" text-anchor="middle">' + esc(node[0]) + "</text>" +
@@ -1150,7 +1145,7 @@
     }).join("");
     var pair = PACKET_TRANSFORM[lesson.archetype] ||
       [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
-    var pillW = Math.min(138, Math.max(pair[0].length, pair[1].length) * 8.4 + 44);
+    var pillW = Math.min(124, Math.max(72, Math.max(pair[0].length, pair[1].length) * 7.6 + 40));
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
@@ -1159,21 +1154,19 @@
     function packetPill(id) {
       return '<g class="packet-pill" data-packet="' + id + '" data-label-before="' + esc(pair[0]) +
         '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g data-packet-scale>' +
-         '<rect x="' + (-pillW / 2) + '" y="-17" width="' + pillW + '" height="34" rx="17"/>' +
-        '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
-        '<text data-packet-label x="8" y="5" text-anchor="middle"' +
-        (Math.max(pair[0].length, pair[1].length) * 7.2 > pillW - 36
-          ? ' textLength="' + (pillW - 36) + '" lengthAdjust="spacingAndGlyphs"' : "") +
-        ">" + esc(pair[0]) + "</text></g></g>";
+         '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
+        '<circle cx="' + (-pillW / 2 + 14) + '" cy="0" r="4.5" fill="#fff"/>' +
+        '<text data-packet-label x="7" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
     }
-    var srcPct = Math.round(xs[active] / 10), shift = active >= 3 ? " shift-left" : "";
+    var srcPct = Math.max(16, Math.min(84, Math.round(xs[active] / 10)));
+    var shift = srcPct > 62 ? " shift-left" : "";
     return '<div class="stage-pipeline" aria-label="Scene diagram: ' +
       esc(source[0]) + " hands off to " + esc(target[0]) + '">' +
       '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
       esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
       detailCardHTML(lesson, active) +
       '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
-      esc("Pipeline: " + a.nodes.map(function (x) { return x[0]; }).join(", ")) + '">' +
+      esc("Diagram: " + a.nodes.slice(0, count).map(function (x) { return x[0]; }).join(", ")) + '">' +
       edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
       packetPill(0) + packetPill(1) + "</svg></div>";
@@ -1351,7 +1344,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229y" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229z" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1980,8 +1973,15 @@
     if (title.indexOf("\u2192") >= 0) title = title.split("\u2192").pop().trim();
     title = title.replace(/^(the|a|an)\s+/i, "").replace(/[:.,!?]+$/, "");
     var words = title.split(/\s+/).map(function (w) { return w.replace(/[,;:]+$/, ""); }).filter(Boolean);
+    var STOP = { and: 1, or: 1, of: 1, the: 1, a: 1, an: 1, to: 1, for: 1, in: 1, on: 1, with: 1 };
+    while (words.length > 1 && STOP[words[words.length - 1].toLowerCase()]) words.pop();
+    var FIXED = { "why this matters": "Why this", "failure modes to design for": "Failure",
+      "checks and guardrails": "Guards", "in production": "Production",
+      "recap and check": "Recap" };
+    var fixed = FIXED[title.toLowerCase()];
+    if (fixed) { if (seen) seen[fixed.toLowerCase()] = 1; return fixed; }
     var name = words[0] || "Scene";
-    if (words[1] && (name + " " + words[1]).length <= 12) name += " " + words[1];
+    if (words[1] && !STOP[words[1].toLowerCase()] && (name + " " + words[1]).length <= 14) name += " " + words[1];
     if (name.length > 13) name = name.slice(0, 12).replace(/\s+\S*$/, "") || name.slice(0, 12);
     if (seen) {
       var base = name, n = 2;
@@ -2239,13 +2239,10 @@
         packet.classList.toggle("transformed", !!transformed);
         return;
       }
-      label.style.opacity = "0";
-      packet.__labelTimer = setTimeout(function () {
-        if (!player || !document.body.contains(packet)) return;
-        label.textContent = text;
-        packet.classList.toggle("transformed", !!transformed);
-        label.style.opacity = "1";
-      }, 170);
+      /* instant swap: a faded label read as a giant blank pill in screenshots */
+      label.textContent = text;
+      label.style.opacity = "1";
+      packet.classList.toggle("transformed", !!transformed);
     }
     /* Packet system: TWO dot+pills on the connector, half a period apart.
        Each spawns (fade+scale in) at the source roughly every 2.2s,

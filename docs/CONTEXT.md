@@ -396,3 +396,21 @@ live) — head auto-height min96, H1 block 32px below breadcrumb.
 NEW badge inline-flex nowrap. Dash stat label/sub contrast raised.
 Skip-link fully off-canvas until keyboard focus; #app focus outline none
 (stray blue line top removed).
+
+## Stage picturing fix (2026-12-29z)
+Ayush screenshot (generated capstone scene 2): blocks clipped left edge,
+huge empty right with ghost V connectors, giant blank orange packet pill,
+faint detail card, buttons too big. Root causes: generated renderer drew
+all 6 nodes at 1.34-1.62 scale on 85..915 (end blocks clip, upcoming
+ghosts + dashed Vs fill the right), packet label faded to opacity 0 on
+morph (blank pill), detail card entrance animation + low-contrast rows.
+Fix: generated lessons progressive-reveal like core — only introduced
+nodes (active+2), count-aware spread (2:[200,800] ... 6:[105..895]) and
+scale (1.9 down to 1.06, target +0.12), done/active edges only, no
+ghosts/queued badge; spec renderer same spread/scale caps so core end
+blocks never clip. Packet pill capped 124x30, label instant-swap always
+opacity 1 (no fade). Detail card opaque white, ink rows 13px/650, no
+entrance animation. Transport compact 36px throughout (pause/primary/
+icon/toggle/voice/speed). Stepper names: fixed map (Why this/Failure/
+Guards/Production/Recap), trailing stopwords stripped, labels wrap
+2 lines instead of truncating. Assets v=20261229z, not pushed at writing.
