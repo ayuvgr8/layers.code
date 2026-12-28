@@ -284,11 +284,11 @@
       return '<a class="mod-row' + (li >= 4 ? " mod-extra" : "") + '" href="#/lesson/' + esc(l.id) +
         '" title="' + esc(l.title) + '">' +
         '<span class="check-badge sm' + (isDone(l.id) ? " done" : "") + '" aria-hidden="true">' + ICON.check + "</span>" +
-        '<span class="mod-row-title">' + esc(l.title) + " " + newBadge(l) + "</span>" +
-        '<span class="mod-row-meta">' + sceneCount(l) + " scenes</span></a>";
+        '<span class="mod-row-main"><span class="mod-row-title">' + esc(l.title) + " " + newBadge(l) + "</span>" +
+        '<span class="mod-row-meta">' + sceneCount(l) + " scenes</span></span></a>";
     }).join("");
     var eyebrow = (SHORT_TRACK[track.name] || track.name) + " " + String(i + 1).padStart(2, "0");
-    return '<article class="card module-card" style="--track-color:' + esc(track.color) + '"><div class="meta-row"><span class="mod-tile mod-tile-' + (i % 6) +
+    return '<article class="card module-card" style="--track-color:' + esc(track.color) + '"><div class="meta-row"><span class="mod-tile tile-' + esc(track.tile || "lavender") +
       '" aria-hidden="true"><svg viewBox="0 0 24 24">' + MODULE_GLYPHS[moduleGlyph(mod)] + "</svg></span>" +
       '<span class="module-eyebrow">' + esc(eyebrow.toUpperCase()) + "</span>" +
       (mod.badge ? '<span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") +
@@ -1351,7 +1351,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229w" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229x" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +

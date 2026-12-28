@@ -365,3 +365,15 @@ NEW violet gradient; level chips green/peach/pink; module chip lavender;
 topic chip dots; scene eyebrow tan pill; stepper seen green tint,
 active blue gradient, progress line blue->violet; key-idea lavender.
 Assets v=20261229w, not pushed at writing.
+
+## Production polish (2026-12-29x)
+Lesson H1 32px/800 left (head 88px desktop shell). Catalog lesson rows:
+title wraps 2-line clamp, scene meta below title (mod-row-main), no
+single-line ellipsis. Module cards min-height auto, grid-auto-rows 1fr
+equal rows, view-all pinned bottom. Milestone tight (pad 20/24, ring
+72px). Search/filters/chips/showing-line left-aligned on page-title axis
+(no longer centered). Theme toggle icon clipped root cause: later
+display:block rules re-showed both sun+moon, stacking two svgs in the
+22px knob; now exactly one icon per theme, knob overflow hidden.
+Per-track pastel tint: track/module cards 5-6% track-colour wash,
+module tile uses track tile (not rotating). Assets v=20261229x.
