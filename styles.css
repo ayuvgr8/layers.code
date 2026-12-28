@@ -2328,3 +2328,14 @@ html{scroll-padding-top:76px}
 .prev-next{margin:6px 0 8px;gap:10px}
 .prev-next a{padding:10px 14px;gap:2px;justify-content:center;min-height:0}
 .prev-next-label{margin-top:16px}
+
+/* v=q: play/pause circle must survive the ghost-button layer above —
+   equal specificity let background:none win, leaving a white glyph on
+   transparent (invisible button). Higher-specificity rule restores it. */
+.controls.transport .ctrl-btn.pause-circle{background:var(--primary);
+  border-color:var(--primary);color:#fff;box-shadow:none}
+.controls.transport .ctrl-btn.pause-circle:hover{background:var(--primary);
+  color:#fff;filter:brightness(1.07)}
+.controls.transport .ctrl-btn.pause-circle svg{width:18px;height:18px;display:block}
+.controls.transport .ctrl-btn.pause-circle svg path{fill:#fff}
+.controls.transport .ctrl-btn.pause-circle:disabled{background:var(--primary);opacity:.55}

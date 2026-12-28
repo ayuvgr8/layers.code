@@ -244,3 +244,18 @@ Stage tighter (spec viewBox 318, nodes raised), packet endpoints clear of
 blocks. End-to-end: scroll-padding-top 76px (no header clip), objectives
 single chip (counter ::before removed), quiz compact max-width 860,
 lesson-nav compact, current track/module forced expanded. Assets v=20261229p.
+
+## Urgent fixes (2026-12-29q)
+1) #/lessons full-page crash root cause: topicChips() sorted tracks by
+   `current.trackId`, but `current` only exists as outlineHTML's parameter —
+   ReferenceError in catalog scope, caught by route error boundary. Fixed to
+   sort by activeTrackId. (Also broke #/tracks, same chips.)
+2) Play/pause invisible: v=p ghost transport layer
+   (.controls.transport .ctrl-btn{background:none}) had equal specificity to
+   .pause-circle and came later, wiping the primary disc; white glyph on
+   transparent. Fixed with higher-specificity .ctrl-btn.pause-circle rule.
+3) Packet pills stacking at V dip: separation guard measured path fraction
+   (half-period pills never <30%, so it never fired) while 116px labels
+   overlap in pixels on short segments. Guard now pixel-based
+   (dx<124 && dy<40 fades younger + its trail), lanes widened ±17 -> ±24.
+Assets v=20261229q, not pushed at time of writing.

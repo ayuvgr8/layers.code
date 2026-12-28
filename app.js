@@ -1347,7 +1347,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229p" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229q" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1478,7 +1478,9 @@
     }
     return '<div class="topic-chips" role="group" aria-label="Filter by topic">' +
       chip("", "All topics", LESSONS.length, "", !activeTrackId) +
-      TRACKS.slice().sort(function (a, b) { return (b.id === current.trackId) - (a.id === current.trackId); }).map(function (t) {
+      /* active track first; NOTE: no `current` lesson exists in catalog
+         scope — referencing it here crashed #/lessons in v=p */
+      TRACKS.slice().sort(function (a, b) { return (b.id === activeTrackId) - (a.id === activeTrackId); }).map(function (t) {
         return chip(t.id, SHORT_TRACK[t.name] || t.name, t.lessons.length, t.color, t.id === activeTrackId);
       }).join("") + "</div>";
   }
@@ -2263,9 +2265,10 @@
         if (!len) return;
         /* staggered lanes: the two pills never share a line, so labels
            cannot stack even where smoothstep ends bunch them */
-        var lane = packet.getAttribute("data-packet") === "0" ? -17 : 17;
+        var lane = packet.getAttribute("data-packet") === "0" ? -24 : 24;
         var pt = path.getPointAtLength(pos * len);
         packet.__pos = pos; packet.__alpha = alpha; packet.__tp = tp;
+        packet.__x = pt.x; packet.__y = pt.y + lane;
         packet.setAttribute("transform", "translate(" + pt.x + " " + (pt.y + lane) + ")");
         packet.style.opacity = String(Math.max(0, Math.min(1, alpha)));
         var scaler = packet.querySelector("[data-packet-scale]");
@@ -2294,14 +2297,20 @@
         packets.forEach(function (packet, i) {
           if (placePacket(packet, (phase + i * 0.5) % 1)) inside = true;
         });
-        /* min separation: if the pills ever get within 30% of the path,
-           fade the younger (spawning) one out instead of stacking labels */
-        if (packets.length === 2 && packets[0].__pos != null && packets[1].__pos != null) {
-          var dist = Math.abs(packets[0].__pos - packets[1].__pos);
-          if (dist < 0.3 && packets[0].__alpha > 0 && packets[1].__alpha > 0) {
+        /* min separation in PIXELS, not path fraction: half-period pills
+           never get within 30% of path length, yet on short segments /
+           at the V dip their 116px labels still stack. Fade the younger
+           pill whenever the rendered boxes would overlap. */
+        if (packets.length === 2 && packets[0].__x != null && packets[1].__x != null) {
+          var dx = Math.abs(packets[0].__x - packets[1].__x);
+          var dy = Math.abs(packets[0].__y - packets[1].__y);
+          if (dx < 124 && dy < 40 && packets[0].__alpha > 0 && packets[1].__alpha > 0) {
             var young = packets[0].__tp < packets[1].__tp ? packets[0] : packets[1];
-            var keep = Math.max(0, (dist - 0.12) / 0.18);
+            var keep = Math.max(0, Math.min((dx - 80) / 44, (dy - 28) / 12));
             young.style.opacity = String(Math.min(1, young.__alpha * keep));
+            var yg = app.querySelector('[data-trail-group="' +
+              young.getAttribute("data-packet") + '"]');
+            if (yg) yg.style.opacity = young.style.opacity;
           }
         }
         if (processing) processing.classList.toggle("active", inside);
