@@ -42,7 +42,7 @@ const MUTED = "#55607e";
 const BG = "#eef1f8";
 const CARD = "#ffffff";
 const BORDER = "#d5dcee";
-const GRAD = "linear-gradient(135deg,#818cf8,#6366f1 55%,#0ea5c6)";
+const GRAD = "linear-gradient(135deg,#8b5cf6,#4f46e5 52%,#2563eb)";
 const FONT =
   "-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Arial, sans-serif";
 
@@ -62,17 +62,11 @@ const LogoTile: React.FC<{size: number}> = ({size}) => (
       flexShrink: 0,
     }}
   >
-    <svg width={size * 0.72} height={size * 0.72} viewBox="0 0 36 36">
-      <path d="M18 6 29 12 18 18 7 12Z" fill="#fff" />
-      <path
-        d="M9.5 19.5 18 24l8.5-4.5M9.5 24.5 18 29l8.5-4.5"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity="0.92"
-      />
+    <svg width={size * 0.86} height={size * 0.86} viewBox="0 0 64 64">
+      <path d="M34 12.5 51 21.5 34 30.5 17 21.5Z" fill="#fff7e8" />
+      <path d="M17 32.5 32 40.5 47 32.5" fill="none" stroke="#fff7e8" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" opacity="0.94" />
+      <path d="M15 42.5 30 50.5 45 42.5" fill="none" stroke="#fdba74" strokeWidth="5.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="50.5" cy="13.5" r="4.4" fill="#fb923c" stroke="#fff7e8" strokeWidth="1.8" />
     </svg>
   </div>
 );

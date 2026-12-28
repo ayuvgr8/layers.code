@@ -651,31 +651,34 @@
       var grow = [1, 0.35, -0.08, 0.05][i % 4];
       var val = m[1] * (1 + grow * stepIdx * 0.6);
       if (m[1] === 0) val = stepIdx * (i === 1 ? 1 : 24);
-      var shown = val >= 1000 ? Math.round(val).toLocaleString("en-US")
-        : (Math.round(val * 10) / 10).toString();
+      var decimalMetric = /COST|LOSS|ERRORS|QUALITY|STORAGE|GPU/.test(m[0]) && Math.abs(val) < 100;
+      var shown = decimalMetric ? (Math.round(val * 10) / 10).toString()
+        : Math.round(val).toLocaleString("en-US");
       return '<div class="metric-card"><span>' + m[0] + '</span><b data-metric="' + val +
         '" data-suffix="' + esc(m[2]) + '">' + shown + esc(m[2]) + "</b></div>";
     }).join("");
   }
   function heroDiagram() {
     var nodes = [["User", "goal"], ["Agent", "plans"], ["MCP Tool", "acts"], ["Memory", "recalls"], ["Answer", "grounded"]];
-    var pos = [[90, 70], [250, 150], [420, 70], [580, 150], [720, 70]], edges = "", packets = "", boxes = "";
+    var kinds = ["person", "bot", "gear", "cylinder", "chat"];
+    var pos = [[92, 92], [252, 168], [412, 92], [572, 168], [722, 92]], edges = "", packets = "", boxes = "";
     for (var i = 0; i < pos.length - 1; i++) {
       var d = "M" + pos[i][0] + " " + pos[i][1] + " Q" + ((pos[i][0] + pos[i + 1][0]) / 2) + " " +
-        (Math.min(pos[i][1], pos[i + 1][1]) - 34) + " " + pos[i + 1][0] + " " + pos[i + 1][1];
+        (Math.min(pos[i][1], pos[i + 1][1]) - 42) + " " + pos[i + 1][0] + " " + pos[i + 1][1];
       edges += '<path class="hd-edge" id="hd-edge-' + i + '" d="' + d + '"/>';
-      packets += '<circle class="hd-packet" r="6"><animateMotion dur="' + (2.6 + i * 0.35) +
+      packets += '<circle class="hd-packet" r="7"><animateMotion dur="' + (2.6 + i * 0.35) +
         's" repeatCount="indefinite" begin="' + (i * 0.55) + 's"><mpath href="#hd-edge-' + i + '"/></animateMotion></circle>';
     }
     nodes.forEach(function (n, i) {
-      boxes += '<g class="hd-node"><rect x="' + (pos[i][0] - 62) + '" y="' + (pos[i][1] - 28) + '" width="124" height="56" rx="13"/>' +
-        '<text x="' + pos[i][0] + '" y="' + (pos[i][1] - 1) + '" text-anchor="middle">' + n[0] + "</text>" +
-        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 16) + '" text-anchor="middle">' + n[1] + "</text></g>";
+      var f = NODE_PASTELS[i % NODE_PASTELS.length];
+      boxes += '<g class="hd-node"><ellipse class="node-shadow" cx="' + pos[i][0] + '" cy="' + (pos[i][1] + 52) + '" rx="46" ry="9"/>' +
+        nodeArt(kinds[i], pos[i][0], pos[i][1], 1.08, f[0], f[1]) +
+        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 80) + '" text-anchor="middle">' + n[0] + "</text>" +
+        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 99) + '" text-anchor="middle">' + n[1] + "</text></g>";
     });
-    return '<svg viewBox="0 0 810 220" role="img" aria-label="Diagram of a request moving from user through agent, tool and memory to an answer">' +
+    return '<svg viewBox="0 0 814 292" role="img" aria-label="Diagram of a request moving from user through agent, tool and memory to an answer">' +
       edges + packets + boxes + "</svg>";
   }
-
   /* ---------- views ---------- */
   function continueCard() {
     var l = state.lastLesson && BY_ID[state.lastLesson];
@@ -736,8 +739,8 @@
         var l = BY_ID[id];
         return '<li class="core-item' + (isDone(id) ? " done" : "") + '">' +
           '<span class="core-num">' + (isDone(id) ? "\u2713" : i + 1) + "</span>" +
-          '<a href="#/lesson/' + esc(id) + '">' + esc(l.title) + "</a>" +
-          '<span class="core-meta">' + esc(l.trackName) + " \u00b7 " + l.minutes + " min</span></li>";
+          '<span class="core-body"><a href="#/lesson/' + esc(id) + '">' + esc(l.title) + "</a>" +
+          '<span class="core-meta">' + esc(l.trackName) + " \u00b7 " + l.minutes + " min</span></span></li>";
       }).join("") + "</ol></section>";
   }
   function viewHome() {
@@ -761,7 +764,7 @@
       '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/>' +
       '<text x="64" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">' + pct + "%</text></svg>" +
       '<span class="muted small">of ' + LESSONS.length + " lessons complete</span></div>" +
-      '<div class="dash-main"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span>' +
+      '<div class="dash-main"><div class="hero-brand-row"><img class="hero-logo" src="icon.svg?v=20261229b" alt="" width="44" height="44"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span></div>' +
       "<h1>See how AI systems really work, <span class=\"grad-text\">layer by layer.</span></h1>" +
       '<p class="lede">Animated diagrams, narrated scenes and quick checks across four tracks: ' +
       "advanced AI engineering, agents and security; the friendly on-ramp to agents and LLMs; AIOps & MLOps for running it all; and system design at scale.</p>" +
@@ -1098,7 +1101,7 @@
           (i + 1) + ": " + esc(st.title) + '"><span class="segment-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           MODULE_ICONS[i % MODULE_ICONS.length] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
           '<span title="' + esc(st.title) + '">' + (i + 1) + ". " +
-          esc(st.title.split(/\s+/).slice(0, 2).join(" ").replace(/[,:]$/, "")) + "</span></button>";
+          esc(st.title.split(/\s+/)[0].replace(/[,:]$/, "")) + "</span></button>";
       }).join("") + "</div>" +
       '<div class="controls transport">' +
       '<button class="ctrl-btn" id="btn-restart" type="button" aria-label="Restart lesson">\u21ba Restart</button>' +
@@ -1268,8 +1271,9 @@
         var target = parseFloat(el.getAttribute("data-metric")) || 0;
         var suffix = el.getAttribute("data-suffix") || "";
         var fmt = function (v) {
-          return (v >= 1000 ? Math.round(v).toLocaleString("en-US")
-            : (Math.round(v * 10) / 10).toString()) + suffix;
+          var decimal = /¢|\$|TB/.test(suffix) || (Math.abs(target) < 10 && target % 1 !== 0);
+          return (decimal ? (Math.round(v * 10) / 10).toString()
+            : Math.round(v).toLocaleString("en-US")) + suffix;
         };
         if (reduced) { el.textContent = fmt(target); return; }
         var start = performance.now(), from = target * 0.55;
@@ -1832,8 +1836,12 @@
       var words = splitHeadline(h1);
       if (words.length) {
         words.forEach(function (w) { w.style.opacity = "0"; w.style.transform = "translateY(14px)"; });
+        var clearWords = function () { words.forEach(function (w) {
+          w.style.opacity = ""; w.style.transform = ""; }); };
         animate(words, { opacity: [0, 1], y: [14, 0] },
-          { duration: 0.25, delay: stagger ? stagger(0.05) : 0, ease: EASE_OUT });
+          { duration: 0.25, delay: stagger ? stagger(0.05) : 0, ease: EASE_OUT,
+            onComplete: clearWords });
+        setTimeout(clearWords, 1400); /* never leave headline words hidden/clipped */
       }
     }
     /* number ticker */
@@ -1868,7 +1876,7 @@
       bar.dataset.motionDone = "1";
       animate(bar, { scaleX: [0, 1] }, { duration: 0.45, ease: EASE_OUT });
     });
-    root.querySelectorAll(".ring .fill").forEach(function (ring) {
+    root.querySelectorAll(".ring.fill").forEach(function (ring) {
       if (ring.dataset.motionDone) return;
       ring.dataset.motionDone = "1";
       var circ = parseFloat(ring.getAttribute("stroke-dasharray")) || 0;

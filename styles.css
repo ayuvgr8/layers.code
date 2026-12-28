@@ -861,3 +861,58 @@ html[data-theme="dark"] .node-name,html[data-theme="dark"] .node .sub{stroke:rgb
   .stage,.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
   a{color:#000;text-decoration:none}
 }
+
+/* ===== logo redesign + live visual fixes (2026-12-29b) ===== */
+.brand-mark{width:38px;height:38px;border-radius:11px;flex:none;
+  filter:drop-shadow(0 5px 10px rgba(79,70,229,.32))}
+.brand-name{letter-spacing:-.035em}
+.brand-dot{color:#f97316}
+.footer-brand{display:inline-flex;align-items:center;gap:10px;margin-bottom:8px}
+.footer-mark{width:34px;height:34px}
+.hero-brand-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-logo{width:44px;height:44px;border-radius:13px;flex:none;
+  filter:drop-shadow(0 7px 14px rgba(79,70,229,.30))}
+/* Ring root cause: circles carry BOTH classes (class="ring track"), so
+   descendant selectors (.ring .track) never matched and no stroke was set.
+   Rotate around each circle's own centre via transform-box. */
+.dash-ring svg,.ring-wrap svg{overflow:visible}
+.ring.track,.ring.fill{transform:rotate(-90deg);transform-box:fill-box;transform-origin:center}
+.dash-ring .ring.track,.ring-wrap .ring.track{stroke:#d7e0f2;stroke-width:11}
+html[data-theme="dark"] .dash-ring .ring.track,
+html[data-theme="dark"] .ring-wrap .ring.track{stroke:#2c3763}
+.dash-ring .ring.fill{stroke:url(#dashGrad);stroke-width:11;stroke-linecap:round}
+.ring-wrap .ring.fill{stroke:url(#ringGrad);stroke-width:13;stroke-linecap:round}
+.dash-ring{gap:8px;text-align:center}
+.dash-ring .muted{white-space:nowrap}
+/* Headline: no width clamp that can strand the last words; gradient applies
+   per reveal-word so background-clip never blanks a line. */
+.dash-main h1{max-width:none;overflow:visible;padding-bottom:.1em}
+.grad-text .reveal-word{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal-word{will-change:auto}
+/* Core cards: number tile left, title full-width, meta below title. */
+.core-item{align-items:flex-start}
+.core-body{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.core-body a{font-weight:700;color:var(--text);text-decoration:none;line-height:1.35;overflow-wrap:break-word}
+.core-body a:hover{text-decoration:underline}
+.core-meta{flex:none;white-space:normal;line-height:1.35}
+@media (max-width:560px){.core-meta{display:block}}
+/* Stepper: labels never collide; numbers only below 1100px. */
+.segments{grid-auto-columns:minmax(0,1fr)}
+.segment{min-width:0;overflow:hidden}
+.segment span:last-child{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+@media (max-width:1100px){.segment span:last-child{display:none}}
+/* Explain tabs: one line, equal flex. */
+.rail-tabs{flex-wrap:nowrap}
+.rail-tab{flex:1 1 0;min-width:0;white-space:nowrap;font-size:.82rem;padding:9px 4px;overflow:hidden;text-overflow:ellipsis}
+/* Packet stays clear of detail/tooltip card: detail card sits above target,
+   packet pill is offset below connector and rendered last. */
+.detail-card{pointer-events:none}
+.packet-pill{pointer-events:none}
+/* Hero diagram: isometric pastel nodes, legible labels. */
+.hd-edge{stroke:#b9c6e4;stroke-width:3;stroke-linecap:round}
+.hd-packet{fill:#ea580c;stroke:#fff;stroke-width:2}
+.hd-node .hd-name{fill:#16203c;font:800 17px var(--font);paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;stroke-linejoin:round}
+.hd-node .sub{fill:#4b5878;font:700 13px var(--font);paint-order:stroke;stroke:rgba(255,255,255,.9);stroke-width:4px;stroke-linejoin:round}
+html[data-theme="dark"] .hd-node .hd-name{fill:#eef2ff;stroke:rgba(10,14,28,.9)}
+html[data-theme="dark"] .hd-node .sub{fill:#aebadd;stroke:rgba(10,14,28,.9)}
+html[data-theme="dark"] .hd-edge{stroke:#3a4670}
