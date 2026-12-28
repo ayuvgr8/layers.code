@@ -2339,3 +2339,53 @@ html{scroll-padding-top:76px}
 .controls.transport .ctrl-btn.pause-circle svg{width:18px;height:18px;display:block}
 .controls.transport .ctrl-btn.pause-circle svg path{fill:#fff}
 .controls.transport .ctrl-btn.pause-circle:disabled{background:var(--primary);opacity:.55}
+
+/* ===== symmetry + sticky hardening (2026-12-29r) =====
+   One shell grid every page: header, content, footer share edges.
+   --shell content width, --pad side padding, --gap grid gutter,
+   --section vertical rhythm. Lesson keeps wide shell, same pad/gap. */
+:root{--shell:1240px;--shell-wide:1860px;--pad:24px;--gap:16px;--section:56px;--header-h:60px}
+.wrap{max-width:var(--shell);margin-inline:auto;padding-inline:var(--pad);width:100%}
+.wrap-wide{max-width:var(--shell-wide);padding-inline:var(--pad)}
+/* header edges align with content shell (1240) at wide widths */
+.site-header{padding-inline:max(var(--pad),calc((100vw - var(--shell))/2 + var(--pad)))}
+.site-footer{padding-inline:var(--pad)}
+.footer-inner,.footer-note{max-width:calc(var(--shell) - var(--pad)*2);margin-inline:auto}
+/* section rhythm: same top spacing, no ragged bottoms */
+section.block{padding:var(--section) 0 0}
+.page-head{padding:40px 0 0}
+.section-head{margin-bottom:20px}
+.landing-hero{padding:64px 0 var(--section)}
+.greeting-card{margin-top:32px}
+/* grids: one gutter, equal heights */
+.module-grid,.core-grid,.track-grid,.bento,.dash-stats,.dash-two,.landing-how,.quiz-opts,.prev-next{gap:var(--gap)}
+.module-card,.track-card,.core-item,.dash-stat{height:100%}
+.module-grid>* ,.core-grid>* ,.track-grid>*{min-width:0}
+/* buttons one height system */
+.btn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-sm{min-height:36px}
+.btn-lg{min-height:48px}
+.topic-chip,.filter-chip{min-height:36px;display:inline-flex;align-items:center}
+/* balanced two-col rows */
+.dash-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.activity-card,.continue-card{height:100%}
+.landing-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+.landing-stat{text-align:left}
+/* headings aligned left, same measure */
+.page-head h1,.section-head h2{letter-spacing:-.02em}
+@media (max-width:860px){:root{--pad:16px;--section:40px}
+  .site-header{padding-inline:var(--pad)}}
+/* sticky hardening: no ancestor may break it */
+html,body{overflow-x:clip}
+#app,.wrap,.wrap-wide,.player-shell{overflow:visible;transform:none;filter:none;content-visibility:visible}
+.site-header{position:sticky;top:0;z-index:100}
+.player-shell{align-items:start}
+.player-shell>.outline,.player-shell>.rail{align-self:start}
+@media (min-width:761px){
+  .player-shell>.outline{position:sticky;top:calc(var(--header-h) + 16px);
+    max-height:calc(100dvh - var(--header-h) - 32px);overflow-y:auto;overscroll-behavior:contain}}
+@media (min-width:1101px){
+  .player-shell>.rail{position:sticky;top:calc(var(--header-h) + 16px);
+    max-height:calc(100dvh - var(--header-h) - 32px);overflow-y:auto;overscroll-behavior:contain}}
+.filter-bar{position:sticky;top:var(--header-h);z-index:40}
+@media (max-width:860px){:root{--header-h:56px}.filter-bar{top:var(--header-h)}}

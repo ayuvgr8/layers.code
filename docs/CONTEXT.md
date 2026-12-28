@@ -259,3 +259,14 @@ lesson-nav compact, current track/module forced expanded. Assets v=20261229p.
    overlap in pixels on short segments. Guard now pixel-based
    (dx<124 && dy<40 fades younger + its trail), lanes widened ±17 -> ±24.
 Assets v=20261229q, not pushed at time of writing.
+
+## Symmetry + sticky (2026-12-29r)
+Ayush: "build the symmetry in every page" + "sath mai sab scroll hua jaa
+raha hai". One shell grid: --shell 1240 / --shell-wide 1860 (lesson),
+--pad 24 (16 mobile), --gap 16 all grids, --section 56 rhythm; header
+padding-inline aligns brand/actions with content edges at wide widths;
+footer inner = shell minus pads; equal card heights; buttons 42/36/48.
+Sticky hardening: ancestors (#app/.wrap/.player-shell) overflow visible,
+no transform/filter/content-visibility; header sticky z100; outline+rail
+sticky top header+16 own scroll (rail >1100, outline >760); catalog
+filter-bar sticky under header. Assets v=20261229r.
