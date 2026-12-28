@@ -3,43 +3,73 @@
 **See how AI systems really work, layer by layer.**
 
 Layers is a free visual learning app: animated diagrams show requests, tool
-calls and tokens moving between components while each step is explained (and
-optionally narrated aloud). It covers LLMs, prompt & context engineering, AI
-agents, MCP & tools, memory & RAG, agentic patterns, advanced AI engineering,
-Azure AI services, Azure cloud core, AIOps, MLOps, AI security & governance,
-DevOps & delivery, system design for AI, and data engineering.
+calls and tokens moving between components while each scene is explained and
+narrated aloud. Light pastel design by default, with a dark theme toggle.
+
+## Curriculum — 4 tracks · 152 lessons · ~26.5 hours
+
+| Track | Modules | Lessons | Focus |
+|---|---|---|---|
+| **Advanced AI: Engineering, Agents & Security** (NEW) | 10 | 70 | Advanced LLM engineering (8), multimodal AI (8), advanced AI application engineering (7), advanced agentic systems (8), enterprise AI security & governance (7), AI-native software engineering (5), AI quality assurance & testing (8), inside the transformer (8, NEW), reasoning models & RL (5, NEW), advanced retrieval & context engineering (6, NEW) |
+| **AI Agents & LLMs** | 8 | 24 | LLM foundations (4), AI agents (3), Model Context Protocol (3), agent memory (2), agentic patterns (3), Azure AI services (3), Azure platform (5), putting it together capstone (1) |
+| **AIOps & MLOps** | 6 | 20 | Telemetry foundations, detect & diagnose, predict/heal/learn; build & track models, ship & run models, models driving decisions |
+| **System Design** | 9 | 38 | Thinking at scale (4), getting requests in (4), storing data at scale (4), caching (2), asynchronous & event-driven systems (8), reliability & resilience (3), distributed systems core (4), storage/search/security (3), design case studies (6) |
+
+Each lesson runs 8–10 narrated scenes (intro, animated flow, failure modes,
+guardrails, production notes, recap) with a 3-question quiz.
 
 ## Features
 
-- 15 tracks / 183 lessons organised as track → modules → lessons
-- Animated SVG lesson player: packet travels the active step's path, active
-  components highlight, play/pause auto-advance, speed control, step dots and
-  a clickable transcript
-- Narration via the browser's built-in `speechSynthesis` (graceful fallback
-  to the transcript where unavailable)
-- 3-question quiz per lesson with instant feedback and scoring
-- Full-text search with track/level filters and sorting
-- Progress, bookmarks, theme and last lesson persisted in `localStorage`
-- Dark/light themes, responsive layout, keyboard shortcuts
-  (`/` search, `Space` play/pause, `←`/`→` steps), reduced-motion support
+- Dashboard home: progress ring, completed / in-progress / bookmarked /
+  study-minute chips, Continue button, search (`/` or Cmd/Ctrl+K), bento
+  track grid (Advanced AI featured) with pastel icon tiles and progress
+  bars, segmented track switcher over module cards
+- Lesson player: course outline sidebar (all tracks → modules → lessons),
+  animated diagram stage with captions, segmented scene stepper, transport
+  controls (restart, prev/play-pause/next, scene x of y, speed, captions
+  toggle, fullscreen), Explain / Scenes / Ask AI (coming soon) rail tabs
+- Guided narration via the browser's `speechSynthesis`, scenes marked seen,
+  per-lesson progress persisted
+- Catalog: combobox search with live suggestions (arrow keys + Enter),
+  clickable filter chips for track/level (filled when selected), sorting
+- Quiz per lesson, bookmarks, progress and theme in `localStorage`
+- Responsive layout (sidebars collapse on mobile), keyboard shortcuts
+  (`/` or Cmd/Ctrl+K search, `Space` play/pause, `←`/`→` scenes),
+  reduced-motion support
+- Calm agent-UI patterns: tool-call scene rows with status dots, live
+  elapsed timer and copy buttons, thinking/narration pill, decision-inbox
+  quiz cards that fold away when answered, toasts, theme switch, tooltips
+- App-icon style tiles (rounded square, soft gradient, inner highlight,
+  bold glyph) for tracks, modules and hero features — original artwork
+- "Download video script (JSON)" in the player exports any lesson for the
+  video packages: `remotion/` (batch render, 16:9 + 9:16 Shorts),
+  `motion-canvas/` (editor-polished explainers) and `manim/`
+  (math-heavy lessons) — all read the same JSON
+- "Five Layers" guided path on the home page (Prompt → Context → Harness →
+  Loop → Graph) linking into existing lessons; original copy
+- Illustrated lesson stage: isometric-style SVG nodes (person, cube,
+  database cylinder, shield, gear, chart…), labeled connectors, orange
+  packet pill with trail, per-scene metric mini-cards, dark caption pill,
+  timeline scene stepper, Explain panel with KEY IDEA callout
 
 ## Tech
 
-Dependency-free static SPA — no build step, no CDNs, no external fonts or
-images. Hash routing, so it works from `file://` and any static host.
+Static SPA — no build step, no external fonts or images. Hash routing, so
+it works from `file://` and any static host. Animation libraries load from a
+pinned CDN with a full offline/`file://` fallback (see Credits).
 
 | File         | Purpose                                              |
 |--------------|------------------------------------------------------|
-| `index.html` | App shell, header, footer                            |
-| `styles.css` | Design system (dark-first, light theme)              |
-| `data.js`    | Curriculum: tracks → modules → lessons               |
+| `index.html` | App shell, header (with lesson-count pill), footer   |
+| `styles.css` | Light pastel design system + dark theme              |
+| `data.js`    | Curriculum: 4 tracks → modules → 152 lessons         |
 | `app.js`     | Router, views, diagram archetypes, player, quizzes   |
 | `vercel.json`| Static hosting config (clean URLs, cache headers)    |
 
-Lesson steps, takeaways and quizzes are generated in `app.js` from each
-lesson's metadata plus one of 12 diagram archetypes (agent loop, RAG, MCP,
-Azure request path, training pipeline, security guardrails, and more), so
-adding a lesson is a one-line entry in `data.js`.
+Lesson scenes, takeaways and quizzes are generated in `app.js` from each
+lesson's metadata plus one of 13 diagram archetypes, so adding a lesson is a
+one-line entry in `data.js`. All lesson titles and descriptions are original
+to Layers.
 
 ## Run locally
 
@@ -56,3 +86,58 @@ python3 -m http.server 8000
 Import the repository in Vercel with **no build command** and the project
 root as the output directory (framework preset: "Other"). `vercel.json`
 already sets clean URLs and sensible cache headers.
+
+## Colour palette
+
+Light by default (dark is a toggle, never the default). Near-white
+blue-gray background, white cards, hairline borders, blue primary, orange
+packet accent, pastel tiles, dark ink text. All body-text pairs are
+contrast-checked ≥ 4.5:1 (WCAG AA); ratios computed from the hexes below.
+
+| Token | Light | Dark | Usage |
+|---|---|---|---|
+| `--bg` | `#f3f6fc` | `#0c1020` | page background |
+| `--surface` / `--card` | `#ffffff` | `#161d36` / `#141b31` | cards, header, popovers |
+| `--surface2` | `#edf2fb` | `#1c2442` | inset panels, chips, stage tint |
+| `--text` | `#16203c` (14.9:1 on bg) | `#eef1ff` (16.8:1) | headings, body |
+| `--muted` | `#46536f` (7.7:1 on card) | `#b8c0dc` (9.4:1) | secondary text |
+| `--faint` | `#5a6784` (5.7:1 on card) | `#9aa5c6` (7.0:1) | captions, meta |
+| `--border` / `--border-soft` | `#d5deef` / `#e3eaf6` | `#2a3358` / `#212a4a` | hairlines |
+| `--primary` | `#2563eb` (5.2:1; white text on it 5.2:1) | `#60a5fa` | buttons, active states, links |
+| `--indigo` → `--violet` | `#4f46e5` → `#7c3aed` | `#818cf8` → `#a78bfa` | brand gradient, focus ring |
+| `--packet` | `#ea580c` (badge bg `#c2410c`, white text 5.2:1) | `#fb923c` | traveling packet, NEW badge, legend |
+| `--success` / `--warning` / `--danger` | `#15803d` / `#b45309` / `#c81e1e` | `#4ade80` / `#fbbf24` / `#f87171` | semantic states |
+| Track accents | Advanced AI violet `#7c3aed` · Agents blue `#2563eb` · AIOps/MLOps teal `#0f766e` · System Design amber `#b45309` | lightened equivalents | track tiles, card top rule, Five Layers bars |
+| Pastels | lavender `#e7e2fb` · sky `#dbeafe` · green `#d9f2e3` · peach `#fdeeda` · pink `#fce4f1` | deep tints | icon tiles, node fills, level chips, KEY IDEA |
+
+Level chips pair pastel fills with darkened text (Beginner `#166534` on
+green = 6.0:1, Intermediate `#92400e` on peach = 6.2:1, Advanced `#c81e1e`
+on pink = 4.8:1). Caption bar is a dark pill (`#12182e`, text 16.1:1) in
+both themes.
+
+## Credits
+
+- UI patterns inspired by affectUI (MIT) — adapted in vanilla CSS/JS.
+- Animation: Motion (motiondivision/motion, MIT) via CDN with
+  no-JS/offline fallback — UI transitions, card stagger/inView, hero
+  reveal, number ticker, progress ring, hover/tap.
+- Diagram engine: Anime.js (juliangarnier/anime, MIT) via CDN with
+  fallback to the built-in `getPointAtLength` animation — SVG motion-path
+  packet/token travel, connector line-draw, node pulse, scene timelines.
+- Video: Remotion sibling package in `remotion/` (see its README for the
+  Remotion license note); Motion Canvas (motion-canvas/motion-canvas, MIT)
+  sibling in `motion-canvas/`; Manim Community (ManimCommunity/manim, MIT)
+  sibling in `manim/`. All three render the player's downloaded lesson JSON.
+- Hero background: Two.js (jonobr1/two.js, MIT) generative contour field
+  via pinned CDN (`two.js@0.8.26`), pausing offscreen/hidden, one static
+  frame under reduced-motion, mesh/dot-grid fallback offline.
+- Hero 3D (guarded, optional): Lume (lume/lume, MIT) stacked slabs,
+  idle-loaded on desktop only from pinned CDN (`lume@0.3.0-alpha.46`);
+  overlays only if a WebGL canvas actually appears — the SVG hero diagram
+  is always the fallback. Element names verified against the bundle;
+  attribute API not browser-verified.
+- Icon tiles: original artwork in a dimensional app-icon style
+  (rounded square, soft gradient, inner highlight) inspired by ktnr.sex;
+  no artwork copied.
+- Five Layers path: structure inspired by agentlayers.site; all copy,
+  lesson links and visuals are original to Layers.

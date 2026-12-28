@@ -1,1653 +1,1103 @@
 // Layers curriculum data — original titles and descriptions.
-// Structure: tracks -> modules -> lessons. Steps, takeaways and quizzes are
-// generated in app.js from each lesson's archetype + metadata.
+// Four tracks: Advanced AI (10 modules / 70 lessons), AI Agents & LLMs
+// (8 modules / 24 lessons), AIOps & MLOps (6 modules / 20 lessons) and
+// System Design (9 modules / 38 lessons) — 152 lessons total.
+// Steps, takeaways and quizzes are generated in
+// app.js from each lesson's archetype + metadata.
 window.LAYERS_DATA = {
  "tracks": [
   {
-   "id": "llm-foundations",
-   "name": "LLM Foundations",
-   "description": "How large language models actually read, reason over context, and generate text \u2014 from tokens to decoding.",
-   "color": "#818cf8",
+   "id": "advanced-ai-engineering-agents-security",
+   "name": "Advanced AI: Engineering, Agents & Security",
+   "description": "Go past the demo: shape models yourself, serve them fast, build agents that act safely, and prove the whole system holds up in production.",
+   "color": "#7c3aed",
+   "tile": "lavender",
+   "badge": "NEW",
+   "icon": "shield",
    "modules": [
     {
-     "title": "Inside the Model",
+     "eyebrow": "Advanced AI 01",
+     "title": "Advanced LLM Engineering",
+     "description": "Shape models yourself: fine-tuning, adapters, preference training, synthetic data, distillation, quantization and the GPUs underneath.",
      "lessons": [
       {
-       "id": "tokens-and-tokenizers",
-       "title": "Tokens and Tokenizers",
-       "blurb": "See how \u201cTokens and Tokenizers\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Beginner",
-       "minutes": 7,
-       "archetype": "llm"
-      },
-      {
-       "id": "embeddings-meaning-as-geometry",
-       "title": "Embeddings: Meaning as Geometry",
-       "blurb": "From first principles to production practice: \u201cEmbeddings: Meaning as Geometry\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 11,
-       "archetype": "rag"
-      },
-      {
-       "id": "attention-step-by-step",
-       "title": "Attention, Step by Step",
-       "blurb": "From first principles to production practice: \u201cAttention, Step by Step\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 8,
-       "archetype": "llm"
-      },
-      {
-       "id": "the-transformer-block",
-       "title": "The Transformer Block",
-       "blurb": "A practical look at \u201cThe Transformer Block\u201d inside Inside the Model \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 9,
-       "archetype": "llm"
-      }
-     ]
-    },
-    {
-     "title": "Training and Generation",
-     "lessons": [
-      {
-       "id": "training-a-language-model",
-       "title": "Training a Language Model",
-       "blurb": "Break \u201cTraining a Language Model\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 13,
+       "id": "fine-tuning-a-model-end-to-end",
+       "title": "Fine-Tuning a Model End to End",
+       "blurb": "Follow one tuning run from messy raw examples to a versioned model you can roll back: cleaning, splitting, training, scoring and release gates.",
+       "level": "Advanced",
+       "minutes": 12,
        "archetype": "training"
       },
       {
-       "id": "pretraining-vs-fine-tuning",
-       "title": "Pretraining vs Fine-tuning",
-       "blurb": "A practical look at \u201cPretraining vs Fine-tuning\u201d inside Training and Generation \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 9,
+       "id": "fine-tuning-with-lora",
+       "title": "LoRA and QLoRA in Practice",
+       "blurb": "Train a small set of adapter weights instead of the whole network, and see how 4-bit base weights let a large model fit on a single GPU.",
+       "level": "Advanced",
+       "minutes": 11,
        "archetype": "training"
       },
       {
        "id": "instruction-tuning-and-rlhf",
-       "title": "Instruction Tuning and RLHF",
-       "blurb": "Break \u201cInstruction Tuning and RLHF\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 10,
+       "title": "Preference Training: RLHF and DPO",
+       "blurb": "Turn human rankings into better behaviour — first with a reward model and RL, then with the simpler direct preference loss.",
+       "level": "Advanced",
+       "minutes": 12,
        "archetype": "training"
       },
       {
-       "id": "decoding-temperature-top-k-top-p",
-       "title": "Decoding: Temperature, Top-k, Top-p",
-       "blurb": "Understand \u201cDecoding: Temperature, Top-k, Top-p\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "llm"
-      },
-      {
-       "id": "context-windows-and-their-limits",
-       "title": "Context Windows and Their Limits",
-       "blurb": "From first principles to production practice: \u201cContext Windows and Their Limits\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 11,
-       "archetype": "prompt"
-      }
-     ]
-    },
-    {
-     "title": "Limits and Choices",
-     "lessons": [
-      {
-       "id": "hallucinations-and-why-they-happen",
-       "title": "Hallucinations and Why They Happen",
-       "blurb": "A guided tour of \u201cHallucinations and Why They Happen\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
+       "id": "synthetic-data-pipelines",
+       "title": "Synthetic Data Without the Poison",
+       "blurb": "Use a strong teacher model to draft training examples, then filter, deduplicate and mix them so quality rises instead of collapsing.",
        "level": "Intermediate",
-       "minutes": 12,
-       "archetype": "llm"
-      },
-      {
-       "id": "evaluating-llm-output",
-       "title": "Evaluating LLM Output",
-       "blurb": "See how \u201cEvaluating LLM Output\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "llm"
-      },
-      {
-       "id": "quantization-and-smaller-models",
-       "title": "Quantization and Smaller Models",
-       "blurb": "Break \u201cQuantization and Smaller Models\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Advanced",
-       "minutes": 7,
-       "archetype": "training"
-      },
-      {
-       "id": "open-vs-hosted-models",
-       "title": "Open vs Hosted Models",
-       "blurb": "Break \u201cOpen vs Hosted Models\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Advanced",
-       "minutes": 13,
-       "archetype": "llm"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "prompt-context-engineering",
-   "name": "Prompt & Context Engineering",
-   "description": "Design instructions and context deliberately so models behave predictably, cheaply, and safely.",
-   "color": "#22d3ee",
-   "modules": [
-    {
-     "title": "Prompt Craft",
-     "lessons": [
-      {
-       "id": "anatomy-of-a-strong-prompt",
-       "title": "Anatomy of a Strong Prompt",
-       "blurb": "Understand \u201cAnatomy of a Strong Prompt\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Beginner",
-       "minutes": 8,
-       "archetype": "prompt"
-      },
-      {
-       "id": "system-developer-and-user-roles",
-       "title": "System, Developer and User Roles",
-       "blurb": "From first principles to production practice: \u201cSystem, Developer and User Roles\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 11,
-       "archetype": "prompt"
-      },
-      {
-       "id": "few-shot-examples-that-work",
-       "title": "Few-Shot Examples That Work",
-       "blurb": "A practical look at \u201cFew-Shot Examples That Work\u201d inside Prompt Craft \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 6,
-       "archetype": "prompt"
-      },
-      {
-       "id": "structured-output-with-json-schemas",
-       "title": "Structured Output with JSON Schemas",
-       "blurb": "A guided tour of \u201cStructured Output with JSON Schemas\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 12,
+       "minutes": 10,
        "archetype": "pipeline"
-      }
-     ]
-    },
-    {
-     "title": "Context Design",
-     "lessons": [
-      {
-       "id": "chain-of-thought-and-reasoning-prompts",
-       "title": "Chain-of-Thought and Reasoning Prompts",
-       "blurb": "From first principles to production practice: \u201cChain-of-Thought and Reasoning Prompts\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "prompt"
-      },
-      {
-       "id": "prompt-chaining-for-multi-step-tasks",
-       "title": "Prompt Chaining for Multi-Step Tasks",
-       "blurb": "See how \u201cPrompt Chaining for Multi-Step Tasks\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "prompt"
-      },
-      {
-       "id": "context-budgets-what-to-include",
-       "title": "Context Budgets: What to Include",
-       "blurb": "From first principles to production practice: \u201cContext Budgets: What to Include\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "prompt"
-      },
-      {
-       "id": "compressing-long-conversations",
-       "title": "Compressing Long Conversations",
-       "blurb": "Break \u201cCompressing Long Conversations\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Advanced",
-       "minutes": 13,
-       "archetype": "prompt"
-      }
-     ]
-    },
-    {
-     "title": "Production Prompts",
-     "lessons": [
-      {
-       "id": "prompt-injection-basics",
-       "title": "Prompt Injection Basics",
-       "blurb": "Understand \u201cPrompt Injection Basics\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "security"
-      },
-      {
-       "id": "testing-prompts-like-code",
-       "title": "Testing Prompts Like Code",
-       "blurb": "Break \u201cTesting Prompts Like Code\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "prompt"
-      },
-      {
-       "id": "versioning-and-rolling-out-prompts",
-       "title": "Versioning and Rolling Out Prompts",
-       "blurb": "See how \u201cVersioning and Rolling Out Prompts\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Advanced",
-       "minutes": 13,
-       "archetype": "prompt"
-      },
-      {
-       "id": "cost-and-latency-of-context",
-       "title": "Cost and Latency of Context",
-       "blurb": "Understand \u201cCost and Latency of Context\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "prompt"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ai-agents",
-   "name": "AI Agents",
-   "description": "Systems that plan, call tools, observe results, and decide what to do next \u2014 with guardrails.",
-   "color": "#a78bfa",
-   "modules": [
-    {
-     "title": "The Agent Loop",
-     "lessons": [
-      {
-       "id": "what-makes-a-system-an-agent",
-       "title": "What Makes a System an Agent?",
-       "blurb": "A guided tour of \u201cWhat Makes a System an Agent?\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 12,
-       "archetype": "agent"
-      },
-      {
-       "id": "the-agent-loop-think-act-observe",
-       "title": "The Agent Loop: Think, Act, Observe",
-       "blurb": "A practical look at \u201cThe Agent Loop: Think, Act, Observe\u201d inside The Agent Loop \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 12,
-       "archetype": "agent"
-      },
-      {
-       "id": "planning-and-task-decomposition",
-       "title": "Planning and Task Decomposition",
-       "blurb": "Break \u201cPlanning and Task Decomposition\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 10,
-       "archetype": "agent"
-      },
-      {
-       "id": "tool-selection-under-uncertainty",
-       "title": "Tool Selection Under Uncertainty",
-       "blurb": "A guided tour of \u201cTool Selection Under Uncertainty\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 12,
-       "archetype": "mcp"
-      }
-     ]
-    },
-    {
-     "title": "Agent Behaviours",
-     "lessons": [
-      {
-       "id": "react-in-practice",
-       "title": "ReAct in Practice",
-       "blurb": "From first principles to production practice: \u201cReAct in Practice\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "agent"
-      },
-      {
-       "id": "reflection-and-self-correction",
-       "title": "Reflection and Self-Correction",
-       "blurb": "A practical look at \u201cReflection and Self-Correction\u201d inside Agent Behaviours \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 9,
-       "archetype": "agent"
-      },
-      {
-       "id": "multi-agent-handoffs",
-       "title": "Multi-Agent Handoffs",
-       "blurb": "A guided tour of \u201cMulti-Agent Handoffs\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "agent"
-      },
-      {
-       "id": "human-in-the-loop-approvals",
-       "title": "Human-in-the-Loop Approvals",
-       "blurb": "From first principles to production practice: \u201cHuman-in-the-Loop Approvals\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "agent"
-      },
-      {
-       "id": "stopping-conditions-and-budgets",
-       "title": "Stopping Conditions and Budgets",
-       "blurb": "Break \u201cStopping Conditions and Budgets\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Advanced",
-       "minutes": 10,
-       "archetype": "agent"
-      }
-     ]
-    },
-    {
-     "title": "Agents in Production",
-     "lessons": [
-      {
-       "id": "agent-evaluation-harnesses",
-       "title": "Agent Evaluation Harnesses",
-       "blurb": "From first principles to production practice: \u201cAgent Evaluation Harnesses\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "agent"
-      },
-      {
-       "id": "tracing-agent-runs",
-       "title": "Tracing Agent Runs",
-       "blurb": "See how \u201cTracing Agent Runs\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "observability"
-      },
-      {
-       "id": "guardrails-for-autonomous-actions",
-       "title": "Guardrails for Autonomous Actions",
-       "blurb": "Understand \u201cGuardrails for Autonomous Actions\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "agent"
-      },
-      {
-       "id": "shipping-agents-safely",
-       "title": "Shipping Agents Safely",
-       "blurb": "A practical look at \u201cShipping Agents Safely\u201d inside Agents in Production \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 12,
-       "archetype": "agent"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mcp-tools",
-   "name": "MCP & Tools",
-   "description": "Connect models to real systems through clean tool contracts, using the Model Context Protocol and function calling.",
-   "color": "#34d399",
-   "modules": [
-    {
-     "title": "Protocol Foundations",
-     "lessons": [
-      {
-       "id": "why-tool-protocols-exist",
-       "title": "Why Tool Protocols Exist",
-       "blurb": "Break \u201cWhy Tool Protocols Exist\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 13,
-       "archetype": "mcp"
-      },
-      {
-       "id": "mcp-architecture-host-client-server",
-       "title": "MCP Architecture: Host, Client, Server",
-       "blurb": "A guided tour of \u201cMCP Architecture: Host, Client, Server\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 9,
-       "archetype": "mcp"
-      },
-      {
-       "id": "tools-resources-and-prompts",
-       "title": "Tools, Resources and Prompts",
-       "blurb": "A practical look at \u201cTools, Resources and Prompts\u201d inside Protocol Foundations \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 12,
-       "archetype": "prompt"
-      },
-      {
-       "id": "designing-a-tool-schema",
-       "title": "Designing a Tool Schema",
-       "blurb": "A guided tour of \u201cDesigning a Tool Schema\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 9,
-       "archetype": "pipeline"
-      }
-     ]
-    },
-    {
-     "title": "Building Servers",
-     "lessons": [
-      {
-       "id": "building-your-first-mcp-server",
-       "title": "Building Your First MCP Server",
-       "blurb": "A guided tour of \u201cBuilding Your First MCP Server\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "mcp"
-      },
-      {
-       "id": "authentication-for-tool-servers",
-       "title": "Authentication for Tool Servers",
-       "blurb": "Break \u201cAuthentication for Tool Servers\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "mcp"
-      },
-      {
-       "id": "error-handling-across-tool-calls",
-       "title": "Error Handling Across Tool Calls",
-       "blurb": "From first principles to production practice: \u201cError Handling Across Tool Calls\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "mcp"
-      },
-      {
-       "id": "streaming-and-long-running-tools",
-       "title": "Streaming and Long-Running Tools",
-       "blurb": "From first principles to production practice: \u201cStreaming and Long-Running Tools\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 8,
-       "archetype": "pipeline"
-      }
-     ]
-    },
-    {
-     "title": "Operating Tools",
-     "lessons": [
-      {
-       "id": "function-calling-vs-mcp",
-       "title": "Function Calling vs MCP",
-       "blurb": "See how \u201cFunction Calling vs MCP\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "mcp"
-      },
-      {
-       "id": "tool-discovery-and-registries",
-       "title": "Tool Discovery and Registries",
-       "blurb": "Break \u201cTool Discovery and Registries\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "mcp"
-      },
-      {
-       "id": "sandboxing-tool-execution",
-       "title": "Sandboxing Tool Execution",
-       "blurb": "See how \u201cSandboxing Tool Execution\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Advanced",
-       "minutes": 13,
-       "archetype": "security"
-      },
-      {
-       "id": "versioning-tool-contracts",
-       "title": "Versioning Tool Contracts",
-       "blurb": "A practical look at \u201cVersioning Tool Contracts\u201d inside Operating Tools \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 9,
-       "archetype": "mcp"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "memory-rag",
-   "name": "Memory & RAG",
-   "description": "Give models the right facts at the right time: retrieval, grounding, citations, and memory that lasts.",
-   "color": "#f472b6",
-   "modules": [
-    {
-     "title": "Retrieval Basics",
-     "lessons": [
-      {
-       "id": "short-term-vs-long-term-memory",
-       "title": "Short-Term vs Long-Term Memory",
-       "blurb": "A practical look at \u201cShort-Term vs Long-Term Memory\u201d inside Retrieval Basics \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 9,
-       "archetype": "rag"
-      },
-      {
-       "id": "chunking-documents-for-retrieval",
-       "title": "Chunking Documents for Retrieval",
-       "blurb": "From first principles to production practice: \u201cChunking Documents for Retrieval\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 8,
-       "archetype": "rag"
-      },
-      {
-       "id": "embeddings-for-search",
-       "title": "Embeddings for Search",
-       "blurb": "A practical look at \u201cEmbeddings for Search\u201d inside Retrieval Basics \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 12,
-       "archetype": "rag"
-      },
-      {
-       "id": "vector-indexes-explained",
-       "title": "Vector Indexes Explained",
-       "blurb": "A practical look at \u201cVector Indexes Explained\u201d inside Retrieval Basics \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 12,
-       "archetype": "rag"
-      }
-     ]
-    },
-    {
-     "title": "Grounded Answers",
-     "lessons": [
-      {
-       "id": "hybrid-search-keywords-vectors",
-       "title": "Hybrid Search: Keywords + Vectors",
-       "blurb": "From first principles to production practice: \u201cHybrid Search: Keywords + Vectors\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "rag"
-      },
-      {
-       "id": "reranking-retrieved-passages",
-       "title": "Reranking Retrieved Passages",
-       "blurb": "See how \u201cReranking Retrieved Passages\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 10,
-       "archetype": "rag"
-      },
-      {
-       "id": "grounding-answers-in-sources",
-       "title": "Grounding Answers in Sources",
-       "blurb": "Understand \u201cGrounding Answers in Sources\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "rag"
-      },
-      {
-       "id": "citations-users-can-trust",
-       "title": "Citations Users Can Trust",
-       "blurb": "See how \u201cCitations Users Can Trust\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Advanced",
-       "minutes": 10,
-       "archetype": "rag"
-      }
-     ]
-    },
-    {
-     "title": "Memory Systems",
-     "lessons": [
-      {
-       "id": "conversational-memory-stores",
-       "title": "Conversational Memory Stores",
-       "blurb": "A practical look at \u201cConversational Memory Stores\u201d inside Memory Systems \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 9,
-       "archetype": "rag"
-      },
-      {
-       "id": "summarization-memory",
-       "title": "Summarization Memory",
-       "blurb": "Break \u201cSummarization Memory\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "rag"
-      },
-      {
-       "id": "memory-forgetting-and-privacy",
-       "title": "Memory Forgetting and Privacy",
-       "blurb": "A practical look at \u201cMemory Forgetting and Privacy\u201d inside Memory Systems \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 6,
-       "archetype": "rag"
-      },
-      {
-       "id": "evaluating-retrieval-quality",
-       "title": "Evaluating Retrieval Quality",
-       "blurb": "Understand \u201cEvaluating Retrieval Quality\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 11,
-       "archetype": "rag"
-      },
-      {
-       "id": "graphrag-and-structured-knowledge",
-       "title": "GraphRAG and Structured Knowledge",
-       "blurb": "Understand \u201cGraphRAG and Structured Knowledge\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "rag"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "agentic-patterns",
-   "name": "Agentic Patterns",
-   "description": "Reusable shapes for coordinating models and tools \u2014 routers, orchestrators, critics, and swarms.",
-   "color": "#fb923c",
-   "modules": [
-    {
-     "title": "Core Patterns",
-     "lessons": [
-      {
-       "id": "router-pattern",
-       "title": "Router Pattern",
-       "blurb": "Understand \u201cRouter Pattern\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Beginner",
-       "minutes": 14,
-       "archetype": "agent"
-      },
-      {
-       "id": "orchestrator-worker-pattern",
-       "title": "Orchestrator-Worker Pattern",
-       "blurb": "A practical look at \u201cOrchestrator-Worker Pattern\u201d inside Core Patterns \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 6,
-       "archetype": "agent"
-      },
-      {
-       "id": "evaluator-optimizer-loops",
-       "title": "Evaluator-Optimizer Loops",
-       "blurb": "From first principles to production practice: \u201cEvaluator-Optimizer Loops\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 11,
-       "archetype": "agent"
-      },
-      {
-       "id": "parallelization-and-voting",
-       "title": "Parallelization and Voting",
-       "blurb": "From first principles to production practice: \u201cParallelization and Voting\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "agent"
-      }
-     ]
-    },
-    {
-     "title": "Coordination",
-     "lessons": [
-      {
-       "id": "supervisor-agents",
-       "title": "Supervisor Agents",
-       "blurb": "Understand \u201cSupervisor Agents\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "agent"
-      },
-      {
-       "id": "swarm-style-coordination",
-       "title": "Swarm-Style Coordination",
-       "blurb": "Break \u201cSwarm-Style Coordination\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "agent"
-      },
-      {
-       "id": "plan-and-execute",
-       "title": "Plan-and-Execute",
-       "blurb": "See how \u201cPlan-and-Execute\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 10,
-       "archetype": "agent"
-      },
-      {
-       "id": "debate-and-critique-patterns",
-       "title": "Debate and Critique Patterns",
-       "blurb": "Understand \u201cDebate and Critique Patterns\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 8,
-       "archetype": "agent"
-      }
-     ]
-    },
-    {
-     "title": "Choosing Well",
-     "lessons": [
-      {
-       "id": "choosing-a-pattern-by-failure-mode",
-       "title": "Choosing a Pattern by Failure Mode",
-       "blurb": "Understand \u201cChoosing a Pattern by Failure Mode\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "agent"
-      },
-      {
-       "id": "cost-control-in-multi-agent-systems",
-       "title": "Cost Control in Multi-Agent Systems",
-       "blurb": "Understand \u201cCost Control in Multi-Agent Systems\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "agent"
-      },
-      {
-       "id": "latency-budgets-for-agent-graphs",
-       "title": "Latency Budgets for Agent Graphs",
-       "blurb": "A guided tour of \u201cLatency Budgets for Agent Graphs\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Advanced",
-       "minutes": 12,
-       "archetype": "agent"
-      },
-      {
-       "id": "when-not-to-use-agents",
-       "title": "When Not to Use Agents",
-       "blurb": "From first principles to production practice: \u201cWhen Not to Use Agents\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "agent"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "advanced-ai-engineering",
-   "name": "Advanced AI Engineering",
-   "description": "Go beyond API calls: fine-tuning, distillation, multimodal systems, and inference optimization.",
-   "color": "#60a5fa",
-   "modules": [
-    {
-     "title": "Model Surgery",
-     "lessons": [
-      {
-       "id": "fine-tuning-with-lora",
-       "title": "Fine-Tuning with LoRA",
-       "blurb": "Understand \u201cFine-Tuning with LoRA\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Beginner",
-       "minutes": 14,
-       "archetype": "training"
       },
       {
        "id": "distillation-big-teacher-small-student",
-       "title": "Distillation: Big Teacher, Small Student",
-       "blurb": "From first principles to production practice: \u201cDistillation: Big Teacher, Small Student\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 8,
+       "title": "Distilling a Teacher into a Student",
+       "blurb": "Compress a big model's judgement into a smaller one with soft labels, and measure exactly what quality you traded for speed.",
+       "level": "Advanced",
+       "minutes": 10,
        "archetype": "training"
       },
       {
-       "id": "speculative-decoding",
-       "title": "Speculative Decoding",
-       "blurb": "Break \u201cSpeculative Decoding\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 13,
-       "archetype": "llm"
+       "id": "quantization-and-smaller-models",
+       "title": "Quantization: Fewer Bits, Same Brain",
+       "blurb": "Shrink weights from 16-bit to 8-bit to 4-bit, watch memory and latency fall, and learn where accuracy starts to bleed.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "training"
       },
       {
-       "id": "mixture-of-experts",
-       "title": "Mixture of Experts",
-       "blurb": "See how \u201cMixture of Experts\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 10,
+       "id": "training-across-many-gpus",
+       "title": "Training Across Many GPUs",
+       "blurb": "Split one job across a cluster with data, tensor and pipeline parallelism, sharded optimizers and checkpoint recovery.",
+       "level": "Advanced",
+       "minutes": 13,
+       "archetype": "training"
+      },
+      {
+       "id": "gpu-architecture-and-memory-bandwidth",
+       "title": "GPUs Inside: Compute, Memory, Bandwidth",
+       "blurb": "Why generating text is usually limited by memory bandwidth while reading a prompt is limited by compute — SMs, tensor cores, HBM and the KV cache competing for space.",
+       "level": "Advanced",
+       "minutes": 12,
        "archetype": "llm"
       }
      ]
     },
     {
-     "title": "New Modalities",
+     "eyebrow": "Advanced AI 02",
+     "title": "Multimodal AI",
+     "description": "Models that see, hear, speak and create: vision-language systems, speech, voice agents, audio, video and generation.",
      "lessons": [
       {
        "id": "multimodal-models-vision-text",
-       "title": "Multimodal Models: Vision + Text",
-       "blurb": "Break \u201cMultimodal Models: Vision + Text\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
+       "title": "Vision-Language Models, Layer by Layer",
+       "blurb": "An image encoder and a projector teach a text model to see: follow pixels as they become tokens in one shared stream.",
        "level": "Intermediate",
-       "minutes": 7,
+       "minutes": 10,
+       "archetype": "llm"
+      },
+      {
+       "id": "reading-images-ocr-charts-and-grounding",
+       "title": "Reading Images: OCR, Charts and Grounding",
+       "blurb": "Extract text, read a chart and point at the exact region an answer came from — plus the failure modes to test for.",
+       "level": "Intermediate",
+       "minutes": 9,
        "archetype": "llm"
       },
       {
        "id": "speech-in-speech-out",
        "title": "Speech In, Speech Out",
-       "blurb": "Understand \u201cSpeech In, Speech Out\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "blurb": "Features, encoders and vocoders: how audio becomes text and text becomes a voice that sounds human.",
        "level": "Intermediate",
-       "minutes": 14,
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "real-time-voice-agents",
+       "title": "Real-Time Voice Agents",
+       "blurb": "Streaming audio, turn-taking and barge-in inside a one-second budget, with tools the agent can call mid-sentence.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "agent"
+      },
+      {
+       "id": "audio-intelligence-and-speaker-id",
+       "title": "Audio Intelligence and Speaker ID",
+       "blurb": "Who spoke, when, and is it really them? Diarization, verification and the risk of cloned voices.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "observability"
+      },
+      {
+       "id": "video-understanding-at-scale",
+       "title": "Video Understanding at Scale",
+       "blurb": "Sample frames, track objects over time and search hours of footage with embeddings instead of eyeballs.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "diffusion-models-and-image-generation",
+       "title": "Diffusion Models and Image Generation",
+       "blurb": "Start from pure noise and denoise step by step, guided by text, until a picture resolves.",
+       "level": "Intermediate",
+       "minutes": 11,
        "archetype": "llm"
       },
       {
-       "id": "code-generation-systems",
-       "title": "Code Generation Systems",
-       "blurb": "Break \u201cCode Generation Systems\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "training"
-      },
-      {
-       "id": "reasoning-models-and-test-time-compute",
-       "title": "Reasoning Models and Test-Time Compute",
-       "blurb": "A guided tour of \u201cReasoning Models and Test-Time Compute\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
+       "id": "video-generation-and-consistency",
+       "title": "Generating Video That Holds Together",
+       "blurb": "Diffusion in space and time: how video models keep faces, objects and motion consistent across frames, and what that costs in compute.",
        "level": "Advanced",
-       "minutes": 6,
+       "minutes": 11,
        "archetype": "llm"
       }
      ]
     },
     {
-     "title": "Optimization",
+     "eyebrow": "Advanced AI 03",
+     "title": "Advanced AI Application Engineering",
+     "description": "The serving layer: long context, KV cache and paged attention, speculative decoding, batching, GPU scheduling, routing and caching.",
      "lessons": [
       {
-       "id": "synthetic-data-pipelines",
-       "title": "Synthetic Data Pipelines",
-       "blurb": "From first principles to production practice: \u201cSynthetic Data Pipelines\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "training"
+       "id": "context-windows-and-their-limits",
+       "title": "Long Context: What It Really Costs",
+       "blurb": "Attention cost, position scaling and sparse tricks — and the point where retrieval beats a bigger window.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "llm"
       },
       {
-       "id": "preference-optimization-dpo",
-       "title": "Preference Optimization (DPO)",
-       "blurb": "Understand \u201cPreference Optimization (DPO)\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
+       "id": "the-kv-cache-and-paged-attention",
+       "title": "The KV Cache and Paged Attention",
+       "blurb": "Why cached keys and values eat GPU memory, and how paging them like an operating system lets far more chats run at once.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "speculative-decoding",
+       "title": "Speculative Decoding",
+       "blurb": "A small draft model guesses several tokens and the big model verifies them in one pass — faster output, identical distribution.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "llm"
+      },
+      {
+       "id": "serving-with-continuous-batching",
+       "title": "Serving with Continuous Batching",
+       "blurb": "Keep GPUs busy by admitting new requests mid-generation instead of waiting for whole batches to finish.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "gpu-scheduling-basics",
+       "title": "GPU Scheduling for Model Fleets",
+       "blurb": "Share scarce accelerators across teams with quotas, priorities, cold-start control and safe rollouts.",
+       "level": "Advanced",
        "minutes": 11,
-       "archetype": "training"
+       "archetype": "deploy"
       },
       {
        "id": "model-routing-by-difficulty",
        "title": "Model Routing by Difficulty",
-       "blurb": "A practical look at \u201cModel Routing by Difficulty\u201d inside Optimization \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 6,
-       "archetype": "training"
+       "blurb": "Send easy prompts to a small model and hard ones to the frontier, with a classifier making the call in milliseconds.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
       },
       {
        "id": "caching-at-every-layer",
        "title": "Caching at Every Layer",
-       "blurb": "See how \u201cCaching at Every Layer\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
+       "blurb": "Exact, semantic and prefix caches: answer repeats without touching the model, and know when a cached answer goes stale.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Advanced AI 04",
+     "title": "Advanced Agentic Systems",
+     "description": "Agents that do real work: coding, browsing, long-running jobs, identity, sandboxing, handoffs and a human in the loop.",
+     "lessons": [
+      {
+       "id": "code-generation-systems",
+       "title": "Autonomous Coding Agents",
+       "blurb": "From ticket to pull request: explore the repo, plan, edit, run tests, read failures and retry — inside a sandbox with budgets.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "agent"
+      },
+      {
+       "id": "browser-and-computer-use-agents",
+       "title": "Browser and Computer-Use Agents",
+       "blurb": "Agents that click through software with no API: screenshots in, actions out, confirmations before anything irreversible.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "agent"
+      },
+      {
+       "id": "long-running-agents-and-checkpoints",
+       "title": "Long-Running Agents and Checkpoints",
+       "blurb": "Work that takes hours must survive restarts: event logs, replay, idempotency keys and human approval waits.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "agent"
+      },
+      {
+       "id": "agent-identity-and-delegation",
+       "title": "Agent Identity and Delegation",
+       "blurb": "Give every agent its own scoped, short-lived identity so it can act for a user without exceeding that user's rights.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "sandboxing-tool-execution",
+       "title": "Sandboxing Agent Execution",
+       "blurb": "Run agent-written code in a locked, disposable box: no secrets inside, deny-by-default network, credentials held by a gateway.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "multi-agent-handoffs",
+       "title": "Agents Talking to Agents",
+       "blurb": "Discovery, task states and negotiation limits when agents from different teams hand work to each other.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "mcp"
+      },
+      {
+       "id": "voice-agents-that-finish-the-job",
+       "title": "Voice Agents That Finish the Job",
+       "blurb": "A goal, tools and a budget carried across a whole phone call — menus, read-backs, consent and a human fallback.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "agent"
+      },
+      {
+       "id": "human-in-the-loop-approvals",
+       "title": "Human Oversight by Design",
+       "blurb": "Decide which actions need a person in the loop, design the review queue, and measure whether reviewers actually catch errors.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "agent"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Advanced AI 05",
+     "title": "Enterprise AI Security & Governance",
+     "description": "Defend and prove it: prompt injection, red teaming, supply chain, privacy, risk registers, provenance and regulatory readiness.",
+     "lessons": [
+      {
+       "id": "prompt-injection-attacks",
+       "title": "Prompt Injection, Attack and Defense",
+       "blurb": "Hidden instructions in documents and tool results try to steer your model; layer defenses so one failure is not fatal.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "security"
+      },
+      {
+       "id": "red-teaming-your-own-app",
+       "title": "Red Teaming Your Own AI",
+       "blurb": "Authorized attackers probe the system before real ones do: threat model, attack sets, scoring, fixes and regression tests.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "security"
+      },
+      {
+       "id": "model-supply-chain-security",
+       "title": "Model Supply Chain Security",
+       "blurb": "Models, datasets and packages arrive from outside: scan them, verify signatures and keep an AI bill of materials.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "pii-detection-and-redaction",
+       "title": "Privacy: PII, Memorization and Noise",
+       "blurb": "Models can memorize personal data; combine redaction, minimization and differential privacy to keep it from leaking.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "security"
+      },
+      {
+       "id": "risk-registers-and-model-audits",
+       "title": "Risk Registers and Model Audits",
+       "blurb": "Score what could go wrong, then audit with evidence: matched tests, fairness metrics by group and a sign-off.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "observability"
+      },
+      {
+       "id": "model-and-data-provenance",
+       "title": "Data Lineage and Provenance",
+       "blurb": "Trace an answer back to its source data — consent, retention, citations and deletion requests that travel the graph.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "regulatory-readiness",
+       "title": "Regulatory Readiness Without Panic",
+       "blurb": "Map your system to the rules that actually apply, keep the evidence trail, and know what to show an auditor.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Advanced AI 06",
+     "title": "AI-Native Software Engineering",
+     "description": "Build software where the model is a runtime component: structured output, fallbacks, eval-driven development and spec-driven coding.",
+     "lessons": [
+      {
+       "id": "what-ai-native-really-means",
+       "title": "What AI-Native Really Means",
+       "blurb": "From a chat widget bolted on, to a system where the model plans, calls typed tools and chooses the screen.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "structured-output-with-json-schemas",
+       "title": "Structured Output Engineering",
+       "blurb": "Compile a versioned prompt, then force the reply through a schema so deterministic code gets typed objects.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "prompt"
+      },
+      {
+       "id": "deterministic-fallbacks-and-routing",
+       "title": "Deterministic Fallbacks and Routing",
+       "blurb": "Keep the product fast and available when a model times out: caches, smaller models and plain-code answers.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "system"
+      },
+      {
+       "id": "eval-driven-development",
+       "title": "Eval-Driven Development",
+       "blurb": "Replace 'looked fine' with a golden dataset, programmatic checks and a CI gate that blocks regressions.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "training"
+      },
+      {
+       "id": "spec-driven-coding-with-agents",
+       "title": "Spec-Driven Coding with Agents",
+       "blurb": "Short specs, a repo guide file and a test loop: how engineers ship with coding agents without losing control.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "agent"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Advanced AI 07",
+     "title": "AI Quality Assurance & Testing",
+     "description": "Test probabilistic systems: variance, retrieval scores, LLM judges, grounding, agent harnesses, golden sets, gates and observability.",
+     "lessons": [
+      {
+       "id": "testing-probabilistic-systems",
+       "title": "Testing Probabilistic Systems",
+       "blurb": "Why assert-equals breaks for LLM output, and what pass@k, invariants and enough samples give you instead.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "training"
+      },
+      {
+       "id": "evaluating-retrieval-quality",
+       "title": "Evaluating RAG: The Three Scores",
+       "blurb": "Score retrieval and generation separately — context relevance, groundedness, answer relevance — to find the failing stage.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "rag"
+      },
+      {
+       "id": "llm-as-judge-done-honestly",
+       "title": "LLM-as-Judge, Done Honestly",
+       "blurb": "Rubrics, swapped order and human calibration so your judge model measures quality instead of its own biases.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "training"
+      },
+      {
+       "id": "grounding-answers-in-sources",
+       "title": "Hallucination and Grounding Checks",
+       "blurb": "Split answers into atomic claims and verify each against sources before a user ever sees it.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "rag"
+      },
+      {
+       "id": "agent-evaluation-harnesses",
+       "title": "Testing Agent Trajectories",
+       "blurb": "Grade the path, not just the answer: tool precision, parameter accuracy, step efficiency and loop detection.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "agent"
+      },
+      {
+       "id": "golden-sets-and-synthetic-test-data",
+       "title": "Golden Sets and Synthetic Test Data",
+       "blurb": "Build the test set itself: scrub real logs, generate variations, lock a versioned golden set with a held-out split.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "model-evaluation-gates",
+       "title": "Eval Gates in CI and Shadow Mode",
+       "blurb": "Fast smoke suite, full golden set, then shadow traffic and canaries with guardrail metrics and a rollback lever.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "deploy"
+      },
+      {
+       "id": "observability-for-llm-apps",
+       "title": "Observability for LLM Apps",
+       "blurb": "Traces, token and cost telemetry, quality signals and drift alerts for systems whose output is text.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "observability"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Advanced AI 08",
+     "title": "Inside the Transformer",
+     "description": "What happens inside a language model: tokenizers, attention maths, positions, efficient attention, experts, state-space models and scaling.",
+     "lessons": [
+      {
+       "id": "tokens-and-tokenizers",
+       "title": "Tokenizers from the Inside",
+       "blurb": "Train byte-level BPE by hand, compare unigram, and see why numbers, code and some languages cost more tokens.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "attention-step-by-step",
+       "title": "Attention, Computed by Hand",
+       "blurb": "One head, fully worked: queries, keys, values, scaling, masks — and counting every parameter in the block.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "positions-rope-yarn-and-alibi",
+       "title": "Positions: RoPE, YaRN and ALiBi",
+       "blurb": "Rotate a query and key by hand, see why only distance matters, and how context gets extended past training length.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "efficient-attention-variants",
+       "title": "Efficient Attention Variants",
+       "blurb": "GQA, MLA, sliding windows and FlashAttention: the cache maths and quality trade behind each.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "mixture-of-experts",
+       "title": "Mixture of Experts, Routed Live",
+       "blurb": "Follow a token through the router, count total vs active parameters, and stop experts from collapsing.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "state-space-models-and-hybrids",
+       "title": "State Space Models and Hybrids",
+       "blurb": "Run a selective recurrence by hand, see why exact recall is weak, and when a hybrid architecture wins.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "training-a-language-model",
+       "title": "Scaling Laws and Pretraining Budgets",
+       "blurb": "Turn a compute budget into model size and token count, and why small models are now over-trained on purpose.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "training",
+       "isNew": true
+      },
+      {
+       "id": "scaling-laws-and-pretraining-budgets",
+       "title": "Scaling Laws: Spending a Compute Budget",
+       "blurb": "Turn a fixed compute budget into a model size and token count, see why smaller models are often trained longer on purpose, and what breaks when you extrapolate.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "training",
+       "isNew": true
+      }
+     ],
+     "badge": "NEW"
+    },
+    {
+     "eyebrow": "Advanced AI 09",
+     "title": "Reasoning Models & Reinforcement Learning",
+     "description": "From next-token prediction to thinking longer: verifiable rewards, policy optimization, reward models and test-time compute budgets.",
+     "lessons": [
+      {
+       "id": "how-reasoning-models-think-longer",
+       "title": "Reasoning Models: Thinking Before Answering",
+       "blurb": "What changes when a model spends thousands of tokens reasoning before it replies — where the extra compute helps, and where it just wanders.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "llm",
+       "isNew": true
+      },
+      {
+       "id": "reinforcement-learning-from-verifiable-rewards",
+       "title": "Learning From Checkable Answers",
+       "blurb": "When correctness can be verified automatically — maths, code, tests — reinforcement learning gets a clean signal. Follow the loop from sampled attempts to a sharper policy.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "training",
+       "isNew": true
+      },
+      {
+       "id": "ppo-grpo-and-policy-optimization",
+       "title": "PPO, GRPO and Policy Optimization",
+       "blurb": "How policy-gradient methods nudge a model toward better reasoning traces without collapsing it, and why group-relative baselines simplify the machinery.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "training",
+       "isNew": true
+      },
+      {
+       "id": "reward-models-and-verifiers",
+       "title": "Reward Models and Verifiers",
+       "blurb": "The judge is part of the system: process vs outcome rewards, verifier gaming, and how to keep the scoring signal honest as the policy improves.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "training",
+       "isNew": true
+      },
+      {
+       "id": "thinking-budgets-and-test-time-compute",
+       "title": "Thinking Budgets and Test-Time Compute",
+       "blurb": "Decide how long a model should think per request: routing by difficulty, sampling many attempts, and trading latency for accuracy on purpose.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "system",
+       "isNew": true
+      }
+     ]
+    },
+    {
+     "eyebrow": "Advanced AI 10",
+     "title": "Advanced Retrieval & Context Engineering",
+     "description": "Retrieval from the inside: vector index internals, hybrid search and reranking, chunking, GraphRAG, agentic search and context budgets.",
+     "lessons": [
+      {
+       "id": "vector-indexes-inside-hnsw-and-ivf",
+       "title": "Vector Indexes Inside: HNSW and IVF",
+       "blurb": "Approximate nearest-neighbour search up close: graph and cluster indexes, recall versus latency, and why index parameters are product decisions.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "rag",
+       "isNew": true
+      },
+      {
+       "id": "rerankers-the-second-pass",
+       "title": "Rerankers: The Second Pass That Matters",
+       "blurb": "First-stage retrieval finds candidates; a cross-encoder reranker reorders them with full attention. Measure the lift before paying the latency.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "rag",
+       "isNew": true
+      },
+      {
+       "id": "chunking-that-preserves-meaning",
+       "title": "Chunking That Preserves Meaning",
+       "blurb": "Split documents so each passage still answers a question on its own: structure-aware chunking, overlap trade-offs and metadata that travels with the text.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "rag",
+       "isNew": true
+      },
+      {
+       "id": "graphrag-entities-and-relationships",
+       "title": "GraphRAG: Entities, Relationships, Communities",
+       "blurb": "When questions span documents, extract entities and relationships into a graph and retrieve over structure, not just similarity.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "rag",
+       "isNew": true
+      },
+      {
+       "id": "agentic-retrieval-planning-the-search",
+       "title": "Agentic Retrieval: Planning the Search",
+       "blurb": "Let the agent decompose a hard question, search iteratively, and decide when it has enough evidence — with budgets that stop endless digging.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "agent",
+       "isNew": true
+      },
+      {
+       "id": "cost-and-latency-of-context",
+       "title": "Cost Engineering for AI Features",
+       "blurb": "Token budgets, model choice and caching strategy: design the unit economics before finance asks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system",
+       "isNew": true
       }
      ]
     }
    ]
   },
   {
-   "id": "azure-ai-services",
-   "name": "Azure AI Services",
-   "description": "Build AI features on Azure: hosted models, search, document and speech services, and agent tooling.",
-   "color": "#38bdf8",
+   "id": "ai-agents-and-llms",
+   "name": "AI Agents & LLMs",
+   "description": "The friendly on-ramp: how language models work, how to prompt them well, and how to turn them into agents that use tools, remember context and ship to real users.",
+   "color": "#2563eb",
+   "tile": "blue",
+   "icon": "spark",
    "modules": [
     {
-     "title": "Core Services",
+     "eyebrow": "Module 01",
+     "title": "LLM Foundations",
+     "description": "How language models predict text, what embeddings capture, and how prompts and context budgets shape behaviour.",
      "lessons": [
       {
-       "id": "azure-openai-service-tour",
-       "title": "Azure OpenAI Service Tour",
-       "blurb": "Understand \u201cAzure OpenAI Service Tour\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "id": "how-a-language-model-predicts-text",
+       "title": "How a Language Model Predicts Text",
+       "blurb": "Tokens in, probabilities out: the simple loop underneath every chatbot, made visible.",
        "level": "Beginner",
-       "minutes": 14,
-       "archetype": "azure"
+       "minutes": 8,
+       "archetype": "llm"
       },
       {
-       "id": "deploying-models-in-azure-ai-foundry",
-       "title": "Deploying Models in Azure AI Foundry",
-       "blurb": "From first principles to production practice: \u201cDeploying Models in Azure AI Foundry\u201d explained with an animated flow and checks along the way.",
+       "id": "embeddings-meaning-as-geometry",
+       "title": "Embeddings: Meaning as Geometry",
+       "blurb": "Words and sentences become points in space, so 'similar meaning' turns into 'nearby coordinates'.",
        "level": "Beginner",
-       "minutes": 11,
-       "archetype": "deploy"
-      },
-      {
-       "id": "azure-ai-search-for-rag",
-       "title": "Azure AI Search for RAG",
-       "blurb": "See how \u201cAzure AI Search for RAG\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Beginner",
-       "minutes": 7,
+       "minutes": 9,
        "archetype": "rag"
       },
       {
-       "id": "document-intelligence-pipelines",
-       "title": "Document Intelligence Pipelines",
-       "blurb": "From first principles to production practice: \u201cDocument Intelligence Pipelines\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
+       "id": "anatomy-of-a-strong-prompt",
+       "title": "Anatomy of a Strong Prompt",
+       "blurb": "Role, task, constraints and examples: the four parts that turn vague asks into reliable output.",
+       "level": "Beginner",
        "minutes": 8,
-       "archetype": "pipeline"
+       "archetype": "prompt"
+      },
+      {
+       "id": "context-budgets-what-to-include",
+       "title": "Context Budgets: What to Include",
+       "blurb": "Every token competes for attention; learn to pack instructions, history and data without drowning the model.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "prompt"
       }
      ]
     },
     {
-     "title": "Applied AI",
+     "eyebrow": "Module 02",
+     "title": "AI Agents",
+     "description": "From a chat model to a system that plans, calls tools and acts — the loop, the tool schema and the guardrails around both.",
      "lessons": [
       {
-       "id": "azure-speech-and-vision-services",
-       "title": "Azure Speech and Vision Services",
-       "blurb": "See how \u201cAzure Speech and Vision Services\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
+       "id": "what-makes-a-system-an-agent",
+       "title": "Why Models Need Tools",
+       "blurb": "A model alone can only talk; tools let it check facts, run code and change the real world.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "agent"
+      },
+      {
+       "id": "the-agent-loop-think-act-observe",
+       "title": "The Agent Loop: Think, Act, Observe",
+       "blurb": "The core cycle of every agent, animated — goal in, action out, observation back, repeat until done.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "agent"
+      },
+      {
+       "id": "designing-a-tool-schema",
+       "title": "Designing a Tool Schema",
+       "blurb": "Names, descriptions and typed parameters the model can actually fill in correctly the first time.",
        "level": "Intermediate",
-       "minutes": 13,
+       "minutes": 9,
+       "archetype": "mcp"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Module 03",
+     "title": "Model Context Protocol",
+     "description": "How hosts, clients and servers plug tools, resources and prompts into any model through one open protocol.",
+     "lessons": [
+      {
+       "id": "mcp-architecture-host-client-server",
+       "title": "MCP Architecture: Host, Client, Server",
+       "blurb": "The three roles of the Model Context Protocol and how a tool call travels between them.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "mcp"
+      },
+      {
+       "id": "tools-resources-and-prompts",
+       "title": "Tools, Resources and Prompts",
+       "blurb": "The three capability types an MCP server can offer, and when to use each one.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "mcp"
+      },
+      {
+       "id": "building-your-first-mcp-server",
+       "title": "Building Your First MCP Server",
+       "blurb": "Expose one real capability end to end: schema, handler, errors and a client that calls it.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "mcp"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Module 04",
+     "title": "Agent Memory",
+     "description": "Short-term and long-term memory for agents, plus retrieval that brings the right facts back at the right moment.",
+     "lessons": [
+      {
+       "id": "short-term-vs-long-term-memory",
+       "title": "Short-Term vs Long-Term Memory",
+       "blurb": "What lives in the context window, what gets stored, and what should be forgotten on purpose.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "rag"
+      },
+      {
+       "id": "hybrid-search-keywords-vectors",
+       "title": "Hybrid Search and Reranking",
+       "blurb": "Keywords plus vectors find candidates; a reranker puts the truly relevant passages on top.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "rag"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Module 05",
+     "title": "Agentic Patterns",
+     "description": "Reusable shapes for reliable agents: planning, stopping conditions, budgets and guardrails for autonomous actions.",
+     "lessons": [
+      {
+       "id": "planning-and-task-decomposition",
+       "title": "Planning and Task Decomposition",
+       "blurb": "Break a fuzzy goal into steps the agent can execute, check and re-plan when reality disagrees.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "agent"
+      },
+      {
+       "id": "stopping-conditions-and-budgets",
+       "title": "Stopping Conditions and Budgets",
+       "blurb": "Step limits, spend caps and 'good enough' checks that keep agents helpful instead of runaway.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "agent"
+      },
+      {
+       "id": "guardrails-for-agent-actions",
+       "title": "Guardrails for Autonomous Actions",
+       "blurb": "Approvals, allow-lists and spend limits around anything the agent can change in the real world.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Module 06",
+     "title": "Azure AI Services",
+     "description": "Hosted models, AI search for grounding, and content safety — the Azure services an agent reaches for first.",
+     "lessons": [
+      {
+       "id": "azure-openai-service-tour",
+       "title": "Azure OpenAI Service Tour",
+       "blurb": "Deployments, keys vs managed identity, content filters and quotas — the pieces you touch first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "azure"
+      },
+      {
+       "id": "azure-ai-search-for-rag",
+       "title": "Azure AI Search for RAG",
+       "blurb": "Index your documents for keyword, vector and hybrid search, then ground answers in what it finds.",
+       "level": "Intermediate",
+       "minutes": 10,
        "archetype": "azure"
       },
       {
        "id": "content-safety-filters",
        "title": "Content Safety Filters",
-       "blurb": "See how \u201cContent Safety Filters\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
+       "blurb": "Classify and block harmful input and output at the service layer, with thresholds you control.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "azure"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Module 07",
+     "title": "Azure Platform",
+     "description": "The platform under the agent: compute choices, data services, messaging, identity and networking, tracing and cost.",
+     "lessons": [
+      {
+       "id": "azure-compute-choices-for-ai-apps",
+       "title": "Azure Compute: What Runs Where",
+       "blurb": "App Service, Functions, Container Apps and Kubernetes compared for AI workloads — pick by scaling shape, cold starts and operational appetite.",
        "level": "Intermediate",
        "minutes": 10,
-       "archetype": "security"
+       "archetype": "azure"
       },
       {
-       "id": "prompt-flow-for-llm-apps",
-       "title": "Prompt Flow for LLM Apps",
-       "blurb": "Break \u201cPrompt Flow for LLM Apps\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
+       "id": "azure-data-services-for-agents",
+       "title": "Azure Data Services for Agents",
+       "blurb": "Cosmos DB, Blob Storage, SQL and Redis each earn a place in an agent architecture; see which state belongs where and why.",
        "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "prompt"
+       "minutes": 10,
+       "archetype": "azure"
       },
       {
-       "id": "azure-ai-agents-service",
-       "title": "Azure AI Agents Service",
-       "blurb": "A practical look at \u201cAzure AI Agents Service\u201d inside Applied AI \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 6,
-       "archetype": "agent"
+       "id": "azure-messaging-and-events",
+       "title": "Azure Messaging and Events",
+       "blurb": "Service Bus, Event Grid and Event Hubs decouple slow agent work from fast user requests, with retries and dead-letter queues as safety nets.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "azure"
+      },
+      {
+       "id": "identity-gateways-and-networking-on-azure",
+       "title": "Identity, Gateways and Networking on Azure",
+       "blurb": "Managed identity instead of keys, API gateways in front of agent endpoints, and private networking that keeps data off the public internet.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "azure"
+      },
+      {
+       "id": "tracing-agent-runs",
+       "title": "Tracing Agent Runs",
+       "blurb": "See every thought, tool call and token in one timeline so debugging stops being guesswork.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "observability"
       }
      ]
     },
     {
-     "title": "Running It Well",
+     "eyebrow": "Module 08",
+     "title": "Putting It Together",
+     "description": "One production agent followed end to end — every hop from user request to grounded, guarded answer.",
      "lessons": [
       {
-       "id": "managed-identity-for-ai-apps",
-       "title": "Managed Identity for AI Apps",
-       "blurb": "Understand \u201cManaged Identity for AI Apps\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "id": "from-demo-to-dependable",
+       "title": "Capstone: A Production Agent, End to End",
+       "blurb": "Follow one user request through the whole stack — gateway, agent loop, tools, memory, Azure services and guardrails — and see where each production decision lives.",
        "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "security"
-      },
-      {
-       "id": "private-endpoints-for-ai-services",
-       "title": "Private Endpoints for AI Services",
-       "blurb": "A practical look at \u201cPrivate Endpoints for AI Services\u201d inside Running It Well \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "security"
-      },
-      {
-       "id": "quotas-regions-and-capacity",
-       "title": "Quotas, Regions and Capacity",
-       "blurb": "Understand \u201cQuotas, Regions and Capacity\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 8,
-       "archetype": "system"
-      },
-      {
-       "id": "cost-management-for-azure-ai",
-       "title": "Cost Management for Azure AI",
-       "blurb": "From first principles to production practice: \u201cCost Management for Azure AI\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 11,
-       "archetype": "azure"
+       "minutes": 10,
+       "archetype": "deploy"
       }
      ]
     }
    ]
   },
   {
-   "id": "azure-cloud-core",
-   "name": "Azure Cloud Core",
-   "description": "The cloud foundations AI apps stand on: networking, compute, data, messaging, and governance on Azure.",
-   "color": "#2dd4bf",
+   "id": "aiops-and-mlops",
+   "name": "AIOps & MLOps",
+   "description": "Run intelligent systems without flying blind: telemetry that explains itself, incidents that heal faster, and models that ship, drift-check and retrain like real software.",
+   "color": "#0f766e",
+   "tile": "teal",
+   "icon": "pulse",
    "modules": [
     {
-     "title": "Foundations",
-     "lessons": [
-      {
-       "id": "azure-resource-hierarchy",
-       "title": "Azure Resource Hierarchy",
-       "blurb": "A guided tour of \u201cAzure Resource Hierarchy\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 9,
-       "archetype": "azure"
-      },
-      {
-       "id": "virtual-networks-and-subnets",
-       "title": "Virtual Networks and Subnets",
-       "blurb": "See how \u201cVirtual Networks and Subnets\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Beginner",
-       "minutes": 7,
-       "archetype": "azure"
-      },
-      {
-       "id": "azure-app-service",
-       "title": "Azure App Service",
-       "blurb": "A practical look at \u201cAzure App Service\u201d inside Foundations \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 6,
-       "archetype": "azure"
-      },
-      {
-       "id": "azure-functions-and-triggers",
-       "title": "Azure Functions and Triggers",
-       "blurb": "From first principles to production practice: \u201cAzure Functions and Triggers\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 14,
-       "archetype": "azure"
-      }
-     ]
-    },
-    {
-     "title": "Data and Messaging",
-     "lessons": [
-      {
-       "id": "azure-cosmos-db-essentials",
-       "title": "Azure Cosmos DB Essentials",
-       "blurb": "A practical look at \u201cAzure Cosmos DB Essentials\u201d inside Data and Messaging \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "azure-sql-and-managed-databases",
-       "title": "Azure SQL and Managed Databases",
-       "blurb": "A guided tour of \u201cAzure SQL and Managed Databases\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 9,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "blob-storage-and-lifecycle-rules",
-       "title": "Blob Storage and Lifecycle Rules",
-       "blurb": "From first principles to production practice: \u201cBlob Storage and Lifecycle Rules\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "azure-service-bus-messaging",
-       "title": "Azure Service Bus Messaging",
-       "blurb": "A practical look at \u201cAzure Service Bus Messaging\u201d inside Data and Messaging \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 9,
-       "archetype": "pipeline"
-      }
-     ]
-    },
-    {
-     "title": "Edge and Governance",
-     "lessons": [
-      {
-       "id": "azure-front-door-and-load-balancing",
-       "title": "Azure Front Door and Load Balancing",
-       "blurb": "See how \u201cAzure Front Door and Load Balancing\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "azure"
-      },
-      {
-       "id": "key-vault-and-secrets",
-       "title": "Key Vault and Secrets",
-       "blurb": "Understand \u201cKey Vault and Secrets\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "security"
-      },
-      {
-       "id": "azure-policy-and-governance",
-       "title": "Azure Policy and Governance",
-       "blurb": "From first principles to production practice: \u201cAzure Policy and Governance\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "azure"
-      },
-      {
-       "id": "landing-zones-that-scale",
-       "title": "Landing Zones That Scale",
-       "blurb": "See how \u201cLanding Zones That Scale\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Advanced",
-       "minutes": 7,
-       "archetype": "azure"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "aiops",
-   "name": "AIOps",
-   "description": "Use AI to run systems: smarter alerts, faster root-cause analysis, and safe auto-remediation.",
-   "color": "#facc15",
-   "modules": [
-    {
-     "title": "Signals",
+     "eyebrow": "AIOPS 01",
+     "title": "AIOPS 01 · Telemetry Foundations",
+     "description": "What AIOps gathers — metrics, logs, traces and change data — and how it cleans and correlates them before anything can be diagnosed.",
      "lessons": [
       {
        "id": "signals-metrics-logs-traces",
-       "title": "Signals: Metrics, Logs, Traces",
-       "blurb": "Understand \u201cSignals: Metrics, Logs, Traces\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "title": "Signals: Metrics, Logs and Traces",
+       "blurb": "The three signal types every diagnosis starts from, and how correlating them turns noise into a story.",
        "level": "Beginner",
-       "minutes": 8,
+       "minutes": 9,
        "archetype": "observability"
       },
       {
+       "id": "collecting-telemetry-without-drowning",
+       "title": "Collecting Telemetry Without Drowning",
+       "blurb": "Sampling, cardinality and retention choices that keep observability affordable at production volume.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "log-intelligence-and-clustering",
+       "title": "Preparing Data for Detection Models",
+       "blurb": "Clean, label and baseline your telemetry so anomaly models learn normal before they judge abnormal.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "AIOPS 02",
+     "title": "AIOPS 02 · Detect and Diagnose",
+     "description": "Turn an alert storm into one incident: spot trouble before it breaks and trace it back to the change that caused it.",
+     "lessons": [
+      {
        "id": "anomaly-detection-on-telemetry",
-       "title": "Anomaly Detection on Telemetry",
-       "blurb": "See how \u201cAnomaly Detection on Telemetry\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Beginner",
-       "minutes": 13,
+       "title": "Anomaly Detection on Live Telemetry",
+       "blurb": "Learned baselines catch slow degradations that static thresholds sleep through.",
+       "level": "Intermediate",
+       "minutes": 10,
        "archetype": "observability"
       },
       {
        "id": "alert-fatigue-and-triage",
-       "title": "Alert Fatigue and Triage",
-       "blurb": "Break \u201cAlert Fatigue and Triage\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 13,
+       "title": "Alert Triage Without the Fatigue",
+       "blurb": "Rank alerts by user impact, deduplicate the storm and route each one with context attached.",
+       "level": "Intermediate",
+       "minutes": 9,
        "archetype": "observability"
       },
       {
        "id": "root-cause-analysis-with-ai",
        "title": "Root-Cause Analysis with AI",
-       "blurb": "See how \u201cRoot-Cause Analysis with AI\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 7,
+       "blurb": "Walk the dependency graph from symptom to cause, ranking suspects by evidence instead of gut feel.",
+       "level": "Advanced",
+       "minutes": 11,
        "archetype": "observability"
       }
      ]
     },
     {
-     "title": "Automation",
+     "eyebrow": "AIOPS 03",
+     "title": "AIOPS 03 · Predict, Heal, Learn",
+     "description": "Forecast failures and capacity, fix problems automatically with a human in the loop, and learn from every incident.",
      "lessons": [
       {
-       "id": "incident-copilots",
-       "title": "Incident Copilots",
-       "blurb": "Break \u201cIncident Copilots\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "observability"
-      },
-      {
        "id": "predictive-capacity-planning",
-       "title": "Predictive Capacity Planning",
-       "blurb": "Understand \u201cPredictive Capacity Planning\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "agent"
-      },
-      {
-       "id": "log-intelligence-and-clustering",
-       "title": "Log Intelligence and Clustering",
-       "blurb": "From first principles to production practice: \u201cLog Intelligence and Clustering\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
+       "title": "Predictive Capacity and Failure Signals",
+       "blurb": "Forecast saturation and failure risk early enough to act before users notice.",
+       "level": "Advanced",
+       "minutes": 10,
        "archetype": "observability"
       },
       {
        "id": "auto-remediation-playbooks",
        "title": "Auto-Remediation Playbooks",
-       "blurb": "A guided tour of \u201cAuto-Remediation Playbooks\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
+       "blurb": "Safe, bounded automation for known failure modes — with approvals, blast-radius limits and undo.",
        "level": "Advanced",
-       "minutes": 12,
-       "archetype": "observability"
+       "minutes": 10,
+       "archetype": "deploy"
+      },
+      {
+       "id": "incident-copilots",
+       "title": "Incident Copilots and Postmortems",
+       "blurb": "An assistant that summarises, suggests and drafts while humans decide — then turns the incident into lessons.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "agent"
       }
      ]
     },
     {
-     "title": "Reliability Practice",
-     "lessons": [
-      {
-       "id": "slos-and-error-budgets",
-       "title": "SLOs and Error Budgets",
-       "blurb": "A guided tour of \u201cSLOs and Error Budgets\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 12,
-       "archetype": "observability"
-      },
-      {
-       "id": "observability-for-llm-apps",
-       "title": "Observability for LLM Apps",
-       "blurb": "From first principles to production practice: \u201cObservability for LLM Apps\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "observability"
-      },
-      {
-       "id": "on-call-runbooks-that-work",
-       "title": "On-Call Runbooks That Work",
-       "blurb": "A guided tour of \u201cOn-Call Runbooks That Work\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Advanced",
-       "minutes": 12,
-       "archetype": "observability"
-      },
-      {
-       "id": "postmortems-without-blame",
-       "title": "Postmortems Without Blame",
-       "blurb": "From first principles to production practice: \u201cPostmortems Without Blame\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 11,
-       "archetype": "observability"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "mlops",
-   "name": "MLOps",
-   "description": "Ship models like software: pipelines, registries, evaluation gates, and drift detection.",
-   "color": "#4ade80",
-   "modules": [
-    {
-     "title": "Pipelines",
+     "eyebrow": "MLOPS 01",
+     "title": "MLOPS 01 · Build and Track Models",
+     "description": "What MLOps is, and how data, features, experiments and model versions are tracked so any result can be reproduced.",
      "lessons": [
       {
        "id": "from-notebook-to-pipeline",
        "title": "From Notebook to Pipeline",
-       "blurb": "A practical look at \u201cFrom Notebook to Pipeline\u201d inside Pipelines \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Beginner",
-       "minutes": 12,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "feature-stores",
-       "title": "Feature Stores",
-       "blurb": "See how \u201cFeature Stores\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Beginner",
+       "blurb": "Turn exploratory code into a reproducible training pipeline with versioned data and parameters.",
+       "level": "Intermediate",
        "minutes": 10,
        "archetype": "training"
       },
       {
        "id": "experiment-tracking",
-       "title": "Experiment Tracking",
-       "blurb": "See how \u201cExperiment Tracking\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
+       "title": "Experiment Tracking That Pays Off",
+       "blurb": "Log runs, metrics and artifacts so the best model is findable months later, not folklore.",
        "level": "Beginner",
-       "minutes": 13,
+       "minutes": 8,
        "archetype": "training"
       },
       {
-       "id": "model-registry-and-lineage",
-       "title": "Model Registry and Lineage",
-       "blurb": "From first principles to production practice: \u201cModel Registry and Lineage\u201d explained with an animated flow and checks along the way.",
+       "id": "data-versioning",
+       "title": "Data Versioning and Lineage",
+       "blurb": "Know exactly which data trained which model, and reproduce any result on demand.",
        "level": "Intermediate",
-       "minutes": 14,
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "model-registry-and-lineage",
+       "title": "Model Registry and Promotion Gates",
+       "blurb": "Stage, approve and promote model versions with evaluation evidence attached to each one.",
+       "level": "Intermediate",
+       "minutes": 9,
        "archetype": "training"
       }
      ]
     },
     {
-     "title": "Deployment",
+     "eyebrow": "MLOPS 02",
+     "title": "MLOPS 02 · Ship and Run Models",
+     "description": "Continuous delivery for models: canary and shadow releases, drift detection, retraining triggers and GPU scheduling.",
      "lessons": [
-      {
-       "id": "training-pipelines-at-scale",
-       "title": "Training Pipelines at Scale",
-       "blurb": "From first principles to production practice: \u201cTraining Pipelines at Scale\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "training"
-      },
-      {
-       "id": "model-evaluation-gates",
-       "title": "Model Evaluation Gates",
-       "blurb": "Break \u201cModel Evaluation Gates\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 10,
-       "archetype": "training"
-      },
       {
        "id": "canary-and-shadow-deployments",
        "title": "Canary and Shadow Deployments",
-       "blurb": "Break \u201cCanary and Shadow Deployments\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
+       "blurb": "Send a slice of traffic to the new model, compare honestly, and roll back in one move.",
        "level": "Intermediate",
-       "minutes": 7,
+       "minutes": 10,
        "archetype": "deploy"
       },
       {
        "id": "drift-detection-in-production",
        "title": "Drift Detection in Production",
-       "blurb": "Understand \u201cDrift Detection in Production\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "blurb": "Watch input distributions and prediction quality so silent decay gets caught early.",
        "level": "Advanced",
-       "minutes": 11,
-       "archetype": "training"
-      }
-     ]
-    },
-    {
-     "title": "Operations",
-     "lessons": [
-      {
-       "id": "data-versioning",
-       "title": "Data Versioning",
-       "blurb": "A guided tour of \u201cData Versioning\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "training"
-      },
-      {
-       "id": "gpu-scheduling-basics",
-       "title": "GPU Scheduling Basics",
-       "blurb": "A practical look at \u201cGPU Scheduling Basics\u201d inside Operations \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 12,
-       "archetype": "training"
+       "minutes": 10,
+       "archetype": "observability"
       },
       {
        "id": "retraining-triggers",
-       "title": "Retraining Triggers",
-       "blurb": "See how \u201cRetraining Triggers\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Advanced",
-       "minutes": 10,
+       "title": "Retraining Triggers and Schedules",
+       "blurb": "Decide when fresh data earns a new model — by drift, by calendar or by performance drop.",
+       "level": "Intermediate",
+       "minutes": 9,
        "archetype": "training"
       },
       {
-       "id": "ml-platform-team-topologies",
-       "title": "ML Platform Team Topologies",
-       "blurb": "From first principles to production practice: \u201cML Platform Team Topologies\u201d explained with an animated flow and checks along the way.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "training"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ai-security-governance",
-   "name": "AI Security & Governance",
-   "description": "Defend AI systems against injection, exfiltration and misuse \u2014 and prove they are under control.",
-   "color": "#f87171",
-   "modules": [
-    {
-     "title": "Threats",
-     "lessons": [
-      {
-       "id": "threat-modeling-ai-systems",
-       "title": "Threat Modeling AI Systems",
-       "blurb": "A guided tour of \u201cThreat Modeling AI Systems\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 9,
-       "archetype": "security"
-      },
-      {
-       "id": "prompt-injection-attacks",
-       "title": "Prompt Injection Attacks",
-       "blurb": "Understand \u201cPrompt Injection Attacks\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Beginner",
-       "minutes": 11,
-       "archetype": "security"
-      },
-      {
-       "id": "data-exfiltration-via-tools",
-       "title": "Data Exfiltration via Tools",
-       "blurb": "A guided tour of \u201cData Exfiltration via Tools\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 6,
-       "archetype": "security"
-      },
-      {
-       "id": "jailbreaks-and-defenses",
-       "title": "Jailbreaks and Defenses",
-       "blurb": "Break \u201cJailbreaks and Defenses\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "security"
-      }
-     ]
-    },
-    {
-     "title": "Controls",
-     "lessons": [
-      {
-       "id": "pii-detection-and-redaction",
-       "title": "PII Detection and Redaction",
-       "blurb": "From first principles to production practice: \u201cPII Detection and Redaction\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "security"
-      },
-      {
-       "id": "access-control-for-agents",
-       "title": "Access Control for Agents",
-       "blurb": "A guided tour of \u201cAccess Control for Agents\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "security"
-      },
-      {
-       "id": "audit-logs-for-ai-decisions",
-       "title": "Audit Logs for AI Decisions",
-       "blurb": "A practical look at \u201cAudit Logs for AI Decisions\u201d inside Controls \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 9,
-       "archetype": "security"
-      },
-      {
-       "id": "red-teaming-your-own-app",
-       "title": "Red Teaming Your Own App",
-       "blurb": "A practical look at \u201cRed Teaming Your Own App\u201d inside Controls \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Advanced",
-       "minutes": 6,
-       "archetype": "security"
-      }
-     ]
-    },
-    {
-     "title": "Governance",
-     "lessons": [
-      {
-       "id": "responsible-ai-reviews",
-       "title": "Responsible AI Reviews",
-       "blurb": "A guided tour of \u201cResponsible AI Reviews\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 9,
-       "archetype": "security"
-      },
-      {
-       "id": "model-and-data-provenance",
-       "title": "Model and Data Provenance",
-       "blurb": "From first principles to production practice: \u201cModel and Data Provenance\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "security"
-      },
-      {
-       "id": "regulatory-readiness",
-       "title": "Regulatory Readiness",
-       "blurb": "Understand \u201cRegulatory Readiness\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 14,
-       "archetype": "security"
-      },
-      {
-       "id": "incident-response-for-ai",
-       "title": "Incident Response for AI",
-       "blurb": "A guided tour of \u201cIncident Response for AI\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Advanced",
-       "minutes": 6,
-       "archetype": "observability"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "devops-delivery",
-   "name": "DevOps & Delivery",
-   "description": "Deliver AI software continuously: CI, containers, Kubernetes, GitOps, and safe releases.",
-   "color": "#94a3b8",
-   "modules": [
-    {
-     "title": "Build and Ship",
-     "lessons": [
-      {
-       "id": "ci-pipelines-that-stay-fast",
-       "title": "CI Pipelines That Stay Fast",
-       "blurb": "Understand \u201cCI Pipelines That Stay Fast\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Beginner",
-       "minutes": 14,
-       "archetype": "deploy"
-      },
-      {
-       "id": "containers-for-ai-workloads",
-       "title": "Containers for AI Workloads",
-       "blurb": "Break \u201cContainers for AI Workloads\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 7,
-       "archetype": "deploy"
-      },
-      {
-       "id": "kubernetes-essentials",
-       "title": "Kubernetes Essentials",
-       "blurb": "Understand \u201cKubernetes Essentials\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Beginner",
-       "minutes": 14,
-       "archetype": "deploy"
-      },
-      {
-       "id": "helm-and-gitops",
-       "title": "Helm and GitOps",
-       "blurb": "A practical look at \u201cHelm and GitOps\u201d inside Build and Ship \u2014 key ideas first, then the trade-offs that matter in production.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "deploy"
-      }
-     ]
-    },
-    {
-     "title": "Release Engineering",
-     "lessons": [
-      {
-       "id": "infrastructure-as-code",
-       "title": "Infrastructure as Code",
-       "blurb": "From first principles to production practice: \u201cInfrastructure as Code\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "deploy"
-      },
-      {
-       "id": "blue-green-and-canary-releases",
-       "title": "Blue-Green and Canary Releases",
-       "blurb": "A guided tour of \u201cBlue-Green and Canary Releases\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 6,
-       "archetype": "deploy"
-      },
-      {
-       "id": "feature-flags",
-       "title": "Feature Flags",
-       "blurb": "Understand \u201cFeature Flags\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "deploy"
-      },
-      {
-       "id": "secrets-in-ci-cd",
-       "title": "Secrets in CI/CD",
-       "blurb": "Understand \u201cSecrets in CI/CD\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Advanced",
-       "minutes": 11,
-       "archetype": "security"
-      }
-     ]
-    },
-    {
-     "title": "Operate",
-     "lessons": [
-      {
-       "id": "rollbacks-and-recovery",
-       "title": "Rollbacks and Recovery",
-       "blurb": "Understand \u201cRollbacks and Recovery\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 11,
-       "archetype": "deploy"
-      },
-      {
-       "id": "load-testing-ai-endpoints",
-       "title": "Load Testing AI Endpoints",
-       "blurb": "See how \u201cLoad Testing AI Endpoints\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "training"
-      },
-      {
-       "id": "release-checklists",
-       "title": "Release Checklists",
-       "blurb": "A guided tour of \u201cRelease Checklists\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Advanced",
-       "minutes": 9,
-       "archetype": "deploy"
-      },
-      {
-       "id": "platform-engineering-basics",
-       "title": "Platform Engineering Basics",
-       "blurb": "Break \u201cPlatform Engineering Basics\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Advanced",
-       "minutes": 13,
-       "archetype": "deploy"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "system-design-for-ai",
-   "name": "System Design for AI",
-   "description": "Architect AI products that stay fast, affordable, and available as usage grows.",
-   "color": "#e879f9",
-   "modules": [
-    {
-     "title": "Request Path",
-     "lessons": [
-      {
-       "id": "designing-a-chat-backend",
-       "title": "Designing a Chat Backend",
-       "blurb": "Break \u201cDesigning a Chat Backend\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 13,
-       "archetype": "system"
-      },
-      {
-       "id": "streaming-responses-with-sse",
-       "title": "Streaming Responses with SSE",
-       "blurb": "Break \u201cStreaming Responses with SSE\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 13,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "rate-limiting-and-queues",
-       "title": "Rate Limiting and Queues",
-       "blurb": "See how \u201cRate Limiting and Queues\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Beginner",
-       "minutes": 7,
-       "archetype": "system"
-      },
-      {
-       "id": "caching-llm-responses",
-       "title": "Caching LLM Responses",
-       "blurb": "Break \u201cCaching LLM Responses\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 10,
-       "archetype": "system"
-      }
-     ]
-    },
-    {
-     "title": "Scale and Tenancy",
-     "lessons": [
-      {
-       "id": "scaling-vector-search",
-       "title": "Scaling Vector Search",
-       "blurb": "Understand \u201cScaling Vector Search\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 14,
-       "archetype": "rag"
-      },
-      {
-       "id": "multi-tenant-ai-platforms",
-       "title": "Multi-Tenant AI Platforms",
-       "blurb": "Understand \u201cMulti-Tenant AI Platforms\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
-       "level": "Intermediate",
-       "minutes": 8,
-       "archetype": "system"
-      },
-      {
-       "id": "designing-for-model-outages",
-       "title": "Designing for Model Outages",
-       "blurb": "Break \u201cDesigning for Model Outages\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 7,
-       "archetype": "system"
-      },
-      {
-       "id": "cost-aware-architecture",
-       "title": "Cost-Aware Architecture",
-       "blurb": "See how \u201cCost-Aware Architecture\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
+       "id": "gpu-scheduling-for-training-and-serving",
+       "title": "GPU Scheduling for Training and Serving",
+       "blurb": "Share accelerators between training jobs and live inference without starving either.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "system"
@@ -1655,157 +1105,409 @@ window.LAYERS_DATA = {
      ]
     },
     {
-     "title": "Trade-offs",
+     "eyebrow": "MLOPS 03",
+     "title": "MLOPS 03 · Models Driving Decisions",
+     "description": "Predictive models as tools for agents, feature stores serving the same features everywhere, and feedback loops that improve the next version.",
      "lessons": [
       {
-       "id": "latency-budgets-end-to-end",
-       "title": "Latency Budgets End to End",
-       "blurb": "From first principles to production practice: \u201cLatency Budgets End to End\u201d explained with an animated flow and checks along the way.",
-       "level": "Intermediate",
+       "id": "feature-stores",
+       "title": "Feature Stores, Online and Offline",
+       "blurb": "One definition of each feature, served consistently to training and to live predictions.",
+       "level": "Advanced",
        "minutes": 11,
-       "archetype": "system"
-      },
-      {
-       "id": "consistency-vs-availability",
-       "title": "Consistency vs Availability",
-       "blurb": "Break \u201cConsistency vs Availability\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "system"
-      },
-      {
-       "id": "designing-an-agent-platform",
-       "title": "Designing an Agent Platform",
-       "blurb": "A guided tour of \u201cDesigning an Agent Platform\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Advanced",
-       "minutes": 9,
-       "archetype": "agent"
-      },
-      {
-       "id": "capacity-planning-for-inference",
-       "title": "Capacity Planning for Inference",
-       "blurb": "See how \u201cCapacity Planning for Inference\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Advanced",
-       "minutes": 10,
-       "archetype": "agent"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "data-engineering",
-   "name": "Data Engineering",
-   "description": "Move, shape, and govern the data that models and products depend on.",
-   "color": "#fbbf24",
-   "modules": [
-    {
-     "title": "Pipelines",
-     "lessons": [
-      {
-       "id": "batch-vs-streaming-pipelines",
-       "title": "Batch vs Streaming Pipelines",
-       "blurb": "A guided tour of \u201cBatch vs Streaming Pipelines\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Beginner",
-       "minutes": 6,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "etl-and-elt-patterns",
-       "title": "ETL and ELT Patterns",
-       "blurb": "Break \u201cETL and ELT Patterns\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Beginner",
-       "minutes": 10,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "data-lakes-and-lakehouses",
-       "title": "Data Lakes and Lakehouses",
-       "blurb": "From first principles to production practice: \u201cData Lakes and Lakehouses\u201d explained with an animated flow and checks along the way.",
-       "level": "Beginner",
-       "minutes": 8,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "schema-evolution",
-       "title": "Schema Evolution",
-       "blurb": "Break \u201cSchema Evolution\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "pipeline"
-      }
-     ]
-    },
-    {
-     "title": "Freshness and Quality",
-     "lessons": [
-      {
-       "id": "change-data-capture",
-       "title": "Change Data Capture",
-       "blurb": "See how \u201cChange Data Capture\u201d connects to the pieces around it, what can go wrong, and how experienced teams keep it reliable.",
-       "level": "Intermediate",
-       "minutes": 10,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "data-quality-checks",
-       "title": "Data Quality Checks",
-       "blurb": "Break \u201cData Quality Checks\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
-       "level": "Intermediate",
-       "minutes": 13,
-       "archetype": "pipeline"
-      },
-      {
-       "id": "orchestration-with-dags",
-       "title": "Orchestration with DAGs",
-       "blurb": "A guided tour of \u201cOrchestration with DAGs\u201d: what it is, where it sits in the stack, and the flow to watch as data moves through it.",
-       "level": "Intermediate",
-       "minutes": 6,
        "archetype": "pipeline"
       },
       {
        "id": "real-time-features-for-ml",
-       "title": "Real-Time Features for ML",
-       "blurb": "Understand \u201cReal-Time Features for ML\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "title": "Real-Time Features for Live Models",
+       "blurb": "Stream events into features with freshness budgets, so decisions use seconds-old data.",
        "level": "Advanced",
-       "minutes": 8,
+       "minutes": 10,
        "archetype": "pipeline"
+      },
+      {
+       "id": "closing-the-loop-feedback-into-training",
+       "title": "Closing the Loop: Feedback into Training",
+       "blurb": "Capture outcomes of model-driven decisions and feed them back as tomorrow's training signal.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "training"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "system-design",
+   "name": "System Design",
+   "description": "Design systems that stay fast, affordable and available as usage grows — building blocks first, then complete case studies.",
+   "color": "#b45309",
+   "tile": "amber",
+   "icon": "grid",
+   "modules": [
+    {
+     "eyebrow": "System Design 01",
+     "title": "Thinking at Scale",
+     "description": "How to start any design: requirements, back-of-the-envelope estimates, scaling paths, latency budgets and availability targets.",
+     "lessons": [
+      {
+       "id": "requirements-and-estimation-at-scale",
+       "title": "Start With Numbers: Requirements & Estimation",
+       "blurb": "Turn a vague brief into traffic, storage and bandwidth estimates, and separate the functional requirements from the qualities the system must hold under load.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "scaling-up-vs-scaling-out",
+       "title": "Scaling Up vs Scaling Out",
+       "blurb": "Bigger machines versus more machines: where vertical scaling runs out, what horizontal scaling demands from your design, and the statelessness it rewards.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "latency-throughput-and-percentiles",
+       "title": "Latency, Throughput and Percentiles",
+       "blurb": "Averages lie. Read p50, p95 and p99, budget latency across hops, and see how queueing turns small slowdowns into tail-latency storms.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "availability-redundancy-and-failure-domains",
+       "title": "Availability, Redundancy & Failure Domains",
+       "blurb": "What 99.9% really allows, how redundancy removes single points of failure, and why replicas in one rack are not a reliability strategy.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
       }
      ]
     },
     {
-     "title": "Trust",
+     "eyebrow": "System Design 02",
+     "title": "Getting Requests In",
+     "description": "The path of a request: DNS and CDNs, load balancers, reverse proxies, API gateways and the API styles behind them.",
      "lessons": [
       {
-       "id": "partitioning-and-indexing",
-       "title": "Partitioning and Indexing",
-       "blurb": "From first principles to production practice: \u201cPartitioning and Indexing\u201d explained with an animated flow and checks along the way.",
+       "id": "dns-and-cdns-the-first-hop",
+       "title": "DNS and CDNs: The First Hop",
+       "blurb": "How a name becomes an address, how edge caches serve content near users, and what TTLs and cache headers really control.",
        "level": "Intermediate",
-       "minutes": 14,
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "load-balancers-spreading-traffic",
+       "title": "Load Balancers: Spreading Traffic",
+       "blurb": "Layer 4 versus layer 7 balancing, health checks, connection draining and the algorithms that decide which server gets the next request.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "reverse-proxies-and-api-gateways",
+       "title": "Reverse Proxies and API Gateways",
+       "blurb": "One front door for many services: TLS termination, routing, rate limits, auth and request shaping before traffic reaches your code.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "api-styles-rest-grpc-graphql-websockets",
+       "title": "API Styles: REST, gRPC, GraphQL, WebSockets",
+       "blurb": "Pick an API shape by interaction pattern — request/response, streaming, flexible queries or push — and know the cost each one charges later.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 03",
+     "title": "Storing Data at Scale",
+     "description": "Choosing SQL or NoSQL, how indexes work, replication and quorums, and sharding when one node is no longer enough.",
+     "lessons": [
+      {
+       "id": "sql-vs-nosql-choosing-a-store",
+       "title": "SQL vs NoSQL: Choosing a Store",
+       "blurb": "Relational guarantees versus flexible scale: model your access patterns first, then let them pick the database — not the other way round.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "indexes-btrees-and-lsm-trees",
+       "title": "Indexes Inside: B-Trees and LSM Trees",
+       "blurb": "Why reads are fast and writes pay: B-tree pages, LSM compaction, and the read/write amplification trade-off every storage engine makes.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "replication-and-quorums",
+       "title": "Replication and Quorums",
+       "blurb": "Copies of data on several nodes: leader-based and leaderless replication, quorum reads and writes, and what consistency you actually get.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "sharding-and-consistent-hashing",
+       "title": "Sharding and Consistent Hashing",
+       "blurb": "Split data across nodes without a hotspot: shard keys, consistent hashing with virtual nodes, and rebalancing when the cluster grows.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 04",
+     "title": "Caching",
+     "description": "Cache-aside, write-through and write-back, eviction and TTLs — and the invalidation problems that make caching hard.",
+     "lessons": [
+      {
+       "id": "caching-strategies-where-copies-live",
+       "title": "Caching Strategies: Where Copies Live",
+       "blurb": "Browser, CDN, application and database caches compared, plus cache-aside, read-through, write-through and write-back patterns.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "cache-invalidation-and-stampedes",
+       "title": "Cache Invalidation and Stampedes",
+       "blurb": "Stale data, thundering herds and hot keys: TTLs, versioned keys, request coalescing and negative caching that keep caches honest.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 05",
+     "title": "Asynchronous & Event-Driven Systems",
+     "description": "Message queues and delivery guarantees, pub/sub and event streams, stream processing, broker mechanics, idempotency, outbox, sagas and backpressure.",
+     "lessons": [
+      {
+       "id": "message-queues-and-delivery-guarantees",
+       "title": "Message Queues and Delivery Guarantees",
+       "blurb": "At-most-once, at-least-once and the myth of exactly-once: how queues decouple producers from consumers and what acknowledgements really promise.",
+       "level": "Intermediate",
+       "minutes": 11,
        "archetype": "pipeline"
       },
       {
-       "id": "data-contracts",
-       "title": "Data Contracts",
-       "blurb": "From first principles to production practice: \u201cData Contracts\u201d explained with an animated flow and checks along the way.",
+       "id": "pub-sub-and-event-streams",
+       "title": "Pub/Sub and Event Streams",
+       "blurb": "Topics, partitions and consumer groups: fan-out to many readers while keeping order where it matters and replay when it counts.",
        "level": "Intermediate",
-       "minutes": 14,
+       "minutes": 11,
        "archetype": "pipeline"
       },
       {
-       "id": "lineage-and-catalogs",
-       "title": "Lineage and Catalogs",
-       "blurb": "Understand \u201cLineage and Catalogs\u201d by watching it work: the inputs it needs, the decisions it makes, and the failures to design for.",
+       "id": "batch-vs-stream-processing",
+       "title": "Batch vs Stream Processing",
+       "blurb": "Process data in windows or as it arrives: latency, correctness with late events, and architectures that combine both without double-counting.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "pipeline"
       },
       {
-       "id": "governing-sensitive-data",
-       "title": "Governing Sensitive Data",
-       "blurb": "Break \u201cGoverning Sensitive Data\u201d down layer by layer, then follow a request through the diagram to see each part do its job.",
+       "id": "message-broker-mechanics",
+       "title": "Message Broker Mechanics",
+       "blurb": "Inside the broker: append-only logs, offsets, retention, compaction and why a partitioned log scales differently from a classic queue.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "idempotency-and-safe-retries",
+       "title": "Idempotency and Safe Retries",
+       "blurb": "Retries are inevitable, double-charges are not: idempotency keys, deduplication windows and designing operations that can safely run twice.",
        "level": "Advanced",
        "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "transactional-outbox-pattern",
+       "title": "The Transactional Outbox Pattern",
+       "blurb": "Write to the database and publish an event without a distributed transaction: the outbox table, relay process and ordering guarantees.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "sagas-coordinating-without-2pc",
+       "title": "Sagas: Coordinating Without Two-Phase Commit",
+       "blurb": "Long business transactions as a chain of local steps with compensations — choreography versus orchestration, and where sagas get messy.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "backpressure-and-load-shedding",
+       "title": "Backpressure and Load Shedding",
+       "blurb": "When consumers fall behind: bounded queues, adaptive concurrency limits, and shedding low-priority load before the whole system tips over.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "observability"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 06",
+     "title": "Reliability & Resilience",
+     "description": "Rate limiting algorithms, timeouts, retries and circuit breakers, backpressure, and multi-region disaster recovery.",
+     "lessons": [
+      {
+       "id": "rate-limiting-algorithms",
+       "title": "Rate Limiting Algorithms",
+       "blurb": "Token buckets, leaky buckets and sliding windows: protect shared capacity fairly, and decide what clients see when they exceed the limit.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "timeouts-retries-and-circuit-breakers",
+       "title": "Timeouts, Retries and Circuit Breakers",
+       "blurb": "Bound every wait, retry with backoff and jitter, and trip breakers before a sick dependency takes your service down with it.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "observability"
+      },
+      {
+       "id": "multi-region-and-disaster-recovery",
+       "title": "Multi-Region and Disaster Recovery",
+       "blurb": "Active-passive versus active-active, RPO and RTO in plain terms, and failover drills that prove recovery before you need it.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 07",
+     "title": "Distributed Systems Core",
+     "description": "Consistency models, consensus and leader election, distributed transactions, and clocks, ordering and unique IDs.",
+     "lessons": [
+      {
+       "id": "consistency-models-strong-to-eventual",
+       "title": "Consistency Models: Strong to Eventual",
+       "blurb": "Linearizability, causal consistency and eventual consistency explained through what a reader can observe — and what each level costs in latency.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "consensus-and-leader-election-raft",
+       "title": "Consensus and Leader Election (Raft)",
+       "blurb": "How a cluster agrees on one leader and one log: terms, elections, log replication and why majority quorums keep split-brain away.",
+       "level": "Advanced",
+       "minutes": 13,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "distributed-transactions-2pc-and-beyond",
+       "title": "Distributed Transactions: 2PC and Beyond",
+       "blurb": "Two-phase commit, its blocking failure mode, and the pragmatic alternatives — sagas, outbox and careful invariant design.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "clocks-ordering-and-unique-ids",
+       "title": "Clocks, Ordering and Unique IDs",
+       "blurb": "Wall clocks disagree, so distributed systems invent their own order: Lamport timestamps, hybrid clocks and snowflake-style IDs.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 08",
+     "title": "Storage, Search & Security",
+     "description": "Object storage and media pipelines, search systems with inverted indexes, and authentication and security across the system.",
+     "lessons": [
+      {
+       "id": "object-storage-and-media-pipelines",
+       "title": "Object Storage and Media Pipelines",
+       "blurb": "Store blobs cheaply and serve them fast: multipart uploads, pre-signed URLs, transcoding pipelines and CDN delivery for media.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "search-systems-inverted-indexes",
+       "title": "Search Systems and Inverted Indexes",
+       "blurb": "How full-text search works inside: tokenization, inverted indexes, ranking signals and keeping the index fresh as documents change.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "rag"
+      },
+      {
+       "id": "authentication-and-security-at-scale",
+       "title": "Authentication and Security at Scale",
+       "blurb": "Sessions, tokens and OAuth flows, password storage done right, and defence in depth from the edge to the database.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "System Design 09",
+     "title": "Design Case Studies",
+     "description": "Complete designs, step by step, with estimates and trade-offs: short links, chat, feeds, video, dispatch and notifications.",
+     "lessons": [
+      {
+       "id": "design-a-url-shortener",
+       "title": "Design a URL Shortener",
+       "blurb": "Short codes, redirect latency and click analytics: ID generation, cache-heavy reads and the storage maths behind billions of links.",
+       "level": "Advanced",
+       "minutes": 13,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "design-a-real-time-chat-system",
+       "title": "Design a Real-Time Chat System",
+       "blurb": "Persistent connections, message ordering, presence and offline delivery — the moving parts behind chat that feels instant.",
+       "level": "Advanced",
+       "minutes": 14,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "design-a-news-feed",
+       "title": "Design a News Feed",
+       "blurb": "Fan-out on write versus fan-out on read, ranking, and the celebrity problem that breaks naive feed designs.",
+       "level": "Advanced",
+       "minutes": 13,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "design-a-video-streaming-platform",
+       "title": "Design a Video Streaming Platform",
+       "blurb": "Upload, transcode, store and stream: adaptive bitrates, CDN strategy and the pipeline that turns one file into every resolution.",
+       "level": "Advanced",
+       "minutes": 14,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "design-ride-hailing-dispatch",
+       "title": "Design Ride-Hailing Dispatch",
+       "blurb": "Match riders and drivers in seconds: geospatial indexing, location updates at scale, surge pricing and trip state machines.",
+       "level": "Advanced",
+       "minutes": 14,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "design-a-notification-system",
+       "title": "Design a Notification System",
+       "blurb": "Email, push and SMS at scale: templates, preferences, rate limits per provider, retries and deduplication so users are never spammed twice.",
+       "level": "Advanced",
+       "minutes": 13,
        "archetype": "pipeline"
       }
      ]
