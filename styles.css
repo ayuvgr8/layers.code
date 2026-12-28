@@ -2497,3 +2497,184 @@ html[data-theme="dark"] .rail .explain-chip{color:#fcd9a8}
 .landing-diagram>svg{flex:0 1 auto;width:100%;height:auto;min-height:0}
 .landing-diagram .hd-caption{margin-top:auto;padding-top:16px}
 .landing-diagram-foot{margin-top:14px}
+
+/* ===== exact grid + app shell + quiz panel (2026-12-29u) =====
+   Measured reference proportions, original Layers content/art.
+   Lesson desktop: page does NOT scroll; header/outline/rail fixed,
+   only the center column scrolls (Ayush: beech wala hi scroll). */
+:root{--bg:#EDF1F5;--bg2:#E4EAF1;--surface:#FFFFFF;--card:#FFFFFF;
+  --stage-bg:#F7F9FB;--border:#DFE6EE;--border-soft:#DFE6EE;
+  --text:#16222F;--muted:#68778A;--faint:#68778A;--primary:#2456E6;
+  --header-h:70px;--pad:16px;--gap:20px}
+html[data-theme="dark"]{--stage-bg:#11172E;--border:#2A3358;--border-soft:#212A4A}
+body{background:var(--bg);font-size:14.5px;line-height:1.55}
+.site-header{height:70px;padding-inline:16px;background:var(--bg)}
+body.route-lesson .site-header{padding-inline:16px}
+html{scroll-padding-top:86px}
+.filter-bar{top:70px}
+
+/* lesson shell: content height = 100dvh - 100 (header 70 + top 14 + bottom 16) */
+@media (min-width:1101px){
+  body.route-lesson{height:100dvh;overflow:hidden}
+  body.route-lesson #app{height:calc(100dvh - 70px);padding:14px 0 16px;overflow:hidden}
+  body.route-lesson .wrap-wide{height:calc(100dvh - 100px);max-width:none;
+    padding:0 16px;display:flex;flex-direction:column}
+  body.route-lesson .lesson-head{flex:none;height:70px;padding:0 0 10px;
+    display:flex;flex-direction:column;justify-content:flex-end}
+  body.route-lesson .player-shell{flex:1 1 auto;min-height:0}
+}
+.lesson-head h1{font-size:27px;line-height:1.15;margin:2px 0 0;letter-spacing:-.02em}
+.lesson-blurb{display:none}
+.back-to-track{display:none}
+.lesson-crumb-row{display:flex;align-items:center;gap:10px;min-width:0}
+.module-chip{height:26px;display:inline-flex;align-items:center;padding:0 10px;
+  border-radius:8px;background:#E9E4FB;color:#5B3DF0;font-size:11px;font-weight:800;letter-spacing:.08em}
+.lesson-head-pills .chip{height:26px;border-radius:8px;padding:0 10px;font-size:11px}
+.breadcrumb{font-size:12.5px}
+
+/* exact grid */
+.player-shell{display:grid;grid-template-columns:272px minmax(0,1fr) 364px;
+  gap:20px;align-items:stretch;margin-top:0}
+.player-shell>.outline,.player-shell>.rail{height:100%;max-height:none;
+  overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;align-self:stretch}
+.player-center{min-width:0;height:100%;min-height:0;overflow-y:auto;
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-gutter:stable;
+  padding-right:2px}
+.outline.card{border-radius:18px;padding:14px;background:#fff;border:1px solid var(--border)}
+.rail.card{border-radius:18px;padding:16px;background:#fff;border:1px solid var(--border)}
+html[data-theme="dark"] .outline.card,html[data-theme="dark"] .rail.card{background:var(--card)}
+
+/* outline: module cards r14 gap8, chips 26 r8, lesson rows 32 r10 */
+.outline-module{border:1px solid var(--border);border-radius:14px;margin:0 0 8px;padding:0;background:#fff}
+html[data-theme="dark"] .outline-module{background:var(--surface)}
+.outline-module summary{padding:9px 10px;min-height:48px}
+.outline .outline-mod-tile{width:26px;height:26px;border-radius:8px;font-size:11px}
+.outline-lesson{min-height:32px;padding:4px 8px;border-radius:10px;font-size:13.5px;
+  display:flex;align-items:center;gap:8px}
+.outline-track{padding:4px 0 8px}
+.outline-search input{height:38px;border-radius:10px}
+
+/* stage card r18: head + flex stage + stepper 94 + transport 62, dividers */
+.stage.card{border-radius:18px;background:#fff;border:1px solid var(--border);
+  padding:0;display:flex;flex-direction:column;height:100%;min-height:560px;overflow:hidden}
+html[data-theme="dark"] .stage.card{background:var(--card)}
+.stage-head{flex:none;padding:16px 20px 0;align-items:flex-start}
+.scene-title{font-size:16px;font-weight:750;margin:6px 0 0}
+.scene-eyebrow{font-size:11px}
+.scene-of{font-size:11px;color:var(--muted)}
+.metric-cards{display:grid;grid-template-columns:repeat(4,86px);gap:8px;flex:none}
+.metric-card{width:86px;height:52px;border-radius:10px;padding:7px 10px;
+  display:flex;flex-direction:column;justify-content:center;gap:1px;
+  background:#fff;border:1px solid var(--border)}
+html[data-theme="dark"] .metric-card{background:var(--surface)}
+.metric-card span{font-size:10px;letter-spacing:.07em;color:var(--muted);font-weight:750;text-transform:uppercase}
+.metric-card b{font-size:16px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stage-canvas{flex:1 1 auto;min-height:0;margin:12px 16px 0;background:var(--stage-bg);
+  border:1px solid var(--border);border-radius:14px;padding:8px 12px 4px;
+  display:flex;flex-direction:column}
+.stage-viewport{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+#stage-diagram{width:100%;max-height:100%}
+#stage-diagram svg{width:100%;height:auto;max-height:100%;display:block}
+.caption-bar{flex:none;margin:4px auto 8px}
+.caption-bar p{font-size:13px}
+.stage-footer{flex:none;padding:8px 20px 0;font-size:11px;color:var(--muted)}
+.stage-hint{font-size:11px}
+
+/* stepper 94: nodes 32 (active 36 filled blue, white glyph, ring),
+   1px connector, labels '1 Scenario' 11px, even pitch inset 64 */
+.segments{flex:none;height:94px;margin:0;padding:14px 64px 10px;
+  border-top:1px solid var(--border);align-items:start}
+.segments::before,.segments::after{top:30px;height:1px;
+  left:calc(64px + (100% - 128px) / (2 * var(--seg-n,8)));
+  right:calc(64px + (100% - 128px) / (2 * var(--seg-n,8)))}
+.segments::after{right:auto;
+  width:calc((100% - 128px) * (1 - 1 / var(--seg-n,8)) * var(--seg-fill,0))}
+.segment{gap:6px;padding:0}
+.segment-circle{width:32px;height:32px;border:1px solid var(--border);
+  background:#fff;color:var(--muted)}
+html[data-theme="dark"] .segment-circle{background:var(--surface)}
+.segment-circle svg{width:15px;height:15px}
+.segment.on .segment-circle{width:36px;height:36px;margin-top:-2px;
+  background:var(--primary);border-color:var(--primary);color:#fff;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--primary) 18%,transparent)}
+.segment.on .segment-circle svg{width:17px;height:17px}
+.segment.seen .segment-circle{background:#fff;border-color:var(--border);color:var(--muted)}
+html[data-theme="dark"] .segment.seen .segment-circle{background:var(--surface)}
+.segment-label{flex-direction:row;gap:4px;font-size:11px;line-height:1.25;color:var(--muted)}
+.segment-num{font-size:11px;font-weight:650;color:inherit;letter-spacing:0}
+.segment-name{font-weight:600;white-space:nowrap}
+.segment.on .segment-label{color:var(--primary);font-weight:800}
+.segment.on .segment-num{color:var(--primary)}
+
+/* transport 62: Previous ghost | Scene x of y · Name | right cluster */
+.controls.transport{flex:none;height:62px;margin:0;padding:0 16px;
+  border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.controls.transport .ctrl-btn{height:38px;border-radius:10px;font-size:13.5px}
+.controls.transport #btn-prev-step{background:none;border:1px solid var(--border);color:var(--muted);padding:0 14px}
+.controls.transport .scene-count{font-size:13px;color:var(--muted);white-space:nowrap}
+.controls.transport .quiz-btn{border:1px solid var(--border);background:#fff;color:var(--text);padding:0 14px;font-weight:700}
+.controls.transport .ctrl-btn.pause-circle{width:40px;height:40px;flex:none;border-radius:50%;
+  background:var(--primary);border-color:var(--primary);color:#fff;padding:0}
+.controls.transport .toggle-switch{height:38px;border:1px solid var(--border);border-radius:999px;
+  background:#fff;padding:0 12px 0 6px;font-size:13px;font-weight:650;color:var(--muted);
+  display:inline-flex;align-items:center;gap:7px}
+.controls.transport .toggle-switch.on{color:var(--text)}
+.controls.transport #btn-captions{color:var(--primary);font-weight:800}
+.controls.transport .voice-pill{border:1px solid var(--border);background:#fff;border-radius:999px;
+  padding:0 14px;gap:7px;font-weight:650;color:var(--muted)}
+.controls.transport .voice-pill svg{width:16px;height:16px}
+.controls.transport .icon-only{width:38px;padding:0}
+.controls.transport #btn-mute.on{color:var(--red)}
+.controls.transport .speed-label select{height:38px;font-size:13px}
+.controls.transport .ctrl-btn.primary{height:40px;padding:0 18px;border-radius:10px;color:#fff;
+  background:linear-gradient(92deg,#2456E6,#1D44C4);border:1px solid #1D44C4;font-weight:750}
+.transport-spacer{flex:1 1 auto}
+
+/* rail: tabs 48 r14, type 21/14.5 */
+.rail .rail-tabs{height:48px;border-radius:14px;padding:5px}
+.rail .rail-tab{border-radius:10px;font-size:13.5px}
+.rail .rail-pane{padding:16px 2px 8px}
+.rail .explain-headline{font-size:21px;line-height:1.25}
+.rail .explain-body p{font-size:14.5px;line-height:1.55}
+.rail .key-idea p{font-size:14.5px;line-height:1.55}
+
+/* quiz: NOT inline — only via Quiz button panel in center */
+.quiz-panel{display:none;margin-top:16px;border-radius:18px}
+.player-center.quiz-open .quiz-panel{display:block}
+.quiz-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+#btn-quiz-back{flex:none;border:1px solid var(--border);background:#fff;border-radius:10px;height:38px;padding:0 14px}
+.lesson-actions{margin-top:14px}
+.final-card{margin-top:16px;border-radius:18px}
+
+/* lesson prev/next: compact ~72px inside center column only */
+.prev-next-label{margin:18px 0 8px}
+.prev-next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:0 0 4px}
+.prev-next a{height:72px;padding:10px 16px;border-radius:14px;background:#fff;
+  border:1px solid var(--border);display:flex;flex-direction:column;justify-content:center;gap:1px;overflow:hidden}
+html[data-theme="dark"] .prev-next a{background:var(--card)}
+.prev-next a span{font-size:10.5px}
+.prev-next a b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prev-next a small{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* responsive collapse */
+@media (max-width:1100px){
+  .player-shell{grid-template-columns:240px minmax(0,1fr)}
+  .player-shell>.rail{grid-column:2;height:auto;overflow:visible}
+  .player-center{height:auto;overflow:visible}
+  .stage.card{height:auto;min-height:520px}
+  .controls.transport{flex-wrap:wrap;height:auto;padding:10px 16px}
+  .segments{padding-inline:24px}
+  .segments::before,.segments::after{left:calc(24px + (100% - 48px) / (2 * var(--seg-n,8)));
+    right:calc(24px + (100% - 48px) / (2 * var(--seg-n,8)))}
+  .segments::after{right:auto;width:calc((100% - 48px) * (1 - 1 / var(--seg-n,8)) * var(--seg-fill,0))}
+}
+@media (max-width:760px){
+  .site-header{height:60px}
+  .player-shell{grid-template-columns:minmax(0,1fr)}
+  .player-shell>.rail{grid-column:auto}
+  .player-shell>.outline{height:auto;max-height:340px}
+  .metric-cards{grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+  .metric-card{width:auto}
+  .prev-next{grid-template-columns:minmax(0,1fr)}
+  .segment-name{display:none}
+}

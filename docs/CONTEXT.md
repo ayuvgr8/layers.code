@@ -295,3 +295,25 @@ internal overflow-y auto (max-height alone clipped panel tops). Route
 change scrolls to top instantly; scene-only deep-link/back within same
 lesson keeps place. Landing hero preview distributed over column height
 (caption pinned via margin-top:auto, no empty below). Assets v=20261229t.
+
+## Exact grid + app shell + quiz panel (2026-12-29u)
+Ayush: exact design layout grids; quiz click par open ho; beech wala hi
+scroll hona chahiye; lesson nav cards huge/empty, quiz inline bad.
+Measured proportions: grid 272 / minmax(0,1fr) / 364 gap20 padding 0 16 16;
+header 70; lesson content height calc(100dvh-100px); title block 70;
+stage card r18 (flex stage + stepper 94 + transport 62, hairline dividers);
+metric cards 86x52 r10 gap8; outline r18 pad14, module cards r14 gap8,
+chips 26 r8, lesson rows 32 r10; rail r18 pad16, tabs 48 r14; type title27
+rail21 stage16 body14.5/1.55 captions11; colors bg #EDF1F5 cards white
+stage #F7F9FB border #DFE6EE ink #16222F muted #68778A primary #2456E6.
+Stepper nodes 32 (active 36 filled blue, white glyph, ring), 1px connector,
+labels '1 Scenario' 11px, even pitch inset 64. Transport: Previous ghost,
+'Scene 1 of 7 · Scenario', right cluster 40px blue pause circle, Guided mode
+toggle pill, mute icon (working), CC blue, Voice pill (cycles voices), 1x,
+restart, fullscreen, Next primary gradient blue.
+App shell lesson desktop (>1100): page no scroll; header/outline/rail fixed
+height internal scroll; ONLY center column scrolls. Quiz NOT inline: hidden
+until Quiz button (transport left) opens panel in center; Back to lesson /
+Lesson toggle returns. Lesson prev/next compact 72px cards inside center
+column only. No footer. Responsive collapse 1100/760 (page scroll returns).
+Assets v=20261229u, not pushed at writing.

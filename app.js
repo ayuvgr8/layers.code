@@ -1347,7 +1347,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229t" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229u" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -2042,16 +2042,19 @@
       '<div class="controls transport" role="group" aria-label="Lesson controls">' +
       '<button class="ctrl-btn" id="btn-prev-step" type="button" aria-label="Previous scene">' + ICON.prev + "<span>Previous scene</span></button>" +
       '<span class="scene-count" id="scene-count"></span>' +
+      '<button class="ctrl-btn quiz-btn" id="btn-quiz" type="button" aria-expanded="false" aria-controls="quiz-panel">Quiz</button>' +
       '<span class="transport-spacer"></span>' +
       '<button class="ctrl-btn pause-circle" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
       ICON.play + "</button>" +
-      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided</button>' +
+      '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided mode</button>' +
+      '<button class="ctrl-btn icon-only" id="btn-mute" type="button" aria-pressed="false" aria-label="Mute narration" title="Mute narration">' + ICON.voice + '</button>' +
+      '<button class="ctrl-btn voice-pill" id="btn-voice" type="button" aria-label="Choose narration voice" title="Choose narration voice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="voice-label">Voice</span></button>' +
       '<button class="toggle-switch' + (state.captions ? " on" : "") + '" id="btn-captions" type="button" role="switch" aria-checked="' + !!state.captions + '" title="Captions (CC) \u2014 independent of narration"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>CC</button>' +
       '<label class="small muted speed-label"><span class="sr-only">Speed</span><select id="speed" aria-label="Playback speed">' +
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
       '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
       '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
-      '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next scene</span>' + ICON.next + "</button>" +
+      '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next</span>' + ICON.next + "</button>" +
       (canSpeak ? "" : '<span class="voice-note">Narration is not available in this browser \u2014 captions have every step.</span>') +
       "</div></div>" +
 
@@ -2071,8 +2074,9 @@
         : '<div class="up-next"><div><span class="eyebrow">Up next</span><b>You reached the end of the course</b></div>' +
         '<a class="btn btn-primary" href="#/lessons">Browse lessons</a></div>') +
       "</section>" +
-      '<section class="card panel quiz-panel" aria-label="Lesson quiz">' +
+      '<section class="card panel quiz-panel" id="quiz-panel" aria-label="Lesson quiz" tabindex="-1">' +
       '<div class="quiz-head"><div><span class="eyebrow">Quiz</span><h3>Check your understanding</h3></div>' +
+      '<button class="ctrl-btn" id="btn-quiz-back" type="button">\u2190 Back to lesson</button>' +
       '<p class="quiz-score" id="quiz-score" role="status">0 / ' + quiz.length + '</p></div><div id="quiz">' +
       quiz.map(function (q, qi) {
         return '<div class="quiz-q" data-q="' + qi + '"><p class="quiz-question"><span class="quiz-qnum">' +
@@ -2082,7 +2086,13 @@
               '" aria-pressed="false"><span class="quiz-letter" aria-hidden="true">' +
               "ABCD"[oi] + '</span><span class="quiz-opt-text">' + esc(opt) + "</span></button>";
           }).join("") + '</div><p class="quiz-feedback" hidden></p></div>';
-      }).join("") + "</div></section></div>" +
+      }).join("") + "</div></section>" +
+      '<p class="prev-next-label">Lesson navigation</p>' +
+      '<nav class="prev-next" aria-label="Lesson navigation">' +
+      (prev ? '<a href="#/lesson/' + esc(prev.id) + '"><span>\u2190 Previous lesson</span><b>' + esc(prev.title) + "</b><small>" + esc(prev.trackName) + " \u00b7 " + esc(prev.moduleTitle) + " \u00b7 " + prev.minutes + " min</small></a>" : "<span></span>") +
+      (next ? '<a class="next" href="#/lesson/' + esc(next.id) + '"><span>Next lesson \u2192</span><b>' + esc(next.title) + "</b><small>" + esc(next.trackName) + " \u00b7 " + esc(next.moduleTitle) + " \u00b7 " + next.minutes + " min</small></a>" : "<span></span>") +
+      "</nav>" +
+      "</div>" +
 
       '<aside class="rail card"><div class="rail-tabs" role="tablist" aria-label="Lesson panel">' +
       '<button type="button" role="tab" data-rail-tab="explain" aria-selected="true" class="rail-tab on">Explain</button>' +
@@ -2153,11 +2163,6 @@
       })() +
       "</div></aside></div>" +
 
-      '<p class="prev-next-label">Lesson navigation</p>' +
-      '<nav class="prev-next" aria-label="Lesson navigation">' +
-      (prev ? '<a href="#/lesson/' + esc(prev.id) + '"><span>\u2190 Previous lesson</span><b>' + esc(prev.title) + "</b><small>" + esc(prev.trackName) + " \u00b7 " + esc(prev.moduleTitle) + " \u00b7 " + prev.minutes + " min</small></a>" : "<span></span>") +
-      (next ? '<a class="next" href="#/lesson/' + esc(next.id) + '"><span>Next lesson \u2192</span><b>' + esc(next.title) + "</b><small>" + esc(next.trackName) + " \u00b7 " + esc(next.moduleTitle) + " \u00b7 " + next.minutes + " min</small></a>" : "<span></span>") +
-      "</nav>" +
       '<div class="shortcuts-backdrop" id="shortcuts-dialog" hidden><div class="shortcuts-card" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">' +
       '<div class="shortcuts-head"><h3 id="shortcuts-title">Keyboard shortcuts</h3>' +
       '<button type="button" class="ctrl-btn icon-only" id="btn-shortcuts-close" aria-label="Close shortcuts">\u2715</button></div>' +
@@ -2467,7 +2472,7 @@
       })();
       player.captionIdx = 0;
       showCaptionSentence(0);
-      document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
+      document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length + " \u00b7 " + (steps[player.step].name || steps[player.step].title);
       var segBox = document.getElementById("segments");
       if (segBox) segBox.style.setProperty("--seg-fill",
         steps.length > 1 ? player.step / (steps.length - 1) : 0);
@@ -2638,7 +2643,7 @@
       var btn = document.getElementById("btn-play");
       btn.innerHTML = on ? ICON.pause : ICON.play; btn.setAttribute("aria-label", on ? "Pause the guided lesson" : "Play the guided lesson"); btn.title = on ? "Pause" : "Play lesson";
       clearTimeout(player.timer); player.timer = null;
-      if (on && canSpeak && player.guided) {
+      if (on && canSpeak && player.guided && !player.muted) {
         if (speechSynthesis.paused && player.narrateAll) { speechSynthesis.resume(); voiceUI(); }
         else { player.narrateAll = true; speechSynthesis.cancel(); speakStep(player.step); }
       } else if (!on && canSpeak && speechSynthesis.speaking && !speechSynthesis.paused) {
@@ -2775,6 +2780,25 @@
       if (!player.guided && player.playing) setPlaying(false);
       toast(player.guided ? "Guided mode on — narration auto-advances"
                           : "Guided mode off — move at your own pace");
+    });
+    document.getElementById("btn-mute").addEventListener("click", function () {
+      player.muted = !player.muted;
+      this.setAttribute("aria-pressed", player.muted);
+      this.classList.toggle("on", player.muted);
+      this.setAttribute("aria-label", player.muted ? "Unmute narration" : "Mute narration");
+      if (player.muted && canSpeak) { speechSynthesis.cancel(); player.narrateAll = false; if (player.playing) scheduleAdvance(); }
+      toast(player.muted ? "Narration muted" : "Narration on");
+    });
+    document.getElementById("btn-voice").addEventListener("click", function () {
+      if (!canSpeak) { toast("Narration is not available in this browser"); return; }
+      var voices = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
+      if (!voices.length) voices = speechSynthesis.getVoices();
+      if (!voices.length) { toast("No voices available yet"); return; }
+      var i = player.voice ? voices.indexOf(player.voice) : -1;
+      player.voice = voices[(i + 1) % voices.length];
+      document.getElementById("voice-label").textContent =
+        player.voice.name.replace(/^(Microsoft|Google)\s+/i, "").split(" - ")[0].slice(0, 18);
+      toast("Voice: " + player.voice.name);
     });
     app.querySelectorAll("[data-jump-step]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -2915,6 +2939,7 @@
       var utter = new SpeechSynthesisUtterance(
         "Step " + (i + 1) + ". " + steps[i].title.replace("\u2192", "to") + ". " + steps[i].text);
       utter.rate = player.speed;
+      if (player.voice) utter.voice = player.voice;
       utter.onend = function () {
         if (!player || !player.narrateAll) { voiceUI(); return; }
         if (i < steps.length - 1) speakStep(i + 1);
@@ -2949,6 +2974,31 @@
       setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
       toast("Video script downloaded — render it with Remotion");
     });
+
+    /* Quiz opens in the center column (only center scrolls); back returns */
+    (function () {
+      var center = app.querySelector(".player-center");
+      var panel = document.getElementById("quiz-panel");
+      var btn = document.getElementById("btn-quiz");
+      var back = document.getElementById("btn-quiz-back");
+      function setQuiz(open) {
+        if (!center || !panel) return;
+        center.classList.toggle("quiz-open", open);
+        if (btn) { btn.setAttribute("aria-expanded", open); btn.textContent = open ? "Lesson" : "Quiz"; }
+        if (open) {
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          panel.focus({ preventScroll: true });
+        } else {
+          var stage = document.getElementById("stage-card");
+          if (stage) stage.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (btn) btn.focus({ preventScroll: true });
+        }
+      }
+      if (btn) btn.addEventListener("click", function () {
+        setQuiz(!center.classList.contains("quiz-open"));
+      });
+      if (back) back.addEventListener("click", function () { setQuiz(false); });
+    })();
 
     /* complete + quiz */
     document.getElementById("btn-complete").addEventListener("click", function () {
