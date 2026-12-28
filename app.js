@@ -1347,7 +1347,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229s" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229t" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -3074,6 +3074,7 @@
     if (nav) nav.hidden = true;
     if (btn) { btn.setAttribute("aria-expanded", "false"); btn.setAttribute("aria-label", "Open navigation menu"); }
   }
+  var lastRouteSeg = null;
   function route(keepScroll) {
     stopPlayer();
     closeMobileNav();
@@ -3091,7 +3092,13 @@
     else if (seg[0] === "lesson" && seg[1]) { setNav("lessons"); viewLesson(decodeURIComponent(seg[1]), seg[2]); }
     else if (seg[0] === "progress") { setNav("progress"); viewProgress(); }
     else { setNav(""); viewNotFound(); }
-    if (!keepScroll) window.scrollTo(0, 0);
+    /* Route change scrolls to top instantly (html smooth-scroll would
+       animate it); scene-only changes within the same lesson (deep-link
+       back/forward) keep the reader's place. */
+    var sceneOnly = !!(lastRouteSeg && seg[0] === "lesson" &&
+      lastRouteSeg[0] === "lesson" && seg[1] === lastRouteSeg[1]);
+    lastRouteSeg = seg;
+    if (!keepScroll && !sceneOnly) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
   /* bookmark buttons anywhere (event delegation survives re-renders) */
   document.addEventListener("click", function (e) {

@@ -286,3 +286,12 @@ with violet icon chip + left accent (tip = green), objectives light-blue
 number chips, Previous ghost / Next scene primary, progress bar +
 "m:ss of m:ss studied · x of y scenes seen", keyboard hints centered.
 Rail radius 16, pane padding 18/22. Assets v=20261229s, not pushed at writing.
+
+## Grid finish + footer removed (2026-12-29t)
+Ayush: footer not needed — removed entirely from DOM on all pages; nav in
+header/mobile menu only; #app owns bottom spacing (72px/48px mobile).
+Sticky outline/rail now fixed height calc(100dvh - header - 32px) with
+internal overflow-y auto (max-height alone clipped panel tops). Route
+change scrolls to top instantly; scene-only deep-link/back within same
+lesson keeps place. Landing hero preview distributed over column height
+(caption pinned via margin-top:auto, no empty below). Assets v=20261229t.
