@@ -21,6 +21,18 @@
     });
   });
   var TOTAL_MINUTES = LESSONS.reduce(function (s, l) { return s + l.minutes; }, 0);
+  /* hand-authored flagship content (content.js, loaded before app.js) */
+  var CONTENT = window.LAYERS_CONTENT || { coreOrder: [], lessons: {} };
+  var CORE_ORDER = (CONTENT.coreOrder || []).filter(function (id) { return BY_ID[id]; });
+  function flagship(lesson) { return CONTENT.lessons[lesson.id] || null; }
+  function isCore(lesson) { return !!flagship(lesson); }
+  TRACKS.forEach(function (track) {
+    track.modules.forEach(function (mod) {
+      mod.lessons.forEach(function (l, i) {
+        if (BY_ID[l.id]) BY_ID[l.id].prevInModule = i > 0 ? mod.lessons[i - 1].id : null;
+      });
+    });
+  });
 
   /* ---------- state ---------- */
   var KEY = "layers-state-v1";
@@ -60,6 +72,57 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  var GLOSSARY = {
+    "token": "A small piece of text (often part of a word) that a model reads and writes.",
+    "tokens": "Small pieces of text (often parts of words) that a model reads and writes.",
+    "embedding": "A list of numbers that captures the meaning of text, so similar meanings sit close together.",
+    "embeddings": "Lists of numbers that capture meaning, so similar meanings sit close together.",
+    "vector": "A list of numbers, used here to represent meaning or features.",
+    "inference": "Running a trained model to get an answer (as opposed to training it).",
+    "latency": "How long something takes, from request to response.",
+    "cache": "A fast copy kept nearby so repeat work is cheap.",
+    "queue": "A waiting line for work, so bursts do not overwhelm the system.",
+    "agent": "Software that uses a model plus tools to pursue a goal over several steps.",
+    "mcp": "Model Context Protocol: a standard way for apps to offer tools and data to models.",
+    "rag": "Retrieval-augmented generation: look up evidence first, then answer from it.",
+    "eval": "A repeatable test that scores AI quality, like unit tests for behaviour.",
+    "evals": "Repeatable tests that score AI quality, like unit tests for behaviour.",
+    "guardrail": "A check outside the model that blocks unsafe or invalid actions.",
+    "guardrails": "Checks outside the model that block unsafe or invalid actions.",
+    "prompt": "The instruction and context you give a model.",
+    "context window": "How much text a model can consider at once, measured in tokens.",
+    "fine-tuning": "Extra training that adjusts a model for a specific job or style.",
+    "hallucination": "A confident answer that is made up or unsupported.",
+    "throughput": "How much work finishes per second.",
+    "idempotency": "Doing the same operation twice has the same effect as doing it once.",
+    "sharding": "Splitting data across many machines so each holds one slice.",
+    "replication": "Keeping copies of data on several machines for safety and speed.",
+    "canary": "Releasing to a tiny slice of traffic first to catch problems early.",
+    "drift": "When live data slowly stops looking like the data a model trained on."
+  };
+  function glossify(text) {
+    var terms = Object.keys(GLOSSARY).sort(function (a, b) { return b.length - a.length; });
+    var used = {};
+    return esc(text).replace(new RegExp("\\b(" + terms.join("|") + ")\\b", "gi"), function (m) {
+      var key = m.toLowerCase();
+      if (used[key]) return m;
+      used[key] = true;
+      return '<span class="gloss" tabindex="0" data-def="' + esc(GLOSSARY[key]) + '">' + m + "</span>";
+    });
+  }
+  function simpleFor(lesson) {
+    var f = flagship(lesson);
+    if (f) return f;
+    var a = archetypeOf(lesson), names = a.nodes.map(function (n) { return n[0]; });
+    return {
+      simple: lesson.blurb,
+      analogy: "Think of it as a relay: " + names[0] + " hands work to " + names[2] +
+        ", which does the hard part, and " + names[5] + " delivers the result. Each handoff is a place to check quality.",
+      glossary: Object.keys(GLOSSARY).filter(function (t) {
+        return (lesson.title + " " + lesson.blurb).toLowerCase().indexOf(t) >= 0;
+      }).slice(0, 5).map(function (t) { return [t, GLOSSARY[t]]; })
+    };
+  }
   function hashCode(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
@@ -85,8 +148,11 @@
   function newBadge(l) {
     return l && l.isNew ? '<span class="new-badge sm">NEW</span>' : "";
   }
+  function coreBadge(l) {
+    return l && isCore(l) ? '<span class="core-badge" title="One of the 28 core lessons">\u2605 Core</span>' : "";
+  }
   function chips(l) {
-    return (l.isNew ? '<span class="new-badge sm">NEW</span>' : "") +
+    return coreBadge(l) + (l.isNew ? '<span class="new-badge sm">NEW</span>' : "") +
       '<span class="chip level-' + esc(l.level) + '">' + esc(l.level) + '</span>' +
       '<span class="chip">' + ICON.clock + " " + l.minutes + ' min</span>' +
       (isDone(l.id) ? '<span class="chip" style="color:var(--green)">Completed</span>' : "");
@@ -261,6 +327,16 @@
   };
   function archetypeOf(lesson) { return ARCHETYPES[lesson.archetype] || ARCHETYPES.agent; }
   function lessonSteps(lesson) {
+    var f = flagship(lesson);
+    if (f && f.scenes) {
+      var diagramFor = [0, 0, 1, 2, 3, 4, 4, 4];
+      return f.scenes.map(function (sc, i) {
+        return { kind: sc[0], title: sc[1], text: sc[2],
+          diagram: diagramFor[Math.min(i, diagramFor.length - 1)],
+          from: diagramFor[Math.min(i, diagramFor.length - 1)],
+          to: diagramFor[Math.min(i, diagramFor.length - 1)] + 1 };
+      });
+    }
     var a = archetypeOf(lesson), names = a.nodes.map(function (n) { return n[0]; });
     var steps = [{
       title: "Why this matters", diagram: 0, kind: "SETUP",
@@ -288,6 +364,8 @@
   }
   function sceneCount(lesson) { return lessonSteps(lesson).length; }
   function lessonTakeaways(lesson) {
+    var f = flagship(lesson);
+    if (f) return [f.keyIdea, f.tip, f.simple];
     var a = archetypeOf(lesson), names = a.nodes.map(function (n) { return n[0]; });
     return [
       names[2] + " is the decision point: what it accepts, rejects or transforms sets the quality ceiling for everything after it.",
@@ -297,6 +375,10 @@
     ];
   }
   function lessonQuiz(lesson) {
+    var f = flagship(lesson);
+    if (f && f.quiz) return f.quiz.map(function (q) {
+      return { question: q[0], options: q[1], answer: q[2], why: q[3] };
+    });
     var a = archetypeOf(lesson), seed = hashCode(lesson.id);
     var others = seededShuffle(LESSONS.filter(function (l) { return l.id !== lesson.id; }), seed).slice(0, 3);
     var nodeNames = a.nodes.map(function (n) { return n[0]; });
@@ -507,10 +589,12 @@
       var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - 8;
       edges += '<path class="edge' + (i === active ? " active" : "") + '" id="scene-edge-' + i + '" data-edge="' + i +
         '" d="M' + p1[0] + " " + p1[1] + " Q" + mx + " " + (my - 26) + " " + p2[0] + " " + p2[1] + '"/>';
-      var lab = a.nodes[i + 1][1];
-      labels += '<g class="edge-label' + (i === active ? " active" : "") + '"><rect x="' + (mx - lab.length * 3.4 - 8) +
-        '" y="' + (my - 34) + '" width="' + (lab.length * 6.8 + 16) + '" height="20" rx="10"/>' +
-        '<text x="' + mx + '" y="' + (my - 20) + '" text-anchor="middle">' + esc(lab) + "</text></g>";
+      if (i === active) {
+        var lab = a.nodes[i + 1][1];
+        labels += '<g class="edge-label active"><rect x="' + (mx - lab.length * 3.4 - 8) +
+          '" y="' + (my - 34) + '" width="' + (lab.length * 6.8 + 16) + '" height="20" rx="10"/>' +
+          '<text x="' + mx + '" y="' + (my - 20) + '" text-anchor="middle">' + esc(lab) + "</text></g>";
+      }
     }
     a.nodes.forEach(function (n, i) {
       var p = NODE_POS[i];
@@ -522,12 +606,11 @@
         (function () { var k = nodeKind(n[0]), f = KIND_FILLS[k] || NODE_PASTELS[i];
           return nodeArt(k, p[0], p[1], s, f[0], f[1]); })() +
         '<text class="node-name" x="' + p[0] + '" y="' + (p[1] + 78) + '" text-anchor="middle">' + esc(n[0]) + "</text>" +
-        '<text class="sub" x="' + p[0] + '" y="' + (p[1] + 96) + '" text-anchor="middle">' + esc(n[1]) + "</text></g>";
+        '<text class="sub" x="' + p[0] + '" y="' + (p[1] + 96) + '" text-anchor="middle">' +
+        esc(n[1].length > 20 ? n[1].slice(0, 19) + "\u2026" : n[1]) + "</text></g>";
     });
-    var src = NODE_POS[active], packetLabel = PACKET_LABELS[lesson.archetype] || "request";
-    var bubble = '<g class="speech-bubble"><rect x="' + (src[0] - 52) + '" y="' + (src[1] - 108) +
-      '" width="104" height="30" rx="15"/><path d="M' + (src[0] - 8) + " " + (src[1] - 78) + " l6 12 10-12" + '"/>' +
-      '<text x="' + src[0] + '" y="' + (src[1] - 88) + '" text-anchor="middle">' + esc(packetLabel) + " \u2192</text></g>";
+    var packetLabel = PACKET_LABELS[lesson.archetype] || "request";
+    var bubble = ""; /* speech-bubble tag removed: it overlapped connectors/labels */
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail" data-token r="' + (7 - t * 1.8) + '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.14) + '">' +
@@ -639,6 +722,24 @@
           '<div class="five-links">' + links + "</div></div></article>";
       }).join("") + "</div></section>";
   }
+  function coreSection() {
+    if (!CORE_ORDER.length) return "";
+    var doneCore = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
+    return '<section class="block core-section"><div class="section-head"><div>' +
+      "<h2>Start here: " + CORE_ORDER.length + " core lessons</h2>" +
+      "<p>The most important ideas in the whole course, in learning order. " +
+      "Finish these and the rest will make sense. " + doneCore + " of " + CORE_ORDER.length + " done \u2014 " +
+      (doneCore === 0 ? "start with number 1, it takes minutes." :
+       doneCore === CORE_ORDER.length ? "all core lessons complete. Outstanding." :
+       "keep going, you are building the real mental model.") + "</p></div></div>" +
+      '<ol class="core-grid">' + CORE_ORDER.map(function (id, i) {
+        var l = BY_ID[id];
+        return '<li class="core-item' + (isDone(id) ? " done" : "") + '">' +
+          '<span class="core-num">' + (isDone(id) ? "\u2713" : i + 1) + "</span>" +
+          '<a href="#/lesson/' + esc(id) + '">' + esc(l.title) + "</a>" +
+          '<span class="core-meta">' + esc(l.trackName) + " \u00b7 " + l.minutes + " min</span></li>";
+      }).join("") + "</ol></section>";
+  }
   function viewHome() {
     var featuredIds = ["the-agent-loop-think-act-observe", "mcp-architecture-host-client-server",
       "hybrid-search-keywords-vectors", "attention-step-by-step", "design-a-url-shortener",
@@ -660,7 +761,7 @@
       '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/>' +
       '<text x="64" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">' + pct + "%</text></svg>" +
       '<span class="muted small">of ' + LESSONS.length + " lessons complete</span></div>" +
-      '<div class="dash-main"><span class="eyebrow">Free visual course \u00b7 No sign-up</span>' +
+      '<div class="dash-main"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span>' +
       "<h1>See how AI systems really work, <span class=\"grad-text\">layer by layer.</span></h1>" +
       '<p class="lede">Animated diagrams, narrated scenes and quick checks across four tracks: ' +
       "advanced AI engineering, agents and security; the friendly on-ramp to agents and LLMs; AIOps & MLOps for running it all; and system design at scale.</p>" +
@@ -676,8 +777,9 @@
       '<div class="dash-diagram"><div class="hero-lume" id="hero-lume" aria-hidden="true"></div>' + heroDiagram() +
       '<p class="hd-caption">Every lesson is a living diagram: packets move, scenes narrate, you check understanding.</p></div></section>' +
 
+      coreSection() +
       '<section class="block"><div class="section-head"><div><h2>Learning tracks</h2>' +
-      "<p>Four structured paths \u2014 go deep, start friendly, learn to operate, or design at scale.</p></div></div>" +
+      "<p>Four structured paths \u2014 go deep, start friendly, learn to operate, or design at scale. All " + LESSONS.length + " lessons are free, forever.</p></div></div>" +
       '<div class="bento">' + TRACKS.map(function (t, i) { return trackCard(t, i === 0); }).join("") +
       '<div class="card bento-stat"><b><span data-ticker="' + LESSONS.length + '">' + LESSONS.length + "</span> lessons</b><p>" + TRACKS.length +
       " tracks \u00b7 ~" + Math.round(TOTAL_MINUTES / 60) + ' hours of guided, narrated scenes.</p>' +
@@ -686,7 +788,7 @@
       fiveLayersSection() +
       '<section class="block"><div class="home-search search-box">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '<input id="home-q" type="search" placeholder="Search ' + LESSONS.length + ' lessons\u2026  ( / or Ctrl+K )" aria-label="Search lessons"></div></section>' +
+      '<input id="home-q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div></section>' +
 
       '<section class="block"><div class="section-head"><div><h2>Modules</h2>' +
       '<p id="mod-track-name">' + esc(selTrack.name) + '</p></div><div class="track-tabs" role="tablist" aria-label="Choose track">' +
@@ -702,7 +804,7 @@
       '<div class="grid grid-3">' + featured.map(lessonCard).join("") + "</div></section>" +
       '<section class="block" style="padding-bottom:20px"><div class="section-head"><div><h2>How Layers works</h2></div></div>' +
       '<div class="grid grid-3">' +
-      howCard("Watch the flow", "Each lesson animates the real path a request takes through the system, one highlighted scene at a time.",
+      howCard("Watch the flow", "Each of the " + LESSONS.length + " lessons animates the real path a request takes through the system, one highlighted scene at a time.",
         '<path d="M4 5h16v11H4zM2 20h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10 8 5 2.5-5 2.5Z" fill="currentColor"/>') +
       howCard("Hear each scene", "Guided narration reads every scene aloud while the diagram moves \u2014 pause, replay or read the captions instead.",
         '<path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') +
@@ -788,7 +890,7 @@
       '<div class="filters"><div class="search-box combobox">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="f-q" type="search" role="combobox" aria-expanded="false" aria-controls="f-listbox" aria-autocomplete="list" ' +
-      'placeholder="Search lessons, topics, tracks\u2026  ( / or Ctrl+K )" value="' + esc(q) + '" aria-label="Search lessons">' +
+      'placeholder="Search lessons" value="' + esc(q) + '" aria-label="Search lessons">' +
       '<ul class="listbox" id="f-listbox" role="listbox" aria-label="Matching lessons" hidden></ul></div>' +
       '<select id="f-sort" aria-label="Sort lessons">' +
       [["curriculum", "Curriculum order"], ["az", "A\u2013Z"], ["shortest", "Shortest first"]].map(function (o) {
@@ -945,7 +1047,7 @@
                   '" data-outline-title="' + esc(full.title.toLowerCase()) + '" href="#/lesson/' + esc(l.id) + '"' +
                   (l.id === current.id ? ' aria-current="page"' : "") + ">" +
                   '<span class="check-badge sm' + (isDone(l.id) ? " done" : "") + '" aria-hidden="true">' + ICON.check + "</span>" +
-                  "<span>" + esc(full.title) + " " + newBadge(full) + '</span><span class="outline-mins">' + full.minutes + "m</span></a>";
+                  "<span>" + esc(full.title) + " " + coreBadge(full) + " " + newBadge(full) + '</span><span class="outline-mins">' + full.minutes + "m</span></a>";
               }).join("") + "</details>";
           }).join("") + "</div>";
       }).join("");
@@ -964,7 +1066,11 @@
       '<div class="lesson-head-main"><span class="eyebrow module-eyebrow-pill">' + esc(lesson.moduleTitle) + "</span>" +
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/tracks">Tracks</a> / <a href="#/track/' +
       esc(lesson.trackId) + '">' + esc(lesson.trackName) + "</a> / " + esc(lesson.moduleTitle) + "</nav>" +
-      "<h1>" + esc(lesson.title) + "</h1><p>" + esc(lesson.blurb) + "</p></div>" +
+      "<h1>" + esc(lesson.title) + "</h1><p>" + esc(lesson.blurb) + "</p>" +
+      '<p class="prereq">' + (lesson.prevInModule && BY_ID[lesson.prevInModule]
+        ? 'Before this: <a href="#/lesson/' + esc(lesson.prevInModule) + '">' + esc(BY_ID[lesson.prevInModule].title) + "</a>"
+        : "Good starting point \u2014 no lesson needed before this one.") +
+      " \u00b7 " + esc(lesson.level) + " \u00b7 Free forever</p></div>" +
       '<div class="lesson-head-pills">' + chips(lesson) +
       '<span class="chip" id="lesson-progress-chip">' + seen.length + "/" + steps.length + ' scenes seen</span></div></div>' +
 
@@ -977,6 +1083,7 @@
       '<span class="scene-of" id="scene-of"></span>' +
       '<h2 class="scene-title" id="scene-title"></h2></div>' +
       '<div class="metric-cards" id="metric-cards" aria-hidden="true"></div></div>' +
+      '<p class="sr-only" id="scene-announcer" aria-live="polite"></p>' +
       '<div class="stage-canvas"><div id="stage-diagram">' + diagramSVG(lesson, 0) + "</div>" +
       '<div class="caption-bar" id="caption-line"' + (state.captions ? "" : " hidden") +
       ' aria-live="polite"><span class="thinking-pill" id="thinking-pill">' +
@@ -990,7 +1097,8 @@
         return '<button type="button" class="segment" data-step="' + i + '" role="tab" aria-label="Scene ' +
           (i + 1) + ": " + esc(st.title) + '"><span class="segment-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           MODULE_ICONS[i % MODULE_ICONS.length] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
-          "<span>" + (i + 1) + ". " + esc(st.title) + "</span></button>";
+          '<span title="' + esc(st.title) + '">' + (i + 1) + ". " +
+          esc(st.title.split(/\s+/).slice(0, 2).join(" ").replace(/[,:]$/, "")) + "</span></button>";
       }).join("") + "</div>" +
       '<div class="controls transport">' +
       '<button class="ctrl-btn" id="btn-restart" type="button" aria-label="Restart lesson">\u21ba Restart</button>' +
@@ -1031,7 +1139,7 @@
       '<aside class="rail card"><div class="rail-tabs" role="tablist" aria-label="Lesson panel">' +
       '<button type="button" role="tab" data-rail-tab="explain" aria-selected="true" class="rail-tab on">Explain</button>' +
       '<button type="button" role="tab" data-rail-tab="scenes" aria-selected="false" class="rail-tab">Scenes \u00b7 ' + steps.length + "</button>" +
-      '<button type="button" role="tab" data-rail-tab="ask" aria-selected="false" class="rail-tab">Ask AI</button></div>' +
+      '<button type="button" role="tab" data-rail-tab="ask" aria-selected="false" class="rail-tab">Explain simply</button></div>' +
       '<div class="rail-pane" data-rail-pane="explain">' +
       '<div class="tool-head"><span class="scene-eyebrow" id="explain-eyebrow">SETUP</span>' +
       '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation">Copy</button></div>' +
@@ -1055,9 +1163,27 @@
           '<div class="tool-detail"><p>' + esc(st.text) + '</p>' +
           '<button type="button" class="copy-btn" data-copy-step="' + i + '">Copy scene text</button></div></li>';
       }).join("") + "</ol></div>" +
-      '<div class="rail-pane" data-rail-pane="ask" hidden><div class="empty" style="padding:28px 16px">' +
-      "<h3>Ask AI \u2014 coming soon</h3><p>A tutor that answers questions about this lesson is on the roadmap. " +
-      "For now, the Explain and Scenes tabs cover every step.</p></div></div></aside></div>" +
+      '<div class="rail-pane simple-pane" data-rail-pane="ask" hidden>' +
+      (function () {
+        var sm = simpleFor(lesson);
+        var gloss = (sm.glossary && sm.glossary.length)
+          ? '<h4 class="you-will-head">WORDS IN THIS LESSON</h4><dl class="glossary">' +
+            sm.glossary.map(function (g) {
+              return "<dt>" + esc(g[0]) + "</dt><dd>" + esc(g[1]) + "</dd>";
+            }).join("") + "</dl>"
+          : "";
+        var checks = quiz.map(function (q) {
+          return '<details class="self-check"><summary>' + esc(q.question) + "</summary>" +
+            "<p><b>" + esc(q.options[q.answer]) + "</b> \u2014 " + esc(q.why) + "</p></details>";
+        }).join("");
+        return '<span class="scene-eyebrow">IN SIMPLE WORDS</span>' +
+          '<p class="simple-line">' + glossify(sm.simple) + "</p>" +
+          '<h4 class="you-will-head">THINK OF IT LIKE THIS</h4><p>' + glossify(sm.analogy) + "</p>" +
+          gloss +
+          '<h4 class="you-will-head">CHECK YOURSELF</h4>' + checks +
+          '<p class="muted small">Free forever. No account, no paywall \u2014 this panel works offline in your browser.</p>';
+      })() +
+      "</div></aside></div>" +
 
       '<nav class="prev-next" aria-label="Lesson navigation">' +
       (prev ? '<a href="#/lesson/' + esc(prev.id) + '"><span>Previous lesson</span><b>' + esc(prev.title) + "</b></a>" : "<span></span>") +
@@ -1167,6 +1293,8 @@
       document.getElementById("explain-eyebrow").textContent = s.kind || "FLOW";
       document.getElementById("scene-of").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
       document.getElementById("scene-title").textContent = s.title;
+      var ann = document.getElementById("scene-announcer");
+      if (ann) ann.textContent = "Scene " + (player.step + 1) + " of " + steps.length + ": " + s.title;
       document.getElementById("metric-cards").innerHTML = metricCards(lesson, player.step);
       animateMetrics();
       var sentences = s.text.split(/(?<=\.)\s+/);
@@ -1179,14 +1307,17 @@
         return out;
       };
       document.getElementById("explain-text").innerHTML =
-        "<p>" + boldTerms(sentences.slice(0, mid).join(" ")) + "</p>" +
-        (sentences.length > mid ? "<p>" + boldTerms(sentences.slice(mid).join(" ")) + "</p>" : "");
+        "<p>" + glossify(sentences.slice(0, mid).join(" ")) + "</p>" +
+        (sentences.length > mid ? "<p>" + glossify(sentences.slice(mid).join(" ")) + "</p>" : "");
       var isTip = player.step % 2 === 1;
       var keyIdea = document.getElementById("key-idea");
       keyIdea.classList.toggle("tip", isTip);
       document.getElementById("key-idea-label").innerHTML =
         isTip ? "\u2713 TIP" : "KEY IDEA";
-      document.getElementById("key-idea-text").textContent = lessonTakeaways(lesson)[Math.min(player.step, 3)];
+      var fl = flagship(lesson);
+      document.getElementById("key-idea-text").textContent = fl
+        ? (isTip ? fl.tip : fl.keyIdea)
+        : lessonTakeaways(lesson)[Math.min(player.step, 3)];
       var arch = archetypeOf(lesson);
       var flowIdx = Math.max(0, Math.min(s.diagram == null ? player.step : s.diagram, arch.nodes.length - 2));
       var changed = [
@@ -1450,7 +1581,11 @@
     var bookmarked = state.bookmarks.map(function (id) { return BY_ID[id]; }).filter(Boolean);
     var last = state.lastLesson && BY_ID[state.lastLesson];
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
-      "<h1>My Progress</h1><p>Progress is stored only in this browser — no account needed.</p></div>" +
+      "<h1>My Progress</h1><p>Progress is stored only in this browser \u2014 no account needed, free forever. " +
+      (done.length === 0 ? "Finish one core lesson today and the ring starts moving." :
+       done.length < 10 ? "Good start \u2014 small steps, real understanding." :
+       done.length < LESSONS.length ? "Strong progress. Keep the streak of curiosity going." :
+       "Every lesson complete. You built the whole mental model.") + "</p></div>" +
       '<section class="block"><div class="card ring-wrap">' +
       '<svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Overall progress ' + pct + ' percent">' +
       '<defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>' +
@@ -1482,7 +1617,9 @@
   }
   function viewNotFound() {
     app.innerHTML = '<div class="wrap"><div class="page-head"><h1>Page not found</h1>' +
-      '<p>That layer does not exist yet.</p><p style="margin-top:18px"><a class="btn btn-primary" href="#/">Back home</a></p></div></div>';
+      "<p>That layer does not exist yet. The lesson may have moved, or the link has a typo.</p>" +
+      '<p style="margin-top:18px"><a class="btn btn-primary" href="#/">Back home</a> ' +
+      '<a class="btn" href="#/lessons">Browse all ' + LESSONS.length + ' free lessons</a></p></div></div>';
   }
 
   /* ---------- routing & chrome ---------- */
@@ -1908,12 +2045,28 @@
     window.__layersStopDiagram();
     if (twoInstance && twoInstance.__layersStop) twoInstance.__layersStop();
     stopTwo();
-    baseRoute(keepScroll);
+    try { baseRoute(keepScroll); }
+    catch (err) {
+      if (window.console) console.error(err);
+      app.innerHTML = '<div class="wrap"><div class="page-head"><h1>Something went wrong</h1>' +
+        "<p>Layers could not load this view. Your progress is safe in this browser.</p>" +
+        '<p style="margin-top:18px"><a class="btn btn-primary" href="#/">Back home</a></p></div></div>';
+    }
+    if (!keepScroll && app.focus) app.focus({ preventScroll: true });
     if (MotionLib) motionEnhance(app);
     else if (libsSettled) fallbackReveal();
     heroAnime(); initHeroTwo(); initHeroLume();
   };
+  if (!LESSONS.length) {
+    app.innerHTML = '<div class="wrap"><div class="page-head"><h1>Lessons could not load</h1>' +
+      "<p>The course data did not arrive. Check your connection and refresh \u2014 Layers is free and needs no account.</p></div></div>";
+  }
   window.addEventListener("hashchange", function () { route(); });
   route();
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* offline is a bonus, never a blocker */ });
+    });
+  }
   loadAnimLibs();
 })();

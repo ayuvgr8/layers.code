@@ -27,7 +27,8 @@ guardrails, production notes, recap) with a 3-question quiz.
 - Lesson player: course outline sidebar (all tracks → modules → lessons),
   animated diagram stage with captions, segmented scene stepper, transport
   controls (restart, prev/play-pause/next, scene x of y, speed, captions
-  toggle, fullscreen), Explain / Scenes / Ask AI (coming soon) rail tabs
+  toggle, fullscreen), Explain / Scenes / Explain simply rail tabs (simple words, analogy,
+  glossary, self-checks — free, local, no API)
 - Guided narration via the browser's `speechSynthesis`, scenes marked seen,
   per-lesson progress persisted
 - Catalog: combobox search with live suggestions (arrow keys + Enter),
@@ -63,13 +64,61 @@ pinned CDN with a full offline/`file://` fallback (see Credits).
 | `index.html` | App shell, header (with lesson-count pill), footer   |
 | `styles.css` | Light pastel design system + dark theme              |
 | `data.js`    | Curriculum: 4 tracks → modules → 152 lessons         |
+| `content.js` | 28 hand-authored flagship (★ Core) lessons           |
+| `sw.js`      | Service worker: offline shell, network-first code    |
 | `app.js`     | Router, views, diagram archetypes, player, quizzes   |
 | `vercel.json`| Static hosting config (clean URLs, cache headers)    |
 
-Lesson scenes, takeaways and quizzes are generated in `app.js` from each
-lesson's metadata plus one of 13 diagram archetypes, so adding a lesson is a
-one-line entry in `data.js`. All lesson titles and descriptions are original
-to Layers.
+The 28 most important lessons are hand-authored flagship ("★ Core") lessons
+in `content.js`: 8 plain-language scenes each (setup, analogy, flow, worked
+example with numbers, failure modes, guardrails, recap), a key idea and tip,
+3 quiz questions with explanations, an "in simple words" line, an everyday
+analogy and a glossary. The remaining lessons generate scenes, takeaways and
+quizzes in `app.js` from lesson metadata plus one of 13 diagram archetypes,
+and still get an Explain-simply panel. All copy is original to Layers.
+
+## Free forever
+
+Layers is free all the time: every lesson, no sign-up, no paywall, no
+pricing tiers. Progress lives only in the learner's browser.
+
+## Production checklist
+
+- SEO/social: description, canonical, Open Graph + Twitter meta, theme-color,
+  `sitemap.xml` (160 URLs), `robots.txt`
+- Installable/offline: `manifest.webmanifest` + `sw.js` service worker
+  (network-first for HTML/JS/CSS so deploys are never masked by cache;
+  cache-first only for icons; versioned caches cleaned on activate)
+- Accessibility: skip-to-content link, aria labels, aria-live scene
+  announcements, focus moved to content on route change, captions on by
+  default, keyboard shortcuts, reduced-motion support, print stylesheet
+- Resilience: friendly unknown-route view, error boundary if a view or the
+  course data fails to load, CDN animation libraries lazy-loaded with full
+  offline fallback
+- Security headers in `vercel.json`: nosniff, referrer policy, permissions
+  policy, and a CSP that allows only self + the pinned jsDelivr animation
+  libraries (inline styles allowed for the design system; no inline scripts)
+
+## Authoring a flagship lesson
+
+Add an entry to `content.js` keyed by the exact lesson ID from `data.js`,
+and add the ID to `coreOrder` in learning order:
+
+```js
+"lesson-id": {
+  simple: "One plain sentence anyone understands.",
+  analogy: "An everyday analogy.",
+  glossary: [["term", "plain definition"]],
+  keyIdea: "…", tip: "…",
+  scenes: [["SETUP", "Title", "Short plain sentences…"], /* exactly 8:
+    SETUP, ANALOGY, FLOW, EXAMPLE (numbers), FLOW, FAILURE MODES,
+    GUARDRAILS, RECAP */],
+  quiz: [["Question?", ["a", "b", "c", "d"], 0, "Why."]] /* exactly 3 */
+}
+```
+
+Rules: short sentences, define jargon on first use, one worked example with
+real numbers, name the common failure and its guardrail, original copy only.
 
 ## Run locally
 
