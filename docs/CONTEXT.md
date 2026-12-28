@@ -270,3 +270,19 @@ Sticky hardening: ancestors (#app/.wrap/.player-shell) overflow visible,
 no transform/filter/content-visibility; header sticky z100; outline+rail
 sticky top header+16 own scroll (rail >1100, outline >760); catalog
 filter-bar sticky under header. Assets v=20261229r.
+
+## Symmetry finish + explain rail (2026-12-29s)
+Footer edges match page shell: 1240 normal, wide (1860) on lesson route via
+body.route-lesson (header aligns wide there too); footer = brand column +
+3 equal nav columns flush to right edge. Sticky outline/rail show from top:
+rail scrollTop reset on scene + tab change, outline scroll rect-based (no
+mid-row clip), scroll-padding/gutter on panels. Landing hero equal columns,
+preview SVG flex-fills its column (no empty below). Explain rail reference
+proportions (original copy): segmented tabs container (surface2, active
+white pill), SETUP peach chip + Scene x/y right (+ copy icon), 1.32rem title,
+prose with bold node names (first use) + code chips for identifiers
+(snake_case, tools/list) over glossary tooltips, KEY IDEA soft lavender card
+with violet icon chip + left accent (tip = green), objectives light-blue
+number chips, Previous ghost / Next scene primary, progress bar +
+"m:ss of m:ss studied · x of y scenes seen", keyboard hints centered.
+Rail radius 16, pane padding 18/22. Assets v=20261229s, not pushed at writing.

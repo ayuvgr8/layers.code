@@ -2389,3 +2389,85 @@ html,body{overflow-x:clip}
     max-height:calc(100dvh - var(--header-h) - 32px);overflow-y:auto;overscroll-behavior:contain}}
 .filter-bar{position:sticky;top:var(--header-h);z-index:40}
 @media (max-width:860px){:root{--header-h:56px}.filter-bar{top:var(--header-h)}}
+
+/* ===== symmetry finish + explain rail (2026-12-29s) ===== */
+/* footer edges match page shell: 1240 everywhere, wide on lesson route.
+   Brand column + 3 equal nav columns ending flush at the right edge. */
+.footer-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.85fr);
+  gap:48px;align-items:start}
+.footer-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;width:100%}
+.footer-col{min-width:0}
+body.route-lesson .footer-inner,body.route-lesson .footer-note{
+  max-width:calc(var(--shell-wide) - var(--pad)*2)}
+body.route-lesson .site-header{
+  padding-inline:max(var(--pad),calc((100vw - var(--shell-wide))/2 + var(--pad)))}
+@media (max-width:760px){
+  .footer-inner{grid-template-columns:minmax(0,1fr);gap:28px}
+  .footer-nav{gap:20px}}
+/* sticky panels show from their top: own scroll, no clipped first line */
+.player-shell>.outline,.player-shell>.rail{scroll-padding-top:14px;scrollbar-gutter:stable}
+/* landing hero: equal columns, preview fills its column (no empty below) */
+.landing-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:stretch}
+.landing-diagram{display:flex;flex-direction:column;height:100%}
+.landing-diagram>svg{flex:1 1 auto;width:100%;min-height:0}
+.landing-diagram .hd-caption{margin-top:14px}
+.landing-diagram-foot{margin-top:14px}
+@media (max-width:960px){.landing-hero{grid-template-columns:minmax(0,1fr)}}
+/* explain rail: reference proportions, original copy */
+.rail{border-radius:16px;padding:14px 14px 0;overflow:hidden}
+.rail .rail-tabs{display:flex;gap:4px;padding:5px;background:var(--surface2);
+  border:none;border-radius:12px}
+.rail .rail-tab{flex:1 1 0;min-width:0;padding:9px 6px;border:none;border-radius:9px;
+  background:none;color:var(--muted);font-size:.9rem;font-weight:650;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rail .rail-tab:hover{color:var(--text)}
+.rail .rail-tab.on{background:var(--surface);color:var(--text);font-weight:750;
+  box-shadow:0 1px 4px rgba(22,32,60,.14)}
+.rail .rail-pane{padding:18px 8px 22px}
+.rail .tool-head{display:flex;align-items:center;gap:10px}
+.rail .explain-chip{display:inline-flex;align-items:center;padding:4px 10px;
+  border-radius:999px;background:var(--pastel-peach);color:#92400e;
+  font-size:.68rem;font-weight:850;letter-spacing:.09em}
+html[data-theme="dark"] .rail .explain-chip{color:#fcd9a8}
+.rail .explain-scene-of{margin-left:auto;font-size:var(--fs-small);color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.rail .copy-btn{margin-left:0;padding:4px 7px;border:none;background:none;color:var(--faint);
+  font-size:.95rem;line-height:1;cursor:pointer;border-radius:7px}
+.rail .copy-btn:hover{color:var(--primary);background:var(--surface2)}
+.rail .explain-headline{font-size:1.32rem;font-weight:760;letter-spacing:-.02em;
+  line-height:1.22;margin:14px 0 10px;text-wrap:balance}
+.rail .explain-body p{font-size:.98rem;line-height:1.66;color:var(--muted);margin:0 0 12px}
+.rail .explain-body b{color:var(--text);font-weight:720}
+.rail .explain-body code{font-family:var(--mono);font-size:.85em;background:var(--surface2);
+  border:1px solid var(--border-soft);border-radius:6px;padding:1px 5px;color:var(--text);
+  white-space:nowrap}
+.rail .key-idea,.rail .key-idea.tip{background:var(--pastel-lavender);border:none;
+  border-left:4px solid var(--violet);border-radius:12px;padding:14px 16px;margin:16px 0 4px}
+.rail .key-idea.tip{border-left-color:var(--green)}
+.rail .key-idea-head{display:flex;align-items:center;gap:8px}
+.rail .key-idea-icon{display:grid;place-items:center;width:24px;height:24px;flex:none;
+  border-radius:7px;background:var(--violet);color:#fff}
+.rail .key-idea.tip .key-idea-icon{background:var(--green)}
+.rail .key-idea-icon svg{width:14px;height:14px}
+.rail .key-idea #key-idea-label{font-size:.7rem;font-weight:850;letter-spacing:.1em;
+  color:var(--text)}
+.rail .key-idea p{margin:8px 0 0;font-size:.95rem;line-height:1.58;color:var(--text);
+  font-weight:560}
+.rail .objective-chip{background:var(--pastel-sky);border:none;color:var(--primary)}
+.rail .objective-jump:hover .objective-chip{background:var(--primary);color:#fff}
+.rail .explain-nav{display:flex;gap:10px;margin-top:20px;padding-top:16px;
+  border-top:1px solid var(--border-soft)}
+.rail .explain-nav .ctrl-btn{flex:1;height:44px;display:inline-flex;align-items:center;
+  justify-content:center;gap:7px;border-radius:10px;font-weight:700}
+.rail .explain-nav .ctrl-btn.ghost{background:none;border:1px solid var(--border);
+  color:var(--muted)}
+.rail .explain-nav .ctrl-btn.ghost:hover{color:var(--text);border-color:var(--faint)}
+.rail .explain-nav .ctrl-btn.primary{background:var(--primary);border:1px solid var(--primary);
+  color:#fff}
+.rail .explain-nav .ctrl-btn:disabled{opacity:.45;cursor:default}
+.rail .explain-progress{margin-top:16px;height:6px;border-radius:999px;background:var(--surface2);
+  overflow:hidden}
+.rail .explain-progress>i{display:block;height:100%;background:var(--primary);border-radius:999px}
+.rail .rail-studied{margin:9px 0 0;font-size:var(--fs-small);color:var(--faint);
+  font-variant-numeric:tabular-nums}
+.rail .kbd-hints{margin:14px 0 0;text-align:center;color:var(--faint);font-size:.82rem}

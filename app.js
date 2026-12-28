@@ -1347,7 +1347,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229r" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229s" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -2089,12 +2089,14 @@
       '<button type="button" role="tab" data-rail-tab="scenes" aria-selected="false" class="rail-tab">Scenes \u00b7 ' + steps.length + "</button>" +
       '<button type="button" role="tab" data-rail-tab="ask" aria-selected="false" class="rail-tab" aria-label="Explain simply">Simply</button></div>' +
       '<div class="rail-pane" data-rail-pane="explain">' +
-      '<div class="tool-head"><span class="scene-eyebrow" id="explain-eyebrow">SETUP</span>' +
+      '<div class="tool-head"><span class="scene-eyebrow explain-chip" id="explain-eyebrow">SETUP</span>' +
       '<span class="explain-scene-of" id="explain-scene-of"></span>' +
-      '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation">Copy</button></div>' +
+      '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation" title="Copy explanation">\u29c9</button></div>' +
       '<h3 class="explain-headline" id="explain-title"></h3>' +
       '<div class="explain-body" id="explain-text"></div>' +
-      '<div class="key-idea" id="key-idea"><span id="key-idea-label">KEY IDEA</span><p id="key-idea-text"></p></div>' +
+      '<div class="key-idea" id="key-idea"><div class="key-idea-head">' +
+      '<span class="key-idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg></span>' +
+      '<span id="key-idea-label">KEY IDEA</span></div><p id="key-idea-text"></p></div>' +
       '<h4 class="you-will-head">WHAT CHANGED IN THIS SCENE</h4><ul class="changed-list" id="changed-list"></ul>' +
       '<div id="rail-final" hidden>' +
       (next ? '<div class="rail-upnext"><span class="eyebrow">\u2192 Up next</span><p>Next: <b>' +
@@ -2114,10 +2116,10 @@
               '" title="Jump to scene ' + (i + 2) + '"><span class="objective-chip" aria-hidden="true">' + (i + 2) +
               "</span>" + esc(st.title) + "</button></li>";
           }).join("")) + "</ol></div>" +
-      '<div class="explain-nav"><button type="button" class="ctrl-btn" id="btn-explain-prev">' + ICON.prev + " Previous scene</button>" +
+      '<div class="explain-nav"><button type="button" class="ctrl-btn ghost" id="btn-explain-prev">' + ICON.prev + " Previous</button>" +
       '<button type="button" class="ctrl-btn primary" id="btn-explain-next">Next scene ' + ICON.next + "</button></div>" +
       '<div class="progress-bar explain-progress"><i id="explain-progress-bar"></i></div>' +
-      '<p class="muted small" id="explain-seen"></p>' +
+      '<p class="rail-studied" id="explain-seen"></p>' +
       '<p class="kbd-hints"><kbd>Space</kbd> pause/play \u00b7 <kbd>\u2190</kbd> <kbd>\u2192</kbd> scenes</p></div>' +
       '<div class="rail-pane" data-rail-pane="scenes" hidden><ol class="step-list" id="step-list">' +
       steps.map(function (st, i) {
@@ -2177,8 +2179,8 @@
       if (curTrack) curTrack.open = true;
       if (cur) { var cm = cur.closest(".outline-module"); if (cm) cm.open = true; }
       var mod = cur && cur.closest(".outline-module");
-      if (outline && mod) outline.scrollTop = Math.max(0, mod.offsetTop - 132);
-      else if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
+      if (outline && mod) outline.scrollTop = Math.max(0, outline.scrollTop + mod.getBoundingClientRect().top - outline.getBoundingClientRect().top - 12);
+      else if (outline && cur) outline.scrollTop = Math.max(0, outline.scrollTop + cur.getBoundingClientRect().top - outline.getBoundingClientRect().top - outline.clientHeight / 2);
     });
 
     /* --- player behaviour --- */
@@ -2481,16 +2483,33 @@
       animateMetrics();
       var sentences = s.text.split(/(?<=\.)\s+/);
       var mid = Math.max(1, Math.ceil(sentences.length / 2));
-      var boldTerms = function (txt) {
-        var out = esc(txt);
-        archetypeOf(lesson).nodes.forEach(function (n) {
-          out = out.split(esc(n[0])).join("<b>" + esc(n[0]) + "</b>");
-        });
-        return out;
+      /* prose: glossary tooltips + bold node names (first use) + code chips
+         for identifiers (snake_case, tools/list, Mcp-Session-Id style).
+         Only text segments are touched, never tag attributes. */
+      var boldUsed = {};
+      var richExplain = function (txt) {
+        var names = ((flagship(lesson) && flagship(lesson).diagram &&
+          flagship(lesson).diagram.nodes) || archetypeOf(lesson).nodes)
+          .map(function (n) { return n[0]; })
+          .sort(function (a, b) { return b.length - a.length; });
+        return glossify(txt).split(/(<[^>]+>)/).map(function (seg) {
+          if (seg.charAt(0) === "<") return seg;
+          seg = seg.replace(/\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b|\b[a-z]+\/[a-z]+\b|\b[A-Z][a-z]+(?:-[A-Z][a-z]+)+\b/g,
+            function (m) { return "<code>" + m + "</code>"; });
+          names.forEach(function (name) {
+            if (boldUsed[name]) return;
+            var i = seg.indexOf(name);
+            if (i >= 0) {
+              boldUsed[name] = true;
+              seg = seg.slice(0, i) + "<b>" + name + "</b>" + seg.slice(i + name.length);
+            }
+          });
+          return seg;
+        }).join("");
       };
       document.getElementById("explain-text").innerHTML =
-        "<p>" + glossify(sentences.slice(0, mid).join(" ")) + "</p>" +
-        (sentences.length > mid ? "<p>" + glossify(sentences.slice(mid).join(" ")) + "</p>" : "");
+        "<p>" + richExplain(sentences.slice(0, mid).join(" ")) + "</p>" +
+        (sentences.length > mid ? "<p>" + richExplain(sentences.slice(mid).join(" ")) + "</p>" : "");
       var isTip = player.step % 2 === 1;
       var keyIdea = document.getElementById("key-idea");
       keyIdea.classList.toggle("tip", isTip);
@@ -2521,8 +2540,11 @@
       var seenCount = seenScenes(lesson.id).length;
       document.getElementById("explain-progress-bar").style.width =
         Math.round(seenCount / steps.length * 100) + "%";
+      var studiedSecs = Math.round(seenCount * lesson.minutes * 60 / steps.length);
+      var fmtClock = function (t) { return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
       document.getElementById("explain-seen").textContent =
-        seenCount + " of " + steps.length + " scenes seen";
+        fmtClock(studiedSecs) + " of " + fmtClock(lesson.minutes * 60) +
+        " studied \u00b7 " + seenCount + " of " + steps.length + " scenes seen";
       document.getElementById("btn-explain-prev").disabled = player.step === 0;
       document.getElementById("btn-explain-next").disabled = player.step === steps.length - 1;
       var seenNow = seenScenes(lesson.id);
@@ -2572,6 +2594,8 @@
       var objBlock = document.getElementById("objectives-block");
       if (objBlock) objBlock.hidden = player.step >= 2; /* objectives: early scenes only */
       player.sceneStartedAt = Date.now();
+      var railEl = app.querySelector(".rail");
+      if (railEl) railEl.scrollTop = 0;
       setPhase(player.playing ? "Speaking" : "Ready", false);
       document.getElementById("btn-prev-step").disabled = player.step === 0;
       document.getElementById("btn-next-step").disabled = player.step === steps.length - 1;
@@ -2878,6 +2902,8 @@
         app.querySelectorAll("[data-rail-pane]").forEach(function (pane) {
           pane.hidden = pane.getAttribute("data-rail-pane") !== tab.getAttribute("data-rail-tab");
         });
+        var railEl2 = app.querySelector(".rail");
+        if (railEl2) railEl2.scrollTop = 0;
       });
     });
 
@@ -2974,7 +3000,7 @@
     requestAnimationFrame(function () {
       var outline = app.querySelector(".outline");
       var cur = app.querySelector(".outline-lesson.current");
-      if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
+      if (outline && cur) outline.scrollTop = Math.max(0, outline.scrollTop + cur.getBoundingClientRect().top - outline.getBoundingClientRect().top - outline.clientHeight / 2);
     });
   }
 
@@ -3055,6 +3081,7 @@
     var parts = raw.split("?");
     var path = parts[0], params = new URLSearchParams(parts[1] || "");
     var seg = path.split("/").filter(Boolean);
+    document.body.classList.toggle("route-lesson", seg[0] === "lesson");
     if (seg.length === 0) { setNav("home"); if (hasProgress()) viewHome(); else viewLanding(); }
     else if (seg[0] === "welcome") { setNav("home"); viewLanding(); }
     else if (seg[0] === "dashboard") { setNav("home"); viewHome(); }
