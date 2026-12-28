@@ -1008,18 +1008,18 @@
     var visible = sc.visible, pair = sc.packet || ["request", "result"];
     var pos = {};
     if (visible.length === 2) {
-      pos[visible[0]] = [300, 150]; pos[visible[1]] = [700, 150];
+      pos[visible[0]] = [300, 122]; pos[visible[1]] = [700, 122];
     } else {
       visible.forEach(function (ni, vi) {
-        pos[ni] = [Math.round(92 + vi * (816 / (visible.length - 1))), vi % 2 ? 150 : 178];
+        pos[ni] = [Math.round(92 + vi * (816 / (visible.length - 1))), vi % 2 ? 122 : 150];
       });
     }
     function edgePath(i, j, dipExtra) {
       var a = pos[i], b = pos[j], mx = Math.round((a[0] + b[0]) / 2);
       var dip = Math.max(a[1], b[1]) + (dipExtra || 80);
       var dir = b[0] >= a[0] ? 1 : -1;
-      return "M" + (a[0] + 34 * dir) + " " + (a[1] + 34) + " L" + mx + " " + dip +
-        " L" + (b[0] - 34 * dir) + " " + (b[1] + 34);
+      return "M" + (a[0] + 54 * dir) + " " + (a[1] + 44) + " L" + mx + " " + dip +
+        " L" + (b[0] - 54 * dir) + " " + (b[1] + 44);
     }
     var edges = "";
     for (var vi = 0; vi < visible.length - 1; vi++) {
@@ -1082,7 +1082,7 @@
         }).join("") + "</div>" : "";
     return '<div class="stage-pipeline spec-pipeline" aria-label="Scene diagram: ' +
       esc(src[0]) + " hands off to " + esc(tgt[0]) + '">' + bubble + detail +
-      '<svg class="pipeline-svg" viewBox="0 0 1000 348" role="img" aria-label="' +
+      '<svg class="pipeline-svg" viewBox="0 0 1000 318" role="img" aria-label="' +
       esc("Diagram: " + visible.map(function (ni) { return spec.nodes[ni][0]; }).join(", ")) + '">' +
       edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
@@ -1347,7 +1347,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229o" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229p" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1925,10 +1925,37 @@
     "SOLUTION": '<circle cx="12" cy="12" r="9" /><path d="m8 12.4 2.7 2.7L16.2 9.4" />',
     "TRADE-OFF": '<path d="M12 4v13M8 21h8" /><path d="M5 7h14" /><path d="M5 7 2.8 12a3.4 3.4 0 0 0 4.4 0Z" /><path d="M19 7l-2.2 5a3.4 3.4 0 0 0 4.4 0Z" />'
   };
-  function sceneGlyph(kind) {
+  /* Distinct glyph per scene NAME first (Think/Act/Observe must differ),
+     kind glyph as fallback. Original stroke paths. */
+  var NAME_GLYPHS = [
+    [/chatbot|message|question|ask/, '<path d="M4 5h16v11H9l-5 4Z" /><path d="M8 9h8M8 12.5h5" />'],
+    [/agent|spark|model/, SCENE_GLYPHS.CONCEPT],
+    [/think|plan|reason|scratch|budget|choose|decid/, SCENE_GLYPHS.ANALOGY],
+    [/act|tool|call|run|deploy|ship|send|write|upload|transcode/, '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />'],
+    [/observe|watch|see|signal|trace|metric|log|detect/, '<path d="M2.5 12Q12 4.5 21.5 12Q12 19.5 2.5 12Z" /><circle cx="12" cy="12" r="3" />'],
+    [/finish|done|stop|answer|result|redirect|playback|serve/, SCENE_GLYPHS.SOLUTION],
+    [/runaway|fail|wrong|break|stale|poison|attack|inject|risk|spike|storm|viral|hot/, SCENE_GLYPHS["FAILURE MODES"]],
+    [/guard|permission|validate|check|defen|cap|limit|rollback|idempot|filter|tune|taming/, SCENE_GLYPHS.GUARDRAILS],
+    [/recap|engine|show|meaning|plug|later|intent|quality|retreat|needed|budget.*fresh|promises|reads|log$|live|common/, SCENE_GLYPHS.RECAP],
+    [/search|retriev|rank|find|lookup/, '<circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" />'],
+    [/cache|copy|hit|expiry|fresh/, '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />'],
+    [/queue|wait|produce|consume|delivery|duplicate|fan|merge|handoff|route|connection|offline|presence/, SCENE_GLYPHS.FLOW],
+    [/scale|number|maths|cost|latency|throughput|precision|storage|users/, SCENE_GLYPHS.EXAMPLE],
+    [/memory|context|desk|bag|chunk|token|split|count|embed|vector|geometry|map|similar/, '<path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 13 9 5 9-5" />'],
+    [/train|fine|habit|eval|grade|golden|regression|test|canary|shadow|compare/, '<path d="M4 4v16h16" /><path d="m7 15 4-5 3 3 5-7" />'],
+    [/attention|weight|head|layer|query|key/, '<circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1.2" fill="currentColor" />'],
+    [/temperature|random|pick|sample|guess|predict|loop|repeat/, '<path d="M20 12a8 8 0 1 1-2.3-5.6" /><path d="M20 3v4h-4" />'],
+    [/require|setup|start|first|goal|problem|why|everything|models|big|one|fast|three|custom|blank|success|repeating|direct|release|fix/, SCENE_GLYPHS.SETUP]
+  ];
+  function sceneGlyph(kind, st) {
+    var label = ((st && (st.name || st.title)) || "").toLowerCase();
+    var g = null;
+    for (var i = 0; i < NAME_GLYPHS.length; i++) {
+      if (NAME_GLYPHS[i][0].test(label)) { g = NAME_GLYPHS[i][1]; break; }
+    }
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      (SCENE_GLYPHS[kind] || SCENE_GLYPHS.CONCEPT) + "</svg>";
+      (g || SCENE_GLYPHS[kind] || SCENE_GLYPHS.CONCEPT) + "</svg>";
   }
   /* Short scene name from the scene title: max 2 words / ~12 chars, never a
      repeated generic kind. Arrow titles name the destination node. */
@@ -2005,7 +2032,7 @@
       (function () { var seenNames = {}; return steps.map(function (st, i) {
         return '<button type="button" class="segment" data-step="' + i + '" role="tab" title="' +
           esc(st.title) + '" aria-label="Scene ' + (i + 1) + ": " + esc(st.title) +
-          '"><span class="segment-circle">' + sceneGlyph(st.kind) +
+          '"><span class="segment-circle">' + sceneGlyph(st.kind, st) +
           '<span class="segment-check">' + ICON.check + "</span></span>" +
           '<span class="segment-label"><span class="segment-num">' + (i + 1) + '</span>' +
           '<span class="segment-name">' + esc(st.name || sceneShortName(st, seenNames)) + "</span></span></button>";
@@ -2022,7 +2049,6 @@
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
       '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
       '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
-      '<button class="ctrl-btn icon-only" id="btn-shortcuts" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">?</button>' +
       '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next scene</span>' + ICON.next + "</button>" +
       (canSpeak ? "" : '<span class="voice-note">Narration is not available in this browser \u2014 captions have every step.</span>') +
       "</div></div>" +
@@ -2144,6 +2170,10 @@
        current lesson is visible in place */
     requestAnimationFrame(function () {
       var outline = app.querySelector(".outline"), cur = app.querySelector(".outline-lesson.current");
+      /* current track + module always expanded showing modules/lessons */
+      var curTrack = app.querySelector(".outline-track.current-track");
+      if (curTrack) curTrack.open = true;
+      if (cur) { var cm = cur.closest(".outline-module"); if (cm) cm.open = true; }
       var mod = cur && cur.closest(".outline-module");
       if (outline && mod) outline.scrollTop = Math.max(0, mod.offsetTop - 132);
       else if (outline && cur) outline.scrollTop = Math.max(0, cur.offsetTop - outline.clientHeight / 2);
@@ -2415,7 +2445,15 @@
       document.getElementById("stage-diagram").innerHTML = diagramSVG(lesson, s.diagram == null ? player.step : s.diagram, s);
       document.getElementById("step-label").textContent =
         "Scene " + (player.step + 1) + " of " + steps.length + " \u2014 " + s.title;
-      player.captionSentences = s.text.split(/(?<=\.)\s+/).filter(Boolean);
+      player.captionSentences = (function () {
+        var raw = s.text.split(/(?<=\.)\s+/).filter(Boolean), out = [], buf = "";
+        raw.forEach(function (sent) {
+          buf = buf ? buf + " " + sent : sent;
+          if (buf.length >= 55) { out.push(buf); buf = ""; }
+        });
+        if (buf) { if (out.length && buf.length < 40) out[out.length - 1] += " " + buf; else out.push(buf); }
+        return out.length ? out : raw;
+      })();
       player.captionIdx = 0;
       showCaptionSentence(0);
       document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
@@ -2790,12 +2828,12 @@
     })();
     (function () {
       var dlg = document.getElementById("shortcuts-dialog");
-      var openBtn = document.getElementById("btn-shortcuts");
+      var openBtn = document.getElementById("btn-shortcuts"); /* removed from transport; ? key still opens */
       var closeBtn = document.getElementById("btn-shortcuts-close");
-      if (!dlg || !openBtn) return;
+      if (!dlg) return;
       function open() { dlg.hidden = false; if (closeBtn) closeBtn.focus(); }
-      function close() { dlg.hidden = true; openBtn.focus(); }
-      openBtn.addEventListener("click", open);
+      function close() { dlg.hidden = true; if (openBtn) openBtn.focus(); }
+      if (openBtn) openBtn.addEventListener("click", open);
       if (closeBtn) closeBtn.addEventListener("click", close);
       dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
       dlg.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });

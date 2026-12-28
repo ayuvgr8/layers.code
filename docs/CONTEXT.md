@@ -228,3 +228,19 @@ progressive node reveal (2,3,3,4,5,6...), scene 1 ONLY small User + big green
 LLM cube, deep V (dip 150), 'question' packet (morph at 0.62), metrics
 Iteration/Tokens/Elapsed/Cost top-right, stepper names as above, right rail
 SETUP/key idea/objectives with scene-number chips. Assets v=20261229o.
+
+## Core rollout + stepper/transport (2026-12-29p)
+Ayush approved rolling Agent Loop proof pattern to remaining 27 core lessons.
+All 28 core now have per-lesson diagram spec (nodes 6, progressive reveal
+scene1=2, per-scene active/packet/bubble/detail/metrics, objectives with
+scene chips, stepper real names); specs appended in content.js via
+Object.assign blocks. Stepper glyphs by scene NAME first (Chatbot=message,
+Agent=sparkle, Think=bulb, Act=bolt, Observe=eye, Finish=check,
+Runaway=alert, Guards=shield, Recap=trophy + keyword map), seen = subtle
+8px dot + neutral ring (no big green badge). Transport ghost icon buttons,
+? button removed (keyboard ? still opens), compact speed, Previous/Next
+labels. Caption merges short sentences (>=55 chars). Outline tiles neutral.
+Stage tighter (spec viewBox 318, nodes raised), packet endpoints clear of
+blocks. End-to-end: scroll-padding-top 76px (no header clip), objectives
+single chip (counter ::before removed), quiz compact max-width 860,
+lesson-nav compact, current track/module forced expanded. Assets v=20261229p.

@@ -2280,3 +2280,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
 summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .skip-link:focus-visible{outline-offset:0}
 @media (prefers-reduced-motion:reduce){.outline-chevron{transition:none}}
+
+/* ===== core rollout + stepper/transport fixes (2026-12-29p) ===== */
+/* seen: subtle dot + neutral ring, no big green badge */
+.segment.seen .segment-circle{background:var(--surface);border-color:var(--faint);color:var(--muted)}
+.segment.seen .segment-check{display:block;position:absolute;top:-2px;right:-2px;inset:auto;
+  width:8px;height:8px;border-radius:50%;background:var(--green);
+  border:2px solid var(--surface);z-index:2}
+.segment.seen .segment-check svg{display:none}
+.segment.on .segment-check{display:none}
+/* transport: ghost icon buttons, compact speed, no boxes */
+.controls.transport{gap:6px}
+.controls.transport .ctrl-btn{background:none;border-color:transparent;box-shadow:none;color:var(--muted)}
+.controls.transport .ctrl-btn:hover{background:var(--surface2);color:var(--text)}
+.controls.transport .ctrl-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.controls.transport .ctrl-btn.primary:hover{background:var(--primary);color:#fff;filter:brightness(1.07)}
+.controls.transport .ctrl-btn:disabled{opacity:.38;background:none}
+.controls.transport .icon-only{width:36px;padding:0;font-size:1rem}
+.controls.transport .speed-label select{height:34px;border:1px solid transparent;background:none;
+  color:var(--muted);font-weight:650;padding:0 2px;cursor:pointer}
+.controls.transport .speed-label select:hover{background:var(--surface2)}
+.controls.transport .toggle-switch{border-color:transparent;background:none}
+.controls.transport .scene-count{color:var(--faint);font-size:.85rem;font-variant-numeric:tabular-nums}
+/* outline tiles neutral, not pastel rainbow */
+.outline .outline-mod-tile.mod-tile-0,.outline .outline-mod-tile.mod-tile-1,
+.outline .outline-mod-tile.mod-tile-2,.outline .outline-mod-tile.mod-tile-3,
+.outline .outline-mod-tile.mod-tile-4,.outline .outline-mod-tile.mod-tile-5{
+  background:var(--surface2);color:var(--muted)}
+.outline .outline-module[open] .outline-mod-tile{background:var(--primary);color:#fff}
+.outline .track-tile{background:var(--surface2);color:var(--muted)}
+/* stage: less upper whitespace, compact bubble */
+.spec-pipeline .pipe-bubble{top:0;padding:6px 11px;font-size:.84rem;max-width:min(200px,55%)}
+.stage-canvas{padding-top:4px}
+.caption-bar{min-height:34px;align-items:center}
+
+/* end-to-end fixes: header clip, objectives, quiz, lesson nav */
+html{scroll-padding-top:76px}
+.quiz-panel,.quiz-q,.final-card,.prev-next,.stage,.lesson-head{scroll-margin-top:76px}
+.you-will li::before{content:none;display:none}
+.you-will li{display:block}
+.objective-jump{padding:4px 0}
+.quiz-panel{max-width:860px}
+.quiz-opts{gap:8px}
+.quiz-opt{min-height:0;padding:10px 12px;align-items:center}
+.quiz-letter{width:24px;height:24px;font-size:.75rem}
+.quiz-q{padding:14px 0}
+.prev-next{margin:6px 0 8px;gap:10px}
+.prev-next a{padding:10px 14px;gap:2px;justify-content:center;min-height:0}
+.prev-next-label{margin-top:16px}

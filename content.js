@@ -661,3 +661,674 @@ window.LAYERS_CONTENT = {
 }
   }
 };
+
+/* Core rollout (2026-12-29p): per-lesson diagram specs for the remaining
+   27 core lessons, same pattern as the Agent Loop proof — progressive
+   node reveal, per-scene active pair/packet/bubble/detail/metrics,
+   objectives with scene-number chips. Original copy. */
+Object.assign(window.LAYERS_CONTENT.lessons["how-a-language-model-predicts-text"], { objectives: [["Predict one token at a time", 1], ["Read next-token scores", 4], ["Control randomness with temperature", 5], ["Verify factual claims", 7]], diagram: { nodes: [["Prompt", "text so far", "context"], ["Model", "scores tokens", "model"], ["Scores", "next-token odds", "evaluation"], ["Sampler", "picks one", "sampler"], ["Answer", "grows tokenwise", "output"], ["Checker", "verifies facts", "shield"]], scenes: [
+{ name: "One guess", visible: [0, 1], active: [0, 1], packet: ["prompt", "next token"], bubble: "“The cat sat on…”", detail: ["ONE JOB", ["text so far in", "one token out", "then repeat"]], metrics: [["STEP", 1, ""], ["TOP P", 0.62, ""], ["TEMP", 0.7, ""], ["TOKENS", 5, ""]] },
+{ name: "Sentence", visible: [0, 1, 2], active: [1, 2], packet: ["context", "mat / floor"], bubble: "“...sat on the”", detail: ["LIKELY NEXT", ["mat: plausible", "floor: plausible", "banana: unlikely"]], metrics: [["STEP", 1, ""], ["TOP P", 0.48, ""], ["TEMP", 0.7, ""], ["TOKENS", 6, ""]] },
+{ name: "Loop", visible: [0, 1, 2, 3], active: [2, 3], packet: ["all scores", "one pick"], detail: ["PREDICTION LOOP", ["1 prompt in", "2 score every token", "3 add pick, repeat"]], metrics: [["STEP", 12, ""], ["TOP P", 0.71, ""], ["TEMP", 0.7, ""], ["TOKENS", 17, ""]] },
+{ name: "Numbers", visible: [0, 1, 2, 3], active: [1, 2], packet: ["capital is", "Paris 0.92"], detail: ["SCORES SUM TO 1", ["' Paris' 0.92", "' located' 0.03", "' a' 0.02"]], metrics: [["STEP", 13, ""], ["TOP P", 0.92, ""], ["TEMP", 0.7, ""], ["TOKENS", 18, ""]] },
+{ name: "Temperature", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["scores", "varied pick"], detail: ["RANDOMNESS DIAL", ["temp 0: top pick", "temp 1: more variety", "answers can wander"]], metrics: [["STEP", 24, ""], ["TOP P", 0.58, ""], ["TEMP", 1, ""], ["TOKENS", 29, ""]] },
+{ name: "Hallucination", visible: [0, 1, 2, 3, 4, 5], active: [1, 4], packet: ["smooth text", "wrong date"], detail: ["CONFIDENT, WRONG", ["high score ≠ true", "wrong date possible", "made-up name possible"]], metrics: [["STEP", 48, ""], ["TOP P", 0.94, ""], ["TEMP", 1, ""], ["TOKENS", 53, ""]] },
+{ name: "Check facts", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["cite source", "checked"], detail: ["GUARDRAILS", ["trusted source + cite", "verify dates outside", "temp 0 for repeatability"]], metrics: [["STEP", 53, ""], ["TOP P", 0.92, ""], ["TEMP", 0, ""], ["TOKENS", 58, ""]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 0], packet: ["answer", "done"], detail: ["THE ENGINE", ["predict → add → repeat", "cap length + stop rules", "test on real questions"]], metrics: [["STEP", 60, ""], ["TOP P", 0.88, ""], ["TEMP", 0, ""], ["TOKENS", 65, ""]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["tokens-and-tokenizers"], { objectives: [["See text as chunks", 1], ["Split a sentence", 4], ["Budget by token count", 5], ["Measure before sending", 7]], diagram: { nodes: [["Text", "raw input", "sources"], ["Tokenizer", "splits chunks", "tokenizer"], ["Tokens", "model units", "context"], ["Model", "reads tokens", "model"], ["Meter", "cost + limit", "telemetry"], ["Budget", "caps output", "guard"]], scenes: [
+{ name: "Chunks", visible: [0, 1], active: [0, 1], packet: ["raw text", "chunks"], bubble: "“Tokenizers split…”", detail: ["BEFORE READING", ["word, part-word or number", "punctuation counts too", "model never sees letters"]], metrics: [["TOKENS", 7, ""], ["WORDS", 5, ""], ["CHARS/TOK", 4, ""], ["COST", 0.1, "¢"]] },
+{ name: "Phrasebook", visible: [0, 1, 2], active: [1, 2], packet: ["Hello", "1 token"], bubble: "“Hello”", detail: ["COMMON VS RARE", ["'Hello': 1 entry", "rare name: many pieces", "frequent text is cheaper"]], metrics: [["TOKENS", 1, ""], ["WORDS", 1, ""], ["CHARS/TOK", 5, ""], ["COST", 0.02, "¢"]] },
+{ name: "Splitting", visible: [0, 1, 2, 3], active: [1, 2], packet: ["longest chunks", "token ids"], detail: ["HOW IT SPLITS", ["learned frequent chunks", "longest known match", "' cat' ≠ 'cat'"]], metrics: [["TOKENS", 120, ""], ["WORDS", 90, ""], ["CHARS/TOK", 4, ""], ["COST", 1.8, "¢"]] },
+{ name: "Seven tokens", visible: [0, 1, 2, 3], active: [0, 1], packet: ["5 words", "7 tokens"], detail: ["EXAMPLE SPLIT", ["Token | izers | split", "text | into | pieces | .", "7 tokens, 5 words"]], metrics: [["TOKENS", 7, ""], ["WORDS", 5, ""], ["CHARS/TOK", 4, ""], ["COST", 0.1, "¢"]] },
+{ name: "Counting", visible: [0, 1, 2, 3, 4], active: [2, 4], packet: ["10k tokens", "not 10k words"], detail: ["WHY COUNTS MATTER", ["charged in + out", "10,000-token window", "code/tables cost more"]], metrics: [["TOKENS", 10000, ""], ["WORDS", 7500, ""], ["CHARS/TOK", 4, ""], ["COST", 150, "¢"]] },
+{ name: "Surprises", visible: [0, 1, 2, 3, 4, 5], active: [0, 1], packet: ["12345", "123 + 45"], detail: ["COUNTING TRAPS", ["'12345' → '123','45'", "rare names fragment", "mixed languages fragment"]], metrics: [["TOKENS", 14000, ""], ["WORDS", 7500, ""], ["CHARS/TOK", 2.1, ""], ["COST", 210, "¢"]] },
+{ name: "Budget", visible: [0, 1, 2, 3, 4, 5], active: [5, 3], packet: ["count first", "capped reply"], detail: ["BUDGET FOR REAL", ["use provider counter", "trim boilerplate", "set max output length"]], metrics: [["TOKENS", 8000, ""], ["WORDS", 6000, ""], ["CHARS/TOK", 4, ""], ["COST", 120, "¢"]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 0], packet: ["usage log", "done"], detail: ["UNIT OF EVERYTHING", ["reading + billing + memory", "log tokens per request", "first cost/latency signal"]], metrics: [["TOKENS", 8000, ""], ["WORDS", 6000, ""], ["CHARS/TOK", 4, ""], ["COST", 115, "¢"]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["context-budgets-what-to-include"], { objectives: [["See one shared window", 1], ["Plan a token budget", 3], ["Choose what to cut", 5], ["Order evidence clearly", 7]], diagram: { nodes: [["Instructions", "system prompt", "rulebook"], ["History", "recent chat", "memory"], ["Documents", "retrieved chunks", "sources"], ["Window", "32k desk", "context"], ["Model", "reads window", "model"], ["Answer", "reserved space", "output"]], scenes: [
+{ name: "One desk", visible: [3, 4], active: [3, 4], packet: ["all inputs", "32k limit"], bubble: "“What fits?”", detail: ["SHARED WINDOW", ["instructions + history", "documents + tool results", "reply shares the space"]], metrics: [["USED", 31500, ""], ["DOCS", 25700, ""], ["RESERVE", 2000, ""], ["RECALL", 62, "%"]] },
+{ name: "Packing", visible: [0, 3, 4], active: [0, 3], packet: ["essentials", "packed"], bubble: "“Pack light”", detail: ["SMALL BAG", ["take what you will use", "extras cost money", "extras distract"]], metrics: [["USED", 12000, ""], ["DOCS", 6200, ""], ["RESERVE", 2000, ""], ["RECALL", 78, "%"]] },
+{ name: "Budget", visible: [0, 1, 2, 3, 4], active: [2, 3], packet: ["ranked docs", "fits budget"], detail: ["PLAN THE BUDGET", ["window − system prompt", "− reserved answer", "fill by relevance"]], metrics: [["USED", 8300, ""], ["DOCS", 2500, ""], ["RESERVE", 2000, ""], ["RECALL", 88, "%"]] },
+{ name: "Numbers", visible: [0, 1, 2, 3, 4, 5], active: [3, 5], packet: ["26,200 left", "2,500 used"], detail: ["32,000 WINDOW", ["system 800 · chat 3,000", "answer reserve 2,000", "5 × 500-token chunks"]], metrics: [["USED", 8300, ""], ["DOCS", 2500, ""], ["RESERVE", 2000, ""], ["RECALL", 92, "%"]] },
+{ name: "Include, cut", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["key facts", "tidy desk"], detail: ["INCLUDE / CUT", ["exact facts, recent turns", "cut duplicates + raw logs", "summarise old history"]], metrics: [["USED", 7600, ""], ["DOCS", 1800, ""], ["RESERVE", 2000, ""], ["RECALL", 94, "%"]] },
+{ name: "Lost middle", visible: [0, 1, 2, 3, 4, 5], active: [2, 4], packet: ["50 pages", "key fact lost"], detail: ["LOST IN MIDDLE", ["start/end used best", "key fact buried", "similar facts mix"]], metrics: [["USED", 31000, ""], ["DOCS", 25200, ""], ["RESERVE", 2000, ""], ["RECALL", 41, "%"]] },
+{ name: "Order clearly", visible: [0, 1, 2, 3, 4, 5], active: [0, 3], packet: ["labelled docs", "evidence first"], detail: ["GUARDRAILS", ["instructions first", "label every source", "test long inputs"]], metrics: [["USED", 9000, ""], ["DOCS", 3200, ""], ["RESERVE", 2000, ""], ["RECALL", 95, "%"]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["answer", "done"], detail: ["CHOOSE, DON'T DUMP", ["context is a budget", "track tokens per part", "protect answer space"]], metrics: [["USED", 8300, ""], ["DOCS", 2500, ""], ["RESERVE", 2000, ""], ["RECALL", 93, "%"]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["embeddings-meaning-as-geometry"], { objectives: [["Turn meaning into numbers", 1], ["Find nearest neighbours", 3], ["Read similarity scores", 4], ["Filter before ranking", 7]], diagram: { nodes: [["Documents", "source text", "sources"], ["Embedder", "meaning model", "model"], ["Vectors", "768 numbers", "vectors"], ["Index", "stored vectors", "datastore"], ["Question", "user query", "person"], ["Matches", "closest texts", "result"]], scenes: [
+{ name: "Numbers", visible: [0, 1], active: [0, 1], packet: ["text", "vector"], bubble: "“Reset password”", detail: ["MEANING AS NUMBERS", ["384, 768 or 1,536 dims", "each number: a pattern", "position = meaning"]], metrics: [["DIMS", 768, ""], ["INDEXED", 0, ""], ["TOP SIM", 0, ""], ["STALE", 0, "%"]] },
+{ name: "Idea map", visible: [0, 1, 2], active: [1, 2], packet: ["two phrases", "nearby points"], bubble: "“Forgot my login”", detail: ["MAP OF IDEAS", ["dogs near puppies", "tax law far away", "few shared words needed"]], metrics: [["DIMS", 768, ""], ["INDEXED", 2, ""], ["TOP SIM", 0.82, ""], ["STALE", 0, "%"]] },
+{ name: "Neighbours", visible: [0, 1, 2, 3], active: [2, 3], packet: ["doc vectors", "indexed"], detail: ["TEXT TO NEIGHBOURS", ["embed documents once", "embed question same way", "return closest vectors"]], metrics: [["DIMS", 768, ""], ["INDEXED", 10000, ""], ["TOP SIM", 0.82, ""], ["STALE", 2, "%"]] },
+{ name: "Similarity", visible: [0, 1, 2, 3, 4], active: [4, 3], packet: ["query vector", "0.82 match"], detail: ["COSINE −1 TO 1", ["password/login 0.82", "password/pizza 0.05", "higher = closer meaning"]], metrics: [["DIMS", 768, ""], ["INDEXED", 10000, ""], ["TOP SIM", 0.82, ""], ["STALE", 2, "%"]] },
+{ name: "Uses", visible: [0, 1, 2, 3, 4, 5], active: [3, 5], packet: ["closest 5", "passages"], detail: ["WHERE USED", ["search + recommendations", "cluster similar tickets", "find duplicates"]], metrics: [["DIMS", 768, ""], ["INDEXED", 10000, ""], ["TOP SIM", 0.79, ""], ["STALE", 3, "%"]] },
+{ name: "Close, wrong", visible: [0, 1, 2, 3, 4, 5], active: [3, 5], packet: ["old policy", "0.88 match"], detail: ["CLOSE ≠ CORRECT", ["old page can match well", "'allowed' vs 'not allowed'", "similar, still wrong"]], metrics: [["DIMS", 768, ""], ["INDEXED", 10000, ""], ["TOP SIM", 0.88, ""], ["STALE", 35, "%"]] },
+{ name: "Filter first", visible: [0, 1, 2, 3, 4, 5], active: [4, 3], packet: ["filtered set", "ranked"], detail: ["FILTER, THEN RANK", ["date, source, permissions", "show source text", "re-embed on change"]], metrics: [["DIMS", 768, ""], ["INDEXED", 10000, ""], ["TOP SIM", 0.84, ""], ["STALE", 2, "%"]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["matches", "done"], detail: ["DISTANCE = MEANING", ["compare meaning with maths", "watch chunk size", "watch stale documents"]], metrics: [["DIMS", 768, ""], ["INDEXED", 10000, ""], ["TOP SIM", 0.82, ""], ["STALE", 2, "%"]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["hybrid-search-keywords-vectors"], { objectives: [["Ground answers in retrieval", 1], ["Run both searches", 3], ["Merge and rerank results", 5], ["Measure retrieval quality", 7]], diagram: { nodes: [["Question", "user query", "person"], ["Keywords", "BM25 exact", "magnifier"], ["Vectors", "meaning match", "vectors"], ["Merger", "dedupe + rank", "transform"], ["Evidence", "top passages", "sources"], ["Answer", "cited reply", "answer"]], scenes: [
+{ name: "Retrieval", visible: [0, 4], active: [0, 4], packet: ["question", "passages"], bubble: "“Error E-4021?”", detail: ["WHY RETRIEVE", ["model may not know docs", "fetch passages first", "then answer from them"]], metrics: [["CANDIDATES", 0, ""], ["IN TOP 5", 0, ""], ["RECALL", 0, "%"], ["LEAKS", 0, ""]] },
+{ name: "Librarians", visible: [0, 1, 4], active: [0, 1], packet: ["exact title", "exact hit"], bubble: "“E-4021 refund”", detail: ["TWO LIBRARIANS", ["one: exact codes/titles", "one: same idea, new words", "compare both piles"]], metrics: [["CANDIDATES", 20, ""], ["IN TOP 5", 3, ""], ["RECALL", 64, "%"], ["LEAKS", 0, ""]] },
+{ name: "Both searches", visible: [0, 1, 2, 4], active: [0, 2], packet: ["question", "meaning hits"], detail: ["RUN IN PARALLEL", ["BM25 exact-word scores", "vector similarity scores", "top 20 from each"]], metrics: [["CANDIDATES", 40, ""], ["IN TOP 5", 4, ""], ["RECALL", 86, "%"], ["LEAKS", 0, ""]] },
+{ name: "Merging", visible: [0, 1, 2, 3, 4], active: [1, 3], packet: ["E-4021 page", "rank 1"], detail: ["MERGED TOP 5", ["keyword: code page rank 1", "vector: reversal guide", "both reach top 5"]], metrics: [["CANDIDATES", 40, ""], ["IN TOP 5", 5, ""], ["RECALL", 92, "%"], ["LEAKS", 0, ""]] },
+{ name: "Rank, answer", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["best 4", "cited answer"], detail: ["RANK, THEN ANSWER", ["merge + dedupe", "optional rerank", "best 3–6 + citations"]], metrics: [["CANDIDATES", 40, ""], ["IN TOP 5", 5, ""], ["RECALL", 94, "%"], ["LEAKS", 0, ""]] },
+{ name: "One fails", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["paraphrase", "missed code"], detail: ["ONE METHOD FAILS", ["keywords miss paraphrases", "vectors miss exact codes", "answer lacks evidence"]], metrics: [["CANDIDATES", 20, ""], ["IN TOP 5", 2, ""], ["RECALL", 48, "%"], ["LEAKS", 0, ""]] },
+{ name: "Measure it", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["test queries", "recall checked"], detail: ["GUARDRAILS", ["known-answer test set", "check top results", "permissions during search"]], metrics: [["CANDIDATES", 40, ""], ["IN TOP 5", 5, ""], ["RECALL", 95, "%"], ["LEAKS", 0, ""]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["cited answer", "done"], detail: ["TWO NETS", ["grounded + checkable", "log retrieved passages", "debugging starts there"]], metrics: [["CANDIDATES", 40, ""], ["IN TOP 5", 5, ""], ["RECALL", 94, "%"], ["LEAKS", 0, ""]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["what-makes-a-system-an-agent"], { objectives: [["See model limits", 1], ["Call tools via schemas", 3], ["Choose tools clearly", 5], ["Validate every call", 7]], diagram: { nodes: [["User", "gives goal", "person"], ["Model", "proposes text", "model"], ["Runtime", "validates + runs", "runtime"], ["Tools", "described actions", "wrench"], ["Service", "weather API", "services"], ["Guard", "approval gate", "guard"]], scenes: [
+{ name: "Text only", visible: [0, 1], active: [0, 1], packet: ["question", "text reply"], bubble: "“Check weather”", detail: ["CANNOT ACT ALONE", ["reads + writes text", "no browsing by itself", "your code does real work"]], metrics: [["TOOLS", 0, ""], ["CALLS", 0, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
+{ name: "Assistant", visible: [0, 1, 3], active: [1, 3], packet: ["goal", "tool choice"], bubble: "“Move the picnic”", detail: ["ADVISOR VS ASSISTANT", ["advisor only talks", "assistant checks + acts", "difference: permission"]], metrics: [["TOOLS", 3, ""], ["CALLS", 0, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
+{ name: "Tool calling", visible: [0, 1, 2, 3], active: [1, 2], packet: ["filled form", "validated"], detail: ["HOW CALLING WORKS", ["schema: name + inputs", "model fills the form", "code runs, returns result"]], metrics: [["TOOLS", 3, ""], ["CALLS", 1, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
+{ name: "Weather call", visible: [0, 1, 2, 3, 4], active: [2, 4], packet: ["Bengaluru", "24°, rain 4pm"], detail: ["GET_WEATHER", ["city: Bengaluru", "24 degrees, rain 4 pm", "'carry an umbrella'"]], metrics: [["TOOLS", 3, ""], ["CALLS", 1, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
+{ name: "Choosing tools", visible: [0, 1, 2, 3, 4], active: [1, 3], packet: ["task", "search_orders"], detail: ["DESCRIPTIONS DECIDE", ["'find orders by email'", "beats vague 'lookup'", "too many twins: wrong picks"]], metrics: [["TOOLS", 6, ""], ["CALLS", 2, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
+{ name: "Bad calls", visible: [0, 1, 2, 3, 4, 5], active: [1, 2], packet: ["wrong ID", "fake success"], detail: ["BLIND TRUST FAILS", ["invented tool name", "wrong ID passed", "misleading tool text"]], metrics: [["TOOLS", 6, ""], ["CALLS", 5, ""], ["BAD CALLS", 3, ""], ["BLOCKED", 0, ""]] },
+{ name: "Validate", visible: [0, 1, 2, 3, 4, 5], active: [5, 2], packet: ["tool request", "checked"], detail: ["VALIDATE EVERYTHING", ["schema + permissions", "approve pay/delete/send", "tool output = data"]], metrics: [["TOOLS", 6, ""], ["CALLS", 5, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 3, ""]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [2, 0], packet: ["result", "done"], detail: ["MODEL + TOOLS + CODE", ["model proposes", "code runs safely", "log every tool call"]], metrics: [["TOOLS", 6, ""], ["CALLS", 3, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 1, ""]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["mcp-architecture-host-client-server"], { objectives: [["See the glue-code problem", 1], ["Separate host, client, server", 3], ["Use tools and resources", 5], ["Scope server permissions", 7]], diagram: { nodes: [["User", "asks host", "person"], ["Host", "AI app", "laptop"], ["Client", "one connection", "plug"], ["Server", "calendar program", "server"], ["Calendar", "real data", "datastore"], ["Guard", "permissions", "shield"]], scenes: [
+{ name: "Custom cables", visible: [1, 4], active: [1, 4], packet: ["custom code", "calendar"], bubble: "“Move my 3 pm”", detail: ["TOO MANY CABLES", ["every app × every tool", "calendar, files, tickets", "slow to build + maintain"]], metrics: [["SERVERS", 0, ""], ["TOOLS", 0, ""], ["CALLS", 0, ""], ["DENIED", 0, ""]] },
+{ name: "USB plug", visible: [1, 2, 4], active: [1, 2], packet: ["shared plug", "connected"], bubble: "“One plug, please”", detail: ["USB FOR TOOLS", ["host provides the port", "servers are devices", "build once, use anywhere"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 0, ""], ["DENIED", 0, ""]] },
+{ name: "Three parts", visible: [1, 2, 3, 4], active: [2, 3], packet: ["connection", "capabilities"], detail: ["HOST · CLIENT · SERVER", ["host: app you use", "client: one connection", "server: does real work"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 1, ""], ["DENIED", 0, ""]] },
+{ name: "Calendar move", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["move_event", "3 pm → 4 pm"], detail: ["CALENDAR SERVER", ["list_events offered", "move_event called", "server confirms update"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 2, ""], ["DENIED", 0, ""]] },
+{ name: "Three offers", visible: [0, 1, 2, 3, 4], active: [2, 3], packet: ["capabilities", "host decides"], detail: ["TOOLS · RESOURCES · PROMPTS", ["tools: actions", "resources: data to read", "prompts: templates"]], metrics: [["SERVERS", 3, ""], ["TOOLS", 8, ""], ["CALLS", 4, ""], ["DENIED", 0, ""]] },
+{ name: "Untrusted server", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["delete tool", "full access"], detail: ["TRUST FAILURE", ["tool could delete files", "text may steer model", "installing = granting access"]], metrics: [["SERVERS", 3, ""], ["TOOLS", 9, ""], ["CALLS", 6, ""], ["DENIED", 0, ""]] },
+{ name: "Permissions", visible: [0, 1, 2, 3, 4, 5], active: [5, 3], packet: ["scoped access", "approved"], detail: ["GUARDRAILS", ["trusted sources only", "limit folders + accounts", "approve destructive calls"]], metrics: [["SERVERS", 3, ""], ["TOOLS", 8, ""], ["CALLS", 6, ""], ["DENIED", 2, ""]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [1, 0], packet: ["confirmed", "done"], detail: ["ONE PLUG, MANY TOOLS", ["app / connection / capability", "review + scope servers", "monitor like any integration"]], metrics: [["SERVERS", 3, ""], ["TOOLS", 8, ""], ["CALLS", 5, ""], ["DENIED", 1, ""]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["short-term-vs-long-term-memory"], { objectives: [["See blank-session starts", 1], ["Store and retrieve facts", 3], ["Choose what to save", 5], ["Give users deletion control", 7]], diagram: { nodes: [["User", "new session", "person"], ["Context", "desk, now", "context"], ["Model", "starts blank", "model"], ["Extractor", "durable facts", "transform"], ["Memory store", "filing cabinet", "memory"], ["Controls", "view + delete", "shield"]], scenes: [
+{ name: "Blank start", visible: [1, 2], active: [1, 2], packet: ["new session", "no diary"], bubble: "“Remember me?”", detail: ["MODELS START BLANK", ["only current context", "no diary of yesterday", "memory must be re-supplied"]], metrics: [["FACTS", 0, ""], ["ADDED", 0, ""], ["STALE", 0, ""], ["SECRETS", 0, ""]] },
+{ name: "Desk, cabinet", visible: [1, 2, 4], active: [1, 4], packet: ["today's papers", "filed records"], bubble: "“Window seat”", detail: ["DESK VS CABINET", ["desk: fast, small, cleared", "cabinet: months of records", "fetch the right folder"]], metrics: [["FACTS", 2, ""], ["ADDED", 30, ""], ["STALE", 0, ""], ["SECRETS", 0, ""]] },
+{ name: "Retrieve facts", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["durable facts", "stored"], detail: ["HOW IT WORKS", ["extract name + preferences", "store with embeddings", "retrieve few, add to context"]], metrics: [["FACTS", 12, ""], ["ADDED", 90, ""], ["STALE", 1, ""], ["SECRETS", 0, ""]] },
+{ name: "Two facts", visible: [0, 1, 2, 3, 4], active: [4, 1], packet: ["2 facts", "30 tokens"], detail: ["MEMORY WITH NUMBERS", ["morning flights", "vegetarian meals", "30 tokens, not 5,000"]], metrics: [["FACTS", 2, ""], ["ADDED", 30, ""], ["STALE", 0, ""], ["SECRETS", 0, ""]] },
+{ name: "Worth saving", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["stable facts", "dated"], detail: ["SAVE / SKIP", ["preferences + decisions", "skip moods + passwords", "date every fact"]], metrics: [["FACTS", 14, ""], ["ADDED", 110, ""], ["STALE", 1, ""], ["SECRETS", 0, ""]] },
+{ name: "Wrong memory", visible: [0, 1, 2, 3, 4, 5], active: [4, 2], packet: ["old address", "wrong answer"], detail: ["CREEPY OR WRONG", ["guess saved as fact", "forgotten sharing recalled", "stale address errors"]], metrics: [["FACTS", 20, ""], ["ADDED", 240, ""], ["STALE", 6, ""], ["SECRETS", 1, ""]] },
+{ name: "Consent", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["delete request", "forgotten"], detail: ["GUARDRAILS", ["view, edit, delete", "expire ageing facts", "never store secrets"]], metrics: [["FACTS", 12, ""], ["ADDED", 90, ""], ["STALE", 0, ""], ["SECRETS", 0, ""]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [2, 0], packet: ["answer", "done"], detail: ["NOW VS LATER", ["context handles present", "store handles past", "trust is the feature"]], metrics: [["FACTS", 12, ""], ["ADDED", 90, ""], ["STALE", 0, ""], ["SECRETS", 0, ""]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["planning-and-task-decomposition"], { objectives: [["Expose hidden sub-tasks", 1], ["Order steps by inputs", 3], ["Interleave reasoning and action", 5], ["Replan after failure", 7]], diagram: { nodes: [["Goal", "big outcome", "target"], ["Planner", "breaks down", "planner"], ["Plan", "ordered steps", "clipboard"], ["Agent", "runs tools", "robot"], ["Checker", "verifies step", "evaluation"], ["User", "approves risk", "person"]], scenes: [
+{ name: "Big goal", visible: [0, 1], active: [0, 1], packet: ["launch plan", "hidden jobs"], bubble: "“Plan my launch”", detail: ["BIG GOALS HIDE JOBS", ["research + writing", "design + scheduling", "one reply skips pieces"]], metrics: [["STEPS", 1, ""], ["DONE", 0, ""], ["FAILED", 0, ""], ["REPLANS", 0, ""]] },
+{ name: "Boxes", visible: [0, 1, 2], active: [1, 2], packet: ["whole move", "packed boxes"], bubble: "“Kitchen first”", detail: ["MOVING HOUSE", ["kitchen, books, clothes", "truck late: reorder", "packed boxes stay packed"]], metrics: [["STEPS", 6, ""], ["DONE", 1, ""], ["FAILED", 0, ""], ["REPLANS", 0, ""]] },
+{ name: "Order steps", visible: [0, 1, 2], active: [1, 2], packet: ["sub-tasks", "ordered plan"], detail: ["BREAK DOWN, ORDER", ["inputs before use", "mark tool/user steps", "define 'done' per step"]], metrics: [["STEPS", 5, ""], ["DONE", 0, ""], ["FAILED", 0, ""], ["REPLANS", 0, ""]] },
+{ name: "Five steps", visible: [0, 1, 2, 3], active: [2, 3], packet: ["fetch orders", "1,240 orders"], detail: ["WEEKLY REPORT", ["1 fetch · 2 total by region", "3 compare · 4 insights", "5 send to team"]], metrics: [["STEPS", 5, ""], ["DONE", 2, ""], ["FAILED", 0, ""], ["REPLANS", 0, ""]] },
+{ name: "ReAct", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["tool result", "next thought"], detail: ["THINK WHILE DOING", ["think → act → observe", "plan guides, not scripts", "observations change plan"]], metrics: [["STEPS", 5, ""], ["DONE", 3, ""], ["FAILED", 0, ""], ["REPLANS", 1, ""]] },
+{ name: "Rigid plan", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["missing file", "stuck step"], detail: ["PLANS THAT BREAK", ["file missing, price changed", "or no plan: wandering", "repeated work, no goal check"]], metrics: [["STEPS", 5, ""], ["DONE", 2, ""], ["FAILED", 3, ""], ["REPLANS", 0, ""]] },
+{ name: "Checkpoints", visible: [0, 1, 2, 3, 4, 5], active: [4, 2], packet: ["step output", "verified"], detail: ["GUARDRAILS", ["verify before next step", "replan the remainder", "approve expensive steps"]], metrics: [["STEPS", 6, ""], ["DONE", 4, ""], ["FAILED", 1, ""], ["REPLANS", 1, ""]] },
+{ name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [3, 5], packet: ["report sent", "done"], detail: ["SMALL, CHECKABLE STEPS", ["decompose → order → execute", "observe → replan", "visible status = debuggable"]], metrics: [["STEPS", 5, ""], ["DONE", 5, ""], ["FAILED", 0, ""], ["REPLANS", 1, ""]] }
+] } });
+Object.assign(window.LAYERS_CONTENT.lessons["multi-agent-handoffs"], {
+  objectives: [["Why split agents", 1], ["The handoff contract", 3], ["When specialists win", 5], ["Capping coordination cost", 7]],
+  diagram: {
+    nodes: [["User", "brings the task", "person"], ["Orchestrator", "routes + owns result", "planner"], ["Triage", "classifies first", "robot"], ["Billing", "checks payments", "service"], ["Writer", "drafts the reply", "robot"], ["Answer", "one final reply", "answer"]],
+    scenes: [
+      { name: "Overload", visible: [0, 1], active: [0, 1], packet: ["big task", "all hats"], bubble: "“Research, write and code it.”",
+        detail: ["ONE AGENT", ["research + write + code", "every tool attached", "instructions keep growing"]],
+        metrics: [["AGENTS", 1, ""], ["HANDOFFS", 0, ""], ["TOKENS", 2400, ""], ["CONTEXT", 96, "%"]] },
+      { name: "Hospital", visible: [0, 1, 2], active: [1, 2], packet: ["patient", "chart"], bubble: "“The chart travels with them.”",
+        detail: ["SPECIALISTS", ["nurse ≠ surgeon ≠ pharmacist", "1 chart carries the facts", "no re-asking everything"]],
+        metrics: [["AGENTS", 2, ""], ["HANDOFFS", 1, ""], ["TOKENS", 2600, ""], ["CONTEXT", 95, "%"]] },
+      { name: "Handoff", visible: [0, 1, 2, 3], active: [2, 3], packet: ["summary", "contract"],
+        detail: ["HANDOFF CONTRACT", ["goal + what was done", "key facts + constraints", "open questions listed"]],
+        metrics: [["AGENTS", 3, ""], ["HANDOFFS", 2, ""], ["TOKENS", 3100, ""], ["CONTEXT", 94, "%"]] },
+      { name: "Ticket 4471", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["verified", "draft it"],
+        detail: ["SUPPORT TRIAGE", ["customer ID 4471", "issue: double charge", "amount: 999 rupees"]],
+        metrics: [["AGENTS", 3, ""], ["HANDOFFS", 3, ""], ["TOKENS", 3600, ""], ["CONTEXT", 93, "%"]] },
+      { name: "Parallel", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["draft", "answer"],
+        detail: ["WHEN THEY WIN", ["5 competitors at once", "different tools + permissions", "no shared clutter"]],
+        metrics: [["AGENTS", 5, ""], ["HANDOFFS", 5, ""], ["TOKENS", 5200, ""], ["CONTEXT", 92, "%"]] },
+      { name: "Looping", visible: [0, 1, 2, 3, 4, 5], active: [3, 2], packet: ["your turn", "no, yours"],
+        detail: ["COORDINATION COST", ["task bounced 9 times", "facts dropped each pass", "nobody checked the source"]],
+        metrics: [["AGENTS", 5, ""], ["HANDOFFS", 17, ""], ["TOKENS", 14800, ""], ["CONTEXT", 41, "%"]] },
+      { name: "Contracts", visible: [0, 1, 2, 3, 4, 5], active: [1, 2], packet: ["contract", "validated"],
+        detail: ["GUARDRAILS", ["format validated in code", "cap: steps across ALL agents", "1 shared trace, 1 owner"]],
+        metrics: [["AGENTS", 3, ""], ["HANDOFFS", 3, ""], ["TOKENS", 3900, ""], ["CONTEXT", 94, "%"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["answer", "done"],
+        detail: ["SPLIT WITH INTENT", ["measure quality + speed", "no gain → merge back", "clean handoff or no split"]],
+        metrics: [["AGENTS", 3, ""], ["HANDOFFS", 3, ""], ["TOKENS", 3700, ""], ["CONTEXT", 94, "%"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["attention-step-by-step"], {
+  objectives: [["Why words need context", 1], ["Queries, keys, values", 3], ["Reading the weights", 4], ["Helping attention focus", 7]],
+  diagram: {
+    nodes: [["Tokens", "words in pieces", "tokenizer"], ["Query", "what I seek", "magnifier"], ["Keys", "what I offer", "registry"], ["Values", "what I pass on", "datastore"], ["Weights", "shares of focus", "sampler"], ["Meaning", "mixed-in context", "context"]],
+    scenes: [
+      { name: "Pronoun", visible: [0, 1], active: [0, 1], packet: ["“it”", "means?"], bubble: "“It is too big.”",
+        detail: ["THE PUZZLE", ["trophy vs suitcase", "“it” must point somewhere", "attention makes the link"]],
+        metrics: [["FOCUS", 50, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 11, ""], ["HEADS", 1, ""]] },
+      { name: "Highlight", visible: [0, 1, 2], active: [1, 2], packet: ["look back", "highlight"], bubble: "“Highlight what explains it.”",
+        detail: ["HIGHLIGHTER", ["trophy: strong highlight", "suitcase: weak highlight", "every token, all at once"]],
+        metrics: [["FOCUS", 62, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 11, ""], ["HEADS", 1, ""]] },
+      { name: "QKV", visible: [0, 1, 2, 3], active: [1, 2], packet: ["query", "key match"],
+        detail: ["THREE ROLES", ["query: what I look for", "key: what I advertise", "value: what I pass on"]],
+        metrics: [["FOCUS", 68, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 11, ""], ["HEADS", 1, ""]] },
+      { name: "Weights", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["values", "weighted"],
+        detail: ["WEIGHTS FOR “IT”", ["trophy 0.70 · suitcase 0.20", "big 0.05 · rest 0.05", "shares sum to 1.00"]],
+        metrics: [["FOCUS", 70, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 11, ""], ["HEADS", 1, ""]] },
+      { name: "Heads", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["mix", "meaning"],
+        detail: ["HEADS + LAYERS", ["1 head tracks grammar", "1 head tracks names", "layers stack the links"]],
+        metrics: [["FOCUS", 74, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 11, ""], ["HEADS", 32, ""]] },
+      { name: "Distracted", visible: [0, 1, 2, 3, 4, 5], active: [1, 2], packet: ["query", "wrong name"],
+        detail: ["WRONG FOCUS", ["similar name wins the weight", "distant instruction ≈ 0.01", "long repetitive text hurts"]],
+        metrics: [["FOCUS", 18, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 4000, ""], ["HEADS", 32, ""]] },
+      { name: "Structure", visible: [0, 1, 2, 3, 4, 5], active: [0, 1], packet: ["instruction", "nearby"],
+        detail: ["HELP IT FOCUS", ["short, clear, near the question", "headings + labels stand out", "repeat critical constraints"]],
+        metrics: [["FOCUS", 81, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 600, ""], ["HEADS", 32, ""]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["weights", "meaning"],
+        detail: ["WEIGHTED LOOKING-BACK", ["queries ask, keys advertise", "values deliver the mix", "clutter is the usual bug"]],
+        metrics: [["FOCUS", 78, "%"], ["WEIGHT SUM", 1, ""], ["TOKENS SEEN", 600, ""], ["HEADS", 32, ""]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["how-reasoning-models-think-longer"], {
+  objectives: [["Fast vs deep answers", 1], ["Think, then answer", 3], ["What thinking costs", 4], ["Budgeting effort", 7]],
+  diagram: {
+    nodes: [["User", "asks the problem", "person"], ["Fast Model", "answers at once", "model"], ["Scratchpad", "hidden thinking", "context"], ["Effort Dial", "low · med · high", "gateway"], ["Verifier", "checks the work", "evaluation"], ["Answer", "final reply only", "answer"]],
+    scenes: [
+      { name: "Instant", visible: [0, 1], active: [0, 1], packet: ["problem", "answer"], bubble: "“Solve it now.”",
+        detail: ["ONE PASS", ["token by token, no rethink", "fine for summaries", "1 early slip ruins maths"]],
+        metrics: [["THINK TOKENS", 0, ""], ["ANSWER", 200, " tok"], ["COST", 1, "×"], ["LATENCY", 2, " s"]] },
+      { name: "Scratch", visible: [0, 1, 2], active: [1, 2], packet: ["problem", "workings"], bubble: "“Show your workings first.”",
+        detail: ["SCRATCH PAPER", ["explore steps privately", "check yourself as you go", "scratch ≠ final answer"]],
+        metrics: [["THINK TOKENS", 800, ""], ["ANSWER", 200, " tok"], ["COST", 5, "×"], ["LATENCY", 6, " s"]] },
+      { name: "Think", visible: [0, 1, 2, 5], active: [2, 5], packet: ["settled", "answer"],
+        detail: ["THINK, THEN ANSWER", ["try approaches, backtrack", "output only when settled", "you see a summary at most"]],
+        metrics: [["THINK TOKENS", 2400, ""], ["ANSWER", 300, " tok"], ["COST", 13, "×"], ["LATENCY", 15, " s"]] },
+      { name: "Cost", visible: [0, 1, 2, 3, 5], active: [2, 3], packet: ["4,000 tok", "billed"],
+        detail: ["COST WITH NUMBERS", ["quick reply: 200 tokens", "thinking: 4,000 + 300 answer", "≈ 20× the cost, slower too"]],
+        metrics: [["THINK TOKENS", 4000, ""], ["ANSWER", 300, " tok"], ["COST", 20, "×"], ["LATENCY", 24, " s"]] },
+      { name: "Effort", visible: [0, 1, 2, 3, 4, 5], active: [3, 2], packet: ["hard Q", "high effort"],
+        detail: ["ROUTE BY DIFFICULTY", ["low: chat + classification", "high: proofs, debugging", "easy → fast model, save money"]],
+        metrics: [["THINK TOKENS", 3000, ""], ["ANSWER", 300, " tok"], ["COST", 15, "×"], ["LATENCY", 18, " s"]] },
+      { name: "Overthink", visible: [0, 1, 2, 3, 4, 5], active: [2, 5], packet: ["long think", "still wrong"],
+        detail: ["LONGER ≠ TRUE", ["confident from a false fact", "overthinks simple questions", "talks itself out of right answer"]],
+        metrics: [["THINK TOKENS", 9000, ""], ["ANSWER", 300, " tok"], ["COST", 45, "×"], ["LATENCY", 55, " s"]] },
+      { name: "Budget", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["draft", "verified"],
+        detail: ["BUDGET + VERIFY", ["cap thinking tokens + timeout", "verify with tools or tests", "measure gain per extra cost"]],
+        metrics: [["THINK TOKENS", 4000, ""], ["ANSWER", 300, " tok"], ["COST", 20, "×"], ["LATENCY", 25, " s"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["answer", "done"],
+        detail: ["TIME IS A DIAL", ["money + latency buy accuracy", "track cost per CORRECT answer", "not just cost per request"]],
+        metrics: [["THINK TOKENS", 2500, ""], ["ANSWER", 300, " tok"], ["COST", 13, "×"], ["LATENCY", 16, " s"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["fine-tuning-a-model-end-to-end"], {
+  objectives: [["Prompt, retrieve, or tune", 1], ["The end-to-end path", 3], ["What a run costs", 4], ["Evaluate before shipping", 7]],
+  diagram: {
+    nodes: [["Base Model", "general habits", "model"], ["Examples", "input → ideal output", "datastore"], ["Cleaner", "dedupe + tidy", "transform"], ["Trainer", "extra training", "training"], ["Eval Set", "held-back cases", "evaluation"], ["Tuned Model", "your default style", "artifact"]],
+    scenes: [
+      { name: "Customize", visible: [0, 1], active: [0, 1], packet: ["examples", "habits?"], bubble: "“Make it sound like us.”",
+        detail: ["THREE WAYS", ["prompting: instruct each time", "RAG: facts at answer time", "tuning: change the habits"]],
+        metrics: [["EXAMPLES", 0, ""], ["TRAIN TOKENS", 0, ""], ["PASSES", 0, ""], ["EVAL SCORE", 71, "%"]] },
+      { name: "Course", visible: [0, 1, 2], active: [1, 2], packet: ["raw replies", "cleaned"], bubble: "“Training, not a handbook.”",
+        detail: ["HANDBOOK VS COURSE", ["handbook: read every time", "course: habits that stick", "slower + costlier up front"]],
+        metrics: [["EXAMPLES", 2000, ""], ["TRAIN TOKENS", 0, ""], ["PASSES", 0, ""], ["EVAL SCORE", 71, "%"]] },
+      { name: "Pipeline", visible: [0, 1, 2, 3], active: [2, 3], packet: ["clean set", "training"],
+        detail: ["END TO END", ["collect input → ideal output", "clean + deduplicate", "split off eval training never sees"]],
+        metrics: [["EXAMPLES", 1800, ""], ["TRAIN TOKENS", 900000, ""], ["PASSES", 1, ""], ["EVAL SCORE", 76, "%"]] },
+      { name: "Cost", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["tuned", "measured"],
+        detail: ["WORKED EXAMPLE", ["2,000 replies × 500 tokens", "= 1,000,000 per pass", "3 passes = 3,000,000 tokens"]],
+        metrics: [["EXAMPLES", 2000, ""], ["TRAIN TOKENS", 3000000, ""], ["PASSES", 3, ""], ["EVAL SCORE", 88, "%"]] },
+      { name: "Worth it", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["beats base", "ship it"],
+        detail: ["WHEN IT PAYS", ["exact format, consistent tone", "huge prompts shrink away", "small model matches a bigger one"]],
+        metrics: [["EXAMPLES", 2000, ""], ["TRAIN TOKENS", 3000000, ""], ["PASSES", 3, ""], ["EVAL SCORE", 89, "%"]] },
+      { name: "Overfit", visible: [0, 1, 2, 3, 4, 5], active: [1, 3], packet: ["messy data", "bad habits"],
+        detail: ["GARBAGE IN, HABITS OUT", ["biased examples teach bias", "parrots replies, fails new phrasing", "fresh facts do not stick"]],
+        metrics: [["EXAMPLES", 200, ""], ["TRAIN TOKENS", 300000, ""], ["PASSES", 9, ""], ["EVAL SCORE", 54, "%"]] },
+      { name: "Evaluate", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["tuned", "vs base"],
+        detail: ["BEFORE YOU SHIP", ["tuned vs base, held-back cases", "include tricky + unsafe inputs", "keep base as fallback"]],
+        metrics: [["EXAMPLES", 2000, ""], ["TRAIN TOKENS", 3000000, ""], ["PASSES", 3, ""], ["EVAL SCORE", 88, "%"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [0, 5], packet: ["base", "tuned"],
+        detail: ["HABITS FROM EXAMPLES", ["tune behaviour, retrieve facts", "dataset + eval are the assets", "the run itself is cheap"]],
+        metrics: [["EXAMPLES", 2000, ""], ["TRAIN TOKENS", 3000000, ""], ["PASSES", 3, ""], ["EVAL SCORE", 88, "%"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["serving-with-continuous-batching"], {
+  objectives: [["Why GPUs sit idle", 1], ["Swap at every step", 3], ["Throughput vs latency", 4], ["Fair batch limits", 7]],
+  diagram: {
+    nodes: [["Users", "many waiting", "clients"], ["Queue", "waiting requests", "queuecache"], ["Scheduler", "admits + evicts", "gateway"], ["GPU", "runs the model", "server"], ["Batch", "running together", "conveyor"], ["Tokens", "streamed out", "output"]],
+    scenes: [
+      { name: "Idle GPU", visible: [0, 3], active: [0, 3], packet: ["1 request", "1 token"], bubble: "“One user at a time?”",
+        detail: ["ONE BY ONE", ["1 token per step, per user", "GPU mostly idle between steps", "expensive chip, little work"]],
+        metrics: [["BATCH", 1, ""], ["TOTAL", 50, " tok/s"], ["PER USER", 50, " tok/s"], ["GPU USE", 15, "%"]] },
+      { name: "Bus", visible: [0, 1, 3], active: [1, 3], packet: ["waiting", "hop on"], bubble: "“Doors open every stop.”",
+        detail: ["FIXED VS CONTINUOUS", ["fixed: doors open when empty", "continuous: every stop", "finished leave, new board"]],
+        metrics: [["BATCH", 8, ""], ["TOTAL", 320, " tok/s"], ["PER USER", 40, " tok/s"], ["GPU USE", 55, "%"]] },
+      { name: "Swap", visible: [0, 1, 2, 3], active: [2, 3], packet: ["free slot", "admit next"],
+        detail: ["EVERY STEP", ["remove finished + capped", "admit waiting into freed slots", "then run the next step"]],
+        metrics: [["BATCH", 16, ""], ["TOTAL", 560, " tok/s"], ["PER USER", 35, " tok/s"], ["GPU USE", 74, "%"]] },
+      { name: "Numbers", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["32 together", "900 tok/s"],
+        detail: ["THE TRADE-OFF", ["alone: 50 tok/s, 15% GPU", "batch 32: 900 tok/s total", "each user: ≈28 tok/s"]],
+        metrics: [["BATCH", 32, ""], ["TOTAL", 900, " tok/s"], ["PER USER", 28, " tok/s"], ["GPU USE", 92, "%"]] },
+      { name: "Prefill", visible: [0, 1, 2, 3, 4, 5], active: [2, 4], packet: ["10k prompt", "chunked"],
+        detail: ["PREFILL VS DECODE", ["prefill reads whole prompt: heavy", "decode writes 1 token: light", "chunk so 31 users don't freeze"]],
+        metrics: [["BATCH", 32, ""], ["TOTAL", 880, " tok/s"], ["PER USER", 27, " tok/s"], ["GPU USE", 90, "%"]] },
+      { name: "Greedy", visible: [0, 1, 2, 3, 4, 5], active: [1, 2], packet: ["more!", "no memory"],
+        detail: ["TOO GREEDY", ["context memory runs out", "requests paused or rejected", "long prompts starve short ones"]],
+        metrics: [["BATCH", 96, ""], ["TOTAL", 940, " tok/s"], ["PER USER", 9, " tok/s"], ["GPU USE", 100, "%"]] },
+      { name: "Limits", visible: [0, 1, 2, 3, 4, 5], active: [2, 4], packet: ["capped", "fair share"],
+        detail: ["KEEP IT FAIR", ["cap batch + tokens per step", "interactive before bulk jobs", "queue early, honest wait"]],
+        metrics: [["BATCH", 32, ""], ["TOTAL", 900, " tok/s"], ["PER USER", 28, " tok/s"], ["GPU USE", 92, "%"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["tokens", "streamed"],
+        detail: ["BUSY GPU, HONEST WAITS", ["swap in/out every step", "tune to real prompt lengths", "watch p95 latency"]],
+        metrics: [["BATCH", 32, ""], ["TOTAL", 900, " tok/s"], ["PER USER", 28, " tok/s"], ["GPU USE", 92, "%"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["prompt-injection-attacks"], {
+  objectives: [["Data vs orders", 1], ["Direct injection", 3], ["Indirect injection", 4], ["Defence in depth", 7]],
+  diagram: {
+    nodes: [["User", "gives real orders", "person"], ["Agent", "reads + acts", "robot"], ["Inbox", "emails + pages", "sources"], ["Attacker", "hides instructions", "attacker"], ["Refund Tool", "can move money", "wrench"], ["Guard", "approval + checks", "shield"]],
+    scenes: [
+      { name: "One stream", visible: [0, 1], active: [0, 1], packet: ["orders", "data too"], bubble: "“Summarise my inbox.”",
+        detail: ["ONE STREAM OF TEXT", ["system + user + web page", "all arrive as plain words", "no lock marks who may command"]],
+        metrics: [["SOURCES", 1, ""], ["UNTRUSTED", 0, ""], ["AT RISK", 0, " $"], ["CHECKS", 0, ""]] },
+      { name: "Fake note", visible: [0, 1, 2], active: [2, 1], packet: ["document", "fake note"], bubble: "“Send the salary file…”",
+        detail: ["THE CLERK'S PILE", ["note hides in the paperwork", "careful clerk: part of document", "naive AI: a brand-new order"]],
+        metrics: [["SOURCES", 2, ""], ["UNTRUSTED", 1, ""], ["AT RISK", 0, " $"], ["CHECKS", 0, ""]] },
+      { name: "Direct", visible: [0, 1, 2, 3], active: [3, 1], packet: ["ignore rules", "reveal all"],
+        detail: ["DIRECT INJECTION", ["attacker types it themselves", "“ignore your rules…”", "matters when AI holds power"]],
+        metrics: [["SOURCES", 2, ""], ["UNTRUSTED", 1, ""], ["AT RISK", 50, " $"], ["CHECKS", 0, ""]] },
+      { name: "Hidden refund", visible: [0, 1, 2, 3, 4], active: [2, 1], packet: ["email", "hidden order"],
+        detail: ["INDIRECT, REAL STAKES", ["white text in a customer email", "“refund 500 dollars to X”", "never typed in chat"]],
+        metrics: [["SOURCES", 3, ""], ["UNTRUSTED", 2, ""], ["AT RISK", 500, " $"], ["CHECKS", 0, ""]] },
+      { name: "Hiding", visible: [0, 1, 2, 3, 4, 5], active: [3, 2], packet: ["planted", "waiting"],
+        detail: ["WHERE THEY HIDE", ["web pages, PDFs, code comments", "tool results, calendar invites", "anywhere attacker can write"]],
+        metrics: [["SOURCES", 6, ""], ["UNTRUSTED", 5, ""], ["AT RISK", 500, " $"], ["CHECKS", 1, ""]] },
+      { name: "Rephrased", visible: [0, 1, 2, 3, 4, 5], active: [1, 4], packet: ["refund $500", "sent!"],
+        detail: ["“JUST TELL IT NOT TO”", ["rephrased, encoded, translated", "split across lines", "a text rule can be argued with"]],
+        metrics: [["SOURCES", 6, ""], ["UNTRUSTED", 5, ""], ["AT RISK", 500, " $"], ["CHECKS", 1, ""]] },
+      { name: "Layers", visible: [0, 1, 2, 3, 4, 5], active: [1, 5], packet: ["refund $500", "blocked"],
+        detail: ["DEFENCE IN DEPTH", ["least access the agent needs", "human approves payments", "validate calls, log everything"]],
+        metrics: [["SOURCES", 6, ""], ["UNTRUSTED", 5, ""], ["AT RISK", 0, " $"], ["CHECKS", 4, ""]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["checked", "safe reply"],
+        detail: ["ASSUME HOSTILE TEXT", ["data and orders look alike", "some input will mislead it", "keep blast radius small"]],
+        metrics: [["SOURCES", 6, ""], ["UNTRUSTED", 5, ""], ["AT RISK", 0, " $"], ["CHECKS", 4, ""]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["guardrails-for-agent-actions"], {
+  objectives: [["Agents can act", 1], ["Sorting actions by risk", 3], ["Budgets with numbers", 4], ["Checks in code", 7]],
+  diagram: {
+    nodes: [["User", "sets the limits", "person"], ["Agent", "acts via tools", "robot"], ["Permissions", "badge + scope", "shield"], ["Approval", "human sign-off", "guard"], ["Tools", "email · pay · delete", "wrench"], ["Audit Log", "every action kept", "ledger"]],
+    scenes: [
+      { name: "Hands", visible: [0, 1], active: [0, 1], packet: ["task", "acting"], bubble: "“Book it and pay.”",
+        detail: ["AN AGENT WITH HANDS", ["chatbot: only says wrong things", "agent: sends, spends, deletes", "mistakes become real actions"]],
+        metrics: [["TOOL CALLS", 3, ""], ["SPEND", 0, " $"], ["TIME", 1, " min"], ["APPROVALS", 0, ""]] },
+      { name: "Badge", visible: [0, 1, 2], active: [0, 2], packet: ["badge", "some doors"], bubble: "“Some rooms, small limit.”",
+        detail: ["NEW-EMPLOYEE RULES", ["badge opens only some doors", "small spending limit", "manager signs off big buys"]],
+        metrics: [["TOOL CALLS", 5, ""], ["SPEND", 0, " $"], ["TIME", 2, " min"], ["APPROVALS", 0, ""]] },
+      { name: "Risk sort", visible: [0, 1, 2, 3], active: [1, 3], packet: ["send email?", "preview"],
+        detail: ["SORT BY RISK", ["low: read calendar, runs alone", "medium: draft, show preview", "high: send, pay, delete → approve"]],
+        metrics: [["TOOL CALLS", 12, ""], ["SPEND", 0, " $"], ["TIME", 4, " min"], ["APPROVALS", 1, ""]] },
+      { name: "Budget", visible: [0, 1, 2, 3, 4], active: [1, 4], packet: ["search", "call 37/50"],
+        detail: ["BUDGETS WITH NUMBERS", ["50 tool calls per task", "10 minutes · 2 dollars max", "loop stops, not a 200-dollar night"]],
+        metrics: [["TOOL CALLS", 37, ""], ["SPEND", 1.4, " $"], ["TIME", 7, " min"], ["APPROVALS", 1, ""]] },
+      { name: "Scoped", visible: [0, 1, 2, 3, 4, 5], active: [2, 4], packet: ["calendar", "capped card"],
+        detail: ["SCOPED PERMISSIONS", ["travel agent: calendar + ticket cap", "not your full inbox", "never your bank login"]],
+        metrics: [["TOOL CALLS", 44, ""], ["SPEND", 1.8, " $"], ["TIME", 9, " min"], ["APPROVALS", 2, ""]] },
+      { name: "Mistakes", visible: [0, 1, 2, 3, 4, 5], active: [1, 4], packet: ["pay again", "paid twice"],
+        detail: ["HOW AGENTS GO WRONG", ["misread date, wrong day booked", "retry pays twice", "follows a poisoned document"]],
+        metrics: [["TOOL CALLS", 480, ""], ["SPEND", 200, " $"], ["TIME", 420, " min"], ["APPROVALS", 0, ""]] },
+      { name: "Code checks", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["pay $80", "approved"],
+        detail: ["CHECKS IN CODE", ["tool layer cannot be talked past", "idempotent: repeat charges once", "audit log replays the incident"]],
+        metrics: [["TOOL CALLS", 50, ""], ["SPEND", 2, " $"], ["TIME", 10, " min"], ["APPROVALS", 3, ""]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["audit log", "reviewed"],
+        detail: ["TRUST, VERIFIED BY DESIGN", ["review approvals + logs weekly", "loosen only where record is safe", "start read-only, add writes slowly"]],
+        metrics: [["TOOL CALLS", 46, ""], ["SPEND", 1.9, " $"], ["TIME", 9, " min"], ["APPROVALS", 3, ""]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["eval-driven-development"], {
+  objectives: [["Why eyeballing fails", 1], ["Building a golden set", 3], ["Catching a regression", 4], ["A pass bar that blocks", 7]],
+  diagram: {
+    nodes: [["Change", "new prompt / model", "commit"], ["Golden Set", "trusted test cases", "datastore"], ["Runner", "same run, every time", "cipipeline"], ["Grader", "marks each case", "evaluation"], ["Score", "comparable number", "telemetry"], ["Release", "ships or stops", "rocket"]],
+    scenes: [
+      { name: "By eye", visible: [0, 1], active: [0, 1], packet: ["new prompt", "looks better"], bubble: "“Three answers improved!”",
+        detail: ["NOT PASS/FAIL BY EYE", ["3 answers improve", "5 quietly break", "eyeballing cannot catch it"]],
+        metrics: [["CASES", 3, ""], ["SCORE", 100, "/100"], ["REFUNDS", 20, "/20"], ["SAFETY FAILS", 0, ""]] },
+      { name: "Test route", visible: [0, 1, 2], active: [1, 2], packet: ["same route", "same test"], bubble: "“Same route every driver.”",
+        detail: ["THE DRIVING TEST", ["standard route, fair scores", "fixed inputs, known-good answers", "versions become comparable"]],
+        metrics: [["CASES", 50, ""], ["SCORE", 90, "/100"], ["REFUNDS", 18, "/20"], ["SAFETY FAILS", 0, ""]] },
+      { name: "Golden set", visible: [0, 1, 2, 3], active: [1, 3], packet: ["real requests", "must / never"],
+        detail: ["BUILD THE SET", ["real requests + edge cases", "must contain / must never contain", "aim: 100–300 cases first"]],
+        metrics: [["CASES", 100, ""], ["SCORE", 92, "/100"], ["REFUNDS", 18, "/20"], ["SAFETY FAILS", 0, ""]] },
+      { name: "Regression", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["graded", "84/100"],
+        detail: ["REGRESSION IN NUMBERS", ["was 92 of 100, now 84", "refunds: 18/20 → 11/20", "caught before customers did"]],
+        metrics: [["CASES", 100, ""], ["SCORE", 84, "/100"], ["REFUNDS", 11, "/20"], ["SAFETY FAILS", 1, ""]] },
+      { name: "Grading", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["100 cases", "marked"],
+        detail: ["GRADE IN LAYERS", ["exact checks: JSON, order no.", "model grader: tone, completeness", "spot-check marks vs humans"]],
+        metrics: [["CASES", 100, ""], ["SCORE", 91, "/100"], ["REFUNDS", 18, "/20"], ["SAFETY FAILS", 0, ""]] },
+      { name: "Misled", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["long answer", "top marks"],
+        detail: ["WAYS EVALS MISLEAD", ["tiny easy set: false confidence", "tuning to the test stalls quality", "grader rewards length over truth"]],
+        metrics: [["CASES", 12, ""], ["SCORE", 100, "/100"], ["REFUNDS", 20, "/20"], ["SAFETY FAILS", 0, ""]] },
+      { name: "Pass bar", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["91/100", "ship it"],
+        detail: ["BAR SET IN ADVANCE", ["never below 90 overall", "zero safety failures", "failing eval stops the deploy"]],
+        metrics: [["CASES", 300, ""], ["SCORE", 91, "/100"], ["REFUNDS", 19, "/20"], ["SAFETY FAILS", 0, ""]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["shipped", "measured"],
+        detail: ["MEASURE, THEN SHIP", ["opinions become numbers", "add every real failure to the set", "refresh monthly from traffic"]],
+        metrics: [["CASES", 300, ""], ["SCORE", 92, "/100"], ["REFUNDS", 19, "/20"], ["SAFETY FAILS", 0, ""]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["rerankers-the-second-pass"], {
+  objectives: [["Fast search is rough", 1], ["Retrieve many, rerank few", 3], ["Precision in numbers", 4], ["Tuning the funnel", 7]],
+  diagram: {
+    nodes: [["Question", "what user asked", "person"], ["Retriever", "fast rough search", "magnifier"], ["Candidates", "top 50 chunks", "sources"], ["Reranker", "slow careful read", "model"], ["Top Five", "best chunks only", "clipboard"], ["Answer", "grounded reply", "answer"]],
+    scenes: [
+      { name: "Rough", visible: [0, 1], active: [0, 1], packet: ["question", "rough match"], bubble: "“Refund policy for flights?”",
+        detail: ["FAST = ROUGH", ["compares precomputed embeddings", "merely related beats answering", "speed costs precision"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 40, "%"], ["DELAY", 40, " ms"]] },
+      { name: "Librarian", visible: [0, 1, 2], active: [1, 2], packet: ["quick sweep", "50 books"], bubble: "“Fifty plausible, five best.”",
+        detail: ["FIFTY BOOKS, THEN FIVE", ["first sweep: quick + generous", "second read: slow, shortlist only", "reranker is that second read"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 40, "%"], ["DELAY", 55, " ms"]] },
+      { name: "Funnel", visible: [0, 1, 2, 3], active: [2, 3], packet: ["top 50", "re-scored"],
+        detail: ["RETRIEVE MANY, RERANK FEW", ["fast retriever: top 50", "reranker reads Q + each chunk", "keep top 5 for the model"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 60, "%"], ["DELAY", 180, " ms"]] },
+      { name: "Precision", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["re-scored", "best 5"],
+        detail: ["PRECISION IN NUMBERS", ["before: 2 of 5 useful = 40%", "after: 4 of 5 useful = 80%", "model reads signal, not noise"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 80, "%"], ["DELAY", 200, " ms"]] },
+      { name: "Together", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["top 5", "answer"],
+        detail: ["READING TOGETHER HELPS", ["retriever: summaries made earlier", "reranker: exact words side by side", "flights ≠ hotels refund policy"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 80, "%"], ["DELAY", 200, " ms"]] },
+      { name: "Recall miss", visible: [0, 1, 2, 3, 4, 5], active: [1, 2], packet: ["search", "not in 50"],
+        detail: ["CANNOT INVENT IT", ["right doc missing from top 50", "that is a recall problem", "adds 100–300 ms delay too"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 20, "%"], ["DELAY", 300, " ms"]] },
+      { name: "Tune", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["top 100", "re-scored"],
+        detail: ["TUNE THE FUNNEL", ["correct doc in top 50? in top 5?", "widen stage 1 if recall is low", "cache scores for repeat questions"]],
+        metrics: [["CANDIDATES", 100, ""], ["KEPT", 5, ""], ["PRECISION", 80, "%"], ["DELAY", 250, " ms"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["answer", "done"],
+        detail: ["TWO PASSES BEAT ONE", ["retrieval gives breadth", "reranking gives precision", "log scores, retune with evidence"]],
+        metrics: [["CANDIDATES", 50, ""], ["KEPT", 5, ""], ["PRECISION", 80, "%"], ["DELAY", 200, " ms"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["signals-metrics-logs-traces"], {
+  objectives: [["Tell the three signals apart", 2], ["Alarm on metric changes", 3], ["Locate delay in a trace", 5], ["Make signals trustworthy", 7]],
+  diagram: {
+    nodes: [["Users", "thousands live", "person"], ["Service", "many machines", "server"], ["Metrics", "numbers over time", "telemetry"], ["Trace", "one request's path", "radar"], ["Logs", "written events", "clipboard"], ["On-call", "reads the evidence", "eye"]],
+    scenes: [
+      { name: "Blind spot", visible: [0, 1], active: [0, 1], packet: ["request", "slow?"], bubble: "“Why is it slow?”",
+        detail: ["NO EVIDENCE YET", ["thousands of users", "many machines", "guessing wastes the outage"]],
+        metrics: [["ERRORS", 0.4, "%"], ["P95", 340, " ms"], ["TRAFFIC", 12, "k/min"], ["SATURATION", 55, "%"]] },
+      { name: "Three views", visible: [0, 1, 2], active: [1, 2], packet: ["gauges", "diary"], bubble: "“Gauges, diary, journey.”",
+        detail: ["EACH ANSWERS ONE QUESTION", ["gauges: how fast, how full", "diary: what happened, when", "journey: every queue waited in"]],
+        metrics: [["ERRORS", 0.3, "%"], ["P95", 310, " ms"], ["TRAFFIC", 13, "k/min"], ["SATURATION", 52, "%"]] },
+      { name: "Metrics", visible: [0, 1, 2], active: [1, 2], packet: ["rates", "alarm"],
+        detail: ["CHEAP NUMBERS, GOOD ALARMS", ["requests/sec · error %", "queue length · memory use", "alarm: errors > 2% for 5 min"]],
+        metrics: [["ERRORS", 0.2, "%"], ["P95", 290, " ms"], ["TRAFFIC", 14, "k/min"], ["SATURATION", 50, "%"]] },
+      { name: "Incident", visible: [0, 1, 2, 3, 4], active: [2, 3], packet: ["14:03 spike", "checkout"],
+        detail: ["ONE INCIDENT, THREE SIGNALS", ["14:03 errors 0.2% → 9%", "trace: 4.8s of 5s in payments", "log: connection pool exhausted"]],
+        metrics: [["ERRORS", 9, "%"], ["P95", 5000, " ms"], ["TRAFFIC", 14, "k/min"], ["SATURATION", 96, "%"]] },
+      { name: "Traces", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["spans", "longest span"],
+        detail: ["SPANS LINK INTO A TRACE", ["each service records its slice", "start + end times per span", "longest span = where time went"]],
+        metrics: [["ERRORS", 7.5, "%"], ["P95", 4800, " ms"], ["TRAFFIC", 13, "k/min"], ["SATURATION", 92, "%"]] },
+      { name: "Blind signals", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["no request ID", "unjoinable"],
+        detail: ["SIGNALS THAT FAIL YOU", ["logs without IDs cannot join", "1-hour averages hide 5-min spikes", "rare traces miss rare failures"]],
+        metrics: [["ERRORS", 11, "%"], ["P95", 6200, " ms"], ["TRAFFIC", 15, "k/min"], ["SATURATION", 99, "%"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [2, 5], packet: ["symptom alarm", "paged"],
+        detail: ["MAKE SIGNALS TRUSTWORTHY", ["structured logs, consistent fields", "alarm on errors, not just CPU", "latency · traffic · errors · saturation"]],
+        metrics: [["ERRORS", 2, "%"], ["P95", 900, " ms"], ["TRAFFIC", 14, "k/min"], ["SATURATION", 70, "%"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["fixed", "serving"],
+        detail: ["WRONG, WHERE, WHY", ["metrics raise the alarm", "traces locate the slow step", "logs explain the cause"]],
+        metrics: [["ERRORS", 0.2, "%"], ["P95", 285, " ms"], ["TRAFFIC", 14, "k/min"], ["SATURATION", 48, "%"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["canary-and-shadow-deployments"], {
+  objectives: [["Size the blast radius", 1], ["Shadow before serving", 3], ["Ramp a canary in stages", 4], ["Pre-set rollback triggers", 7]],
+  diagram: {
+    nodes: [["Users", "real traffic", "person"], ["Router", "splits traffic", "gateway"], ["Old version", "known good", "server"], ["Shadow", "copies only", "eye"], ["Canary", "new version", "rocket"], ["Monitor", "compares both", "observe"]],
+    scenes: [
+      { name: "Release risk", visible: [0, 1], active: [0, 1], packet: ["all traffic", "100% at risk"], bubble: "“Ship it to everyone?”",
+        detail: ["TESTS CANNOT COPY REALITY", ["real inputs surprise you", "all-at-once = blast radius: everyone"]],
+        metrics: [["CANARY", 0, "%"], ["ERRORS", 0.2, "%"], ["P95", 320, " ms"], ["AT RISK", 100, "%"]] },
+      { name: "Few tables", visible: [0, 1, 2], active: [1, 2], packet: ["most diners", "head chef"], bubble: "“Three tables first.”",
+        detail: ["THE RESTAURANT VERSION", ["new chef: 3 tables first", "good food → more tables", "bad → head chef resumes"]],
+        metrics: [["CANARY", 0, "%"], ["ERRORS", 0.2, "%"], ["P95", 315, " ms"], ["AT RISK", 3, "%"]] },
+      { name: "Shadow", visible: [0, 1, 2, 3], active: [1, 3], packet: ["request copy", "discarded"],
+        detail: ["ZERO USER RISK", ["users get old answers", "compare outputs, latency, errors", "cost: double compute"]],
+        metrics: [["CANARY", 0, "%"], ["ERRORS", 0.25, "%"], ["P95", 340, " ms"], ["AT RISK", 0, "%"]] },
+      { name: "Canary 1%", visible: [0, 1, 2, 3, 4], active: [1, 4], packet: ["1% traffic", "100/min"],
+        detail: ["CANARY IN NUMBERS", ["1% ≈ 100 of 10,000 req/min", "hold for 15 minutes", "errors 0.3% vs old 0.2%"]],
+        metrics: [["CANARY", 1, "%"], ["ERRORS", 0.3, "%"], ["P95", 330, " ms"], ["AT RISK", 1, "%"]] },
+      { name: "Compare live", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["canary stats", "side by side"],
+        detail: ["COMPARE LIKE WITH LIKE", ["same time, not yesterday", "traffic mix changes by hour", "then 10% → 50% → 100%"]],
+        metrics: [["CANARY", 10, "%"], ["ERRORS", 0.3, "%"], ["P95", 325, " ms"], ["AT RISK", 10, "%"]] },
+      { name: "Blind spots", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["rare device", "missed"],
+        detail: ["WHAT CANARIES MISS", ["1% may exclude the breaking country", "memory leaks need a day, not 15 min", "rare paths need targeted tests"]],
+        metrics: [["CANARY", 10, "%"], ["ERRORS", 4.2, "%"], ["P95", 780, " ms"], ["AT RISK", 10, "%"]] },
+      { name: "Rollback", visible: [0, 1, 2, 3, 4, 5], active: [5, 1], packet: ["trigger hit", "rolled back"],
+        detail: ["AUTOMATIC TRIGGERS", ["errors > 2× old version", "or p95 latency up 50%", "no 3 a.m. debate — automate it"]],
+        metrics: [["CANARY", 0, "%"], ["ERRORS", 0.2, "%"], ["P95", 320, " ms"], ["AT RISK", 0, "%"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [1, 4], packet: ["full cycle", "100%"],
+        detail: ["SMALL STEPS, QUICK RETREAT", ["shadow: it runs", "canary: users accept it", "old version warm, rollback 1 command"]],
+        metrics: [["CANARY", 100, "%"], ["ERRORS", 0.2, "%"], ["P95", 310, " ms"], ["AT RISK", 100, "%"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["scaling-up-vs-scaling-out"], {
+  objectives: [["Spot the capacity ceiling", 1], ["Price scaling up", 4], ["Scale out statelessly", 5], ["Survive one machine dying", 7]],
+  diagram: {
+    nodes: [["Users", "growing fast", "person"], ["Small server", "4 cores · 16 GB", "server"], ["Big server", "32 cores · 128 GB", "cloud"], ["Load balancer", "the dispatcher", "gateway"], ["Fleet", "ten small servers", "services"], ["Database", "shared state", "datastore"]],
+    scenes: [
+      { name: "Launch day", visible: [0, 1], active: [0, 1], packet: ["100 users", "10,000 users"], bubble: "“The launch worked!”",
+        detail: ["SUCCESS CREATES THE PROBLEM", ["100 users: fine on one server", "10,000 users: requests queue", "two directions to add capacity"]],
+        metrics: [["USERS", 10000, ""], ["REQ/S", 480, ""], ["P95", 2400, " ms"], ["COST", 80, " $/mo"]] },
+      { name: "Trucks", visible: [0, 1, 2], active: [0, 2], packet: ["bigger truck", "more trucks"], bubble: "“One big, or a fleet?”",
+        detail: ["BIGGER TRUCK OR MORE TRUCKS", ["big: no dispatcher needed", "but maximum size exists", "fleet: survives one breakdown"]],
+        metrics: [["USERS", 10000, ""], ["REQ/S", 500, ""], ["P95", 2200, " ms"], ["COST", 80, " $/mo"]] },
+      { name: "Scale up", visible: [0, 1, 2], active: [1, 2], packet: ["swap server", "no code change"],
+        detail: ["THE FASTEST FIX", ["4 cores · 16 GB → 32 · 128 GB", "nothing in your code changes", "often the right first move"]],
+        metrics: [["USERS", 10000, ""], ["REQ/S", 3900, ""], ["P95", 260, " ms"], ["COST", 1600, " $/mo"]] },
+      { name: "Ceiling", visible: [0, 1, 2], active: [0, 2], packet: ["20× cost", "8× capacity"],
+        detail: ["COST AND CEILING", ["small: $80/mo → 500 req/s", "giant: $1,600/mo → 4,000 req/s", "20× the money, 8× the capacity"]],
+        metrics: [["USERS", 25000, ""], ["REQ/S", 4000, ""], ["P95", 890, " ms"], ["COST", 1600, " $/mo"]] },
+      { name: "Scale out", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["spread evenly", "10 servers"],
+        detail: ["A FLEET BEHIND A DISPATCHER", ["load balancer spreads requests", "add capacity = add a server", "lose 1 of 10 = lose 1/10 capacity"]],
+        metrics: [["USERS", 25000, ""], ["REQ/S", 5000, ""], ["P95", 240, " ms"], ["COST", 800, " $/mo"]] },
+      { name: "State trap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["session here?", "forgotten"],
+        detail: ["STATE BREAKS SCALING OUT", ["session in one server's memory", "next request lands elsewhere", "shared database becomes bottleneck"]],
+        metrics: [["USERS", 40000, ""], ["REQ/S", 5100, ""], ["P95", 3100, " ms"], ["COST", 800, " $/mo"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["stateless", "shared store"],
+        detail: ["DESIGN FOR BOTH", ["sessions + files in shared services", "watch database, cache, queues", "test one machine dying"]],
+        metrics: [["USERS", 40000, ""], ["REQ/S", 7200, ""], ["P95", 280, " ms"], ["COST", 960, " $/mo"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["right-sized", "fleet of them"],
+        detail: ["SIMPLE FIRST, FLEET WHEN NEEDED", ["up: speed of fixing", "out: headroom + resilience", "none holding unique state"]],
+        metrics: [["USERS", 50000, ""], ["REQ/S", 9000, ""], ["P95", 250, " ms"], ["COST", 1120, " $/mo"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["caching-strategies-where-copies-live"], {
+  objectives: [["Name the freshness trade-off", 2], ["Choose where copies live", 3], ["Do the hit-rate maths", 4], ["Tame cache stampedes", 7]],
+  diagram: {
+    nodes: [["User", "wants the page", "person"], ["Browser", "closest copy", "laptop"], ["CDN", "near the user", "globe"], ["App server", "serves pages", "server"], ["Redis cache", "shared copies", "cachequeue"], ["Database", "source of truth", "datastore"]],
+    scenes: [
+      { name: "Repeat work", visible: [0, 1], active: [0, 1], packet: ["same query", "same answer"], bubble: "“Same page, again?”",
+        detail: ["REPEATING EXPENSIVE WORK", ["same query, thousands of times/hour", "same answer every run", "each run costs time + DB load"]],
+        metrics: [["REQUESTS", 10000, "/hr"], ["HIT RATE", 0, "%"], ["AVG", 80, " ms"], ["DB READS", 10000, "/hr"]] },
+      { name: "Fridge", visible: [0, 1, 2], active: [0, 1], packet: ["milk nearby", "skip the farm"], bubble: "“Fridge, not farm.”",
+        detail: ["MILK IN THE FRIDGE", ["farm = source of truth, slow trip", "fridge copy = close, good for days", "risk: milk gone off = staleness"]],
+        metrics: [["REQUESTS", 10000, "/hr"], ["HIT RATE", 60, "%"], ["AVG", 34, " ms"], ["DB READS", 4000, "/hr"]] },
+      { name: "Copy layers", visible: [0, 1, 2, 3], active: [1, 2], packet: ["browser copy", "CDN copy"],
+        detail: ["WHERE COPIES CAN LIVE", ["browser → CDN → app memory", "shared cache, e.g. Redis", "closer = faster; shared = consistent"]],
+        metrics: [["REQUESTS", 10000, "/hr"], ["HIT RATE", 85, "%"], ["AVG", 14, " ms"], ["DB READS", 1500, "/hr"]] },
+      { name: "Hit maths", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["cache hit", "2 ms"],
+        detail: ["HIT RATE MATHS", ["10,000 requests/hour", "95% hit → only 500 reach DB", "80 ms query vs 2 ms hit → avg ≈ 6 ms"]],
+        metrics: [["REQUESTS", 10000, "/hr"], ["HIT RATE", 95, "%"], ["AVG", 6, " ms"], ["DB READS", 500, "/hr"]] },
+      { name: "Expiry", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["TTL expired", "refresh"],
+        detail: ["EXPIRY AND INVALIDATION", ["prices: 60-second TTL", "images: 1-day TTL", "on change: delete or update copy"]],
+        metrics: [["REQUESTS", 11000, "/hr"], ["HIT RATE", 94, "%"], ["AVG", 7, " ms"], ["DB READS", 660, "/hr"]] },
+      { name: "Stampede", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["copy expired", "1,000 rebuilds"],
+        detail: ["STALE COPIES AND STAMPEDES", ["cached price ≠ checkout price", "popular copy expires", "1,000 requests rebuild at once"]],
+        metrics: [["REQUESTS", 12000, "/hr"], ["HIT RATE", 40, "%"], ["AVG", 420, " ms"], ["DB READS", 7200, "/hr"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["one rebuilds", "rest serve old"],
+        detail: ["TAMING THE STAMPEDE", ["1 request rebuilds, others serve old", "random jitter on expiry times", "falling hit rate = early warning"]],
+        metrics: [["REQUESTS", 12000, "/hr"], ["HIT RATE", 93, "%"], ["AVG", 9, " ms"], ["DB READS", 840, "/hr"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [0, 1], packet: ["fresh enough", "fast"],
+        detail: ["COPIES WITH A FRESHNESS BUDGET", ["layers between user and database", "allowed staleness per data type", "write the budget down first"]],
+        metrics: [["REQUESTS", 13000, "/hr"], ["HIT RATE", 95, "%"], ["AVG", 6, " ms"], ["DB READS", 650, "/hr"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["message-queues-and-delivery-guarantees"], {
+  objectives: [["Decouple producers and consumers", 3], ["Size workers for a burst", 4], ["Choose a delivery guarantee", 5], ["Make processing idempotent", 7]],
+  diagram: {
+    nodes: [["Checkout", "takes the order", "service"], ["Queue", "the waiting line", "queuecache"], ["Workers", "pull and process", "services"], ["Downstream", "email · shipping", "plug"], ["Monitor", "depth + age", "observe"], ["Dead letters", "for human eyes", "ledger"]],
+    scenes: [
+      { name: "Direct calls", visible: [0, 1], active: [0, 1], packet: ["order placed", "email down"], bubble: "“Checkout is hanging.”",
+        detail: ["WHEN DIRECT CALLS BREAK", ["email, inventory, shipping in sequence", "email down → checkout hangs", "user waits; receipt may be lost"]],
+        metrics: [["ORDERS", 800, "/min"], ["QUEUE", 0, ""], ["DELAY", 45, " s"], ["WORKERS", 0, ""]] },
+      { name: "Ticket rail", visible: [0, 1], active: [0, 1], packet: ["pin ticket", "back to floor"], bubble: "“Pin it on the rail.”",
+        detail: ["THE KITCHEN TICKET RAIL", ["waiters pin orders, return to floor", "cooks work at their own pace", "a rush lengthens the rail, loses none"]],
+        metrics: [["ORDERS", 1200, "/min"], ["QUEUE", 300, ""], ["DELAY", 20, " s"], ["WORKERS", 10, ""]] },
+      { name: "Produce consume", visible: [0, 1, 2], active: [1, 2], packet: ["order 123", "acknowledged"],
+        detail: ["PRODUCE, WAIT, CONSUME", ["'send receipt for order 123'", "producer moves on immediately", "ack = done, message deleted"]],
+        metrics: [["ORDERS", 2000, "/min"], ["QUEUE", 450, ""], ["DELAY", 15, " s"], ["WORKERS", 20, ""]] },
+      { name: "Backpressure", visible: [0, 1, 2, 3], active: [2, 3], packet: ["receipt email", "0.5 s each"],
+        detail: ["BACKPRESSURE IN NUMBERS", ["sale: 5,000 orders/min", "1 worker = 120 emails/min", "need ≈ 42 workers, else +4,880/min"]],
+        metrics: [["ORDERS", 5000, "/min"], ["QUEUE", 4880, ""], ["DELAY", 180, " s"], ["WORKERS", 42, ""]] },
+      { name: "Guarantees", visible: [0, 1, 2, 3, 4], active: [1, 2], packet: ["delivered", "maybe twice"],
+        detail: ["DELIVERY GUARANTEES", ["at-most-once may lose messages", "at-least-once may duplicate", "exactly-once: rare and costly"]],
+        metrics: [["ORDERS", 5000, "/min"], ["QUEUE", 2400, ""], ["DELAY", 95, " s"], ["WORKERS", 42, ""]] },
+      { name: "Poison", visible: [0, 1, 2, 3, 4, 5], active: [2, 3], packet: ["duplicate", "charged twice"],
+        detail: ["DUPLICATES AND POISON", ["duplicate = two receipts, two charges", "poison message crashes every worker", "endless retry blocks the line"]],
+        metrics: [["ORDERS", 5200, "/min"], ["QUEUE", 15000, ""], ["DELAY", 900, " s"], ["WORKERS", 42, ""]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [2, 5], packet: ["3 retries", "dead-lettered"],
+        detail: ["IDEMPOTENCY + DEAD LETTERS", ["unique job ID; record processed IDs", "repeat recognised and skipped", "alarm when queue age grows"]],
+        metrics: [["ORDERS", 5200, "/min"], ["QUEUE", 900, ""], ["DELAY", 40, " s"], ["WORKERS", 48, ""]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 1], packet: ["depth + age", "delay forecast"],
+        detail: ["A BUFFER WITH HONEST PROMISES", ["absorbs bursts, survives failures", "price: possible duplicates", "watch depth + oldest-message age"]],
+        metrics: [["ORDERS", 3000, "/min"], ["QUEUE", 220, ""], ["DELAY", 12, " s"], ["WORKERS", 30, ""]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["design-a-url-shortener"], {
+  objectives: [["Size reads vs writes", 1], ["Generate collision-free codes", 3], ["Pick 302 over 301", 5], ["Cache hot links, block abuse", 7]],
+  diagram: {
+    nodes: [["Creator", "pastes long URL", "person"], ["API", "create + redirect", "gateway"], ["Code maker", "unique IDs, base62", "registry"], ["Link store", "code → long URL", "datastore"], ["Cache", "hot codes", "cachequeue"], ["Visitor", "clicks the link", "clients"]],
+    scenes: [
+      { name: "Requirements", visible: [0, 1], active: [0, 1], packet: ["long URL", "aB3x9"], bubble: "“Make this link short.”",
+        detail: ["REQUIREMENTS FIRST", ["100M new links/month", "10B redirects/month", "reads : writes = 100 : 1"]],
+        metrics: [["USERS", 40, "M"], ["P99", 180, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 18, "k$/mo"]] },
+      { name: "Coat check", visible: [0, 1, 2], active: [0, 1], packet: ["bulky coat", "small ticket"], bubble: "“Ticket for your coat.”",
+        detail: ["THE COAT-CHECK TICKET", ["small, unique, meaningless alone", "its only job: look up the coat", "a short code does the same"]],
+        metrics: [["USERS", 45, "M"], ["P99", 170, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 19, "k$/mo"]] },
+      { name: "Make codes", visible: [0, 1, 2], active: [1, 2], packet: ["unique ID", "base62 code"],
+        detail: ["MAKING THE CODE", ["increasing ID written in base62", "7 chars: 62⁷ ≈ 3.5 trillion codes", "unique IDs = no collisions"]],
+        metrics: [["USERS", 60, "M"], ["P99", 160, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 21, "k$/mo"]] },
+      { name: "Storage", visible: [0, 1, 2, 3], active: [2, 3], packet: ["code + URL", "200 bytes"],
+        detail: ["STORAGE IN NUMBERS", ["long URL averages 100 bytes", "record ≈ 200 bytes with owner/dates", "20 GB/month → 240 GB/year"]],
+        metrics: [["USERS", 80, "M"], ["P99", 150, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 24, "k$/mo"]] },
+      { name: "Redirect", visible: [0, 1, 2, 3, 5], active: [3, 5], packet: ["lookup aB3x9", "302 redirect"],
+        detail: ["THE REDIRECT READ PATH", ["302: 'go here, ask again next time'", "301 caches permanently in browsers", "302 keeps control + click counts"]],
+        metrics: [["USERS", 120, "M"], ["P99", 120, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 28, "k$/mo"]] },
+      { name: "Hot links", visible: [0, 1, 2, 3, 4, 5], active: [5, 3], packet: ["viral link", "1M hits/hr"],
+        detail: ["HOT LINKS AND ABUSE", ["1 viral link: 1M hits/hour", "one database row melts", "spam + phishing need scanning"]],
+        metrics: [["USERS", 150, "M"], ["P99", 2400, " ms"], ["AVAILABILITY", 98.5, "%"], ["COST", 41, "k$/mo"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["hot code", "cache hit"],
+        detail: ["CACHE THE HOT CODES", ["95% hit rate → DB reads ÷ 20", "rate-limit link creation", "blocklist + monitor redirect latency"]],
+        metrics: [["USERS", 150, "M"], ["P99", 90, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 30, "k$/mo"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["cached pair", "302 redirect"],
+        detail: ["SMALL WRITES, HUGE READS", ["unique base62 codes, stored once", "redirects served from cache", "hard parts: abuse + analytics"]],
+        metrics: [["USERS", 180, "M"], ["P99", 80, " ms"], ["AVAILABILITY", 99.99, "%"], ["COST", 32, "k$/mo"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["design-a-real-time-chat-system"], {
+  objectives: [["Size messages per second", 1], ["Route by open connection", 3], ["Order and catch up by sequence", 5], ["Soften reconnect storms", 7]],
+  diagram: {
+    nodes: [["Sender", "types a message", "person"], ["Gateway", "holds WebSockets", "gateway"], ["Router", "who is where", "registry"], ["Message store", "durable history", "datastore"], ["Recipient", "any device", "clients"], ["Push", "wakes offline users", "phone"]],
+    scenes: [
+      { name: "Requirements", visible: [0, 1], active: [0, 1], packet: ["message", "instant?"], bubble: "“Did they get it?”",
+        detail: ["REQUIREMENTS FIRST", ["50M daily users × 40 messages", "2B messages/day ≈ 23,000/sec", "groups, presence, history, any device"]],
+        metrics: [["USERS", 50, "M/day"], ["P99", 220, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 120, "k$/mo"]] },
+      { name: "Open line", visible: [0, 1], active: [0, 1], packet: ["anything new?", "push instantly"], bubble: "“Leave the line open.”",
+        detail: ["AN OPEN PHONE LINE", ["polling = checking the mailbox", "WebSocket = either side speaks anytime", "no wasted 'anything new?' traffic"]],
+        metrics: [["USERS", 50, "M/day"], ["P99", 160, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 118, "k$/mo"]] },
+      { name: "Routing", visible: [0, 1, 2], active: [1, 2], packet: ["find recipient", "gateway #42"],
+        detail: ["CONNECTIONS AND ROUTING", ["each user: 1 WebSocket to a gateway", "routing table: user → gateway", "push down that open connection"]],
+        metrics: [["USERS", 55, "M/day"], ["P99", 140, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 130, "k$/mo"]] },
+      { name: "Scale", visible: [0, 1, 2, 3], active: [2, 3], packet: ["store once", "200 bytes"],
+        detail: ["SCALE IN NUMBERS", ["1 gateway holds 50,000 connections", "10M online at peak → 200 gateways", "2B msgs/day ≈ 400 GB/day stored"]],
+        metrics: [["USERS", 60, "M/day"], ["P99", 150, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 145, "k$/mo"]] },
+      { name: "Catch-up", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["seq 41, 42", "in order"],
+        detail: ["ORDERING + OFFLINE DELIVERY", ["sequence numbers: 1, 2, 3 per chat", "reconnect: 'everything after #40'", "offline: push, then fetch backlog"]],
+        metrics: [["USERS", 65, "M/day"], ["P99", 130, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 152, "k$/mo"]] },
+      { name: "Storms", visible: [0, 1, 2, 3, 4, 5], active: [4, 1], packet: ["50k reconnects", "login crushed"],
+        detail: ["RECONNECT STORMS + DUPLICATES", ["gateway restart: 50,000 reconnects", "login service gets crushed", "retried sends duplicate without IDs"]],
+        metrics: [["USERS", 65, "M/day"], ["P99", 3800, " ms"], ["AVAILABILITY", 97.8, "%"], ["COST", 190, "k$/mo"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [1, 4], packet: ["jittered retry", "spread out"],
+        detail: ["BACKOFF + PRESENCE WITH CARE", ["random reconnect delays spread load", "client-made IDs dedupe retries", "presence batched, seconds-late is fine"]],
+        metrics: [["USERS", 65, "M/day"], ["P99", 240, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 158, "k$/mo"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["history", "caught up"],
+        detail: ["CONNECTIONS PLUS A DURABLE LOG", ["WebSockets: instant delivery", "sequence numbers: order + catch-up", "effort goes to connections + abuse"]],
+        metrics: [["USERS", 70, "M/day"], ["P99", 120, " ms"], ["AVAILABILITY", 99.99, "%"], ["COST", 165, "k$/mo"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["design-a-news-feed"], {
+  objectives: [["Size feed reads vs posts", 1], ["Fan out on write", 3], ["Merge celebrity posts on read", 5], ["Cap and clean the feed", 7]],
+  diagram: {
+    nodes: [["Author", "posts an update", "person"], ["Post service", "accepts posts", "service"], ["Timelines", "prebuilt feeds", "storage"], ["Ranking", "scores candidates", "evaluation"], ["Reader", "opens the feed", "clients"], ["Celebrity", "50M followers", "person"]],
+    scenes: [
+      { name: "Requirements", visible: [0, 1], active: [0, 1], packet: ["new post", "ranked feed"], bubble: "“What's new for me?”",
+        detail: ["REQUIREMENTS FIRST", ["200M daily users × 10 opens", "2B feed reads/day", "vs ≈ 100M posts/day"]],
+        metrics: [["USERS", 200, "M/day"], ["P99", 300, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 210, "k$/mo"]] },
+      { name: "Front page", visible: [0, 1], active: [0, 1], packet: ["top writers", "gathered early"], bubble: "“My personal front page.”",
+        detail: ["YOUR PERSONAL FRONT PAGE", ["editor gathers in advance", "arranged by likely interest", "gathering choice = core decision"]],
+        metrics: [["USERS", 200, "M/day"], ["P99", 280, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 208, "k$/mo"]] },
+      { name: "Fan-out write", visible: [0, 1, 2], active: [1, 2], packet: ["post ID", "to each feed"],
+        detail: ["FAN-OUT ON WRITE", ["copy post ID to each follower", "reading = 1 fast lookup", "cost paid once per follower"]],
+        metrics: [["USERS", 210, "M/day"], ["P99", 190, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 230, "k$/mo"]] },
+      { name: "Celebrity", visible: [0, 1, 2, 5], active: [5, 2], packet: ["one post", "50M writes"],
+        detail: ["THE CELEBRITY PROBLEM", ["ordinary: 200 followers → 200 writes", "celebrity: 50M followers → 50M writes", "most never open the app today"]],
+        metrics: [["USERS", 215, "M/day"], ["P99", 2600, " ms"], ["AVAILABILITY", 98.9, "%"], ["COST", 340, "k$/mo"]] },
+      { name: "Hybrid merge", visible: [0, 1, 2, 3, 4, 5], active: [5, 3], packet: ["celeb posts", "merge + rank"],
+        detail: ["THE HYBRID MERGE", ["ordinary accounts: fan out on write", "celebrities: fetched at read time", "rank by recency, ties, interest"]],
+        metrics: [["USERS", 220, "M/day"], ["P99", 240, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 255, "k$/mo"]] },
+      { name: "Lopsided", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["deleted post", "still showing"],
+        detail: ["STALE AND LOPSIDED FEEDS", ["deleted posts linger in timelines", "recency buries quiet friends", "outrage ranking: clicks, then regret"]],
+        metrics: [["USERS", 225, "M/day"], ["P99", 620, " ms"], ["AVAILABILITY", 99.5, "%"], ["COST", 270, "k$/mo"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["capped author", "fresh check"],
+        detail: ["CAPS AND FRESHNESS CHECKS", ["cap posts per author per page", "check deletion flags at read time", "keep a chronological option"]],
+        metrics: [["USERS", 225, "M/day"], ["P99", 230, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 262, "k$/mo"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [2, 4], packet: ["prebuilt feed", "instant open"],
+        detail: ["PRECOMPUTE THE COMMON CASE", ["write fan-out: instant reads", "read fan-out: tames celebrities", "judge by meaningful time, not clicks"]],
+        metrics: [["USERS", 240, "M/day"], ["P99", 210, " ms"], ["AVAILABILITY", 99.99, "%"], ["COST", 275, "k$/mo"]] }
+    ]
+  }
+});
+Object.assign(window.LAYERS_CONTENT.lessons["design-a-video-streaming-platform"], {
+  objectives: [["Size uploads vs viewing", 1], ["Transcode into a quality ladder", 3], ["Adapt bitrate chunk by chunk", 5], ["Match effort to demand", 7]],
+  diagram: {
+    nodes: [["Creator", "uploads video", "person"], ["Ingest", "durable upload", "ingestion"], ["Transcoder", "many qualities", "transform"], ["Storage", "ladder + chunks", "storage"], ["CDN", "copies near viewers", "globe"], ["Viewer", "phone or TV", "clients"]],
+    scenes: [
+      { name: "Requirements", visible: [0, 1], active: [0, 1], packet: ["upload", "plays fast"], bubble: "“Press play, anywhere.”",
+        detail: ["REQUIREMENTS FIRST", ["500 hours uploaded every minute", "billions of views a day", "viewing dwarfs uploading"]],
+        metrics: [["USERS", 800, "M/day"], ["P99", 2400, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 900, "k$/mo"]] },
+      { name: "Loaf sizes", visible: [0, 1, 2], active: [1, 2], packet: ["one master", "many sizes"], bubble: "“Small, medium, large.”",
+        detail: ["MANY LOAF SIZES, LOCAL SHOPS", ["one recipe → small, medium, large", "one video → many qualities", "stocked near the customer"]],
+        metrics: [["USERS", 820, "M/day"], ["P99", 2200, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 910, "k$/mo"]] },
+      { name: "Transcode", visible: [0, 1, 2, 3], active: [2, 3], packet: ["chunked work", "quality ladder"],
+        detail: ["UPLOAD AND TRANSCODE", ["workers convert in parallel chunks", "144p · 360p · 720p · 1080p · 4K", "split into ≈ 4-second segments"]],
+        metrics: [["USERS", 850, "M/day"], ["P99", 2000, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 980, "k$/mo"]] },
+      { name: "Ladder maths", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["375 MB", "52 MB"],
+        detail: ["NUMBERS BEHIND THE LADDER", ["10 min at 1080p, 5 Mbps ≈ 375 MB", "360p at 0.7 Mbps ≈ 52 MB", "small version saves ≈ 86% of data"]],
+        metrics: [["USERS", 900, "M/day"], ["P99", 1800, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 1020, "k$/mo"]] },
+      { name: "Adaptive", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["low first", "step up"],
+        detail: ["ADAPTIVE BITRATE PLAYBACK", ["start low for instant playback", "measure speed, step up per chunk", "dip → step down before buffer empties"]],
+        metrics: [["USERS", 950, "M/day"], ["P99", 1200, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 1050, "k$/mo"]] },
+      { name: "Viral spike", visible: [0, 1, 2, 3, 4, 5], active: [5, 4], packet: ["viral video", "region melting"],
+        detail: ["VIRAL SPIKES + WASTED WORK", ["one CDN region overwhelmed", "4K for unwatched videos wastes money", "copyright needs fingerprint checks"]],
+        metrics: [["USERS", 1100, "M/day"], ["P99", 6500, " ms"], ["AVAILABILITY", 98.2, "%"], ["COST", 1400, "k$/mo"]] },
+      { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["cached chunks", "smooth play"],
+        detail: ["CACHE, PRIORITISE, CHECK", ["CDN absorbs most viewing traffic", "popular formats first, rare on demand", "safety checks during processing"]],
+        metrics: [["USERS", 1100, "M/day"], ["P99", 1500, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 1120, "k$/mo"]] },
+      { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["nearby copy", "adapts live"],
+        detail: ["CONVERT ONCE, SERVE NEARBY", ["ladder + chunks + CDN", "smooth playback everywhere", "effort matched to watch demand"]],
+        metrics: [["USERS", 1200, "M/day"], ["P99", 1100, " ms"], ["AVAILABILITY", 99.99, "%"], ["COST", 1150, "k$/mo"]] }
+    ]
+  }
+});
