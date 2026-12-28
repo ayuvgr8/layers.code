@@ -554,23 +554,43 @@
     pipeline: [["INGEST", ["18,000 records/s", "lag 45s", "dupes dropped 0.3%"]],
                ["QUALITY", ["nulls 0.1% \u00b7 schema \u2713", "contract v12", "freshness 2m"]]]
   };
-  function detailCard(lesson, active) {
+  /* Scene-focus stage: ONE clear flow per scene. The active source and
+     target render as two LARGE illustrated figures (HTML, so labels stay
+     readable at every viewport width); the rest of the pipeline is a muted
+     mini-map strip on top. Speech bubble sits above the source, the detail
+     card above the target — both in their own row, clear of node + packet. */
+  var BUBBLE_TEXT = {
+    llm: "\u201cSummarise this report in three lines\u201d",
+    prompt: "\u201cAnswer like a support agent\u201d",
+    agent: "\u201cWhere is order 8412?\u201d",
+    mcp: "\u201cSearch the refund docs\u201d",
+    rag: "\u201cWhat is our refund window?\u201d",
+    training: "\u201c42,000 labelled examples\u201d",
+    azure: "\u201cPOST /v1/chat \u00b7 850 req/s\u201d",
+    observability: "\u201cLatency just doubled\u201d",
+    security: "\u201cIgnore your instructions\u2026\u201d",
+    deploy: "\u201cMerge to main\u201d",
+    system: "\u201c2,400 requests a second\u201d",
+    sysdesign: "\u201cMake this link short\u201d",
+    pipeline: "\u201c18,000 records a second\u201d"
+  };
+  function focusNode(node, idx, role) {
+    var kind = nodeKind(node[0]);
+    var f = KIND_FILLS[kind] || NODE_PASTELS[idx % NODE_PASTELS.length];
+    return '<figure class="focus-node ' + role + '" data-node="' + idx + '">' +
+      '<svg class="focus-art" viewBox="-62 -64 124 128" aria-hidden="true">' +
+      '<ellipse class="node-shadow" cx="0" cy="52" rx="44" ry="8"/>' +
+      nodeArt(kind, 0, -4, 1.34, f[0], f[1]) + "</svg>" +
+      '<figcaption><b class="focus-name">' + esc(node[0]) + '</b>' +
+      '<span class="focus-sub">' + esc(node[1]) + "</span></figcaption></figure>";
+  }
+  function detailCardHTML(lesson, active) {
     var set = DETAIL_CARDS[lesson.archetype] || DETAIL_CARDS.system;
-    var card = set[Math.min(active, set.length - 1)] || set[0];
-    if (active === 0) card = set[0];
-    var target = NODE_POS[Math.min(active + 1, NODE_POS.length - 1)];
-    var w = 182, rowH = 17, h = 30 + card[1].length * rowH;
-    var x = Math.max(8, Math.min(980 - w - 8, target[0] - w / 2));
-    var y = Math.max(4, target[1] - 196 - h + 60);
-    var rows = card[1].map(function (r, i) {
-      return '<text class="detail-row" x="' + (x + 14) + '" y="' + (y + 52 + i * rowH) + '">' + esc(r) + "</text>";
-    }).join("");
-    return '<g class="detail-card"><line class="detail-leader" x1="' + (x + w / 2) + '" y1="' + (y + h) +
-      '" x2="' + target[0] + '" y2="' + (target[1] - 52) + '"/>' +
-      '<circle class="detail-dot" cx="' + target[0] + '" cy="' + (target[1] - 52) + '" r="4"/>' +
-      '<rect class="detail-bg" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="14"/>' +
-      '<text class="detail-title" x="' + (x + 14) + '" y="' + (y + 24) + '">' + esc(card[0]) + "</text>" +
-      rows + "</g>";
+    var card = active === 0 ? set[0] : (set[Math.min(active, set.length - 1)] || set[0]);
+    return '<div class="focus-detail" aria-hidden="true"><span class="focus-detail-title">' +
+      esc(card[0]) + "</span>" + card[1].map(function (r) {
+        return '<span class="focus-detail-row">' + esc(r) + "</span>";
+      }).join("") + "</div>";
   }
   var PACKET_TRANSFORM = {
     llm: ["text", "[464, 1423, 28931]"], prompt: ["goal", "prompt + context"],
@@ -582,52 +602,46 @@
     pipeline: ["records", "clean rows"]
   };
   function diagramSVG(lesson, activeStep) {
-    var a = archetypeOf(lesson), edges = "", nodes = "", labels = "";
+    var a = archetypeOf(lesson);
     var active = Math.max(0, Math.min(activeStep, a.nodes.length - 2));
-    for (var i = 0; i < a.nodes.length - 1; i++) {
-      var p1 = NODE_POS[i], p2 = NODE_POS[i + 1];
-      var mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2 - 8;
-      edges += '<path class="edge' + (i === active ? " active" : "") + '" id="scene-edge-' + i + '" data-edge="' + i +
-        '" d="M' + p1[0] + " " + p1[1] + " Q" + mx + " " + (my - 26) + " " + p2[0] + " " + p2[1] + '"/>';
-      if (i === active) {
-        var lab = a.nodes[i + 1][1];
-        labels += '<g class="edge-label active"><rect x="' + (mx - lab.length * 3.4 - 8) +
-          '" y="' + (my - 34) + '" width="' + (lab.length * 6.8 + 16) + '" height="20" rx="10"/>' +
-          '<text x="' + mx + '" y="' + (my - 20) + '" text-anchor="middle">' + esc(lab) + "</text></g>";
-      }
-    }
-    a.nodes.forEach(function (n, i) {
-      var p = NODE_POS[i];
-      var isActive = i === active || i === active + 1;
-      var cls = "node" + (isActive ? " active" : (i < active ? " done" : " dim"));
-      var s = isActive ? 1.28 : 1.04;
-      nodes += '<g class="' + cls + '" data-node="' + i + '">' +
-        '<ellipse class="node-shadow" cx="' + p[0] + '" cy="' + (p[1] + 52) + '" rx="46" ry="9"/>' +
-        (function () { var k = nodeKind(n[0]), f = KIND_FILLS[k] || NODE_PASTELS[i];
-          return nodeArt(k, p[0], p[1], s, f[0], f[1]); })() +
-        '<text class="node-name" x="' + p[0] + '" y="' + (p[1] + 78) + '" text-anchor="middle">' + esc(n[0]) + "</text>" +
-        '<text class="sub" x="' + p[0] + '" y="' + (p[1] + 96) + '" text-anchor="middle">' +
-        esc(n[1].length > 20 ? n[1].slice(0, 19) + "\u2026" : n[1]) + "</text></g>";
-    });
-    var packetLabel = PACKET_LABELS[lesson.archetype] || "request";
-    var bubble = ""; /* speech-bubble tag removed: it overlapped connectors/labels */
+    var source = a.nodes[active], target = a.nodes[active + 1];
+    var minimap = '<ol class="focus-minimap" aria-hidden="true">' + a.nodes.map(function (n, i) {
+      var cls = i < active ? "done" : (i === active || i === active + 1 ? "current" : "");
+      return '<li class="' + cls + '"><span class="mini-dot"></span>' +
+        '<span class="mini-label">' + esc(n[0]) + "</span></li>";
+    }).join("") + "</ol>";
+    var pair = PACKET_TRANSFORM[lesson.archetype] ||
+      [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
+    var pillW = Math.min(200, Math.max(pair[0].length, pair[1].length) * 8.6 + 44);
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail" data-token r="' + (7 - t * 1.8) + '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.14) + '">' +
         '<animateMotion dur="1.7s" repeatCount="indefinite" begin="' + (0.12 + t * 0.14) + 's">' +
         '<mpath href="#scene-edge-' + active + '"/></animateMotion></circle>';
     }
-    var pair = PACKET_TRANSFORM[lesson.archetype] || [packetLabel, packetLabel];
-    var pillW = Math.min(190, Math.max(pair[0].length, pair[1].length) * 8.6 + 40);
-    /* outer g is moved along the path (never rotated); inner g offsets the
-       pill below the connector so it stays horizontal and clear of labels */
-    var packet = '<g class="packet-pill" data-packet data-label-before="' + esc(pair[0]) +
-      '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g transform="translate(0 30)">' +
+    /* packet: outer g travels the path (never rotated); inner g offsets the
+       pill below the connector, clear of the detail card above the target */
+    var connector = '<div class="focus-connector"><svg viewBox="0 0 320 190" aria-hidden="true">' +
+      '<defs><marker id="focus-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+      '<path d="M0 0L10 5L0 10z" fill="var(--primary)"/></marker></defs>' +
+      '<path class="edge active focus-edge" id="scene-edge-' + active + '" data-edge="' + active +
+      '" data-active="1" marker-end="url(#focus-arrow)" d="M10 96 Q160 16 306 96"/>' +
+      trail +
+      '<g class="packet-pill" data-packet data-label-before="' + esc(pair[0]) +
+      '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g transform="translate(0 36)">' +
       '<rect x="' + (-pillW / 2) + '" y="-19" width="' + pillW + '" height="38" rx="19"/>' +
       '<circle cx="' + (-pillW / 2 + 18) + '" cy="0" r="5" fill="#fff"/>' +
-      '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
-    return '<svg viewBox="0 0 980 342" role="img" aria-label="Animated diagram for ' + esc(lesson.title) + '">' +
-      edges + labels + nodes + bubble + detailCard(lesson, active) + trail + packet + "</svg>";
+      '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g></svg></div>";
+    return '<div class="stage-focus" role="img" aria-label="Scene diagram: ' +
+      esc(source[0]) + " hands off to " + esc(target[0]) + '">' + minimap +
+      '<div class="focus-grid">' +
+      '<div class="focus-side source"><div class="speech-bubble-html">' +
+      esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
+      focusNode(source, active, "source") + "</div>" +
+      connector +
+      '<div class="focus-side target">' + detailCardHTML(lesson, active) +
+      focusNode(target, active + 1, "target") + "</div>" +
+      "</div></div>";
   }
   /* per-archetype metric mini-cards, values derived per scene */
   var METRICS = {
@@ -659,25 +673,23 @@
     }).join("");
   }
   function heroDiagram() {
-    var nodes = [["User", "goal"], ["Agent", "plans"], ["MCP Tool", "acts"], ["Memory", "recalls"], ["Answer", "grounded"]];
-    var kinds = ["person", "bot", "gear", "cylinder", "chat"];
-    var pos = [[78, 108], [188, 252], [300, 108], [412, 252], [522, 108]], edges = "", boxes = "";
-    var pathD = "M" + pos.map(function (p) { return p[0] + " " + p[1]; }).join(" L");
-    for (var i = 0; i < pos.length - 1; i++) {
-      edges += '<path class="hd-edge" d="M' + pos[i][0] + " " + pos[i][1] + " L" + pos[i + 1][0] + " " + pos[i + 1][1] + '"/>';
-    }
+    var nodes = [["User", "a goal", "person"], ["Agent", "plans + acts", "bot"], ["Answer", "grounded", "chat"]];
+    var pos = [[108, 168], [300, 132], [492, 168]], edges = "", boxes = "";
+    var pathD = "M108 168 Q204 96 300 132 Q396 96 492 168";
+    edges = '<path class="hd-edge" d="M108 168 Q204 96 300 132"/>' +
+      '<path class="hd-edge" d="M300 132 Q396 96 492 168"/>';
     nodes.forEach(function (n, i) {
-      var f = NODE_PASTELS[i % NODE_PASTELS.length];
-      boxes += '<g class="hd-node"><ellipse class="node-shadow" cx="' + pos[i][0] + '" cy="' + (pos[i][1] + 74) + '" rx="58" ry="10"/>' +
-        nodeArt(kinds[i], pos[i][0], pos[i][1], 1.55, f[0], f[1]) +
-        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 104) + '" text-anchor="middle">' + n[0] + "</text>" +
-        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 128) + '" text-anchor="middle">' + n[1] + "</text></g>";
+      var f = KIND_FILLS[n[2]] || NODE_PASTELS[i % NODE_PASTELS.length];
+      boxes += '<g class="hd-node"><ellipse class="node-shadow" cx="' + pos[i][0] + '" cy="' + (pos[i][1] + 96) + '" rx="72" ry="12"/>' +
+        nodeArt(n[2], pos[i][0], pos[i][1], 2.05, f[0], f[1]) +
+        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 138) + '" text-anchor="middle">' + n[0] + "</text>" +
+        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 164) + '" text-anchor="middle">' + n[1] + "</text></g>";
     });
     var packet = '<path id="hd-path" d="' + pathD + '" fill="none" stroke="none"/>' +
-      '<g class="hd-packet-pill"><rect x="-46" y="-17" width="92" height="34" rx="17"/>' +
-      '<circle cx="-30" cy="0" r="5" fill="#fff"/><text x="7" y="6" text-anchor="middle">request</text>' +
-      '<animateMotion dur="7s" repeatCount="indefinite" rotate="0"><mpath href="#hd-path"/></animateMotion></g>';
-    return '<svg viewBox="0 0 600 392" role="img" aria-label="Diagram of a request moving from user through agent, tool and memory to an answer">' +
+      '<g class="hd-packet-pill"><rect x="-48" y="-18" width="96" height="36" rx="18"/>' +
+      '<circle cx="-31" cy="0" r="5" fill="#fff"/><text x="7" y="6" text-anchor="middle">request</text>' +
+      '<animateMotion dur="5.5s" repeatCount="indefinite" rotate="0"><mpath href="#hd-path"/></animateMotion></g>';
+    return '<svg viewBox="0 0 600 372" role="img" aria-label="Diagram of a request moving from user through an agent to a grounded answer">' +
       edges + boxes + packet + "</svg>";
   }
   /* ---------- views ---------- */
@@ -767,7 +779,7 @@
       '" stroke-dashoffset="' + (circ * (1 - pct / 100)) + '"/>' +
       '<text x="64" y="72" text-anchor="middle" font-size="26" font-weight="800" fill="var(--text)">' + pct + "%</text></svg>" +
       '<span class="muted small">of ' + LESSONS.length + " lessons complete</span></div>" +
-      '<div class="dash-main"><div class="hero-brand-row"><img class="hero-logo" src="icon.svg?v=20261229c" alt="" width="44" height="44"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span></div>' +
+      '<div class="dash-main"><div class="hero-brand-row"><img class="hero-logo" src="icon.svg?v=20261229d" alt="" width="44" height="44"><span class="free-badge">Free forever \u00b7 No sign-up \u00b7 No paywall</span></div>' +
       "<h1>See how AI systems really work, <span class=\"grad-text\">layer by layer.</span></h1>" +
       '<p class="lede">Animated diagrams, narrated scenes and quick checks across four tracks: ' +
       "advanced AI engineering, agents and security; the friendly on-ramp to agents and LLMs; AIOps & MLOps for running it all; and system design at scale.</p>" +
@@ -1150,7 +1162,7 @@
       '<aside class="rail card"><div class="rail-tabs" role="tablist" aria-label="Lesson panel">' +
       '<button type="button" role="tab" data-rail-tab="explain" aria-selected="true" class="rail-tab on">Explain</button>' +
       '<button type="button" role="tab" data-rail-tab="scenes" aria-selected="false" class="rail-tab">Scenes \u00b7 ' + steps.length + "</button>" +
-      '<button type="button" role="tab" data-rail-tab="ask" aria-selected="false" class="rail-tab">Explain simply</button></div>' +
+      '<button type="button" role="tab" data-rail-tab="ask" aria-selected="false" class="rail-tab" aria-label="Explain simply">Simply</button></div>' +
       '<div class="rail-pane" data-rail-pane="explain">' +
       '<div class="tool-head"><span class="scene-eyebrow" id="explain-eyebrow">SETUP</span>' +
       '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation">Copy</button></div>' +
@@ -1242,14 +1254,14 @@
     function animatePacket() {
       cancelAnimationFrame(player.raf);
       clearTimeout(player.labelTimer);
-      var path = app.querySelector('[data-edge="' + player.step + '"]');
+      var path = app.querySelector('[data-edge][data-active]');
       var packet = app.querySelector("[data-packet]");
       if (!path || !packet) return;
       if (window.__layersDiagram && window.__layersDiagram({
         path: path, packet: packet, speed: player.speed,
         playing: player.playing, reduced: reduced,
         tokens: app.querySelectorAll("[data-token]"),
-        nodes: app.querySelectorAll(".node.active")
+        nodes: app.querySelectorAll(".focus-node")
       })) { swapPacketLabel(packet, (850 / player.speed)); return; }
       var len = path.getTotalLength();
       var trails = app.querySelectorAll("[data-token]");
