@@ -49,9 +49,13 @@ guardrails, production notes, recap) with a 3-question quiz.
 - "Five Layers" guided path on the home page (Prompt → Context → Harness →
   Loop → Graph) linking into existing lessons; original copy
 - Illustrated lesson stage: isometric-style SVG nodes (person, cube,
-  database cylinder, shield, gear, chart…), labeled connectors, orange
-  packet pill with trail, per-scene metric mini-cards, dark caption pill,
-  timeline scene stepper, Explain panel with KEY IDEA callout
+  database cylinder, shield, gear, chart…), ghost-then-fill pipeline
+  skeleton, two looping packet pills that morph orange→violet mid-path,
+  processing bubble, per-scene metric mini-cards with tweened values,
+  one-sentence caption cues with Paused pill, semantic colour legend,
+  drag-pan / Ctrl-scroll-zoom stage camera, 36px glyph scene stepper,
+  Explain panel with KEY IDEA callout, deep-linkable scenes
+  (`#/lesson/<id>/<scene>`)
 
 ## Tech
 
@@ -168,13 +172,15 @@ both themes.
 
 - UI patterns inspired by affectUI (MIT) — adapted in vanilla CSS/JS.
 - Animation: Motion (motiondivision/motion, MIT, `motion@12.40.0`) via
-  CDN with no-JS/offline fallback — UI transitions, card stagger/inView,
-  hero reveal, number ticker, progress ring, hover/tap, stage-node
-  entrance, dashboard/catalog card entrance.
+  CDN with offline fallback — card stagger/inView entrances (opacity +
+  translateY 8px + scale .96→1, 600ms, 100ms stagger), number ticker,
+  progress bars/ring, hover/tap. Scene-stage entrances are CSS-owned so
+  they run identically offline, on `file://`, and if the CDN fails.
 - Diagram engine: Anime.js (juliangarnier/anime, MIT, `animejs@4.3.6`)
-  via CDN with fallback to the built-in `getPointAtLength` animation —
-  connector line-draw (`svg.createDrawable`) and packet/trail travel
-  along the scene path, resting at the path midpoint.
+  via CDN with fallback to an identical built-in rAF loop — connector
+  draw-on (`svg.createDrawable`, 800ms, rests solid 6px) and the
+  two-packet phase loop (~4s traverse, half-period apart, label morph
+  mid-path, freeze on pause, static midpoint under reduced motion).
 - Node illustrations and small glyphs: original hand-drawn isometric SVG
   (pastel platform slab + distinct glyph per component) in a Lucide-like
   stroke style. No Lucide (ISC) paths or other icon-library artwork are
@@ -183,14 +189,9 @@ both themes.
   Remotion license note); Motion Canvas (motion-canvas/motion-canvas, MIT)
   sibling in `motion-canvas/`; Manim Community (ManimCommunity/manim, MIT)
   sibling in `manim/`. All three render the player's downloaded lesson JSON.
-- Hero background: Two.js (jonobr1/two.js, MIT) generative contour field
-  via pinned CDN (`two.js@0.8.26`), pausing offscreen/hidden, one static
-  frame under reduced-motion, mesh/dot-grid fallback offline.
-- Hero 3D (guarded, optional): Lume (lume/lume, MIT) stacked slabs,
-  idle-loaded on desktop only from pinned CDN (`lume@0.3.0-alpha.46`);
-  overlays only if a WebGL canvas actually appears — the SVG hero diagram
-  is always the fallback. Element names verified against the bundle;
-  attribute API not browser-verified.
+- Perf budget: no WebGL/canvas hero layers (Two.js contours and Lume
+  slabs were dropped 2026-12-29g after lag reports); loops pause when
+  offscreen or the tab is hidden; transform/opacity-only animation.
 - Icon tiles: original artwork in a dimensional app-icon style
   (rounded square, soft gradient, inner highlight) inspired by ktnr.sex;
   no artwork copied.

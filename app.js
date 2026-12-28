@@ -411,9 +411,9 @@
     var extras = [
       { title: "Failure modes to design for", diagram: 2, kind: "FAILURE MODES",
         text: "Watch the " + names[2] + " boundary first: malformed input, a slow dependency or a confident wrong answer all surface there. Decide now what the user sees in each case \u2014 a retry, a degraded answer, or an honest error." },
-      { title: "Checks and guardrails", diagram: 3, kind: "GUARDRAILS",
+      { title: "Checks and guardrails", diagram: 3, kind: "GUARDRAILS", kind: "GUARDRAILS",
         text: "Validate shape, permissions and budget where " + names[2] + " hands off to " + names[3] + ". A check in code, outside the model, holds even when the prompt is manipulated; a polite instruction inside the prompt does not." },
-      { title: "In production", diagram: 4, kind: "PRODUCTION",
+      { title: "In production", diagram: 4, kind: "PRODUCTION", kind: "PRODUCTION",
         text: "Trace every pass from " + names[0] + " to " + names[5] + " with cost and latency attached, alert on answer quality as well as errors, and keep a rollback that takes minutes, not a meeting." }
     ];
     var extraCount = lesson.archetype === "sysdesign" ? 2 + (hashCode(lesson.id) % 2) /* system design: 9-10 scenes */
@@ -884,7 +884,11 @@
   function focusNode(node, idx, role) {
     var kind = nodeKind(node[0]);
     var f = KIND_FILLS[kind] || NODE_PASTELS[idx % NODE_PASTELS.length];
-    return '<figure class="focus-node ' + role + '" data-node="' + idx + '" data-art="' + kind + '">' +
+    var roleLabel = role === "source" ? "Source" : "Next";
+    return '<figure class="focus-node ' + role + '" data-node="' + idx + '" data-art="' + kind +
+      '" tabindex="0" aria-label="' + esc(roleLabel + ": " + node[0] + " — " + node[1]) + '">' +
+      '<span class="focus-badge" aria-hidden="true">' + esc(roleLabel) + "</span>" +
+      '<span class="focus-tooltip" aria-hidden="true">' + esc(roleLabel + " · " + node[1]) + "</span>" +
       '<svg class="focus-art" viewBox="-66 -62 132 132" aria-hidden="true">' +
       nodeArt(kind, 0, -2, 1.12, f[0], f[1]) + "</svg>" +
       '<figcaption><b class="focus-name">' + esc(node[0]) + '</b>' +
@@ -911,41 +915,63 @@
     var a = archetypeOf(lesson);
     var active = Math.max(0, Math.min(activeStep, a.nodes.length - 2));
     var source = a.nodes[active], target = a.nodes[active + 1];
-    var minimap = '<ol class="focus-minimap" aria-hidden="true">' + a.nodes.map(function (n, i) {
-      var cls = i < active ? "done" : (i === active || i === active + 1 ? "current" : "");
-      var mk = nodeKind(n[0]), mf = KIND_FILLS[mk] || NODE_PASTELS[i % NODE_PASTELS.length];
-      return '<li class="' + cls + '"><span class="mini-art"><svg viewBox="-66 -62 132 132">' +
-        nodeArt(mk, 0, -2, 1.12, mf[0], mf[1]) + '</svg></span><span class="mini-dot"></span>' +
-        '<span class="mini-label">' + esc(n[0]) + "</span></li>";
-    }).join("") + "</ol>";
+    /* Ghost-then-fill skeleton: the WHOLE pipeline pre-drawn small along a
+       shallow arc in the stage background. Upcoming nodes are faint ghost
+       outlines (15% opacity) in their final positions with faint labels;
+       done nodes sit at half strength; the active pair fills to full
+       colour and is highlighted, while the large focus pair below carries
+       the scene. It occupies its own strip, clear of bubble/detail/caption. */
+    var arcY = [16, 6, 0, 0, 6, 16];
+    var ghostArc = '<svg class="ghost-arc" viewBox="0 0 1000 72" preserveAspectRatio="none" aria-hidden="true">' +
+      '<path class="ghost-arc-line" d="M83 46 Q500 -14 917 46"/>' +
+      '<path class="ghost-arc-active" pathLength="100" d="M' +
+      Math.round((active + 0.5) / a.nodes.length * 1000) + " " + (30 + (arcY[active] || 0)) +
+      " Q500 " + (8 + ((arcY[active] || 0) + (arcY[active + 1] || 0)) / 2) + " " +
+      Math.round((active + 1.5) / a.nodes.length * 1000) + " " + (30 + (arcY[active + 1] || 0)) + '"/></svg>';
+    var ghost = '<div class="ghost-pipeline" aria-hidden="true">' + ghostArc +
+      '<ol class="ghost-nodes">' + a.nodes.map(function (n, i) {
+        var cls = i < active ? "done" : (i === active || i === active + 1 ? "current" : "upcoming");
+        var mk = nodeKind(n[0]), mf = KIND_FILLS[mk] || NODE_PASTELS[i % NODE_PASTELS.length];
+        return '<li class="ghost-node ' + cls + '" style="--ghost-y:' + (arcY[i] || 0) + 'px">' +
+          '<span class="ghost-art"><svg viewBox="-66 -62 132 132">' +
+          nodeArt(mk, 0, -2, 1.12, mf[0], mf[1]) + '</svg></span>' +
+          '<span class="ghost-dot"></span>' +
+          '<span class="ghost-label">' + esc(n[0]) + "</span></li>";
+      }).join("") + "</ol></div>";
     var pair = PACKET_TRANSFORM[lesson.archetype] ||
       [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
-    var pillW = Math.min(184, Math.max(pair[0].length, pair[1].length) * 8.6 + 44);
+    var pillW = Math.min(158, Math.max(pair[0].length, pair[1].length) * 8.2 + 42);
+    /* internal hops degrade to small coloured dots trailing each packet */
     var trail = "";
     for (var t = 0; t < 3; t++) {
-      trail += '<circle class="packet-trail" data-token r="' + (6.5 - t * 1.6) + '" cx="-60" cy="-60" opacity="' + (0.45 - t * 0.13) + '"></circle>';
+      trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (6.5 - t * 1.6) + '" cx="-60" cy="-60" opacity="' + (0.5 - t * 0.13) + '"></circle>';
+    }
+    function packetPill(id) {
+      return '<g class="packet-pill" data-packet="' + id + '" data-label-before="' + esc(pair[0]) +
+        '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g data-packet-scale><g transform="translate(0 36)">' +
+        '<rect x="' + (-pillW / 2) + '" y="-19" width="' + pillW + '" height="38" rx="19"/>' +
+        '<circle cx="' + (-pillW / 2 + 18) + '" cy="0" r="5" fill="#fff"/>' +
+        '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g></g>";
     }
     /* packet: outer g travels the path (never rotated); inner g offsets the
-       pill below the connector, clear of the detail card above the target */
+       pill below the connector, clear of the detail card above the target.
+       The dot+pill loops source -> target while the scene is active. */
     var connector = '<div class="focus-connector"><svg viewBox="0 0 320 190" aria-hidden="true">' +
       '<defs><marker id="focus-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
       '<path d="M0 0L10 5L0 10z" fill="#4f46e5"/></marker></defs>' +
       '<path class="edge active focus-edge" id="scene-edge-' + active + '" data-edge="' + active +
       '" data-active="1" marker-end="url(#focus-arrow)" d="M8 104 Q160 22 308 104"/>' +
-      trail +
-      '<g class="packet-pill" data-packet data-label-before="' + esc(pair[0]) +
-      '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g transform="translate(0 36)">' +
-      '<rect x="' + (-pillW / 2) + '" y="-19" width="' + pillW + '" height="38" rx="19"/>' +
-      '<circle cx="' + (-pillW / 2 + 18) + '" cy="0" r="5" fill="#fff"/>' +
-      '<text data-packet-label x="9" y="6" text-anchor="middle">' + esc(pair[0]) + "</text></g></g></svg></div>";
-    return '<div class="stage-focus" role="img" aria-label="Scene diagram: ' +
-      esc(source[0]) + " hands off to " + esc(target[0]) + '">' + minimap +
+      '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
+      packetPill(0) + packetPill(1) + "</svg></div>";
+    return '<div class="stage-focus" aria-label="Scene diagram: ' +
+      esc(source[0]) + " hands off to " + esc(target[0]) + '">' + ghost +
       '<div class="focus-grid">' +
       '<div class="focus-side source"><div class="speech-bubble-html">' +
       esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
       focusNode(source, active, "source") + "</div>" +
       connector +
       '<div class="focus-side target">' + detailCardHTML(lesson, active) +
+      '<div class="processing-bubble" data-processing aria-hidden="true"><span></span><span></span><span></span></div>' +
       focusNode(target, active + 1, "target") + "</div>" +
       "</div></div>";
   }
@@ -974,8 +1000,10 @@
       var decimalMetric = /COST|LOSS|ERRORS|QUALITY|STORAGE|GPU/.test(m[0]) && Math.abs(val) < 100;
       var shown = decimalMetric ? (Math.round(val * 10) / 10).toString()
         : Math.round(val).toLocaleString("en-US");
-      return '<div class="metric-card"><span>' + m[0] + '</span><b data-metric="' + val +
-        '" data-suffix="' + esc(m[2]) + '">' + shown + esc(m[2]) + "</b></div>";
+      var barPct = Math.max(8, Math.min(96, 34 + stepIdx * 9 + i * 7));
+      return '<div class="metric-card" style="--enter-delay:' + (i * 90) + 'ms"><span>' + m[0] +
+        '</span><b data-metric="' + val + '" data-suffix="' + esc(m[2]) + '">' + shown + esc(m[2]) +
+        '</b><span class="metric-bar" aria-hidden="true"><i style="--metric-pct:' + barPct + '%"></i></span></div>';
     }).join("");
   }
   function heroDiagram() {
@@ -1120,8 +1148,8 @@
     var greet = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
-    return '<section class="card greeting-card"><div class="hero-two" id="hero-two" aria-hidden="true"></div><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229f" alt="" width="46" height="46">' +
+    return '<section class="card greeting-card"><div class="greeting-main">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229g" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1134,21 +1162,34 @@
       '<span class="free-badge">Free forever</span></div>' +
       '<p class="muted small greeting-next">Next up: <b>' + esc(next.title) + "</b> · " + esc(next.moduleTitle) +
       " · " + next.minutes + ' min</p></div>' +
-      '<div class="dash-diagram"><div class="hero-lume" id="hero-lume" aria-hidden="true"></div>' + heroDiagram() +
+      '<div class="dash-diagram">' + heroDiagram() +
       '<p class="hd-caption">Every lesson is a living diagram: packets move, scenes narrate, you check understanding.</p></div></section>';
   }
   function constellationBanner(doneIds) {
     var doneSet = {};
     doneIds.forEach(function (id) { doneSet[id] = 1; });
-    var stars = LESSONS.map(function (l, i) {
+    var points = LESSONS.map(function (l) {
       var seed = hashCode(l.id);
-      var cx = 18 + (seed % 1164), cy = 16 + (Math.floor(seed / 7) % 148);
-      var on = !!doneSet[l.id];
-      return '<circle class="star' + (on ? " lit" : "") + '" cx="' + cx + '" cy="' + cy +
-        '" r="' + (on ? 3.4 : 1.7) + '"><title>' + esc(l.title) + "</title></circle>";
+      return { title: l.title, x: 18 + (seed % 1164),
+        y: 16 + (Math.floor(seed / 7) % 148), on: !!doneSet[l.id] };
+    });
+    /* faint connecting lines: a spread of stars chained left-to-right, plus
+       a brighter chain through the lit (completed) stars when there are 2+ */
+    function chain(list, cls) {
+      if (list.length < 2) return "";
+      var pts = list.slice().sort(function (a, b) { return a.x - b.x; })
+        .map(function (p) { return p.x + "," + p.y; }).join(" ");
+      return '<polyline class="' + cls + '" points="' + pts + '"/>';
+    }
+    var spread = points.filter(function (p, i) { return i % 6 === 0; });
+    var lines = chain(spread, "constellation-link") +
+      chain(points.filter(function (p) { return p.on; }), "constellation-link lit");
+    var stars = points.map(function (p) {
+      return '<circle class="star' + (p.on ? " lit" : "") + '" cx="' + p.x + '" cy="' + p.y +
+        '" r="' + (p.on ? 3.4 : 1.7) + '"><title>' + esc(p.title) + "</title></circle>";
     }).join("");
     return '<section class="constellation card"><svg class="constellation-stars" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-      stars + '</svg><div class="constellation-copy"><span class="eyebrow light">Your constellation</span>' +
+      lines + stars + '</svg><div class="constellation-copy"><span class="eyebrow light">Your constellation</span>' +
       "<h2>" + doneIds.length + " of " + LESSONS.length + " stars lit</h2>" +
       "<p>Every lesson you finish lights one more star. The whole sky is free — no sign-up, no paywall, ever.</p>" +
       '<button type="button" class="btn btn-light" data-scroll-to="core-section">Light the next star</button></div></section>';
@@ -1528,9 +1569,14 @@
   var player = null;
   function stopPlayer() {
     if (!player) return;
-    clearTimeout(player.timer); cancelAnimationFrame(player.raf);
+    player.packetGen = (player.packetGen || 0) + 1; /* invalidate loop frames */
+    clearTimeout(player.timer); clearTimeout(player.labelTimer);
+    if (player.captionTimer) clearInterval(player.captionTimer);
+    clearTimeout(player.drawTimer);
+    cancelAnimationFrame(player.raf); cancelAnimationFrame(player.metricRaf);
     if (player.elapsedTimer) clearInterval(player.elapsedTimer);
     if (player.phaseTimerCleanup) player.phaseTimerCleanup();
+    if (player.stageObserver) player.stageObserver.disconnect();
     if (window.__layersStopDiagram) window.__layersStopDiagram();
     if (window.speechSynthesis) speechSynthesis.cancel();
     player = null;
@@ -1577,14 +1623,20 @@
       "FAILURE MODES": "Failure", "GUARDRAILS": "Guardrails", "PRODUCTION": "Production", "RECAP": "Recap" };
     return map[st.kind] || (st.kind ? st.kind.charAt(0) + st.kind.slice(1).toLowerCase() : "Scene");
   }
-  function viewLesson(id) {
+  function viewLesson(id, sceneParam) {
     var lesson = BY_ID[id];
     if (!lesson) return viewNotFound();
     state.lastLesson = lesson.id; save();
     var steps = lessonSteps(lesson), quiz = lessonQuiz(lesson);
     var prev = LESSONS[lesson.order - 1], next = LESSONS[lesson.order + 1];
     var canSpeak = "speechSynthesis" in window;
-    player = { lesson: lesson, steps: steps, step: 0, playing: false, speed: 1, timer: null, raf: null, speaking: false, narrateAll: false };
+    var initialStep = Math.max(0, Math.min(steps.length - 1,
+      (parseInt(sceneParam, 10) || 1) - 1));
+    player = { lesson: lesson, steps: steps, step: initialStep, playing: false, speed: 1,
+      timer: null, raf: null, metricRaf: null, labelTimer: null, drawTimer: null,
+      captionTimer: null, packetGen: 0, prevMetrics: null, speaking: false,
+      narrateAll: false, guided: true, pausedCaption: false,
+      camera: { x: 0, y: 0, k: 1 } };
 
     var seen = seenScenes(lesson.id);
     app.innerHTML = '<div class="wrap wrap-wide"><div class="lesson-head">' +
@@ -1609,19 +1661,28 @@
       '<h2 class="scene-title" id="scene-title"></h2></div>' +
       '<div class="metric-cards" id="metric-cards" aria-hidden="true"></div></div>' +
       '<p class="sr-only" id="scene-announcer" aria-live="polite"></p>' +
-      '<div class="stage-canvas"><div id="stage-diagram">' + diagramSVG(lesson, 0) + "</div>" +
+      '<div class="stage-canvas"><div class="stage-viewport" id="stage-viewport" tabindex="0" ' +
+      'aria-label="Scene diagram. Drag to pan, Control or Command plus scroll to zoom, double-click to reset.">' +
+      '<div id="stage-diagram">' + diagramSVG(lesson, initialStep) + "</div>" +
+      '<button type="button" class="camera-reset" id="camera-reset" hidden>Reset view</button></div>' +
       '<div class="caption-bar" id="caption-line"' + (state.captions ? "" : " hidden") +
       ' aria-live="polite"><span class="thinking-pill" id="thinking-pill">' +
       '<span class="spinner" aria-hidden="true"></span><span class="thinking-label" id="thinking-label">Ready</span></span>' +
-      '<p id="step-text"></p></div></div>' +
-      '<div class="stage-footer"><span class="legend"><span class="legend-dot"></span>Live flow \u2014 packet follows the active connector</span>' +
+      '<p id="step-text"></p><span class="paused-pill" id="paused-pill" hidden>Paused</span></div></div>' +
+      '<div class="stage-footer"><span class="legend" aria-label="Diagram colour legend">' +
+      '<span class="legend-item"><span class="legend-dot packet"></span><span id="legend-packet">Packet</span></span>' +
+      '<span class="legend-item"><span class="legend-dot context"></span><span id="legend-context">Context</span></span>' +
+      '<span class="legend-item"><span class="legend-dot answer"></span>Answer</span>' +
+      '<span class="legend-item"><span class="legend-line"></span>Flow</span></span>' +
       '<span class="stage-hint"><kbd>Space</kbd> play/pause \u00b7 <kbd>\u2190</kbd><kbd>\u2192</kbd> scenes</span></div>' +
       '<span class="step-label" id="step-label" hidden></span>' +
       '<div class="segments" id="segments" role="tablist" aria-label="Lesson scenes">' +
       steps.map(function (st, i) {
         return '<button type="button" class="segment" data-step="' + i + '" role="tab" aria-label="Scene ' +
           (i + 1) + ": " + esc(st.title) + '"><span class="segment-circle"><svg viewBox="0 0 24 24" aria-hidden="true">' +
-          MODULE_GLYPHS[['sparkle','loop','search','check','shield','layers','brain','trophy'][i % 8]] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
+          MODULE_GLYPHS[{ "SETUP": "sparkle", "ANALOGY": "eye", "FLOW": "loop", "EXAMPLE": "search",
+            "FAILURE MODES": "bolt", "GUARDRAILS": "shield", "PRODUCTION": "rocket",
+            "RECAP": "trophy" }[st.kind] || "layers"] + '</svg><span class="segment-check">' + ICON.check + "</span></span>" +
           '<span class="segment-label" title="' + esc(st.title) + '">' + (i + 1) + ". " +
           esc(sceneShortLabel(st)) + "</span></button>";
       }).join("") + "</div>" +
@@ -1635,7 +1696,8 @@
       '<label class="small muted speed-label">Speed <select id="speed" aria-label="Playback speed">' +
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label></div>' +
       '<div class="controls-secondary">' +
-      '<button class="ctrl-btn chip-btn" id="btn-captions" type="button" aria-pressed="' + !!state.captions + '">Captions</button>' +
+      '<button class="ctrl-btn chip-btn on" id="btn-guided" type="button" aria-pressed="true" title="Guided mode: narration auto-advances each scene">Guided</button>' +
+      '<button class="ctrl-btn chip-btn" id="btn-captions" type="button" aria-pressed="' + !!state.captions + '" title="Captions (CC) — independent of narration">CC Captions</button>' +
       '<button class="ctrl-btn chip-btn" id="btn-fullscreen" type="button">Fullscreen</button>' +
       '<button class="ctrl-btn chip-btn" id="btn-listen" type="button" ' + (canSpeak ? "" : "disabled") + ">" + ICON.voice + "<span>Listen to lesson</span></button>" +
       '<button class="ctrl-btn chip-btn" id="btn-voice-pause" type="button" disabled>' + ICON.pause + "<span>Pause voice</span></button>" +
@@ -1652,6 +1714,15 @@
       '<button class="btn" id="btn-video-script" type="button">Download video script (JSON)</button>' +
       '<span class="muted small" style="align-self:center">Shortcuts: <kbd>Space</kbd> play/pause \u00b7 <kbd>\u2190</kbd><kbd>\u2192</kbd> scenes</span></div>' +
 
+      '<section class="card final-card" id="final-card" hidden aria-label="Lesson takeaways and up next">' +
+      '<span class="scene-eyebrow">TAKEAWAYS</span><h3>What to remember</h3><ul class="takeaway-list">' +
+      lessonTakeaways(lesson).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+      (next ? '<div class="up-next"><div><span class="eyebrow">Up next</span><b>' + esc(next.title) +
+        "</b><small>" + esc(next.moduleTitle) + " · " + next.minutes + ' min</small></div>' +
+        '<a class="btn btn-primary" href="#/lesson/' + esc(next.id) + '">Next lesson</a></div>'
+        : '<div class="up-next"><div><span class="eyebrow">Up next</span><b>You reached the end of the course</b></div>' +
+        '<a class="btn btn-primary" href="#/lessons">Browse lessons</a></div>') +
+      "</section>" +
       '<div class="card panel" style="margin-top:18px"><h3>Check your understanding</h3><div id="quiz">' +
       quiz.map(function (q, qi) {
         return '<div class="quiz-q" data-q="' + qi + '"><p><span class="status-dot" aria-hidden="true"></span>' +
@@ -1673,7 +1744,10 @@
       '<div class="key-idea" id="key-idea"><span id="key-idea-label">KEY IDEA</span><p id="key-idea-text"></p></div>' +
       '<h4 class="you-will-head">WHAT CHANGED IN THIS SCENE</h4><ul class="changed-list" id="changed-list"></ul>' +
       '<h4 class="you-will-head">IN THIS LESSON YOU WILL</h4><ol class="you-will">' +
-      steps.slice(1, 6).map(function (st) { return "<li>" + esc(st.title) + "</li>"; }).join("") + "</ol>" +
+      steps.slice(1, 6).map(function (st, i) {
+        return '<li><button type="button" class="objective-jump" data-jump-step="' + (i + 1) +
+          '" title="Jump to scene ' + (i + 2) + '">' + esc(st.title) + "</button></li>";
+      }).join("") + "</ol>" +
       '<div class="explain-nav"><button type="button" class="ctrl-btn" id="btn-explain-prev">' + ICON.prev + " Previous scene</button>" +
       '<button type="button" class="ctrl-btn primary" id="btn-explain-next">Next scene ' + ICON.next + "</button></div>" +
       '<div class="progress-bar explain-progress"><i id="explain-progress-bar"></i></div>' +
@@ -1682,7 +1756,8 @@
       '<div class="rail-pane" data-rail-pane="scenes" hidden><ol class="step-list" id="step-list">' +
       steps.map(function (st, i) {
         return '<li class="tool-row" data-row="' + i + '"><button type="button" class="tool-summary" data-step="' + i +
-          '" aria-expanded="false"><span class="status-dot" aria-hidden="true"></span><b>' + (i + 1) + "</b>" +
+          '" aria-expanded="false"><span class="status-dot" aria-hidden="true">' +
+          (seen.indexOf(i) >= 0 ? ICON.check : "") + '</span><b>' + (i + 1) + "</b>" +
           '<span class="tool-title">' + esc(st.title) + '</span><span class="tool-elapsed" aria-hidden="true"></span>' +
           '<span class="tool-chevron" aria-hidden="true">\u25be</span></button>' +
           '<div class="tool-detail"><p>' + esc(st.text) + '</p>' +
@@ -1736,75 +1811,234 @@
     function stopPhaseCycle() { if (phaseTimer) { clearInterval(phaseTimer); phaseTimer = null; } }
     player.phaseTimerCleanup = stopPhaseCycle;
     player.elapsedTimer = setInterval(function () {
-      if (!player || !player.playing) return;
+      if (!player || !player.playing || document.hidden) return;
       var row = app.querySelector("#step-list .tool-row.on .tool-elapsed");
       if (row && player.sceneStartedAt) {
         row.textContent = ((Date.now() - player.sceneStartedAt) / 1000).toFixed(1) + "s";
       }
-    }, 200);
-    function swapPacketLabel(packet, delayMs) {
+    }, 500);
+    /* Label cross-fades when the packet value changes (before -> after at
+       mid-travel, after -> before on loop reset). Reduced motion: instant. */
+    function setPacketLabel(packet, transformed) {
       var label = packet.querySelector("[data-packet-label]");
-      var after = packet.getAttribute("data-label-after");
-      if (!label || !after) return;
-      clearTimeout(player.labelTimer);
-      player.labelTimer = setTimeout(function () {
-        if (!document.body.contains(packet)) return;
-        label.textContent = after;
-        packet.classList.add("transformed");
-      }, delayMs);
-    }
-    function animatePacket() {
-      cancelAnimationFrame(player.raf);
-      clearTimeout(player.labelTimer);
-      var path = app.querySelector('[data-edge][data-active]');
-      var packet = app.querySelector("[data-packet]");
-      if (!path || !packet) return;
-      if (window.__layersDiagram && window.__layersDiagram({
-        path: path, packet: packet, speed: player.speed,
-        playing: player.playing, reduced: reduced,
-        tokens: app.querySelectorAll("[data-token]"),
-        nodes: app.querySelectorAll(".focus-node")
-      })) { swapPacketLabel(packet, (850 / player.speed)); return; }
-      var len = path.getTotalLength();
-      var trails = app.querySelectorAll("[data-token]");
-      function place(t) {
-        var pt = path.getPointAtLength(Math.max(0, Math.min(1, t)) * len);
-        packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
-        trails.forEach(function (tok, i) {
-          tok.querySelectorAll("animateMotion").forEach(function (m) { m.remove(); });
-          var back = path.getPointAtLength(Math.max(0, t - 0.04 * (i + 1)) * len);
-          tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y);
-        });
+      if (!label) return;
+      var text = packet.getAttribute(transformed ? "data-label-after" : "data-label-before");
+      if (!text || label.textContent === text) {
+        packet.classList.toggle("transformed", !!transformed); return;
       }
-      if (reduced) { place(0.52); swapPacketLabel(packet, 0); return; }
-      swapPacketLabel(packet, 850 / player.speed);
-      var start = performance.now(), dur = 1700 / player.speed;
+      clearTimeout(player.labelTimer);
+      if (reduced) {
+        label.textContent = text;
+        packet.classList.toggle("transformed", !!transformed);
+        return;
+      }
+      label.style.opacity = "0";
+      player.labelTimer = setTimeout(function () {
+        if (!player || !document.body.contains(packet)) return;
+        label.textContent = text;
+        packet.classList.toggle("transformed", !!transformed);
+        label.style.opacity = "1";
+      }, 170);
+    }
+    /* Packet system: TWO dot+pills on the connector, half a period apart.
+       Each spawns (fade+scale in) at the source roughly every 2.2s,
+       traverses in ~4s near-constant with smoothstep ends, morphs its label
+       mid-path (orange packet -> violet context), shrinks out at the target
+       while the processing bubble pulses, then respawns. Stays horizontal.
+       Anime.js drives the phase when loaded; otherwise an identical rAF
+       loop runs. The previous loop is always torn down first (no stacking),
+       and the loop freezes while the lesson is paused. */
+    function animatePacket() {
+      player.packetGen = (player.packetGen || 0) + 1;
+      var gen = player.packetGen;
+      cancelAnimationFrame(player.raf);
+      clearTimeout(player.drawTimer);
+      if (window.__layersStopDiagram) window.__layersStopDiagram();
+      var path = app.querySelector("[data-edge][data-active]");
+      var packets = Array.prototype.slice.call(app.querySelectorAll("[data-packet]"));
+      if (!path || !packets.length) return;
+      var processing = app.querySelector("[data-processing]");
+      var len = 0;
+      try { len = path.getTotalLength(); } catch (e) { len = 0; }
+      var speed = player.speed || 1;
+      var traverseMs = 4000 / speed;          /* ~4s traverse at 1x */
+      var cycleMs = 4400 / speed;             /* + processing/shrink window */
+      var startDelayMs = 600 / speed;         /* packets start at ~+600ms */
+      function smoothstep(p) { return p * p * (3 - 2 * p); }
+      function placePacket(packet, phase) {
+        /* phase 0..1 of the cycle; traverse occupies the first 4000/4400 */
+        var tp = Math.min(1, phase * cycleMs / traverseMs);
+        var pos = 0.08 + smoothstep(tp) * 0.84;
+        var alpha = 1, scale = 1;
+        if (tp < 0.09) { var fi = tp / 0.09; alpha = fi; scale = 0.72 + 0.28 * fi; }
+        if (phase * cycleMs > traverseMs) { /* inside target: shrink out */
+          var fo = (phase * cycleMs - traverseMs) / (cycleMs - traverseMs);
+          alpha = 1 - fo; scale = 1 - 0.45 * fo; pos = 0.92;
+        }
+        if (!len) return;
+        var pt = path.getPointAtLength(pos * len);
+        packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+        packet.style.opacity = String(Math.max(0, Math.min(1, alpha)));
+        var scaler = packet.querySelector("[data-packet-scale]");
+        if (scaler) scaler.setAttribute("transform", "scale(" + scale.toFixed(3) + ")");
+        var group = app.querySelector('[data-trail-group="' +
+          packet.getAttribute("data-packet") + '"]');
+        if (group) {
+          group.style.opacity = String(Math.max(0, Math.min(1, alpha)));
+          group.querySelectorAll("[data-token]").forEach(function (tok, i) {
+            var back = path.getPointAtLength(Math.max(0, pos - 0.035 * (i + 1)) * len);
+            tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y);
+          });
+        }
+        /* label morphs as the packet crosses mid-path */
+        if (tp >= 0.5 && !packet.__morphed) {
+          packet.__morphed = true; setPacketLabel(packet, true);
+        } else if (tp < 0.2 && packet.__morphed) {
+          packet.__morphed = false; setPacketLabel(packet, false);
+        }
+        return phase * cycleMs > traverseMs - 350 / speed;
+      }
+      function placePhase(phase) {
+        var inside = false;
+        packets.forEach(function (packet, i) {
+          if (placePacket(packet, (phase + i * 0.5) % 1)) inside = true;
+        });
+        if (processing) processing.classList.toggle("active", inside);
+        player.packetElapsed = phase * cycleMs;
+      }
+      if (reduced || !len) { /* static: one packet mid-path, transformed */
+        packets.forEach(function (packet, i) {
+          packet.style.opacity = i === 0 ? "1" : "0";
+          if (i === 0) {
+            var pt = path.getPointAtLength(0.5 * len);
+            packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
+            setPacketLabel(packet, true);
+          }
+        });
+        if (processing) processing.classList.remove("active");
+        return;
+      }
+      if (player.packetFrozen || player.packetOffscreen) { /* hold positions */
+        placePhase(((player.packetElapsed || 0) % cycleMs) / cycleMs);
+        return;
+      }
+      var resumeAt = player.packetElapsed || 0;
+      player.packetElapsed = 0;
+      if (window.__layersDiagram && window.__layersDiagram({
+        path: path, speed: speed, reduced: reduced, cycleMs: cycleMs,
+        startDelayMs: startDelayMs, resumeAt: resumeAt,
+        onPhase: function (phase) {
+          if (!player || player.packetGen !== gen) return;
+          if (phase == null) {
+            packets.forEach(function (p) { p.style.opacity = "0"; });
+            return;
+          }
+          placePhase(phase);
+        }
+      })) return;
+      /* Fallback (CDN offline / file://): connector draw-in, then rAF loop.
+         Elapsed accumulates capped frame deltas, so hidden tabs pause it. */
+      try {
+        path.style.strokeDasharray = String(len);
+        path.style.strokeDashoffset = String(len);
+        path.getBoundingClientRect();
+        path.style.transition = "stroke-dashoffset 800ms cubic-bezier(.65,0,.35,1)";
+        path.style.strokeDashoffset = "0";
+        player.drawTimer = setTimeout(function () {
+          path.style.transition = ""; path.style.strokeDasharray = "none";
+          path.style.strokeDashoffset = "0";
+        }, 850);
+      } catch (e) { /* connector simply rests solid */ }
+      var elapsed = resumeAt - startDelayMs, last = null;
       function frame(now) {
-        if (!player) return;
-        var t = Math.min(1, (now - start) / dur);
-        var eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-        place(eased * 0.52); /* packet rests at the path midpoint, clear of the arrowhead */
-        if (t < 1) player.raf = requestAnimationFrame(frame);
+        if (!player || player.packetGen !== gen || player.packetFrozen ||
+            player.packetOffscreen) return;
+        if (!document.body.contains(packets[0])) return;
+        if (last == null) last = now;
+        elapsed += Math.min(80, now - last); last = now;
+        if (elapsed < 0) {
+          packets.forEach(function (p) { p.style.opacity = "0"; });
+        } else placePhase((elapsed % cycleMs) / cycleMs);
+        player.raf = requestAnimationFrame(frame);
       }
       player.raf = requestAnimationFrame(frame);
     }
     function animateMetrics() {
-      app.querySelectorAll("#metric-cards [data-metric]").forEach(function (el) {
+      cancelAnimationFrame(player.metricRaf);
+      var els = app.querySelectorAll("#metric-cards [data-metric]");
+      var prev = player.prevMetrics || [];
+      var next = [];
+      var jobs = [];
+      els.forEach(function (el, i) {
         var target = parseFloat(el.getAttribute("data-metric")) || 0;
-        var suffix = el.getAttribute("data-suffix") || "";
-        var fmt = function (v) {
-          var decimal = /¢|\$|TB/.test(suffix) || (Math.abs(target) < 10 && target % 1 !== 0);
-          return (decimal ? (Math.round(v * 10) / 10).toString()
-            : Math.round(v).toLocaleString("en-US")) + suffix;
-        };
-        if (reduced) { el.textContent = fmt(target); return; }
-        var start = performance.now(), from = target * 0.55;
-        (function tick(now) {
-          var t = Math.min(1, (now - start) / 650);
-          el.textContent = fmt(from + (target - from) * (1 - Math.pow(1 - t, 3)));
-          if (t < 1 && document.body.contains(el)) requestAnimationFrame(tick);
-        })(start);
+        next[i] = target;
+        jobs.push({ el: el, target: target,
+          from: prev[i] == null ? 0 : prev[i],
+          suffix: el.getAttribute("data-suffix") || "" });
       });
+      player.prevMetrics = next;
+      function fmt(job, v) {
+        var decimal = /¢|\$|TB/.test(job.suffix) ||
+          (Math.abs(job.target) < 10 && job.target % 1 !== 0);
+        return (decimal ? (Math.round(v * 10) / 10).toString()
+          : Math.round(v).toLocaleString("en-US")) + job.suffix;
+      }
+      if (reduced) {
+        jobs.forEach(function (job) { job.el.textContent = fmt(job, job.target); });
+        return;
+      }
+      var start = performance.now(), dur = 800;
+      function tick(now) {
+        if (!player) return;
+        var t = Math.min(1, (now - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3); /* easeOutCubic */
+        jobs.forEach(function (job) {
+          if (document.body.contains(job.el)) {
+            job.el.textContent = fmt(job, job.from + (job.target - job.from) * eased);
+          }
+        });
+        if (t < 1) player.metricRaf = requestAnimationFrame(tick);
+      }
+      player.metricRaf = requestAnimationFrame(tick);
+    }
+    /* Caption pill shows ONE sentence at a time, crossfading ~200ms as the
+       narration cue advances; a Paused pill replaces it while paused. */
+    function showCaptionSentence(idx) {
+      var el = document.getElementById("step-text");
+      if (!el || !player.captionSentences) return;
+      var text = player.captionSentences[Math.min(idx, player.captionSentences.length - 1)] || "";
+      if (el.textContent === text) return;
+      clearTimeout(player.captionSwapTimer);
+      if (reduced || !el.textContent) { el.textContent = text; return; }
+      el.classList.add("caption-swap");
+      player.captionSwapTimer = setTimeout(function () {
+        el.textContent = text;
+        requestAnimationFrame(function () { el.classList.remove("caption-swap"); });
+      }, 100);
+    }
+    function startCaptionCues() {
+      stopCaptionCues();
+      if (reduced) return;
+      player.captionTimer = setInterval(function () {
+        if (!player || !player.playing || !player.captionSentences) return;
+        var total = narrationMs(player.step);
+        var frac = Math.min(1, (Date.now() - player.sceneStartedAt) / total);
+        var idx = Math.min(player.captionSentences.length - 1,
+          Math.floor(frac * player.captionSentences.length));
+        if (idx !== player.captionIdx) {
+          player.captionIdx = idx; showCaptionSentence(idx);
+        }
+      }, 200);
+    }
+    function stopCaptionCues() {
+      if (player.captionTimer) { clearInterval(player.captionTimer); player.captionTimer = null; }
+    }
+    function setPausedCaption(on, label) {
+      player.pausedCaption = !!on;
+      var bar = document.getElementById("caption-line");
+      var pill = document.getElementById("paused-pill");
+      if (bar) bar.classList.toggle("is-paused", !!on);
+      if (pill) { pill.hidden = !on; pill.textContent = label || "Paused"; }
     }
     function renderStep() {
       var s = steps[player.step];
@@ -1812,7 +2046,9 @@
       document.getElementById("stage-diagram").innerHTML = diagramSVG(lesson, s.diagram == null ? player.step : s.diagram);
       document.getElementById("step-label").textContent =
         "Scene " + (player.step + 1) + " of " + steps.length + " \u2014 " + s.title;
-      document.getElementById("step-text").textContent = s.text;
+      player.captionSentences = s.text.split(/(?<=\.)\s+/).filter(Boolean);
+      player.captionIdx = 0;
+      showCaptionSentence(0);
       document.getElementById("scene-count").textContent = "Scene " + (player.step + 1) + " of " + steps.length;
       document.getElementById("explain-title").textContent = s.title;
       document.getElementById("scene-eyebrow").textContent = s.kind || "FLOW";
@@ -1884,22 +2120,73 @@
         if (current) summary.setAttribute("aria-current", "step"); else summary.removeAttribute("aria-current");
         var elapsed = row.querySelector(".tool-elapsed");
         if (elapsed && !current) elapsed.textContent = "";
+        var dot = row.querySelector(".status-dot");
+        if (dot) dot.innerHTML = seenNow.indexOf(i) >= 0 ? ICON.check : "";
       });
+      /* Explain panel swaps instantly; scene title crossfades 300ms and
+         the caption pill fades/slides up 250ms (CSS, reduced-motion off) */
+      if (!reduced) {
+        [["scene-title", "scene-fade"], ["caption-line", "caption-enter"]]
+        .forEach(function (pair) {
+          var el = document.getElementById(pair[0]);
+          if (!el) return;
+          el.classList.remove(pair[1]); void el.offsetWidth; el.classList.add(pair[1]);
+        });
+      }
+      /* legend updates per scene with the packet/context types + colours */
+      var pairLabels = PACKET_TRANSFORM[lesson.archetype] || ["request", "response"];
+      var lp = document.getElementById("legend-packet");
+      var lc = document.getElementById("legend-context");
+      if (lp) lp.textContent = "Packet · " + pairLabels[0];
+      if (lc) lc.textContent = "Context · " + pairLabels[1];
+      /* final scene: takeaways + up-next card */
+      var finalCard = document.getElementById("final-card");
+      if (finalCard) finalCard.hidden = player.step !== steps.length - 1;
       player.sceneStartedAt = Date.now();
       setPhase(player.playing ? "Speaking" : "Ready", false);
       document.getElementById("btn-prev-step").disabled = player.step === 0;
       document.getElementById("btn-next-step").disabled = player.step === steps.length - 1;
       animatePacket();
     }
+    /* Guided pacing: when narration is not driving (no speech synthesis,
+       or voice stopped), auto-advance after roughly the scene's narration
+       duration — estimated from its word count at ~165 wpm, divided by the
+       speed setting, with a short settle pause. Speech, when on, advances
+       on utterance end instead; the two never run at once. */
+    function narrationMs(stepIdx) {
+      var st = steps[stepIdx] || steps[player.step];
+      var words = (st.title + " " + st.text).trim().split(/\s+/).length;
+      var ms = (words * 364 + 700) / (player.speed || 1);
+      return Math.max(4500 / (player.speed || 1), Math.min(30000 / (player.speed || 1), ms));
+    }
+    function syncSceneHash(push) {
+      var target = "#/lesson/" + lesson.id + "/" + (player.step + 1);
+      if (location.hash === target) return;
+      try {
+        if (push) history.pushState(null, "", target);
+        else history.replaceState(null, "", target);
+      } catch (e) { /* file:// in some browsers: deep link is best-effort */ }
+    }
     function setPlaying(on) {
+      var wasPlaying = player.playing;
       player.playing = on;
+      player.packetFrozen = !on && wasPlaying;
+      if (on) { setPausedCaption(false); startCaptionCues(); animatePacket(); }
+      else {
+        stopCaptionCues();
+        if (wasPlaying) {
+          setPausedCaption(true,
+            player.step === steps.length - 1 ? "Lesson complete" : "Paused");
+          animatePacket(); /* freeze packets in place */
+        }
+      }
       if (on) { player.sceneStartedAt = Date.now(); setPhase("Listening", false); startPhaseCycle(); }
       else { stopPhaseCycle(); setPhase(player.step === steps.length - 1 ? "Lesson complete" : "Paused", true); }
       var btn = document.getElementById("btn-play");
       btn.innerHTML = (on ? ICON.pause : ICON.play) + "<span>" + (on ? "Pause" : "Play lesson") + "</span>";
-      clearTimeout(player.timer);
-      if (on && canSpeak) {
-        if (speechSynthesis.paused) { speechSynthesis.resume(); voiceUI(); }
+      clearTimeout(player.timer); player.timer = null;
+      if (on && canSpeak && player.guided) {
+        if (speechSynthesis.paused && player.narrateAll) { speechSynthesis.resume(); voiceUI(); }
         else { player.narrateAll = true; speechSynthesis.cancel(); speakStep(player.step); }
       } else if (!on && canSpeak && speechSynthesis.speaking && !speechSynthesis.paused) {
         speechSynthesis.pause(); setTimeout(voiceUI, 60);
@@ -1907,19 +2194,32 @@
     }
     function scheduleAdvance() {
       clearTimeout(player.timer);
+      if (!player.playing || player.narrateAll) { player.timer = null; return; }
       player.timer = setTimeout(function () {
-        if (!player || !player.playing) return;
-        if (player.step < steps.length - 1) { player.step++; renderStep(); scheduleAdvance(); }
+        if (!player || !player.playing || player.narrateAll) return;
+        if (player.step < steps.length - 1) {
+          player.step++; renderStep(); syncSceneHash(false); scheduleAdvance();
+        }
         else setPlaying(false);
-      }, 4600 / player.speed);
+      }, narrationMs(player.step));
     }
-    function goStep(i) {
+    function goStep(i, fromSpeech) {
+      clearTimeout(player.timer); player.timer = null;
       player.step = Math.max(0, Math.min(steps.length - 1, i));
       renderStep();
-      if (player.playing && !player.narrateAll) scheduleAdvance();
+      syncSceneHash(!fromSpeech); /* manual nav pushes; narration replaces */
+      if (player.playing) startCaptionCues();
+      if (!player.playing || fromSpeech) return;
+      if (player.narrateAll && canSpeak) {
+        /* manual next/prev during narration: restart voice at the new scene
+           instead of letting the old utterance advance past it */
+        speechSynthesis.cancel(); speakStep(player.step);
+      } else scheduleAdvance();
     }
     document.getElementById("btn-play").addEventListener("click", function () {
-      if (!player.playing && player.step === steps.length - 1) player.step = 0, renderStep();
+      if (!player.playing && player.step === steps.length - 1) {
+        player.step = 0; player.packetFrozen = false; renderStep(); syncSceneHash(true);
+      }
       setPlaying(!player.playing);
     });
     document.getElementById("btn-prev-step").addEventListener("click", function () { goStep(player.step - 1); });
@@ -1937,23 +2237,118 @@
     });
     document.getElementById("speed").addEventListener("change", function (e) {
       player.speed = parseFloat(e.target.value) || 1; animatePacket();
-      if (player.playing) scheduleAdvance();
+      /* narration picks the new rate up from the next scene; timed pacing
+         re-estimates immediately. Never schedule alongside speech. */
+      if (player.playing && !player.narrateAll) scheduleAdvance();
     });
     app.querySelectorAll("[data-step]").forEach(function (el) {
       el.addEventListener("click", function () {
-        if (player.narrateAll && canSpeak) { player.narrateAll = false; speechSynthesis.cancel(); voiceUI(); }
         goStep(parseInt(el.getAttribute("data-step"), 10));
+        voiceUI();
       });
     });
     document.getElementById("btn-restart").addEventListener("click", function () {
+      clearTimeout(player.timer); player.timer = null;
       if (canSpeak) speechSynthesis.cancel();
-      player.narrateAll = false; goStep(0); setPlaying(true);
+      player.narrateAll = false; player.playing = false;
+      goStep(0); setPlaying(true);
     });
     document.getElementById("btn-captions").addEventListener("click", function () {
       state.captions = !state.captions; save();
       document.getElementById("caption-line").hidden = !state.captions;
       this.setAttribute("aria-pressed", !!state.captions);
     });
+    document.getElementById("btn-guided").addEventListener("click", function () {
+      player.guided = !player.guided;
+      this.classList.toggle("on", player.guided);
+      this.setAttribute("aria-pressed", player.guided);
+      if (!player.guided && player.playing) setPlaying(false);
+      toast(player.guided ? "Guided mode on — narration auto-advances"
+                          : "Guided mode off — move at your own pace");
+    });
+    app.querySelectorAll("[data-jump-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        goStep(parseInt(btn.getAttribute("data-jump-step"), 10));
+      });
+    });
+    /* Packet loop pauses while the stage is offscreen, resumes in view */
+    if ("IntersectionObserver" in window) {
+      var stageViewport = document.getElementById("stage-viewport");
+      if (stageViewport) {
+        player.stageObserver = new IntersectionObserver(function (entries) {
+          if (!player) return;
+          var off = !entries[0].isIntersecting;
+          if (off === !!player.packetOffscreen) return;
+          player.packetOffscreen = off;
+          animatePacket(); /* off: holds position; on: resumes phase */
+        }, { threshold: 0.05 });
+        player.stageObserver.observe(stageViewport);
+      }
+    }
+    /* Stage camera: mouse/pen drag pan, Ctrl/Cmd+wheel zoom (plain wheel
+       still scrolls the page; touch is left to page scroll), double-click
+       or Reset chip resets, +/-/0 keys when the viewport is focused.
+       Labels counter-scale so they stay horizontal at constant size. */
+    (function initCamera() {
+      var viewport = document.getElementById("stage-viewport");
+      var diagram = document.getElementById("stage-diagram");
+      var resetBtn = document.getElementById("camera-reset");
+      if (!viewport || !diagram) return;
+      function apply(animate) {
+        var c = player.camera;
+        diagram.style.willChange = "transform";
+        diagram.style.transition = animate && !reduced ? "transform .25s ease-out" : "none";
+        clearTimeout(player.cameraWillChangeTimer);
+        player.cameraWillChangeTimer = setTimeout(function () {
+          diagram.style.willChange = "";
+        }, animate ? 300 : 120);
+        diagram.style.transform = "translate(" + c.x + "px," + c.y + "px) scale(" + c.k + ")";
+        viewport.style.setProperty("--cam-inverse", String(1 / c.k));
+        if (resetBtn) resetBtn.hidden = !(c.k !== 1 || c.x || c.y);
+      }
+      function reset() { player.camera = { x: 0, y: 0, k: 1 }; apply(true); }
+      var drag = null;
+      viewport.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "touch" || e.button !== 0) return;
+        if (e.target.closest("button, a, input, select")) return;
+        drag = { x: e.clientX, y: e.clientY, cx: player.camera.x, cy: player.camera.y, moved: false };
+        viewport.setPointerCapture(e.pointerId);
+      });
+      viewport.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+        if (!drag.moved) return;
+        player.camera.x = Math.max(-260, Math.min(260, drag.cx + dx));
+        player.camera.y = Math.max(-160, Math.min(160, drag.cy + dy));
+        viewport.classList.add("panning");
+        apply(false);
+      });
+      function endDrag() { drag = null; viewport.classList.remove("panning"); }
+      viewport.addEventListener("pointerup", endDrag);
+      viewport.addEventListener("pointercancel", endDrag);
+      viewport.addEventListener("wheel", function (e) {
+        if (!e.ctrlKey && !e.metaKey) return; /* never trap page scroll */
+        e.preventDefault();
+        var c = player.camera;
+        c.k = Math.max(1, Math.min(2.2, c.k * (e.deltaY < 0 ? 1.12 : 0.89)));
+        if (c.k === 1) { c.x = 0; c.y = 0; }
+        apply(true);
+      }, { passive: false });
+      viewport.addEventListener("dblclick", function (e) {
+        if (!e.target.closest("button, a")) reset();
+      });
+      viewport.addEventListener("keydown", function (e) {
+        var c = player.camera;
+        if (e.key === "+" || e.key === "=") c.k = Math.min(2.2, c.k * 1.15);
+        else if (e.key === "-") c.k = Math.max(1, c.k * 0.87);
+        else if (e.key === "0") { reset(); return; }
+        else return;
+        e.preventDefault(); apply(true);
+      });
+      if (resetBtn) resetBtn.addEventListener("click", reset);
+      player.cameraApply = apply;
+    })();
     document.getElementById("btn-fullscreen").addEventListener("click", function () {
       var stage = document.getElementById("stage-card");
       if (stage.requestFullscreen) stage.requestFullscreen().catch(function () {});
@@ -1999,7 +2394,7 @@
     }
     function speakStep(i) {
       if (!canSpeak || !player) return;
-      goStep(i);
+      goStep(i, true);
       var utter = new SpeechSynthesisUtterance(
         "Step " + (i + 1) + ". " + steps[i].title.replace("\u2192", "to") + ". " + steps[i].text);
       utter.rate = player.speed;
@@ -2008,7 +2403,13 @@
         if (i < steps.length - 1) speakStep(i + 1);
         else { player.narrateAll = false; if (player.playing) setPlaying(false); voiceUI(); }
       };
-      utter.onerror = function () { if (player) player.narrateAll = false; voiceUI(); };
+      utter.onerror = function () {
+        if (!player) return;
+        /* voice failed mid-lesson: fall back to timed guided pacing */
+        var wasNarrating = player.narrateAll;
+        player.narrateAll = false; voiceUI();
+        if (wasNarrating && player.playing) scheduleAdvance();
+      };
       speechSynthesis.speak(utter); voiceUI();
     }
     if (canSpeak) {
@@ -2023,7 +2424,10 @@
         setTimeout(voiceUI, 60);
       });
       stopBtn.addEventListener("click", function () {
-        player.narrateAll = false; speechSynthesis.cancel(); voiceUI();
+        player.narrateAll = false; speechSynthesis.cancel();
+        clearTimeout(player.timer); player.timer = null;
+        if (player.playing) setPlaying(false);
+        voiceUI();
       });
     }
 
@@ -2165,7 +2569,7 @@
     else if (seg[0] === "tracks") { setNav("tracks"); viewTracks(); }
     else if (seg[0] === "track" && seg[1]) { setNav("tracks"); viewTrack(decodeURIComponent(seg[1])); }
     else if (seg[0] === "lessons") { setNav("lessons"); viewLessons(params); }
-    else if (seg[0] === "lesson" && seg[1]) { setNav("lessons"); viewLesson(decodeURIComponent(seg[1])); }
+    else if (seg[0] === "lesson" && seg[1]) { setNav("lessons"); viewLesson(decodeURIComponent(seg[1]), seg[2]); }
     else if (seg[0] === "progress") { setNav("progress"); viewProgress(); }
     else { setNav(""); viewNotFound(); }
     if (!keepScroll) window.scrollTo(0, 0);
@@ -2237,9 +2641,17 @@
   var pill = document.getElementById("lesson-count-pill");
   if (pill) pill.textContent = LESSONS.length + " lessons";
   var header = document.querySelector(".site-header");
-  function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 8); }
+  var scrollTicking = false;
+  function onScroll() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      scrollTicking = false;
+      if (header) header.classList.toggle("scrolled", window.scrollY > 8);
+    });
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  if (header) header.classList.toggle("scrolled", window.scrollY > 8);
 
   /* ---------- Motion (UI) + Anime.js (diagram engine), CDN with fallback ----------
      Motion: motion@12.40.0 · Anime.js: animejs@4.3.6 (both MIT, jsDelivr ESM).
@@ -2248,7 +2660,7 @@
      with the CSS reveal / getPointAtLength fallbacks. */
   var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var MotionLib = null, AnimeLib = null, libsSettled = false;
-  var diagramTimeline = null, heroTimeline = null;
+  var diagramTimeline = null, drawTimeline = null, heroObserver = null;
   var EASE_OUT = [0.22, 0.61, 0.36, 1];
 
   function stopTimeline(tl) {
@@ -2258,80 +2670,77 @@
   }
   window.__layersStopDiagram = function () {
     stopTimeline(diagramTimeline); diagramTimeline = null;
-    stopTimeline(heroTimeline); heroTimeline = null;
+    stopTimeline(drawTimeline); drawTimeline = null;
+  };
+  window.__layersStopHero = function () {
+    if (heroObserver) { heroObserver.disconnect(); heroObserver = null; }
   };
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) {
       if (diagramTimeline) try { diagramTimeline.pause(); } catch (e) {}
-      if (heroTimeline) try { heroTimeline.pause(); } catch (e) {}
     } else {
-      if (heroTimeline) try { heroTimeline.play(); } catch (e) {}
-      if (diagramTimeline && player && player.playing) try { diagramTimeline.play(); } catch (e) {}
+      if (diagramTimeline && player && !player.packetFrozen && !player.packetOffscreen) {
+        try { diagramTimeline.play(); } catch (e) {}
+      }
     }
   });
 
-  /* Anime.js: packet + token chips along the scene path, connector draw-on,
-     node pulse — one timeline per scene. Returns false to use the fallback. */
+  /* Anime.js: connector draw-on (one-shot, 800ms easeInOutCubic, rests
+     solid) + the two-packet phase loop. Returns false to use the rAF
+     fallback with identical timing. */
   window.__layersDiagram = function (opts) {
-    if (!AnimeLib || opts.reduced || !AnimeLib.svg) return false;
+    if (!AnimeLib || opts.reduced || !AnimeLib.svg || !AnimeLib.createTimeline) return false;
     try {
-      stopTimeline(diagramTimeline);
-      var dur = 1700 / (opts.speed || 1);
-      var tl = AnimeLib.createTimeline({ defaults: { ease: "inOutQuad" } });
-      /* Anime.js draws the connector on */
-      var drawable = AnimeLib.svg.createDrawable(opts.path);
-      /* createDrawable leaves an inline stroke-dasharray; clear it once the
-         draw-on finishes so the connector rests as a solid 5px line */
+      window.__layersStopDiagram();
       var clearDash = function () {
         opts.path.style.strokeDasharray = "none";
         opts.path.style.strokeDashoffset = "0";
         opts.path.removeAttribute("stroke-dasharray");
       };
-      tl.add(drawable, { draw: ["0 0", "0 1"], duration: Math.min(700, dur),
-        onComplete: clearDash }, 0);
-      /* Anime.js drives packet + trail along the path, resting at midpoint */
-      var len = opts.path.getTotalLength();
+      var draw = AnimeLib.createTimeline({ defaults: { ease: "inOutCubic" } });
+      draw.add(AnimeLib.svg.createDrawable(opts.path),
+        { draw: ["0 0", "0 1"], duration: 800, onComplete: clearDash }, 0);
+      drawTimeline = draw;
       var progress = { t: 0 };
-      var tokens = opts.tokens ? Array.prototype.slice.call(opts.tokens) : [];
-      tokens.forEach(function (tok) {
-        tok.querySelectorAll("animateMotion").forEach(function (m) { m.remove(); });
-      });
-      function placeAll(t) {
-        var pt = opts.path.getPointAtLength(t * len);
-        opts.packet.setAttribute("transform", "translate(" + pt.x + " " + pt.y + ")");
-        tokens.forEach(function (tok, i) {
-          var back = opts.path.getPointAtLength(Math.max(0, t - 0.04 * (i + 1)) * len);
-          tok.setAttribute("cx", back.x); tok.setAttribute("cy", back.y);
-        });
-      }
-      placeAll(0);
-      tl.add(progress, { t: 0.52, duration: dur, ease: "inOutQuad",
-        onUpdate: function () { placeAll(progress.t); } }, 0);
-      diagramTimeline = tl;
-      if (!opts.playing && tl.seek) { try { tl.seek(tl.duration); tl.pause(); placeAll(0.52); clearDash(); } catch (e) {} }
+      var cycleMs = opts.cycleMs || 4400;
+      var resumePhase = (opts.resumeAt || 0) / cycleMs;
+      var delayPhase = opts.resumeAt ? 0 : (opts.startDelayMs || 0) / cycleMs;
+      var loop = AnimeLib.createTimeline({ loop: true });
+      loop.add(progress, { t: [0, 1], duration: cycleMs, ease: "linear",
+        onUpdate: function () {
+          var raw = resumePhase + progress.t - delayPhase;
+          opts.onPhase(raw < 0 ? null : raw % 1);
+        } }, 0);
+      diagramTimeline = loop;
       return true;
-    } catch (e) { return false; }
+    } catch (e) {
+      window.__layersStopDiagram();
+      return false;
+    }
   };
 
-  function heroAnime() {
-    if (!AnimeLib || REDUCED || !AnimeLib.svg) return;
-    var packets = app.querySelectorAll(".hd-packet");
-    if (!packets.length) return;
-    try {
-      stopTimeline(heroTimeline);
-      var tl = AnimeLib.createTimeline({ loop: true });
-      packets.forEach(function (pkt, i) {
-        var edge = document.getElementById("hd-edge-" + i);
-        if (!edge) return;
-        pkt.querySelectorAll("animateMotion").forEach(function (m) { m.remove(); });
-        pkt.setAttribute("cx", 0); pkt.setAttribute("cy", 0);
-        var mp = AnimeLib.svg.createMotionPath(edge);
-        var anim = { duration: 2600 + i * 350, delay: i * 550, ease: "inOutQuad" };
-        Object.keys(mp).forEach(function (k) { anim[k] = mp[k]; });
-        tl.add(pkt, anim, 0);
-      });
-      heroTimeline = tl;
-    } catch (e) { /* SMIL fallback already in markup */ }
+  /* Hero packet (SMIL) pauses when the hero is offscreen or tab hidden */
+  function pauseHeroOffscreen() {
+    if (heroObserver) { heroObserver.disconnect(); heroObserver = null; }
+    var host = app.querySelector(".dash-diagram");
+    var svg = host ? host.querySelector("svg") : null;
+    if (!svg || !svg.pauseAnimations) return;
+    if (REDUCED) return; /* route wrapper freezes it statically */
+    var setPaused = function (paused) {
+      try { paused ? svg.pauseAnimations() : svg.unpauseAnimations(); } catch (e) {}
+    };
+    if ("IntersectionObserver" in window) {
+      heroObserver = new IntersectionObserver(function (entries) {
+        setPaused(!entries[0].isIntersecting || document.hidden);
+      }, { threshold: 0.05 });
+      heroObserver.observe(host);
+    }
+    document.addEventListener("visibilitychange", function onVis() {
+      if (!document.body.contains(svg)) {
+        document.removeEventListener("visibilitychange", onVis); return;
+      }
+      setPaused(document.hidden);
+    });
   }
 
   function splitHeadline(el) {
@@ -2380,9 +2789,15 @@
       if (el.dataset.motionDone) return;
       el.dataset.motionDone = "1";
       var target = parseFloat(el.getAttribute("data-ticker")) || 0;
-      var obj = { v: 0 };
-      animate(obj, { v: target }, { duration: 0.7, ease: EASE_OUT,
-        onUpdate: function () { el.textContent = Math.round(obj.v); } });
+      var run = function () {
+        var obj = { v: 0 };
+        animate(obj, { v: target }, { duration: 0.8, ease: EASE_OUT,
+          onUpdate: function () { el.textContent = Math.round(obj.v); } });
+      };
+      if (inView) {
+        var stopTicker = inView(el, function () { run(); if (stopTicker) stopTicker(); },
+          { amount: 0.4 });
+      } else run();
     });
     /* card stagger-in on inView (50ms) */
     var cards = Array.prototype.slice.call(
@@ -2390,38 +2805,38 @@
       .filter(function (el) { return !el.dataset.motionDone; });
     cards.forEach(function (el, i) {
       el.dataset.motionDone = "1";
-      el.style.opacity = "0"; el.style.transform = "translateY(16px)";
+      el.style.opacity = "0"; el.style.transform = "translateY(8px) scale(.96)";
       var play = function () {
-        animate(el, { opacity: [0, 1], y: [16, 0] },
-          { duration: 0.2, delay: (i % 8) * 0.05, ease: EASE_OUT });
+        animate(el, { opacity: [0, 1], y: [8, 0], scale: [0.96, 1] },
+          { duration: 0.6, delay: (i % 8) * 0.1, ease: EASE_OUT,
+            onComplete: function () { el.style.opacity = ""; el.style.transform = ""; } });
       };
       if (inView) {
         var stop = inView(el, function () { play(); if (stop) stop(); }, { amount: 0.08 });
-        /* safety: never leave a card hidden */
-        setTimeout(function () { if (el.style.opacity === "0") play(); }, 1600);
+        /* safety: never leave an on-screen card hidden (offscreen waits) */
+        setTimeout(function () {
+          if (el.style.opacity !== "0") return;
+          var r = el.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < window.innerHeight) play();
+        }, 1600);
       } else play();
     });
-    /* Motion: stage nodes enter with a soft rise (packet is Anime.js) */
-    var focusNodes = Array.prototype.slice.call(root.querySelectorAll(".focus-node"))
-      .filter(function (el) { return !el.dataset.motionDone; });
-    focusNodes.forEach(function (el) { el.dataset.motionDone = "1"; });
-    if (focusNodes.length) {
-      animate(focusNodes, { opacity: [0, 1], y: [18, 0], scale: [0.96, 1] },
-        { duration: 0.45, delay: stagger ? stagger(0.12) : 0, ease: EASE_OUT });
-    }
+    /* Stage-node entrances are CSS-owned (deterministic per scene change,
+       works offline); Motion handles page-level cards/bars/rings. */
     var dashCards = Array.prototype.slice.call(
       root.querySelectorAll(".greeting-card, .dash-stat, .constellation, .activity-card, .continue-card, .milestone-banner"))
       .filter(function (el) { return !el.dataset.motionDone; });
     dashCards.forEach(function (el, i) {
       el.dataset.motionDone = "1";
-      animate(el, { opacity: [0, 1], y: [14, 0] },
-        { duration: 0.35, delay: Math.min(i, 8) * 0.05, ease: EASE_OUT });
+      animate(el, { opacity: [0, 1], y: [8, 0], scale: [0.96, 1] },
+        { duration: 0.6, delay: Math.min(i, 8) * 0.1, ease: EASE_OUT,
+          onComplete: function () { el.style.opacity = ""; el.style.transform = ""; } });
     });
     /* progress bars + ring animate to value */
     root.querySelectorAll(".progress-bar > i").forEach(function (bar) {
       if (bar.dataset.motionDone) return;
       bar.dataset.motionDone = "1";
-      animate(bar, { scaleX: [0, 1] }, { duration: 0.45, ease: EASE_OUT });
+      animate(bar, { scaleX: [0, 1] }, { duration: 0.8, ease: EASE_OUT });
     });
     root.querySelectorAll(".ring.fill").forEach(function (ring) {
       if (ring.dataset.motionDone) return;
@@ -2431,7 +2846,7 @@
       if (!circ) return;
       var obj = { v: circ };
       ring.setAttribute("stroke-dashoffset", circ);
-      animate(obj, { v: target }, { duration: 0.6, ease: EASE_OUT,
+      animate(obj, { v: target }, { duration: 0.8, ease: EASE_OUT,
         onUpdate: function () { ring.setAttribute("stroke-dashoffset", obj.v); } });
     });
   }
@@ -2441,7 +2856,7 @@
       el.classList.remove("crossfade"); void el.offsetWidth; el.classList.add("crossfade");
       return;
     }
-    MotionLib.animate(el, { opacity: [0, 1], y: [8, 0] }, { duration: 0.15, ease: EASE_OUT });
+    MotionLib.animate(el, { opacity: [0, 1], y: [8, 0] }, { duration: 0.3, ease: EASE_OUT });
     motionEnhance(el);
   };
   /* hover lift is CSS; tap scale via Motion (tiny, low bounce) */
@@ -2481,125 +2896,28 @@
   }
 
 
-  /* Two.js (jonobr1/two.js, MIT) generative hero contour field.
-     Canvas behind the dashboard; pauses offscreen/hidden; reduced-motion
-     draws one static frame; any failure leaves the mesh/dot-grid hero. */
-  var TwoLib = null, twoInstance = null, twoObserver = null;
-  function stopTwo() {
-    if (twoInstance) { try { twoInstance.pause(); twoInstance.clear(); } catch (e) {} twoInstance = null; }
-    if (twoObserver) { twoObserver.disconnect(); twoObserver = null; }
-  }
-  function initHeroTwo() {
-    var host = document.getElementById("hero-two");
-    if (!host || !TwoLib || twoInstance) return;
-    try {
-      var W = 1320, H = 460;
-      var two = new TwoLib({ type: TwoLib.Types.canvas, width: W, height: H, autostart: false });
-      two.appendTo(host);
-      var dark = document.documentElement.getAttribute("data-theme") === "dark";
-      var colors = dark ? ["#60a5fa", "#a78bfa", "#2dd4bf", "#fb923c"]
-                        : ["#2563eb", "#7c3aed", "#0f766e", "#ea580c"];
-      var lines = [];
-      for (var li = 0; li < 7; li++) {
-        var pts = [];
-        for (var x = -40; x <= W + 40; x += 55) pts.push(new TwoLib.Anchor(x, 0));
-        var path = two.makePath(pts, false, true);
-        path.noFill(); path.stroke = colors[li % colors.length];
-        path.linewidth = 1.6; path.opacity = 0.16 + (li % 3) * 0.05;
-        lines.push({ path: path, base: 60 + li * 56, amp: 16 + li * 4, phase: li * 0.9 });
-      }
-      var draw = function (t) {
-        lines.forEach(function (line) {
-          line.path.vertices.forEach(function (v, vi) {
-            v.y = line.base + Math.sin(vi * 0.55 + line.phase + t * 0.00045) * line.amp
-              + Math.cos(vi * 0.23 - t * 0.0003) * line.amp * 0.5;
-          });
-        });
-        two.update();
-      };
-      twoInstance = two;
-      if (REDUCED) { draw(1200); return; }
-      var raf = null, visible = true;
-      var loop = function (now) { draw(now || 0); if (visible && !document.hidden) raf = requestAnimationFrame(loop); };
-      raf = requestAnimationFrame(loop);
-      two.__layersStop = function () { cancelAnimationFrame(raf); };
-      if ("IntersectionObserver" in window) {
-        twoObserver = new IntersectionObserver(function (entries) {
-          visible = entries[0].isIntersecting;
-          if (visible && !document.hidden) raf = requestAnimationFrame(loop);
-        });
-        twoObserver.observe(host);
-      }
-      document.addEventListener("visibilitychange", function onVis() {
-        if (!twoInstance) { document.removeEventListener("visibilitychange", onVis); return; }
-        if (!document.hidden && visible) raf = requestAnimationFrame(loop);
-      });
-    } catch (e) { stopTwo(); }
-  }
-  /* Lume (lume/lume, MIT, alpha) 3D stacked slabs — guarded, idle-loaded,
-     desktop only, never blocks interaction; the SVG hero diagram remains
-     the fallback and Lume only overlays if a WebGL canvas actually appears.
-     NOTE: element names verified against the pinned bundle; attribute API
-     not browser-verified in this environment. */
-  var lumeTried = false;
-  function initHeroLume() {
-    var host = document.getElementById("hero-lume");
-    if (!host || lumeTried || REDUCED || window.innerWidth < 900) return;
-    if (!/^https?:$/.test(location.protocol)) return;
-    lumeTried = true;
-    var start = function () {
-      import("https://cdn.jsdelivr.net/npm/lume@0.3.0-alpha.46/+esm").then(function (mod) {
-        if (!document.body.contains(host) || !mod.defineElements) return;
-        mod.defineElements();
-        var colors = ["#7c3aed", "#2563eb", "#0f766e", "#ea580c", "#db2777"];
-        var slabs = colors.map(function (c, i) {
-          return '<lume-box size="230 24 160" position="0 ' + ((i - 2) * 44) + ' 0" color="' + c +
-            '" opacity="0.88"></lume-box>';
-        }).join("");
-        host.innerHTML = '<lume-scene webgl><lume-ambient-light intensity="0.9"></lume-ambient-light>' +
-          '<lume-point-light position="220 260 320" intensity="0.9"></lume-point-light>' +
-          '<lume-node id="lume-stack" rotation="-16 34 0">' + slabs + "</lume-node></lume-scene>";
-        setTimeout(function () {
-          if (!host.querySelector("canvas")) { host.innerHTML = ""; return; }
-          host.classList.add("on");
-          var stack = host.querySelector("#lume-stack");
-          var dash = host.closest(".dashboard");
-          if (stack && dash) dash.addEventListener("pointermove", function (e) {
-            var r = dash.getBoundingClientRect();
-            var dx = (e.clientX - r.left) / r.width - 0.5;
-            var dy = (e.clientY - r.top) / r.height - 0.5;
-            try { stack.setAttribute("rotation", (-16 + dy * 10) + " " + (34 + dx * 16) + " 0"); } catch (err) {}
-          });
-        }, 1800);
-      }).catch(function () { /* fallback diagram stays */ });
-    };
-    if ("requestIdleCallback" in window) requestIdleCallback(start, { timeout: 3000 });
-    else setTimeout(start, 2500);
-  }
   function loadAnimLibs() {
-    if (!/^https?:$/.test(location.protocol)) { libsSettled = true; return; }
-    /* reduced-motion: only Two.js loads, for one static hero frame */
-    var imports = REDUCED
-      ? [Promise.reject(new Error("reduced")), Promise.reject(new Error("reduced")),
-         import("https://cdn.jsdelivr.net/npm/two.js@0.8.26/+esm")]
-      : [import("https://cdn.jsdelivr.net/npm/motion@12.40.0/+esm"),
-         import("https://cdn.jsdelivr.net/npm/animejs@4.3.6/+esm"),
-         import("https://cdn.jsdelivr.net/npm/two.js@0.8.26/+esm")];
-    Promise.allSettled(imports).then(function (results) {
+    if (REDUCED || !/^https?:$/.test(location.protocol)) {
+      /* reduced-motion / file://: no CDN animation libs; CSS + rAF
+         fallbacks keep everything visible and functional */
+      libsSettled = true; fallbackReveal(); return;
+    }
+    Promise.allSettled([
+      import("https://cdn.jsdelivr.net/npm/motion@12.40.0/+esm"),
+      import("https://cdn.jsdelivr.net/npm/animejs@4.3.6/+esm")
+    ]).then(function (results) {
       if (results[0].status === "fulfilled") MotionLib = results[0].value;
       if (results[1].status === "fulfilled") AnimeLib = results[1].value;
-      if (results[2].status === "fulfilled") TwoLib = results[2].value.default || results[2].value;
       libsSettled = true;
       if (MotionLib) motionEnhance(document); else fallbackReveal();
-      heroAnime(); initHeroTwo(); initHeroLume();
+      pauseHeroOffscreen();
     }).catch(function () { libsSettled = true; fallbackReveal(); });
   }
 
   var baseRoute = route;
   route = function (keepScroll) {
     window.__layersStopDiagram();
-    if (twoInstance && twoInstance.__layersStop) twoInstance.__layersStop();
-    stopTwo();
+    window.__layersStopHero();
     try { baseRoute(keepScroll); }
     catch (err) {
       if (window.console) console.error(err);
@@ -2610,7 +2928,13 @@
     if (!keepScroll && app.focus) app.focus({ preventScroll: true });
     if (MotionLib) motionEnhance(app);
     else if (libsSettled) fallbackReveal();
-    heroAnime(); initHeroTwo(); initHeroLume();
+    pauseHeroOffscreen();
+    if (REDUCED) { /* freeze the hero SMIL packet at a static midpoint */
+      app.querySelectorAll(".hd-packet-pill animateMotion").forEach(function (m) {
+        var pill = m.parentNode; m.remove();
+        if (pill) pill.setAttribute("transform", "translate(300 96)");
+      });
+    }
   };
   if (!LESSONS.length) {
     app.innerHTML = '<div class="wrap"><div class="page-head"><h1>Lessons could not load</h1>' +

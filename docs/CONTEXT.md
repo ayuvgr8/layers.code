@@ -1,0 +1,112 @@
+# Layers — Product & Animation Context
+
+Standing context for anyone (human or agent) building Layers. Read before design,
+animation or content work. Ayush's direction, consolidated 29 Dec 2026.
+
+## What Layers is
+- Animated, narrated visual-course app. Free forever: no sign-up, no paywall,
+  no ads, no Pro tier. Progress lives in the browser.
+- 4 tracks, 152 lessons: Advanced AI: Engineering, Agents & Security (70),
+  AI Agents & LLMs (24), AIOps & MLOps (20), System Design (38).
+- 28 hand-authored core lessons ("Start here") are the most important content:
+  plain language, anyone can understand. Remaining lessons use generated scenes
+  with Explain simply + glossary support. Never claim all 152 are hand-authored.
+- Original branding, logo, artwork, copy and examples. Reference sites are for
+  experience/layout/animation quality only — never copy their text, assets,
+  logo or lesson wording (including paraphrase-to-disguise).
+
+## Quality bar (Ayush's words)
+- "Production grade", "free all the time", "most important content built
+  properly so anyone can understand easily", "best designs, use the repos
+  which can help", "soo fine touch" = dashboard greeting/stat cards, streak,
+  continue learning, catalog chips + module cards, soft-blue hover.
+- He judges from his own wide-desktop screenshots. Verify at ~1920 AND mobile
+  with real screenshots before claiming fixed. Past failures: giant identical
+  speech-bubble glyphs, tiny 6-node stage, core-card title/meta overlap,
+  catalog grid overflow, thin dashed connector, stale cache. Root cause was
+  usually appended CSS patch layers with specificity conflicts — audit every
+  selector touched; single source of truth; delete stale rules.
+
+## Animation type (from Ayush's video + reference lesson study)
+"Living diagram", not character animation, not 3D, not video files.
+- One persistent isometric diagram per lesson morphs scene to scene; same node
+  objects tween position/scale (700-900ms easeInOutCubic), no hard cuts.
+- Ghost-then-fill (signature): upcoming nodes pre-drawn as faint ghost
+  outlines (12-18% opacity); active node fills to full color, label appears,
+  connector draws in. Focus node scales 1.3-1.5x, siblings desaturate.
+- Packet system: pill label travels connector, spawn every ~2s, traverse ~4s
+  near-constant with smoothstep ends, two packets half-period apart, fade/scale
+  in at source, shrink out at target, stays horizontal, loops while scene
+  active, freezes on pause. Label morphs crossing nodes (text -> token IDs);
+  internal hops degrade to colored dots. Legend bottom-left updates per scene.
+- Processing ellipsis bubble pulses above target while packet is inside.
+- Detail cards float near node with dashed leader; entrance fade+rise+scale
+  600-800ms at +150ms; monospace rows, probability bars, token tables.
+- Metric cards top-right persist across scenes, values tween 700-900ms in sync
+  with diagram (stack layers physically grow, bars grow, gauges fill).
+- Caption pill: dark navy, one sentence, crossfade ~200ms, synced to
+  narration cues; Paused pill replaces it. Guided mode default: narration end
+  auto-advances (timed fallback); speed scales narration + animation; CC works
+  standalone. Packet loop is independent of narration position.
+- Block entrance: opacity + translateY 8px + scale .96->1, 500-700ms
+  easeOutCubic/spring no overshoot, stagger 80-120ms left-to-right.
+  Transition stagger: layout -> connectors -> detail (+150-300ms) -> badges
+  pop (+300-450ms) -> packets (~+600ms). Explain panel swaps instantly.
+- Calm professional motion: ease-out dominated, no bounce/spin/shake.
+  Hover: node lift -4px + label fade 150-200ms. Respect prefers-reduced-motion
+  (cut to final states, packet static).
+- Stage camera: drag pan, Ctrl/Cmd+wheel zoom (plain wheel/touch scroll
+  the page — never trap scroll), double-click reset, Reset chip when
+  moved; labels stay horizontal/constant size (counter-scaled).
+- Perf budget: transform/opacity-only animation; every loop pauses when
+  offscreen (IntersectionObserver) or tab hidden; one shared rAF drives
+  both packets (Anime timeline when loaded); header backdrop blur ≤8px;
+  will-change only during camera moves; content-visibility:auto below
+  the fold. Packet system: two pills half-period apart, ~4s traverse,
+  spawn ~2.2s, label morphs mid-path, freezes on pause.
+
+## Visual system
+- Light pastel default (dark only via toggle): bg #f3f6fc, white cards,
+  hairline borders #d5deef/#e3eaf6, ink #16203c, muted #46536f, primary
+  #2563eb, indigo->violet #4f46e5->#7c3aed, packet orange #ea580c.
+  Track accents: Advanced AI violet, Agents & LLMs blue, AIOps/MLOps teal
+  #0f766e, System Design amber #b45309. Body text contrast >= 4.5:1.
+- Nodes: distinct isometric platform illustrations per node type (69 names ->
+  68 kinds; source/target never share a glyph), pastel slab, dark outline
+  ~2.5px, moderate size (~150-170px stage), name 20px + sublabel 14px.
+- Logo: dark ink tile, three overlapping translucent glass layers, orange dot
+  (original, ktnr-style spirit; Ayush approved 29 Dec 2026).
+- Layout: outline ~262-280px, stage flexible, explain ~322-386px; dashboard
+  greeting + stat cards + constellation + last-7-days + continue learning;
+  catalog milestone banner, centered search pill, topic chips with counts,
+  module cards (distinct pastel tile glyph, eyebrow, 0/4 pill, 2-line desc,
+  max 4 lesson rows + View all pill, scenes count, soft-blue hover).
+- Typography: Inter-like sans; lesson title ~28px, scene title ~20px,
+  explain title ~24px, body 15-16px/1.55, chips 10-11px uppercase tracked,
+  monospace only in detail cards, tabular numerals in metrics.
+
+## Libraries (roles, all MIT, pinned CDN, graceful fallback)
+- Motion: UI transitions, node/card entrance, number ticker, progress ring.
+- Anime.js: connector draw-on, packet travel along path.
+- Two.js contours and Lume WebGL hero: DROPPED 2026-12-29g for perf
+  (lag reports). SVG hero diagram only; no canvas/WebGL layers.
+- design-words: design spec vocabulary. affectUI: component patterns adapted
+  in vanilla JS. Lucide-style glyphs drawn original, not vendored.
+- Sibling packages (excluded from deploy): remotion/, motion-canvas/, manim/
+  render lessons to video from downloaded JSON. Not yet render-verified.
+
+## Engineering rules
+- Dependency-free static SPA, hash routing, no build step. Scene deep-links
+  #/lesson/<id>/<scene>. Asset version query bumped every frontend push
+  (v=YYYYMMDDx); index/JS/CSS max-age=0 must-revalidate; SW network-first,
+  never serve stale HTML online (fetch by URL with no-store; navigateRequest
+  with cache option throws).
+- Push to ayuvgr8/layers.code main via snapshot-push manifest; record commit
+  in ~/workspace/layers.muse-github-snapshot-sync.json. Vercel project
+  "layers" production https://layers-jade.vercel.app tracks main.
+- Verify: node --check, data assertions (4 tracks, exact module counts,
+  152 unique IDs, flagship 8 scenes/3 quiz), DOM smoke, then REAL browser
+  screenshot at wide + mobile. DOM-stub is not visual proof.
+- Content: original plain sentences, jargon defined on first use, concrete
+  numbers in examples, key idea + tip, 3 quiz questions, simple-words line,
+  analogy, glossary. No template filler, no transcript text wall.
