@@ -345,3 +345,23 @@ hand-authored with star badges in catalog/outline. Counts dynamic
 home = dashboard hero/stats/banner/split, then search, topic cards for
 all 14 tracks, modules (short track tabs), Five Layers, popular, how.
 Landing likewise hero/stats/topic cards/how/Five Layers/FAQ/CTA.
+
+## Stage fill + colour system (2026-12-29w)
+Ayush screenshot: stage huge empty grey, blocks small in middle, wasted
+space; design feeka, no colour coding. Root cause: 1000x318 viewBox
+(aspect 3.14) letterboxed inside ~1.8-aspect canvas, 2-node scenes at
+x300/700 only. Fix: viewBox 1000x540 both renderers, SVG fills canvas
+100%x100%, nodes x85..915 (83% span; 2-node 185/815), y stagger
+205/268, blocks target 1.62/source 1.54/others 1.34 (2-node 2.18/1.98),
+dynamic label Y, deeper V dip, bigger packet pill/bubble/detail.
+Caption pill absolute inside stage bottom-center, legend bottom-left +
+hint bottom-right inside canvas (footer moved into canvas DOM).
+Stage card height 100% of shell so stepper 94 + transport 62 stay
+visible without scroll. Colour: 14 tracks each distinct pastel tile
+(lavender/green/sky/peach/pink/mint/lilac/tan/blue/teal/amber/rose/
+cyan/violet) + accent top border + track-colour progress bar; module
+cards track-accent border/eyebrow, module+outline tiles pastel rotating;
+NEW violet gradient; level chips green/peach/pink; module chip lavender;
+topic chip dots; scene eyebrow tan pill; stepper seen green tint,
+active blue gradient, progress line blue->violet; key-idea lavender.
+Assets v=20261229w, not pushed at writing.

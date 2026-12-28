@@ -288,7 +288,7 @@
         '<span class="mod-row-meta">' + sceneCount(l) + " scenes</span></a>";
     }).join("");
     var eyebrow = (SHORT_TRACK[track.name] || track.name) + " " + String(i + 1).padStart(2, "0");
-    return '<article class="card module-card"><div class="meta-row"><span class="mod-tile mod-tile-' + (i % 6) +
+    return '<article class="card module-card" style="--track-color:' + esc(track.color) + '"><div class="meta-row"><span class="mod-tile mod-tile-' + (i % 6) +
       '" aria-hidden="true"><svg viewBox="0 0 24 24">' + MODULE_GLYPHS[moduleGlyph(mod)] + "</svg></span>" +
       '<span class="module-eyebrow">' + esc(eyebrow.toUpperCase()) + "</span>" +
       (mod.badge ? '<span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") +
@@ -1017,18 +1017,18 @@
     var visible = sc.visible, pair = sc.packet || ["request", "result"];
     var pos = {};
     if (visible.length === 2) {
-      pos[visible[0]] = [300, 122]; pos[visible[1]] = [700, 122];
+      pos[visible[0]] = [185, 238]; pos[visible[1]] = [815, 238];
     } else {
       visible.forEach(function (ni, vi) {
-        pos[ni] = [Math.round(92 + vi * (816 / (visible.length - 1))), vi % 2 ? 122 : 150];
+        pos[ni] = [Math.round(85 + vi * (830 / (visible.length - 1))), vi % 2 ? 268 : 205];
       });
     }
     function edgePath(i, j, dipExtra) {
       var a = pos[i], b = pos[j], mx = Math.round((a[0] + b[0]) / 2);
-      var dip = Math.max(a[1], b[1]) + (dipExtra || 80);
+      var dip = Math.max(a[1], b[1]) + (dipExtra ? dipExtra + 55 : 135);
       var dir = b[0] >= a[0] ? 1 : -1;
-      return "M" + (a[0] + 54 * dir) + " " + (a[1] + 44) + " L" + mx + " " + dip +
-        " L" + (b[0] - 54 * dir) + " " + (b[1] + 44);
+      return "M" + (a[0] + 82 * dir) + " " + (a[1] + 62) + " L" + mx + " " + dip +
+        " L" + (b[0] - 82 * dir) + " " + (b[1] + 62);
     }
     var edges = "";
     for (var vi = 0; vi < visible.length - 1; vi++) {
@@ -1053,20 +1053,22 @@
       var f = KIND_FILLS[kind] || NODE_PASTELS[ni % NODE_PASTELS.length];
       if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
       var scale = sc.scales && sc.scales[vi] ? sc.scales[vi] :
-        (state === "target" ? 1.38 : (state === "source" ? 1.3 : 1.16));
+        (visible.length === 2
+          ? (state === "target" ? 2.18 : (state === "source" ? 1.98 : 1.6))
+          : (state === "target" ? 1.62 : (state === "source" ? 1.54 : 1.34)));
       var badge = "";
       if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
-        '<rect x="-34" y="-88" width="68" height="26" rx="13"/>' +
-        '<circle cx="-14" cy="-75" r="4"/><circle cx="0" cy="-75" r="4"/><circle cx="14" cy="-75" r="4"/></g>';
+        '<rect x="-34" y="-154" width="68" height="26" rx="13"/>' +
+        '<circle cx="-14" cy="-141" r="4"/><circle cx="0" cy="-141" r="4"/><circle cx="14" cy="-141" r="4"/></g>';
       return '<g class="pipe-node ' + state + '" data-node="' + ni + '" data-art="' + kind +
         '" transform="translate(' + pos[ni][0] + " " + pos[ni][1] + ')" tabindex="0" role="img" aria-label="' +
         esc(node[0] + " \u2014 " + node[1]) + '" style="--node-scale:' + scale +
         ";animation-delay:" + (vi * 90) + 'ms"><g class="pipe-art">' + isoBlock(kind, f[0], f[1]) +
         "</g>" + badge +
-        '<text class="pipe-name" x="0" y="134" text-anchor="middle">' + esc(node[0]) + "</text>" +
-        '<text class="pipe-sub" x="0" y="156" text-anchor="middle">' + esc(node[1]) + "</text></g>";
+        '<text class="pipe-name" x="0" y="' + Math.round(80 + 59 * scale) + '" text-anchor="middle">' + esc(node[0]) + "</text>" +
+        '<text class="pipe-sub" x="0" y="' + Math.round(104 + 59 * scale) + '" text-anchor="middle">' + esc(node[1]) + "</text></g>";
     }).join("");
-    var pillW = Math.min(116, Math.max(pair[0].length, pair[1].length) * 7.2 + 38);
+    var pillW = Math.min(138, Math.max(pair[0].length, pair[1].length) * 8.4 + 44);
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
@@ -1076,7 +1078,7 @@
       return '<g class="packet-pill" data-packet="' + id + '" data-morph="0.62" data-label-before="' +
         esc(pair[0]) + '" data-label-after="' + esc(pair[1]) +
         '" transform="translate(-80 -80)"><g data-packet-scale>' +
-        '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
+        '<rect x="' + (-pillW / 2) + '" y="-17" width="' + pillW + '" height="34" rx="17"/>' +
         '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
         '<text data-packet-label x="8" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
     }
@@ -1091,7 +1093,7 @@
         }).join("") + "</div>" : "";
     return '<div class="stage-pipeline spec-pipeline" aria-label="Scene diagram: ' +
       esc(src[0]) + " hands off to " + esc(tgt[0]) + '">' + bubble + detail +
-      '<svg class="pipeline-svg" viewBox="0 0 1000 318" role="img" aria-label="' +
+      '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Diagram: " + visible.map(function (ni) { return spec.nodes[ni][0]; }).join(", ")) + '">' +
       edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
@@ -1104,13 +1106,13 @@
     var n = a.nodes.length;
     var active = Math.max(0, Math.min(activeStep, n - 2));
     var source = a.nodes[active], target = a.nodes[active + 1];
-    var xs = a.nodes.map(function (_, i) { return Math.round(92 + i * (816 / (n - 1))); });
-    var ys = a.nodes.map(function (_, i) { return i % 2 ? 150 : 178; });
+    var xs = a.nodes.map(function (_, i) { return Math.round(85 + i * (830 / (n - 1))); });
+    var ys = a.nodes.map(function (_, i) { return i % 2 ? 272 : 208; });
     function segPath(i) {
       var mx = Math.round((xs[i] + xs[i + 1]) / 2);
-      var dip = Math.max(ys[i], ys[i + 1]) + 80;
-      return "M" + (xs[i] + 34) + " " + (ys[i] + 34) + " L" + mx + " " + dip +
-        " L" + (xs[i + 1] - 34) + " " + (ys[i + 1] + 34);
+      var dip = Math.max(ys[i], ys[i + 1]) + 132;
+      return "M" + (xs[i] + 52) + " " + (ys[i] + 58) + " L" + mx + " " + dip +
+        " L" + (xs[i + 1] - 52) + " " + (ys[i + 1] + 58);
     }
     var edges = "";
     for (var i = 0; i < n - 1; i++) {
@@ -1119,7 +1121,7 @@
         (i === active ? ' id="scene-edge-' + active + '" data-edge="' + active + '" data-active="1"' : "") +
         ' d="' + segPath(i) + '"/>';
       if (i === active + 1) { /* status badge on the next, still-closed hop */
-        var qx = Math.round((xs[i] + xs[i + 1]) / 2), qy = Math.max(ys[i], ys[i + 1]) + 80 - 30; /* badge floats above the line */
+        var qx = Math.round((xs[i] + xs[i + 1]) / 2), qy = Math.max(ys[i], ys[i + 1]) + 132 - 30; /* badge floats above the line */
         edges += '<g class="pipe-badge queued"><rect x="' + (qx - 34) + '" y="' + (qy - 13) +
           '" width="68" height="26" rx="13"/><text x="' + qx + '" y="' + (qy + 5) +
           '" text-anchor="middle">queued</text></g>';
@@ -1131,24 +1133,24 @@
         (i === active + 1 ? "target" : "upcoming"));
       var f = KIND_FILLS[kind] || NODE_PASTELS[i % NODE_PASTELS.length];
       if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
-      var scale = state === "target" ? 1.38 : (state === "source" ? 1.3 : 1.16);
+      var scale = state === "target" ? 1.62 : (state === "source" ? 1.54 : 1.34);
       var badge = "";
-      if (state === "done") badge = '<g class="pipe-badge done"><rect x="-30" y="-84" width="60" height="24" rx="12"/>' +
-        '<text x="0" y="-68" text-anchor="middle">done</text></g>';
+      if (state === "done") badge = '<g class="pipe-badge done"><rect x="-30" y="-148" width="60" height="24" rx="12"/>' +
+        '<text x="0" y="-132" text-anchor="middle">done</text></g>';
       if (state === "target") badge = '<g class="processing-bubble pipe-processing" data-processing aria-hidden="true">' +
-         '<rect x="-34" y="-88" width="68" height="26" rx="13"/>' +
-        '<circle cx="-14" cy="-75" r="4"/><circle cx="0" cy="-75" r="4"/><circle cx="14" cy="-75" r="4"/></g>';
+         '<rect x="-34" y="-154" width="68" height="26" rx="13"/>' +
+        '<circle cx="-14" cy="-141" r="4"/><circle cx="0" cy="-141" r="4"/><circle cx="14" cy="-141" r="4"/></g>';
       return '<g class="pipe-node ' + state + '" data-node="' + i + '" data-art="' + kind +
         '" transform="translate(' + xs[i] + " " + ys[i] + ')" tabindex="0" role="img" aria-label="' +
         esc(node[0] + " — " + node[1] + (state === "upcoming" ? " (upcoming)" : "")) +
         '" style="--node-scale:' + scale + ";animation-delay:" + (i * 90) + 'ms">' +
         '<g class="pipe-art">' + isoBlock(kind, f[0], f[1]) + "</g>" + badge +
-        '<text class="pipe-name" x="0" y="134" text-anchor="middle">' + esc(node[0]) + "</text>" +
-        '<text class="pipe-sub" x="0" y="156" text-anchor="middle">' + esc(node[1]) + "</text></g>";
+        '<text class="pipe-name" x="0" y="' + Math.round(80 + 59 * scale) + '" text-anchor="middle">' + esc(node[0]) + "</text>" +
+        '<text class="pipe-sub" x="0" y="' + Math.round(104 + 59 * scale) + '" text-anchor="middle">' + esc(node[1]) + "</text></g>";
     }).join("");
     var pair = PACKET_TRANSFORM[lesson.archetype] ||
       [PACKET_LABELS[lesson.archetype] || "request", PACKET_LABELS[lesson.archetype] || "request"];
-    var pillW = Math.min(116, Math.max(pair[0].length, pair[1].length) * 7.2 + 38);
+    var pillW = Math.min(138, Math.max(pair[0].length, pair[1].length) * 8.4 + 44);
     var trail = "";
     for (var t = 0; t < 3; t++) {
       trail += '<circle class="packet-trail hop-' + t + '" data-token r="' + (5.5 - t * 1.4) +
@@ -1157,7 +1159,7 @@
     function packetPill(id) {
       return '<g class="packet-pill" data-packet="' + id + '" data-label-before="' + esc(pair[0]) +
         '" data-label-after="' + esc(pair[1]) + '" transform="translate(-80 -80)"><g data-packet-scale>' +
-         '<rect x="' + (-pillW / 2) + '" y="-15" width="' + pillW + '" height="30" rx="15"/>' +
+         '<rect x="' + (-pillW / 2) + '" y="-17" width="' + pillW + '" height="34" rx="17"/>' +
         '<circle cx="' + (-pillW / 2 + 15) + '" cy="0" r="4.5" fill="#fff"/>' +
         '<text data-packet-label x="8" y="5" text-anchor="middle"' +
         (Math.max(pair[0].length, pair[1].length) * 7.2 > pillW - 36
@@ -1170,7 +1172,7 @@
       '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
       esc(BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
       detailCardHTML(lesson, active) +
-      '<svg class="pipeline-svg" viewBox="0 0 1000 348" role="img" aria-label="' +
+      '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Pipeline: " + a.nodes.map(function (x) { return x[0]; }).join(", ")) + '">' +
       edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
@@ -1349,7 +1351,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229v" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229w" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -2023,13 +2025,13 @@
       '<div id="stage-diagram">' + diagramSVG(lesson, initialStep, steps[initialStep]) + "</div>" +
       '<button type="button" class="camera-reset" id="camera-reset" hidden>Reset view</button></div>' +
       '<div class="caption-bar" id="caption-line"' + (state.captions ? "" : " hidden") +
-      ' aria-live="polite"><p id="step-text"></p><span class="paused-pill" id="paused-pill" hidden>Paused</span></div></div>' +
+      ' aria-live="polite"><p id="step-text"></p><span class="paused-pill" id="paused-pill" hidden>Paused</span></div>' +
       '<div class="stage-footer"><span class="legend" aria-label="Diagram colour legend">' +
       '<span class="legend-item"><span class="legend-dot packet"></span><span id="legend-packet">Packet</span></span>' +
       '<span class="legend-item"><span class="legend-dot context"></span><span id="legend-context">Context</span></span>' +
       '<span class="legend-item"><span class="legend-dot answer"></span>Answer</span>' +
       '<span class="legend-item"><span class="legend-line"></span>Flow</span></span>' +
-      '<span class="stage-hint">Drag to pan \u00b7 Ctrl+scroll to zoom \u00b7 double-click resets</span></div>' +
+      '<span class="stage-hint">Drag to pan \u00b7 Ctrl+scroll to zoom \u00b7 double-click resets</span></div></div>' +
       '<span class="step-label" id="step-label" hidden></span>' +
       '<div class="segments" id="segments" role="tablist" aria-label="Lesson scenes" style="--seg-n:' +
       steps.length + ";--seg-fill:" + (steps.length > 1 ? initialStep / (steps.length - 1) : 0) + '">' +

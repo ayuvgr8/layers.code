@@ -675,7 +675,7 @@ window.LAYERS_DATA = {
    "name": "AI Agents & LLMs",
    "description": "The friendly on-ramp: how language models work, how to prompt them well, and how to turn them into agents that use tools, remember context and ship to real users.",
    "color": "#2563eb",
-   "tile": "blue",
+   "tile": "green",
    "icon": "spark",
    "modules": [
     {
@@ -933,7 +933,7 @@ window.LAYERS_DATA = {
    "name": "AIOps & MLOps",
    "description": "Run intelligent systems without flying blind: telemetry that explains itself, incidents that heal faster, and models that ship, drift-check and retrain like real software.",
    "color": "#0f766e",
-   "tile": "teal",
+   "tile": "sky",
    "icon": "pulse",
    "modules": [
     {
@@ -1145,7 +1145,7 @@ window.LAYERS_DATA = {
    "name": "System Design",
    "description": "Design systems that stay fast, affordable and available as usage grows — building blocks first, then complete case studies.",
    "color": "#b45309",
-   "tile": "amber",
+   "tile": "peach",
    "icon": "grid",
    "modules": [
     {
@@ -1522,7 +1522,7 @@ window.LAYERS_DATA = {
    "name": "Programming: .NET, Java & Python",
    "description": "Write code that stays readable as it grows: language foundations, object design, and the three ecosystems teams actually ship in.",
    "color": "#2563eb",
-   "tile": "sky",
+   "tile": "pink",
    "icon": "code",
    "modules": [
     {
@@ -1861,7 +1861,7 @@ window.LAYERS_DATA = {
    "name": "DevOps & DevSecOps",
    "description": "Ship safely and often: pipelines, containers, Kubernetes, infrastructure as code and reliability practice.",
    "color": "#0f766e",
-   "tile": "teal",
+   "tile": "mint",
    "icon": "gear",
    "modules": [
     {
@@ -2111,7 +2111,7 @@ window.LAYERS_DATA = {
    "name": "Data Structures & Algorithms",
    "description": "The classic toolkit, visualised: arrays to graphs, sorting to dynamic programming, with the trade-offs made visible.",
    "color": "#b45309",
-   "tile": "amber",
+   "tile": "lilac",
    "icon": "tree",
    "modules": [
     {
@@ -2471,7 +2471,7 @@ window.LAYERS_DATA = {
    "name": "Project Management",
    "description": "Plan, estimate, communicate and close: delivery practice without the theatre.",
    "color": "#be185d",
-   "tile": "pink",
+   "tile": "tan",
    "icon": "chart",
    "modules": [
     {
@@ -2652,7 +2652,7 @@ window.LAYERS_DATA = {
    "name": "SDLC & ADLC",
    "description": "The software lifecycle end to end, including where AI assistants now sit inside it.",
    "color": "#4f46e5",
-   "tile": "lavender",
+   "tile": "blue",
    "icon": "cycle",
    "modules": [
     {
@@ -2810,7 +2810,7 @@ window.LAYERS_DATA = {
    "name": "Networking, APIs & Architecture",
    "description": "How requests travel and systems connect: packets, HTTP, API design and architecture patterns.",
    "color": "#0369a1",
-   "tile": "blue",
+   "tile": "teal",
    "icon": "globe",
    "modules": [
     {
@@ -3187,7 +3187,7 @@ window.LAYERS_DATA = {
    "name": "Cybersecurity",
    "description": "Think like an attacker, build like a defender: identity, app security, networks and operations.",
    "color": "#dc2626",
-   "tile": "pink",
+   "tile": "amber",
    "icon": "shield",
    "modules": [
     {
@@ -3423,7 +3423,7 @@ window.LAYERS_DATA = {
    "name": "Data Engineering & Big Data",
    "description": "Pipelines that move and shape data reliably: ingestion, storage, transforms, streaming and governance.",
    "color": "#0e7490",
-   "tile": "teal",
+   "tile": "rose",
    "icon": "database",
    "modules": [
     {
@@ -3908,7 +3908,7 @@ window.LAYERS_DATA = {
    "name": "Marketing & Web Growth",
    "description": "Grow an audience honestly: positioning, content, paid acquisition, retention and experiments.",
    "color": "#ea580c",
-   "tile": "peach",
+   "tile": "cyan",
    "icon": "megaphone",
    "modules": [
     {
@@ -4168,7 +4168,7 @@ window.LAYERS_DATA = {
    "name": "Story Concepts",
    "description": "How stories work: structure, character, conflict, dialogue, worlds, pacing and endings.",
    "color": "#9333ea",
-   "tile": "lavender",
+   "tile": "violet",
    "icon": "book",
    "modules": [
     {

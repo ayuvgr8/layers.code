@@ -2820,3 +2820,110 @@ html[data-theme="dark"] .controls.transport #btn-prev-step{background:var(--surf
 @media (max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
   .track-tabs{justify-content:flex-start}}
 @media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== stage fill + colour system (2026-12-29w) =====
+   Ayush: stage huge empty grey, blocks small in middle; design feeka,
+   no colour coding. Diagram now fills the canvas (1000x540 viewBox,
+   nodes 85..915 = 83% span, blocks ~1.6x, 2-node scenes spread wide);
+   caption pill + legend/hint live inside the stage bottom. Colour:
+   every track a distinct pastel tile + accent, module tiles tinted,
+   violet NEW, coloured level chips, chip dots, track-colour progress. */
+.stage.card{position:relative}
+.stage-canvas{position:relative;flex:1 1 auto;min-height:0;margin:10px 14px 0;
+  padding:0;overflow:hidden;background:var(--stage-bg)}
+.stage-viewport{position:absolute;inset:0;display:block;overflow:hidden}
+#stage-diagram{width:100%;height:100%;max-height:none}
+.stage-pipeline{width:100%;height:100%;max-width:none;margin:0}
+.pipeline-svg{width:100%;height:100%;display:block}
+.pipe-name{font-size:19px}
+.pipe-sub{font-size:14.5px}
+.packet-pill text{font-size:14.5px}
+.pipe-bubble{top:14px;font-size:.95rem;padding:10px 16px;max-width:min(280px,60%)}
+.spec-pipeline .pipe-bubble{top:14px;font-size:.95rem;padding:10px 16px}
+.pipe-detail{top:14px;right:16px;width:min(268px,44%);padding:13px 16px}
+.caption-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:44px;
+  z-index:6;margin:0;max-width:min(840px,92%);pointer-events:none}
+.stage-footer{position:absolute;left:18px;right:18px;bottom:12px;z-index:6;
+  padding:0;margin:0;display:flex;justify-content:space-between;align-items:center;
+  gap:16px;pointer-events:none;font-size:11.5px}
+.stage-hint{margin-left:auto;text-align:right}
+@media (max-width:1100px){
+  .stage-canvas{min-height:460px}
+  .caption-bar{bottom:40px}
+}
+@media (max-width:760px){
+  .stage-canvas{min-height:380px}
+  .stage-hint{display:none}
+  .pipe-detail{width:min(210px,52%)}
+}
+
+/* colour system: distinct pastel tile + accent per track */
+:root{
+  --tile-lavender:#E4DEFB;--ink-lavender:#5B3DF0;
+  --tile-green:#D8F0DC;--ink-green:#177245;
+  --tile-sky:#D9E9FC;--ink-sky:#1D5FD6;
+  --tile-peach:#FBE3D3;--ink-peach:#B45309;
+  --tile-pink:#FBDCE9;--ink-pink:#B02A63;
+  --tile-mint:#D3F2E6;--ink-mint:#0E7A5F;
+  --tile-lilac:#EFE0FA;--ink-lilac:#7C3AED;
+  --tile-tan:#F3E8CF;--ink-tan:#92600A;
+  --tile-blue:#DCE6FD;--ink-blue:#2456E6;
+  --tile-teal:#D2F0F2;--ink-teal:#0E6B78;
+  --tile-amber:#FBEBC8;--ink-amber:#A16207;
+  --tile-rose:#FBD9D9;--ink-rose:#B42318;
+  --tile-cyan:#D5F0FA;--ink-cyan:#0369A1;
+  --tile-violet:#E7DFFC;--ink-violet:#6D28D9;
+}
+.tile-lavender{background:var(--tile-lavender);color:var(--ink-lavender)}
+.tile-green{background:var(--tile-green);color:var(--ink-green)}
+.tile-sky{background:var(--tile-sky);color:var(--ink-sky)}
+.tile-peach{background:var(--tile-peach);color:var(--ink-peach)}
+.tile-pink{background:var(--tile-pink);color:var(--ink-pink)}
+.tile-mint{background:var(--tile-mint);color:var(--ink-mint)}
+.tile-lilac{background:var(--tile-lilac);color:var(--ink-lilac)}
+.tile-tan{background:var(--tile-tan);color:var(--ink-tan)}
+.tile-blue{background:var(--tile-blue);color:var(--ink-blue)}
+.tile-teal{background:var(--tile-teal);color:var(--ink-teal)}
+.tile-amber{background:var(--tile-amber);color:var(--ink-amber)}
+.tile-rose{background:var(--tile-rose);color:var(--ink-rose)}
+.tile-cyan{background:var(--tile-cyan);color:var(--ink-cyan)}
+.tile-violet{background:var(--tile-violet);color:var(--ink-violet)}
+.track-card .track-tile,.outline .track-tile{box-shadow:inset 0 0 0 1px rgba(22,34,47,.05)}
+.track-card{border-top:3px solid color-mix(in srgb,var(--track-color,#2456E6) 55%,#fff)}
+.track-card .progress-bar>i{background:var(--track-color,#2456E6)}
+.module-card{border-top:3px solid color-mix(in srgb,var(--track-color,#2456E6) 45%,#fff)}
+.module-card .module-eyebrow{color:color-mix(in srgb,var(--track-color,#2456E6) 78%,#16222F)}
+/* module tiles pastel tinted, rotating */
+.mod-tile-0{background:var(--tile-lavender);color:var(--ink-lavender)}
+.mod-tile-1{background:var(--tile-pink);color:var(--ink-pink)}
+.mod-tile-2{background:var(--tile-sky);color:var(--ink-sky)}
+.mod-tile-3{background:var(--tile-peach);color:var(--ink-peach)}
+.mod-tile-4{background:var(--tile-green);color:var(--ink-green)}
+.mod-tile-5{background:var(--tile-mint);color:var(--ink-mint)}
+.outline .outline-mod-tile.mod-tile-0{background:var(--tile-lavender);color:var(--ink-lavender)}
+.outline .outline-mod-tile.mod-tile-1{background:var(--tile-pink);color:var(--ink-pink)}
+.outline .outline-mod-tile.mod-tile-2{background:var(--tile-sky);color:var(--ink-sky)}
+.outline .outline-mod-tile.mod-tile-3{background:var(--tile-peach);color:var(--ink-peach)}
+.outline .outline-mod-tile.mod-tile-4{background:var(--tile-green);color:var(--ink-green)}
+.outline .outline-mod-tile.mod-tile-5{background:var(--tile-mint);color:var(--ink-mint)}
+.outline .outline-module[open] .outline-mod-tile{background:var(--primary);color:#fff}
+.dash-stat-tile,.how-icon{box-shadow:inset 0 0 0 1px rgba(22,34,47,.05)}
+/* NEW violet, level chips coloured */
+.new-badge{background:linear-gradient(92deg,#7C3AED,#5B3DF0);color:#fff;border-color:transparent;
+  font-weight:800;letter-spacing:.05em}
+.chip.level-Beginner{background:var(--tile-green);color:var(--ink-green);border-color:transparent}
+.chip.level-Intermediate{background:var(--tile-peach);color:var(--ink-peach);border-color:transparent}
+.chip.level-Advanced{background:var(--tile-pink);color:var(--ink-rose);border-color:transparent}
+.module-chip{background:var(--tile-lavender);color:var(--ink-lavender)}
+/* topic chip dots + active tint */
+.topic-dot{width:9px;height:9px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(22,34,47,.12)}
+.topic-chip.on .topic-dot{box-shadow:0 0 0 2px rgba(255,255,255,.55)}
+/* stepper + scene chips tinted */
+.scene-eyebrow,.explain-chip{background:var(--tile-tan);color:var(--ink-tan);
+  border-radius:999px;padding:3px 10px;font-weight:800}
+.segment.seen .segment-circle{background:var(--tile-green);border-color:#BFE3CB;color:var(--ink-green)}
+.segment.on .segment-circle{background:linear-gradient(145deg,#2E63F0,#1D44C4);border-color:#1D44C4}
+.segments::after{background:linear-gradient(90deg,#2456E6,#7C3AED)}
+.key-idea{background:#F1EBFD;border-left-color:#7C3AED}
+html[data-theme="dark"] .key-idea{background:#241B3D}
+html[data-theme="dark"] .scene-eyebrow,html[data-theme="dark"] .explain-chip{background:#3A2F14;color:#F0C36D}
