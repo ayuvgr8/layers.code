@@ -317,3 +317,31 @@ until Quiz button (transport left) opens panel in center; Back to lesson /
 Lesson toggle returns. Lesson prev/next compact 72px cards inside center
 column only. No footer. Responsive collapse 1100/760 (page scroll returns).
 Assets v=20261229u, not pushed at writing.
+
+## Catalog modules exact layout (2026-12-29v)
+Measured proportions, original content, no footer: container max 1285
+centered (24px pad), header 70; hero card r20 pad30 H1 36 buttons 48;
+stats 5 equal gap15 r18 pad18 icon36 value28; banner r20; dashboard
+11fr/9fr gap18 r18; search 635x56 centered r16; chips 38 pill gap10
+active navy #14213D; track header eyebrow + H2 28; module grid 4col
+gap16, card min-height360 r18 pad20 icon40 count pill, eyebrow, title20,
+desc 2-line, lesson rows 40 pitch status20 title13.5 meta right,
+4 rows + show all; topic/track cards min-height216 r18; responsive
+module grid 3/2/1 (1100/860/560). Lesson title left-aligned under
+breadcrumb with chips right; Previous scene text contrast raised.
+Assets v=20261229v, not pushed at writing.
+
+## 14 tracks + core section removed (2026-12-29v)
+Ayush: build all tracks, skip Azure Cloud. Curriculum now 14 tracks /
+419 lessons: existing Advanced AI 10/70, AI Agents 8/24, AIOps 6/20,
+System Design 9/38 + Programming .NET/Java/Python 7/35, DevOps 8/23,
+DSA 10/35, Project Management 5/17, SDLC & ADLC 4/15, Networking/APIs/
+Architecture 9/38, Cybersecurity 6/23, Data Engineering 13/48,
+Marketing 6/26, Story Concepts 7/7. Original module/lesson names and
+descriptions; new lessons use generated scenes, 28 core stay
+hand-authored with star badges in catalog/outline. Counts dynamic
+(LESSONS/TRACKS length) in UI; meta/sitemap updated (439 URLs).
+'Start here: 28 core lessons' section removed entirely (confusing);
+home = dashboard hero/stats/banner/split, then search, topic cards for
+all 14 tracks, modules (short track tabs), Five Layers, popular, how.
+Landing likewise hero/stats/topic cards/how/Five Layers/FAQ/CTA.

@@ -6,7 +6,7 @@ Layers is a free visual learning app: animated diagrams show requests, tool
 calls and tokens moving between components while each scene is explained and
 narrated aloud. Light pastel design by default, with a dark theme toggle.
 
-## Curriculum — 4 tracks · 152 lessons · ~26.5 hours
+## Curriculum — 14 tracks · 419 lessons
 
 | Track | Modules | Lessons | Focus |
 |---|---|---|---|
@@ -67,7 +67,7 @@ pinned CDN with a full offline/`file://` fallback (see Credits).
 |--------------|------------------------------------------------------|
 | `index.html` | App shell, header (with lesson-count pill), footer   |
 | `styles.css` | Light pastel design system + dark theme              |
-| `data.js`    | Curriculum: 4 tracks → modules → 152 lessons         |
+| `data.js`    | Curriculum: 14 tracks → modules → 419 lessons         |
 | `content.js` | 28 hand-authored flagship (★ Core) lessons           |
 | `sw.js`      | Service worker: offline shell, network-first code    |
 | `app.js`     | Router, views, diagram archetypes, player, quizzes   |

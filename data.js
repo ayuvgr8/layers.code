@@ -1,9 +1,12 @@
 // Layers curriculum data — original titles and descriptions.
-// Four tracks: Advanced AI (10 modules / 70 lessons), AI Agents & LLMs
-// (8 modules / 24 lessons), AIOps & MLOps (6 modules / 20 lessons) and
-// System Design (9 modules / 38 lessons) — 152 lessons total.
-// Steps, takeaways and quizzes are generated in
-// app.js from each lesson's archetype + metadata.
+// Fourteen tracks, 419 lessons (Azure Cloud intentionally skipped):
+// Advanced AI 10/70, AI Agents & LLMs 8/24, AIOps & MLOps 6/20,
+// System Design 9/38, Programming 7/35, DevOps 8/23, DSA 10/35,
+// Project Management 5/17, SDLC & ADLC 4/15, Networking/APIs 9/38,
+// Cybersecurity 6/23, Data Engineering 13/48, Marketing 6/26,
+// Story Concepts 7/7. 28 core lessons stay hand-authored in content.js.
+// Steps, takeaways and quizzes are generated in app.js from each
+// lesson's archetype + metadata.
 window.LAYERS_DATA = {
  "tracks": [
   {
@@ -1509,6 +1512,2767 @@ window.LAYERS_DATA = {
        "level": "Advanced",
        "minutes": 13,
        "archetype": "pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "programming-dotnet-java-python",
+   "name": "Programming: .NET, Java & Python",
+   "description": "Write code that stays readable as it grows: language foundations, object design, and the three ecosystems teams actually ship in.",
+   "color": "#2563eb",
+   "tile": "sky",
+   "icon": "code",
+   "modules": [
+    {
+     "eyebrow": "Programming 01",
+     "title": "Language Foundations",
+     "description": "Types, control flow, collections and errors: the ground every language stands on.",
+     "lessons": [
+      {
+       "id": "types-values-and-memory",
+       "title": "Types, Values and Memory",
+       "blurb": "See types, Values and Memory as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "control-flow-and-functions",
+       "title": "Control Flow and Functions",
+       "blurb": "A plain-words walk through control Flow and Functions, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "strings-and-collections",
+       "title": "Strings and Collections",
+       "blurb": "Watch strings and Collections step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "errors-and-exceptions",
+       "title": "Errors and Exceptions",
+       "blurb": "Understand errors and Exceptions by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "modules-and-packages",
+       "title": "Modules and Packages",
+       "blurb": "See modules and Packages as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Programming 02",
+     "title": "Object-Oriented Design",
+     "description": "Classes, interfaces and patterns that keep change cheap instead of scary.",
+     "lessons": [
+      {
+       "id": "classes-and-objects",
+       "title": "Classes and Objects",
+       "blurb": "A plain-words walk through classes and Objects, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "inheritance-vs-composition",
+       "title": "Inheritance vs Composition",
+       "blurb": "Watch inheritance vs Composition step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "interfaces-and-polymorphism",
+       "title": "Interfaces and Polymorphism",
+       "blurb": "Understand interfaces and Polymorphism by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "solid-in-practice",
+       "title": "SOLID in Practice",
+       "blurb": "See sOLID in Practice as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "design-patterns-that-earn-their-keep",
+       "title": "Design Patterns That Earn Their Keep",
+       "blurb": "A plain-words walk through design Patterns That Earn Their Keep, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Programming 03",
+     "title": ".NET in Practice",
+     "description": "C# and ASP.NET Core: the request pipeline, dependency injection and data access.",
+     "lessons": [
+      {
+       "id": "c-essentials",
+       "title": "C# Essentials",
+       "blurb": "Watch c# Essentials step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "aspdotnet-core-request-pipeline",
+       "title": "ASP.NET Core Request Pipeline",
+       "blurb": "Understand aSP.NET Core Request Pipeline by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "dependency-injection-in-dotnet",
+       "title": "Dependency Injection in .NET",
+       "blurb": "See dependency Injection in .NET as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "entity-framework-core-basics",
+       "title": "Entity Framework Core Basics",
+       "blurb": "A plain-words walk through entity Framework Core Basics, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "async-and-await-in-c",
+       "title": "Async and Await in C#",
+       "blurb": "Watch async and Await in C# step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Programming 04",
+     "title": "Java in Practice",
+     "description": "Java and Spring Boot: collections, services, the JVM and concurrency.",
+     "lessons": [
+      {
+       "id": "java-essentials",
+       "title": "Java Essentials",
+       "blurb": "Understand java Essentials by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "collections-and-generics",
+       "title": "Collections and Generics",
+       "blurb": "See collections and Generics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "spring-boot-services",
+       "title": "Spring Boot Services",
+       "blurb": "A plain-words walk through spring Boot Services, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "jvm-memory-and-garbage-collection",
+       "title": "JVM Memory and Garbage Collection",
+       "blurb": "Watch jVM Memory and Garbage Collection step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "concurrency-in-java",
+       "title": "Concurrency in Java",
+       "blurb": "Understand concurrency in Java by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Programming 05",
+     "title": "Python in Practice",
+     "description": "Python services with typing, packaging, FastAPI and tests that run fast.",
+     "lessons": [
+      {
+       "id": "python-essentials",
+       "title": "Python Essentials",
+       "blurb": "See python Essentials as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "virtual-environments-and-packaging",
+       "title": "Virtual Environments and Packaging",
+       "blurb": "A plain-words walk through virtual Environments and Packaging, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "fastapi-services",
+       "title": "FastAPI Services",
+       "blurb": "Watch fastAPI Services step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "data-classes-and-typing",
+       "title": "Data Classes and Typing",
+       "blurb": "Understand data Classes and Typing by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "testing-python-code",
+       "title": "Testing Python Code",
+       "blurb": "See testing Python Code as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Programming 06",
+     "title": "APIs and Data Access",
+     "description": "REST design, SQL, ORMs, caching and background work from the application side.",
+     "lessons": [
+      {
+       "id": "rest-api-design-for-developers",
+       "title": "REST API Design for Developers",
+       "blurb": "A plain-words walk through rEST API Design for Developers, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "sql-for-developers",
+       "title": "SQL for Developers",
+       "blurb": "Watch sQL for Developers step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "orms-and-query-performance",
+       "title": "ORMs and Query Performance",
+       "blurb": "Understand oRMs and Query Performance by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "caching-in-application-code",
+       "title": "Caching in Application Code",
+       "blurb": "See caching in Application Code as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "background-jobs-and-queues",
+       "title": "Background Jobs and Queues",
+       "blurb": "A plain-words walk through background Jobs and Queues, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Programming 07",
+     "title": "Quality and Tooling",
+     "description": "Testing, debugging, Git and review habits that keep a codebase healthy.",
+     "lessons": [
+      {
+       "id": "unit-testing-that-catches-bugs",
+       "title": "Unit Testing That Catches Bugs",
+       "blurb": "Watch unit Testing That Catches Bugs step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "debugging-systematically",
+       "title": "Debugging Systematically",
+       "blurb": "Understand debugging Systematically by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "git-workflows-for-teams",
+       "title": "Git Workflows for Teams",
+       "blurb": "See git Workflows for Teams as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "code-review-habits",
+       "title": "Code Review Habits",
+       "blurb": "A plain-words walk through code Review Habits, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "refactoring-safely",
+       "title": "Refactoring Safely",
+       "blurb": "Watch refactoring Safely step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "system"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "devops-and-devsecops",
+   "name": "DevOps & DevSecOps",
+   "description": "Ship safely and often: pipelines, containers, Kubernetes, infrastructure as code and reliability practice.",
+   "color": "#0f766e",
+   "tile": "teal",
+   "icon": "gear",
+   "modules": [
+    {
+     "eyebrow": "DevOps 01",
+     "title": "Version Control and CI",
+     "description": "Branching, continuous integration and build artifacts you can trust.",
+     "lessons": [
+      {
+       "id": "git-branching-strategies",
+       "title": "Git Branching Strategies",
+       "blurb": "See git Branching Strategies as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "deploy"
+      },
+      {
+       "id": "continuous-integration-pipelines",
+       "title": "Continuous Integration Pipelines",
+       "blurb": "A plain-words walk through continuous Integration Pipelines, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "deploy"
+      },
+      {
+       "id": "build-caching-and-artifacts",
+       "title": "Build Caching and Artifacts",
+       "blurb": "Watch build Caching and Artifacts step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 02",
+     "title": "Containers",
+     "description": "Images layer by layer, container networking and registry security.",
+     "lessons": [
+      {
+       "id": "docker-images-layer-by-layer",
+       "title": "Docker Images Layer by Layer",
+       "blurb": "A plain-words walk through docker Images Layer by Layer, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "deploy"
+      },
+      {
+       "id": "container-networking-basics",
+       "title": "Container Networking Basics",
+       "blurb": "Watch container Networking Basics step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "deploy"
+      },
+      {
+       "id": "registries-and-image-security",
+       "title": "Registries and Image Security",
+       "blurb": "Understand registries and Image Security by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 03",
+     "title": "Kubernetes",
+     "description": "Pods, services, config and scaling: running containers as a system.",
+     "lessons": [
+      {
+       "id": "pods-deployments-and-services",
+       "title": "Pods, Deployments and Services",
+       "blurb": "Watch pods, Deployments and Services step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "deploy"
+      },
+      {
+       "id": "config-secrets-and-storage",
+       "title": "Config, Secrets and Storage",
+       "blurb": "Understand config, Secrets and Storage by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "deploy"
+      },
+      {
+       "id": "scaling-and-self-healing",
+       "title": "Scaling and Self-Healing",
+       "blurb": "See scaling and Self-Healing as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 04",
+     "title": "Infrastructure as Code",
+     "description": "Declarative infrastructure, state, drift and policy checks.",
+     "lessons": [
+      {
+       "id": "terraform-state-and-modules",
+       "title": "Terraform State and Modules",
+       "blurb": "Understand terraform State and Modules by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "deploy"
+      },
+      {
+       "id": "declarative-vs-imperative-ops",
+       "title": "Declarative vs Imperative Ops",
+       "blurb": "See declarative vs Imperative Ops as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "deploy"
+      },
+      {
+       "id": "drift-detection-and-policy",
+       "title": "Drift Detection and Policy",
+       "blurb": "A plain-words walk through drift Detection and Policy, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 05",
+     "title": "Cloud Foundations",
+     "description": "Compute, storage, networks, identity and cost controls.",
+     "lessons": [
+      {
+       "id": "compute-storage-and-networks",
+       "title": "Compute, Storage and Networks",
+       "blurb": "See compute, Storage and Networks as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "deploy"
+      },
+      {
+       "id": "identity-and-access-basics",
+       "title": "Identity and Access Basics",
+       "blurb": "A plain-words walk through identity and Access Basics, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "deploy"
+      },
+      {
+       "id": "cost-controls-and-budgets",
+       "title": "Cost Controls and Budgets",
+       "blurb": "Watch cost Controls and Budgets step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 06",
+     "title": "Release Engineering",
+     "description": "Canaries, feature flags and rollbacks without panic.",
+     "lessons": [
+      {
+       "id": "blue-green-and-canary-releases",
+       "title": "Blue-Green and Canary Releases",
+       "blurb": "A plain-words walk through blue-Green and Canary Releases, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "deploy"
+      },
+      {
+       "id": "feature-flags-in-production",
+       "title": "Feature Flags in Production",
+       "blurb": "Watch feature Flags in Production step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "deploy"
+      },
+      {
+       "id": "rollbacks-without-panic",
+       "title": "Rollbacks Without Panic",
+       "blurb": "Understand rollbacks Without Panic by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 07",
+     "title": "Observability and Incidents",
+     "description": "Metrics, logs, traces, alerts and calm incident response.",
+     "lessons": [
+      {
+       "id": "metrics-logs-and-traces-for-ops",
+       "title": "Metrics, Logs and Traces for Ops",
+       "blurb": "Watch metrics, Logs and Traces for Ops step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "deploy"
+      },
+      {
+       "id": "alerting-on-symptoms",
+       "title": "Alerting on Symptoms",
+       "blurb": "Understand alerting on Symptoms by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "deploy"
+      },
+      {
+       "id": "incident-response-basics",
+       "title": "Incident Response Basics",
+       "blurb": "See incident Response Basics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "deploy"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DevOps 08",
+     "title": "Reliability",
+     "description": "Error budgets and capacity planning for systems people depend on.",
+     "lessons": [
+      {
+       "id": "slis-slos-and-error-budgets",
+       "title": "SLIs, SLOs and Error Budgets",
+       "blurb": "Understand sLIs, SLOs and Error Budgets by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "deploy"
+      },
+      {
+       "id": "capacity-planning",
+       "title": "Capacity Planning",
+       "blurb": "See capacity Planning as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "deploy"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-structures-and-algorithms",
+   "name": "Data Structures & Algorithms",
+   "description": "The classic toolkit, visualised: arrays to graphs, sorting to dynamic programming, with the trade-offs made visible.",
+   "color": "#b45309",
+   "tile": "amber",
+   "icon": "tree",
+   "modules": [
+    {
+     "eyebrow": "DSA 01",
+     "title": "Arrays and Strings",
+     "description": "Pointers, windows and prefix sums over the simplest structure there is.",
+     "lessons": [
+      {
+       "id": "two-pointers",
+       "title": "Two Pointers",
+       "blurb": "See two Pointers as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "sliding-windows",
+       "title": "Sliding Windows",
+       "blurb": "A plain-words walk through sliding Windows, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "prefix-sums",
+       "title": "Prefix Sums",
+       "blurb": "Watch prefix Sums step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "string-matching-basics",
+       "title": "String Matching Basics",
+       "blurb": "Understand string Matching Basics by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 02",
+     "title": "Hashing",
+     "description": "Hash maps inside: buckets, collisions and frequency counting.",
+     "lessons": [
+      {
+       "id": "hash-maps-inside",
+       "title": "Hash Maps Inside",
+       "blurb": "A plain-words walk through hash Maps Inside, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "sets-and-frequency-counting",
+       "title": "Sets and Frequency Counting",
+       "blurb": "Watch sets and Frequency Counting step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "collision-handling",
+       "title": "Collision Handling",
+       "blurb": "Understand collision Handling by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "hashing-for-caching",
+       "title": "Hashing for Caching",
+       "blurb": "See hashing for Caching as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 03",
+     "title": "Linked Lists and Stacks",
+     "description": "Pointer chasing, fast-slow tricks and monotonic stacks.",
+     "lessons": [
+      {
+       "id": "linked-list-operations",
+       "title": "Linked List Operations",
+       "blurb": "Watch linked List Operations step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "fast-and-slow-pointers",
+       "title": "Fast and Slow Pointers",
+       "blurb": "Understand fast and Slow Pointers by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "stacks-and-queues",
+       "title": "Stacks and Queues",
+       "blurb": "See stacks and Queues as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "monotonic-stacks",
+       "title": "Monotonic Stacks",
+       "blurb": "A plain-words walk through monotonic Stacks, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 04",
+     "title": "Trees",
+     "description": "Traversals, search trees, heaps and tries.",
+     "lessons": [
+      {
+       "id": "binary-tree-traversals",
+       "title": "Binary Tree Traversals",
+       "blurb": "Understand binary Tree Traversals by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "binary-search-trees",
+       "title": "Binary Search Trees",
+       "blurb": "See binary Search Trees as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "heaps-and-priority-queues",
+       "title": "Heaps and Priority Queues",
+       "blurb": "A plain-words walk through heaps and Priority Queues, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "tries",
+       "title": "Tries",
+       "blurb": "Watch tries step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 05",
+     "title": "Graphs",
+     "description": "Search, shortest paths, union-find and ordering by dependency.",
+     "lessons": [
+      {
+       "id": "bfs-and-dfs",
+       "title": "BFS and DFS",
+       "blurb": "See bFS and DFS as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "shortest-paths",
+       "title": "Shortest Paths",
+       "blurb": "A plain-words walk through shortest Paths, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "union-find",
+       "title": "Union-Find",
+       "blurb": "Watch union-Find step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "topological-sort",
+       "title": "Topological Sort",
+       "blurb": "Understand topological Sort by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 06",
+     "title": "Sorting and Searching",
+     "description": "Binary search variants and the sorts worth knowing cold.",
+     "lessons": [
+      {
+       "id": "binary-search-variants",
+       "title": "Binary Search Variants",
+       "blurb": "A plain-words walk through binary Search Variants, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "merge-sort-and-quick-sort",
+       "title": "Merge Sort and Quick Sort",
+       "blurb": "Watch merge Sort and Quick Sort step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "counting-sort-and-radix-sort",
+       "title": "Counting Sort and Radix Sort",
+       "blurb": "Understand counting Sort and Radix Sort by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 07",
+     "title": "Recursion and Backtracking",
+     "description": "Recursion trees, subsets, permutations and constraint search.",
+     "lessons": [
+      {
+       "id": "recursion-trees",
+       "title": "Recursion Trees",
+       "blurb": "Watch recursion Trees step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "subsets-and-permutations",
+       "title": "Subsets and Permutations",
+       "blurb": "Understand subsets and Permutations by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      },
+      {
+       "id": "constraint-backtracking",
+       "title": "Constraint Backtracking",
+       "blurb": "See constraint Backtracking as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 08",
+     "title": "Dynamic Programming",
+     "description": "Overlapping subproblems: memoisation, knapsack and sequence DP.",
+     "lessons": [
+      {
+       "id": "memoisation-vs-tabulation",
+       "title": "Memoisation vs Tabulation",
+       "blurb": "Understand memoisation vs Tabulation by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "knapsack-patterns",
+       "title": "Knapsack Patterns",
+       "blurb": "See knapsack Patterns as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "system"
+      },
+      {
+       "id": "sequence-dp",
+       "title": "Sequence DP",
+       "blurb": "A plain-words walk through sequence DP, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 09",
+     "title": "Greedy and Intervals",
+     "description": "Interval scheduling, exchange arguments and Huffman coding.",
+     "lessons": [
+      {
+       "id": "interval-scheduling",
+       "title": "Interval Scheduling",
+       "blurb": "See interval Scheduling as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "greedy-proofs-by-exchange",
+       "title": "Greedy Proofs by Exchange",
+       "blurb": "A plain-words walk through greedy Proofs by Exchange, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      },
+      {
+       "id": "huffman-coding",
+       "title": "Huffman Coding",
+       "blurb": "Watch huffman Coding step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "system"
+      }
+     ]
+    },
+    {
+     "eyebrow": "DSA 10",
+     "title": "Advanced Structures",
+     "description": "Segment trees, Fenwick trees and graph algorithms at scale.",
+     "lessons": [
+      {
+       "id": "segment-trees",
+       "title": "Segment Trees",
+       "blurb": "A plain-words walk through segment Trees, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "system"
+      },
+      {
+       "id": "fenwick-trees",
+       "title": "Fenwick Trees",
+       "blurb": "Watch fenwick Trees step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "system"
+      },
+      {
+       "id": "graph-algorithms-at-scale",
+       "title": "Graph Algorithms at Scale",
+       "blurb": "Understand graph Algorithms at Scale by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "system"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "project-management",
+   "name": "Project Management",
+   "description": "Plan, estimate, communicate and close: delivery practice without the theatre.",
+   "color": "#be185d",
+   "tile": "pink",
+   "icon": "chart",
+   "modules": [
+    {
+     "eyebrow": "Project Mgmt 01",
+     "title": "Foundations",
+     "description": "Scope, stakeholders and charters: starting a project on purpose.",
+     "lessons": [
+      {
+       "id": "what-project-managers-actually-do",
+       "title": "What Project Managers Actually Do",
+       "blurb": "See what Project Managers Actually Do as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "scope-time-and-cost",
+       "title": "Scope, Time and Cost",
+       "blurb": "A plain-words walk through scope, Time and Cost, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "stakeholders-and-sponsors",
+       "title": "Stakeholders and Sponsors",
+       "blurb": "Watch stakeholders and Sponsors step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "project-charters",
+       "title": "Project Charters",
+       "blurb": "Understand project Charters by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Project Mgmt 02",
+     "title": "Planning",
+     "description": "Breakdown structures, estimates, schedules and risk registers.",
+     "lessons": [
+      {
+       "id": "work-breakdown-structures",
+       "title": "Work Breakdown Structures",
+       "blurb": "A plain-words walk through work Breakdown Structures, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "estimation-techniques",
+       "title": "Estimation Techniques",
+       "blurb": "Watch estimation Techniques step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "schedules-and-critical-path",
+       "title": "Schedules and Critical Path",
+       "blurb": "Understand schedules and Critical Path by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "risk-registers",
+       "title": "Risk Registers",
+       "blurb": "See risk Registers as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Project Mgmt 03",
+     "title": "Agile Delivery",
+     "description": "Scrum, Kanban and backlog refinement in real teams.",
+     "lessons": [
+      {
+       "id": "scrum-roles-and-events",
+       "title": "Scrum Roles and Events",
+       "blurb": "Watch scrum Roles and Events step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "kanban-flow",
+       "title": "Kanban Flow",
+       "blurb": "Understand kanban Flow by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "backlog-refinement",
+       "title": "Backlog Refinement",
+       "blurb": "See backlog Refinement as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Project Mgmt 04",
+     "title": "Communication",
+     "description": "Status that informs, hard conversations and decision logs.",
+     "lessons": [
+      {
+       "id": "status-reporting-that-works",
+       "title": "Status Reporting That Works",
+       "blurb": "Understand status Reporting That Works by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "difficult-conversations",
+       "title": "Difficult Conversations",
+       "blurb": "See difficult Conversations as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "decision-logs",
+       "title": "Decision Logs",
+       "blurb": "A plain-words walk through decision Logs, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Project Mgmt 05",
+     "title": "Closing and Improvement",
+     "description": "Retrospectives, benefits tracking and lessons that stick.",
+     "lessons": [
+      {
+       "id": "retrospectives-that-change-things",
+       "title": "Retrospectives That Change Things",
+       "blurb": "See retrospectives That Change Things as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "benefits-tracking",
+       "title": "Benefits Tracking",
+       "blurb": "A plain-words walk through benefits Tracking, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "lessons-learned",
+       "title": "Lessons Learned",
+       "blurb": "Watch lessons Learned step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sdlc-and-adlc",
+   "name": "SDLC & ADLC",
+   "description": "The software lifecycle end to end, including where AI assistants now sit inside it.",
+   "color": "#4f46e5",
+   "tile": "lavender",
+   "icon": "cycle",
+   "modules": [
+    {
+     "eyebrow": "SDLC & ADLC 01",
+     "title": "Requirements and Design",
+     "description": "Requirements, stories, decision records and prototypes.",
+     "lessons": [
+      {
+       "id": "gathering-requirements",
+       "title": "Gathering Requirements",
+       "blurb": "See gathering Requirements as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "user-stories-and-acceptance-criteria",
+       "title": "User Stories and Acceptance Criteria",
+       "blurb": "A plain-words walk through user Stories and Acceptance Criteria, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "architecture-decision-records",
+       "title": "Architecture Decision Records",
+       "blurb": "Watch architecture Decision Records step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "prototyping-to-learn",
+       "title": "Prototyping to Learn",
+       "blurb": "Understand prototyping to Learn by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "SDLC & ADLC 02",
+     "title": "Build and Review",
+     "description": "Branching, standards, technical debt and pairing.",
+     "lessons": [
+      {
+       "id": "branching-and-code-review",
+       "title": "Branching and Code Review",
+       "blurb": "A plain-words walk through branching and Code Review, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "coding-standards",
+       "title": "Coding Standards",
+       "blurb": "Watch coding Standards step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "technical-debt-management",
+       "title": "Technical Debt Management",
+       "blurb": "Understand technical Debt Management by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "pairing-and-mentoring",
+       "title": "Pairing and Mentoring",
+       "blurb": "See pairing and Mentoring as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "SDLC & ADLC 03",
+     "title": "Test and Release",
+     "description": "Test strategy, release checklists and documentation that stays current.",
+     "lessons": [
+      {
+       "id": "the-test-strategy-pyramid",
+       "title": "The Test Strategy Pyramid",
+       "blurb": "Watch the Test Strategy Pyramid step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "release-checklists",
+       "title": "Release Checklists",
+       "blurb": "Understand release Checklists by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "deployment-approvals",
+       "title": "Deployment Approvals",
+       "blurb": "See deployment Approvals as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "documentation-that-stays-current",
+       "title": "Documentation That Stays Current",
+       "blurb": "A plain-words walk through documentation That Stays Current, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "SDLC & ADLC 04",
+     "title": "AI-Assisted Delivery",
+     "description": "AI in the development loop, with review and guardrails.",
+     "lessons": [
+      {
+       "id": "ai-in-the-development-loop",
+       "title": "AI in the Development Loop",
+       "blurb": "Understand aI in the Development Loop by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "reviewing-ai-generated-code",
+       "title": "Reviewing AI-Generated Code",
+       "blurb": "See reviewing AI-Generated Code as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "guardrails-for-coding-agents",
+       "title": "Guardrails for Coding Agents",
+       "blurb": "A plain-words walk through guardrails for Coding Agents, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "networking-apis-and-architecture",
+   "name": "Networking, APIs & Architecture",
+   "description": "How requests travel and systems connect: packets, HTTP, API design and architecture patterns.",
+   "color": "#0369a1",
+   "tile": "blue",
+   "icon": "globe",
+   "modules": [
+    {
+     "eyebrow": "Networking & APIs 01",
+     "title": "Network Foundations",
+     "description": "Packets, addressing, DNS, TCP, UDP and sockets.",
+     "lessons": [
+      {
+       "id": "how-packets-travel",
+       "title": "How Packets Travel",
+       "blurb": "See how Packets Travel as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "ip-addressing-and-subnets",
+       "title": "IP Addressing and Subnets",
+       "blurb": "A plain-words walk through iP Addressing and Subnets, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "dns-resolution-step-by-step",
+       "title": "DNS Resolution Step by Step",
+       "blurb": "Watch dNS Resolution Step by Step step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "tcp-vs-udp",
+       "title": "TCP vs UDP",
+       "blurb": "Understand tCP vs UDP by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "ports-and-sockets",
+       "title": "Ports and Sockets",
+       "blurb": "See ports and Sockets as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 02",
+     "title": "HTTP and Web APIs",
+     "description": "The request lifecycle, headers, tokens and rate limits.",
+     "lessons": [
+      {
+       "id": "http-request-lifecycle",
+       "title": "HTTP Request Lifecycle",
+       "blurb": "A plain-words walk through hTTP Request Lifecycle, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "status-codes-and-headers",
+       "title": "Status Codes and Headers",
+       "blurb": "Watch status Codes and Headers step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "rest-resource-design",
+       "title": "REST Resource Design",
+       "blurb": "Understand rEST Resource Design by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "authentication-tokens",
+       "title": "Authentication Tokens",
+       "blurb": "See authentication Tokens as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "rate-limiting-apis",
+       "title": "Rate Limiting APIs",
+       "blurb": "A plain-words walk through rate Limiting APIs, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 03",
+     "title": "API Design Patterns",
+     "description": "Pagination, versioning, idempotency, webhooks and GraphQL.",
+     "lessons": [
+      {
+       "id": "pagination-and-filtering",
+       "title": "Pagination and Filtering",
+       "blurb": "Watch pagination and Filtering step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "versioning-apis",
+       "title": "Versioning APIs",
+       "blurb": "Understand versioning APIs by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "idempotency-keys",
+       "title": "Idempotency Keys",
+       "blurb": "See idempotency Keys as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "webhooks",
+       "title": "Webhooks",
+       "blurb": "A plain-words walk through webhooks, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "graphql-vs-rest",
+       "title": "GraphQL vs REST",
+       "blurb": "Watch graphQL vs REST step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 04",
+     "title": "Architecture Styles",
+     "description": "Monoliths, services, events, CQRS and gateways.",
+     "lessons": [
+      {
+       "id": "monolith-to-services",
+       "title": "Monolith to Services",
+       "blurb": "Understand monolith to Services by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "microservice-boundaries",
+       "title": "Microservice Boundaries",
+       "blurb": "See microservice Boundaries as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "event-driven-architecture",
+       "title": "Event-Driven Architecture",
+       "blurb": "A plain-words walk through event-Driven Architecture, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "cqrs-and-event-sourcing",
+       "title": "CQRS and Event Sourcing",
+       "blurb": "Watch cQRS and Event Sourcing step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "api-gateways",
+       "title": "API Gateways",
+       "blurb": "Understand aPI Gateways by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 05",
+     "title": "Data and Consistency",
+     "description": "Transactions, replication, sharding and consistency models.",
+     "lessons": [
+      {
+       "id": "transactions-and-isolation",
+       "title": "Transactions and Isolation",
+       "blurb": "See transactions and Isolation as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "replication-strategies",
+       "title": "Replication Strategies",
+       "blurb": "A plain-words walk through replication Strategies, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "sharding-keys",
+       "title": "Sharding Keys",
+       "blurb": "Watch sharding Keys step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "consistency-models",
+       "title": "Consistency Models",
+       "blurb": "Understand consistency Models by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 06",
+     "title": "Messaging",
+     "description": "Queues, streams, delivery guarantees and schema evolution.",
+     "lessons": [
+      {
+       "id": "queues-vs-streams",
+       "title": "Queues vs Streams",
+       "blurb": "A plain-words walk through queues vs Streams, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "delivery-guarantees-in-messaging",
+       "title": "Delivery Guarantees in Messaging",
+       "blurb": "Watch delivery Guarantees in Messaging step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "schema-evolution",
+       "title": "Schema Evolution",
+       "blurb": "Understand schema Evolution by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "dead-letter-queues",
+       "title": "Dead Letter Queues",
+       "blurb": "See dead Letter Queues as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 07",
+     "title": "Security at the Edge",
+     "description": "TLS, OAuth, CORS, CSRF and secrets.",
+     "lessons": [
+      {
+       "id": "the-tls-handshake",
+       "title": "The TLS Handshake",
+       "blurb": "Watch the TLS Handshake step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "oauth-and-openid-connect",
+       "title": "OAuth and OpenID Connect",
+       "blurb": "Understand oAuth and OpenID Connect by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "cors-and-csrf",
+       "title": "CORS and CSRF",
+       "blurb": "See cORS and CSRF as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "secrets-management",
+       "title": "Secrets Management",
+       "blurb": "A plain-words walk through secrets Management, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 08",
+     "title": "Performance",
+     "description": "Caching layers, CDNs and connection pooling.",
+     "lessons": [
+      {
+       "id": "caching-layers",
+       "title": "Caching Layers",
+       "blurb": "Understand caching Layers by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "cdns-and-edge-caching",
+       "title": "CDNs and Edge Caching",
+       "blurb": "See cDNs and Edge Caching as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "connection-pooling",
+       "title": "Connection Pooling",
+       "blurb": "A plain-words walk through connection Pooling, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "sysdesign"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Networking & APIs 09",
+     "title": "Reliability Patterns",
+     "description": "Timeouts, retries, circuit breakers and load balancing.",
+     "lessons": [
+      {
+       "id": "timeouts-and-retries",
+       "title": "Timeouts and Retries",
+       "blurb": "See timeouts and Retries as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "circuit-breakers",
+       "title": "Circuit Breakers",
+       "blurb": "A plain-words walk through circuit Breakers, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "sysdesign"
+      },
+      {
+       "id": "load-balancing",
+       "title": "Load Balancing",
+       "blurb": "Watch load Balancing step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "sysdesign"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cybersecurity",
+   "name": "Cybersecurity",
+   "description": "Think like an attacker, build like a defender: identity, app security, networks and operations.",
+   "color": "#dc2626",
+   "tile": "pink",
+   "icon": "shield",
+   "modules": [
+    {
+     "eyebrow": "Cybersecurity 01",
+     "title": "Security Foundations",
+     "description": "Threat modelling, attack surface and least privilege.",
+     "lessons": [
+      {
+       "id": "threat-modelling",
+       "title": "Threat Modelling",
+       "blurb": "See threat Modelling as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "security"
+      },
+      {
+       "id": "attack-surface-mapping",
+       "title": "Attack Surface Mapping",
+       "blurb": "A plain-words walk through attack Surface Mapping, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "least-privilege",
+       "title": "Least Privilege",
+       "blurb": "Watch least Privilege step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "security"
+      },
+      {
+       "id": "security-controls",
+       "title": "Security Controls",
+       "blurb": "Understand security Controls by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Cybersecurity 02",
+     "title": "Identity and Access",
+     "description": "Passwords, MFA, SSO, roles and privileged access.",
+     "lessons": [
+      {
+       "id": "passwords-and-mfa",
+       "title": "Passwords and MFA",
+       "blurb": "A plain-words walk through passwords and MFA, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "security"
+      },
+      {
+       "id": "sso-and-federation",
+       "title": "SSO and Federation",
+       "blurb": "Watch sSO and Federation step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "security"
+      },
+      {
+       "id": "role-based-access",
+       "title": "Role-Based Access",
+       "blurb": "Understand role-Based Access by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "privileged-access-management",
+       "title": "Privileged Access Management",
+       "blurb": "See privileged Access Management as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Cybersecurity 03",
+     "title": "Application Security",
+     "description": "Injection, XSS, sessions and dependency risk.",
+     "lessons": [
+      {
+       "id": "injection-attacks",
+       "title": "Injection Attacks",
+       "blurb": "Watch injection Attacks step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "security"
+      },
+      {
+       "id": "xss-and-csrf",
+       "title": "XSS and CSRF",
+       "blurb": "Understand xSS and CSRF by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "security"
+      },
+      {
+       "id": "secure-session-handling",
+       "title": "Secure Session Handling",
+       "blurb": "See secure Session Handling as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "security"
+      },
+      {
+       "id": "dependency-vulnerabilities",
+       "title": "Dependency Vulnerabilities",
+       "blurb": "A plain-words walk through dependency Vulnerabilities, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Cybersecurity 04",
+     "title": "Network Security",
+     "description": "Segmentation, zero trust, detection and DDoS defence.",
+     "lessons": [
+      {
+       "id": "firewalls-and-segmentation",
+       "title": "Firewalls and Segmentation",
+       "blurb": "Understand firewalls and Segmentation by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "security"
+      },
+      {
+       "id": "vpns-and-zero-trust",
+       "title": "VPNs and Zero Trust",
+       "blurb": "See vPNs and Zero Trust as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "security"
+      },
+      {
+       "id": "intrusion-detection",
+       "title": "Intrusion Detection",
+       "blurb": "A plain-words walk through intrusion Detection, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "security"
+      },
+      {
+       "id": "ddos-mitigation",
+       "title": "DDoS Mitigation",
+       "blurb": "Watch dDoS Mitigation step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Cybersecurity 05",
+     "title": "Data Protection",
+     "description": "Encryption, keys, backups, ransomware and privacy.",
+     "lessons": [
+      {
+       "id": "encryption-at-rest-and-in-transit",
+       "title": "Encryption at Rest and in Transit",
+       "blurb": "See encryption at Rest and in Transit as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "key-management",
+       "title": "Key Management",
+       "blurb": "A plain-words walk through key Management, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "security"
+      },
+      {
+       "id": "backups-and-ransomware",
+       "title": "Backups and Ransomware",
+       "blurb": "Watch backups and Ransomware step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "security"
+      },
+      {
+       "id": "privacy-by-design",
+       "title": "Privacy by Design",
+       "blurb": "Understand privacy by Design by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "security"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Cybersecurity 06",
+     "title": "Security Operations",
+     "description": "Monitoring, incident playbooks and vulnerability management.",
+     "lessons": [
+      {
+       "id": "security-monitoring-and-siem",
+       "title": "Security Monitoring and SIEM",
+       "blurb": "A plain-words walk through security Monitoring and SIEM, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "security"
+      },
+      {
+       "id": "incident-response-playbooks",
+       "title": "Incident Response Playbooks",
+       "blurb": "Watch incident Response Playbooks step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "security"
+      },
+      {
+       "id": "vulnerability-management",
+       "title": "Vulnerability Management",
+       "blurb": "Understand vulnerability Management by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "security"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-engineering-and-big-data",
+   "name": "Data Engineering & Big Data",
+   "description": "Pipelines that move and shape data reliably: ingestion, storage, transforms, streaming and governance.",
+   "color": "#0e7490",
+   "tile": "teal",
+   "icon": "database",
+   "modules": [
+    {
+     "eyebrow": "Data Engineering 01",
+     "title": "Data Foundations",
+     "description": "OLTP vs OLAP, batch vs streaming, modelling and contracts.",
+     "lessons": [
+      {
+       "id": "oltp-vs-olap",
+       "title": "OLTP vs OLAP",
+       "blurb": "See oLTP vs OLAP as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "batch-vs-streaming",
+       "title": "Batch vs Streaming",
+       "blurb": "A plain-words walk through batch vs Streaming, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "data-modelling-basics",
+       "title": "Data Modelling Basics",
+       "blurb": "Watch data Modelling Basics step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "schemas-and-contracts",
+       "title": "Schemas and Contracts",
+       "blurb": "Understand schemas and Contracts by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 02",
+     "title": "Ingestion",
+     "description": "APIs, files, change data capture and event streams.",
+     "lessons": [
+      {
+       "id": "apis-and-file-ingestion",
+       "title": "APIs and File Ingestion",
+       "blurb": "A plain-words walk through aPIs and File Ingestion, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "change-data-capture",
+       "title": "Change Data Capture",
+       "blurb": "Watch change Data Capture step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "event-streaming-with-kafka",
+       "title": "Event Streaming with Kafka",
+       "blurb": "Understand event Streaming with Kafka by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "webhooks-as-sources",
+       "title": "Webhooks as Sources",
+       "blurb": "See webhooks as Sources as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 03",
+     "title": "Storage",
+     "description": "Lakes, warehouses, lakehouse formats and partitioning.",
+     "lessons": [
+      {
+       "id": "data-lakes-and-warehouses",
+       "title": "Data Lakes and Warehouses",
+       "blurb": "Watch data Lakes and Warehouses step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "lakehouse-table-formats",
+       "title": "Lakehouse Table Formats",
+       "blurb": "Understand lakehouse Table Formats by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "partitioning-and-clustering",
+       "title": "Partitioning and Clustering",
+       "blurb": "See partitioning and Clustering as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "object-storage-patterns",
+       "title": "Object Storage Patterns",
+       "blurb": "A plain-words walk through object Storage Patterns, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 04",
+     "title": "Transformation",
+     "description": "ETL vs ELT, SQL transforms, quality checks and incremental models.",
+     "lessons": [
+      {
+       "id": "etl-vs-elt",
+       "title": "ETL vs ELT",
+       "blurb": "Understand eTL vs ELT by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "sql-transforms-with-dbt-style-models",
+       "title": "SQL Transforms with dbt-Style Models",
+       "blurb": "See sQL Transforms with dbt-Style Models as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "data-quality-checks",
+       "title": "Data Quality Checks",
+       "blurb": "A plain-words walk through data Quality Checks, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "incremental-models",
+       "title": "Incremental Models",
+       "blurb": "Watch incremental Models step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 05",
+     "title": "Orchestration",
+     "description": "DAGs, retries, backfills, idempotency and observability.",
+     "lessons": [
+      {
+       "id": "dags-and-schedulers",
+       "title": "DAGs and Schedulers",
+       "blurb": "See dAGs and Schedulers as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "retries-and-backfills",
+       "title": "Retries and Backfills",
+       "blurb": "A plain-words walk through retries and Backfills, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "idempotent-pipelines",
+       "title": "Idempotent Pipelines",
+       "blurb": "Watch idempotent Pipelines step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "pipeline-observability",
+       "title": "Pipeline Observability",
+       "blurb": "Understand pipeline Observability by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 06",
+     "title": "Streaming",
+     "description": "Windows, exactly-once, schema registries and real-time aggregates.",
+     "lessons": [
+      {
+       "id": "stream-processing-windows",
+       "title": "Stream Processing Windows",
+       "blurb": "A plain-words walk through stream Processing Windows, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "exactly-once-semantics",
+       "title": "Exactly-Once Semantics",
+       "blurb": "Watch exactly-Once Semantics step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "schema-registries",
+       "title": "Schema Registries",
+       "blurb": "Understand schema Registries by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "real-time-aggregations",
+       "title": "Real-Time Aggregations",
+       "blurb": "See real-Time Aggregations as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 07",
+     "title": "Analytics Engineering",
+     "description": "Metrics layers, dimensional models and semantic layers.",
+     "lessons": [
+      {
+       "id": "metrics-layers",
+       "title": "Metrics Layers",
+       "blurb": "Watch metrics Layers step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "dimensional-modelling",
+       "title": "Dimensional Modelling",
+       "blurb": "Understand dimensional Modelling by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "slowly-changing-dimensions",
+       "title": "Slowly Changing Dimensions",
+       "blurb": "See slowly Changing Dimensions as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "semantic-models",
+       "title": "Semantic Models",
+       "blurb": "A plain-words walk through semantic Models, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 08",
+     "title": "Data Quality",
+     "description": "Freshness, completeness, anomalies, lineage and contracts.",
+     "lessons": [
+      {
+       "id": "freshness-and-completeness",
+       "title": "Freshness and Completeness",
+       "blurb": "Understand freshness and Completeness by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "anomaly-detection-in-data",
+       "title": "Anomaly Detection in Data",
+       "blurb": "See anomaly Detection in Data as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "lineage-tracking",
+       "title": "Lineage Tracking",
+       "blurb": "A plain-words walk through lineage Tracking, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "data-contracts-in-practice",
+       "title": "Data Contracts in Practice",
+       "blurb": "Watch data Contracts in Practice step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 09",
+     "title": "Governance",
+     "description": "Catalogs, access control, PII and retention.",
+     "lessons": [
+      {
+       "id": "catalogs-and-discovery",
+       "title": "Catalogs and Discovery",
+       "blurb": "See catalogs and Discovery as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "access-control-for-data",
+       "title": "Access Control for Data",
+       "blurb": "A plain-words walk through access Control for Data, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "pii-handling",
+       "title": "PII Handling",
+       "blurb": "Watch pII Handling step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "retention-policies",
+       "title": "Retention Policies",
+       "blurb": "Understand retention Policies by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 10",
+     "title": "Big Data Engines",
+     "description": "Spark execution, shuffle, skew and query optimisation.",
+     "lessons": [
+      {
+       "id": "spark-execution-model",
+       "title": "Spark Execution Model",
+       "blurb": "A plain-words walk through spark Execution Model, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "shuffle-and-skew",
+       "title": "Shuffle and Skew",
+       "blurb": "Watch shuffle and Skew step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "query-optimisation",
+       "title": "Query Optimisation",
+       "blurb": "Understand query Optimisation by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 11",
+     "title": "Serving Data",
+     "description": "Reverse ETL, feature stores and query caching.",
+     "lessons": [
+      {
+       "id": "reverse-etl",
+       "title": "Reverse ETL",
+       "blurb": "Watch reverse ETL step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "data-engineering-feature-stores",
+       "title": "Feature Stores",
+       "blurb": "Understand feature Stores by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "caching-query-results",
+       "title": "Caching Query Results",
+       "blurb": "See caching Query Results as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 12",
+     "title": "ML Data",
+     "description": "Training pipelines, labelling and dataset versioning.",
+     "lessons": [
+      {
+       "id": "training-data-pipelines",
+       "title": "Training Data Pipelines",
+       "blurb": "Understand training Data Pipelines by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "labelling-workflows",
+       "title": "Labelling Workflows",
+       "blurb": "See labelling Workflows as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "dataset-versioning",
+       "title": "Dataset Versioning",
+       "blurb": "A plain-words walk through dataset Versioning, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Data Engineering 13",
+     "title": "Cost and Reliability",
+     "description": "Warehouse costs, pipeline SLAs and disaster recovery.",
+     "lessons": [
+      {
+       "id": "warehouse-cost-controls",
+       "title": "Warehouse Cost Controls",
+       "blurb": "See warehouse Cost Controls as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "pipeline-slas",
+       "title": "Pipeline SLAs",
+       "blurb": "A plain-words walk through pipeline SLAs, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "disaster-recovery-for-data",
+       "title": "Disaster Recovery for Data",
+       "blurb": "Watch disaster Recovery for Data step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "marketing-and-web-growth",
+   "name": "Marketing & Web Growth",
+   "description": "Grow an audience honestly: positioning, content, paid acquisition, retention and experiments.",
+   "color": "#ea580c",
+   "tile": "peach",
+   "icon": "megaphone",
+   "modules": [
+    {
+     "eyebrow": "Marketing 01",
+     "title": "Marketing Foundations",
+     "description": "Positioning, audiences, funnels, brand and metrics.",
+     "lessons": [
+      {
+       "id": "positioning-and-messaging",
+       "title": "Positioning and Messaging",
+       "blurb": "See positioning and Messaging as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "audience-research",
+       "title": "Audience Research",
+       "blurb": "A plain-words walk through audience Research, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "funnels-and-journeys",
+       "title": "Funnels and Journeys",
+       "blurb": "Watch funnels and Journeys step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "brand-basics",
+       "title": "Brand Basics",
+       "blurb": "Understand brand Basics by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "marketing-metrics",
+       "title": "Marketing Metrics",
+       "blurb": "See marketing Metrics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Marketing 02",
+     "title": "Content and SEO",
+     "description": "Keywords, content planning, on-page SEO and distribution.",
+     "lessons": [
+      {
+       "id": "keyword-research",
+       "title": "Keyword Research",
+       "blurb": "A plain-words walk through keyword Research, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "content-planning",
+       "title": "Content Planning",
+       "blurb": "Watch content Planning step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "on-page-seo",
+       "title": "On-Page SEO",
+       "blurb": "Understand on-Page SEO by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "link-building-basics",
+       "title": "Link Building Basics",
+       "blurb": "See link Building Basics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "content-distribution",
+       "title": "Content Distribution",
+       "blurb": "A plain-words walk through content Distribution, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Marketing 03",
+     "title": "Paid Acquisition",
+     "description": "Search and social ads, landing pages and attribution.",
+     "lessons": [
+      {
+       "id": "search-ads-basics",
+       "title": "Search Ads Basics",
+       "blurb": "Watch search Ads Basics step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "social-ads-targeting",
+       "title": "Social Ads Targeting",
+       "blurb": "Understand social Ads Targeting by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "landing-page-conversion",
+       "title": "Landing Page Conversion",
+       "blurb": "See landing Page Conversion as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "attribution-models",
+       "title": "Attribution Models",
+       "blurb": "A plain-words walk through attribution Models, with the key trade-off and the checks that keep it reliable.",
+       "level": "Advanced",
+       "minutes": 10,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Marketing 04",
+     "title": "Lifecycle and Retention",
+     "description": "Email, onboarding, churn and loyalty.",
+     "lessons": [
+      {
+       "id": "email-campaigns",
+       "title": "Email Campaigns",
+       "blurb": "Understand email Campaigns by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "onboarding-journeys",
+       "title": "Onboarding Journeys",
+       "blurb": "See onboarding Journeys as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "churn-reduction",
+       "title": "Churn Reduction",
+       "blurb": "A plain-words walk through churn Reduction, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 11,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "loyalty-programmes",
+       "title": "Loyalty Programmes",
+       "blurb": "Watch loyalty Programmes step by step, then spot the failure mode most teams meet first.",
+       "level": "Advanced",
+       "minutes": 8,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Marketing 05",
+     "title": "Social and Community",
+     "description": "Content systems, community, creators and user content.",
+     "lessons": [
+      {
+       "id": "social-content-systems",
+       "title": "Social Content Systems",
+       "blurb": "See social Content Systems as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "community-building",
+       "title": "Community Building",
+       "blurb": "A plain-words walk through community Building, with the key trade-off and the checks that keep it reliable.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "influencer-partnerships",
+       "title": "Influencer Partnerships",
+       "blurb": "Watch influencer Partnerships step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 9,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "user-generated-content",
+       "title": "User-Generated Content",
+       "blurb": "Understand user-Generated Content by following one concrete example from start to finish.",
+       "level": "Advanced",
+       "minutes": 11,
+       "archetype": "pipeline"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Marketing 06",
+     "title": "Growth Analytics",
+     "description": "Experiments, A/B pitfalls, cohorts and growth loops.",
+     "lessons": [
+      {
+       "id": "experiment-design",
+       "title": "Experiment Design",
+       "blurb": "A plain-words walk through experiment Design, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "a-b-testing-pitfalls",
+       "title": "A/B Testing Pitfalls",
+       "blurb": "Watch a/B Testing Pitfalls step by step, then spot the failure mode most teams meet first.",
+       "level": "Intermediate",
+       "minutes": 10,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "cohort-analysis",
+       "title": "Cohort Analysis",
+       "blurb": "Understand cohort Analysis by following one concrete example from start to finish.",
+       "level": "Intermediate",
+       "minutes": 12,
+       "archetype": "pipeline"
+      },
+      {
+       "id": "growth-loops",
+       "title": "Growth Loops",
+       "blurb": "See growth Loops as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Advanced",
+       "minutes": 9,
+       "archetype": "pipeline"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "story-concepts",
+   "name": "Story Concepts",
+   "description": "How stories work: structure, character, conflict, dialogue, worlds, pacing and endings.",
+   "color": "#9333ea",
+   "tile": "lavender",
+   "icon": "book",
+   "modules": [
+    {
+     "eyebrow": "Story Concepts 01",
+     "title": "Story Structure",
+     "description": "The shape underneath satisfying stories.",
+     "lessons": [
+      {
+       "id": "three-act-structure",
+       "title": "Three-Act Structure",
+       "blurb": "See three-Act Structure as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "prompt"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Story Concepts 02",
+     "title": "Character",
+     "description": "Arcs that change a person on the page.",
+     "lessons": [
+      {
+       "id": "building-a-character-arc",
+       "title": "Building a Character Arc",
+       "blurb": "A plain-words walk through building a Character Arc, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "prompt"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Story Concepts 03",
+     "title": "Conflict",
+     "description": "Stakes, obstacles and escalation.",
+     "lessons": [
+      {
+       "id": "stakes-and-obstacles",
+       "title": "Stakes and Obstacles",
+       "blurb": "Watch stakes and Obstacles step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 9,
+       "archetype": "prompt"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Story Concepts 04",
+     "title": "Dialogue",
+     "description": "Lines that reveal character and move scenes.",
+     "lessons": [
+      {
+       "id": "dialogue-that-moves-scenes",
+       "title": "Dialogue That Moves Scenes",
+       "blurb": "Understand dialogue That Moves Scenes by following one concrete example from start to finish.",
+       "level": "Beginner",
+       "minutes": 12,
+       "archetype": "prompt"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Story Concepts 05",
+     "title": "Worldbuilding",
+     "description": "Rules, costs and consistency in invented worlds.",
+     "lessons": [
+      {
+       "id": "rules-of-a-fictional-world",
+       "title": "Rules of a Fictional World",
+       "blurb": "See rules of a Fictional World as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "level": "Beginner",
+       "minutes": 10,
+       "archetype": "prompt"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Story Concepts 06",
+     "title": "Pacing",
+     "description": "Tension, release and scene rhythm.",
+     "lessons": [
+      {
+       "id": "tension-and-release",
+       "title": "Tension and Release",
+       "blurb": "A plain-words walk through tension and Release, with the key trade-off and the checks that keep it reliable.",
+       "level": "Beginner",
+       "minutes": 8,
+       "archetype": "prompt"
+      }
+     ]
+    },
+    {
+     "eyebrow": "Story Concepts 07",
+     "title": "Endings",
+     "description": "Payoffs, callbacks and earned conclusions.",
+     "lessons": [
+      {
+       "id": "payoffs-and-callbacks",
+       "title": "Payoffs and Callbacks",
+       "blurb": "Watch payoffs and Callbacks step by step, then spot the failure mode most teams meet first.",
+       "level": "Beginner",
+       "minutes": 11,
+       "archetype": "prompt"
       }
      ]
     }

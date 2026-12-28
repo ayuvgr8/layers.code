@@ -2678,3 +2678,145 @@ html[data-theme="dark"] .prev-next a{background:var(--card)}
   .prev-next{grid-template-columns:minmax(0,1fr)}
   .segment-name{display:none}
 }
+
+/* ===== catalog modules exact layout (2026-12-29v) =====
+   Measured proportions, original Layers content. No footer. */
+:root{--shell:1285px;--header-h:70px}
+.wrap{max-width:calc(var(--shell) + 48px);margin-inline:auto;padding-inline:24px;width:100%}
+.site-header{height:70px;padding-inline:max(24px,calc((100vw - var(--shell))/2))}
+body.route-lesson .site-header{padding-inline:16px}
+
+/* hero card */
+.greeting-card,.landing-hero{background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:30px;margin-top:24px}
+.landing-hero{gap:40px}
+.greeting-main h1,.landing-hero-copy h1{font-size:36px;line-height:1.15;letter-spacing:-.02em}
+.hero-ctas{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-ctas .btn{min-height:48px;height:48px;padding:0 22px;display:inline-flex;
+  align-items:center;justify-content:center;border-radius:12px;font-size:15px}
+
+/* stats: 5 equal */
+.dash-stats,.landing-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:15px;margin-top:15px}
+.dash-stat,.landing-stat{border-radius:18px;padding:18px;background:var(--card);
+  border:1px solid var(--border);min-width:0}
+.dash-stat-tile{width:36px;height:36px;border-radius:10px;flex:none}
+.dash-stat-tile svg{width:20px;height:20px}
+.dash-stat-body b,.landing-stat b{font-size:28px;line-height:1.15;font-weight:760;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.landing-stat{border-left:1px solid var(--border)}
+.landing-stat:first-child{border-left:1px solid var(--border);padding-left:18px}
+
+/* banners + dashboard split */
+.constellation.card,.milestone-banner{border-radius:20px;padding:30px;margin-top:15px}
+.dash-two{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,9fr);
+  gap:18px;margin-top:18px;align-items:stretch}
+.activity-card,.continue-card{border-radius:18px;height:100%}
+
+/* search 635x56 centered + chips */
+.filter-bar{top:70px;padding:14px 0 12px}
+.filter-bar .catalog-search,.catalog-search{display:flex;justify-content:center;
+  align-items:center;gap:12px;flex-wrap:wrap;margin:0 auto 12px}
+.search-pill,.home-search{flex:0 1 635px;width:min(635px,100%);height:56px;
+  border-radius:16px;padding:0 16px;display:flex;align-items:center;gap:10px;
+  background:var(--card);border:1px solid var(--border);box-shadow:none}
+.search-pill input,.home-search input{height:100%;font-size:15px}
+.catalog-search select{height:56px;border-radius:16px;padding:0 14px}
+.home-search{margin-inline:auto;position:relative}
+.topic-chips,.chip-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 10px}
+.topic-chip,.filter-chip{height:38px;min-height:38px;padding:0 16px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;
+  background:var(--card);border:1px solid var(--border);color:var(--text)}
+.topic-chip.on,.filter-chip.on{background:#14213D;border-color:#14213D;color:#fff}
+.topic-chip.on .topic-count{background:rgba(255,255,255,.2);color:#fff}
+.showing-line{text-align:center}
+
+/* track header + module grid */
+.catalog-track{margin-top:36px}
+.catalog-track .section-head{align-items:flex-end;margin-bottom:18px}
+.catalog-track .section-head .eyebrow{font-size:11px;letter-spacing:.09em;font-weight:800}
+.catalog-track .section-head h2{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:4px 0}
+.module-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.module-card{min-height:360px;height:100%;border-radius:18px;padding:20px;
+  display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border)}
+.module-card .meta-row{display:flex;align-items:center;gap:10px;min-height:40px}
+.module-card .mod-tile{width:40px;height:40px;border-radius:12px;flex:none}
+.module-card .mod-tile svg{width:20px;height:20px}
+.module-card .module-eyebrow{font-size:11px;font-weight:800;letter-spacing:.08em}
+.module-card .count-badge{margin-left:auto;height:24px;padding:0 10px;border-radius:999px;
+  display:inline-flex;align-items:center;font-size:12px;font-weight:750;
+  background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.module-card h3{font-size:20px;line-height:1.25;font-weight:740;margin:14px 0 6px}
+.module-card .module-desc{font-size:13.5px;line-height:1.45;color:var(--muted);margin:0 0 12px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  height:calc(1.45em * 2);min-height:calc(1.45em * 2)}
+.module-card .mod-rows{display:grid;gap:0;border-top:1px solid var(--border);padding-top:4px;margin-top:0}
+.module-card .mod-row{min-height:40px;height:40px;padding:0 8px;border-radius:10px;
+  display:flex;align-items:center;gap:9px;min-width:0}
+.module-card .check-badge.sm{width:20px;height:20px;flex:none;border-width:1.5px}
+.module-card .check-badge.sm svg{width:11px;height:11px}
+.module-card .mod-row-title{flex:1;min-width:0;font-size:13.5px;font-weight:600;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.module-card .mod-row-meta{margin-left:auto;flex:none;font-size:11.5px;color:var(--muted);
+  font-variant-numeric:tabular-nums;text-align:right}
+.module-card .view-all{margin-top:auto;align-self:flex-start;height:36px;padding:0 16px;
+  border-radius:999px;display:inline-flex;align-items:center;font-size:13.5px;font-weight:700}
+
+/* topic / track cards */
+.bento{gap:16px}
+.track-card{min-height:216px;border-radius:18px;padding:20px;background:var(--card);
+  border:1px solid var(--border);display:flex;flex-direction:column}
+.track-card .track-tile{width:40px;height:40px;border-radius:12px}
+.track-card .track-tile svg{width:20px;height:20px}
+
+/* lesson title: left under breadcrumb, chips right (right-align accident fix) */
+.lesson-head{text-align:left}
+.lesson-head-top{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}
+.lesson-crumb-row{justify-content:flex-start;text-align:left;margin-right:auto}
+.lesson-head-pills{margin-left:auto;justify-content:flex-end;text-align:right}
+.lesson-head-main{text-align:left;align-self:flex-start;margin-right:auto}
+.lesson-head h1{text-align:left}
+/* Previous scene contrast up */
+.controls.transport #btn-prev-step{color:#26364D;font-weight:700;border-color:#B9C6D6;background:#fff}
+.controls.transport #btn-prev-step:disabled{opacity:.72;color:#3D4F68}
+.explain-nav .ctrl-btn.ghost,#btn-explain-prev{color:#26364D;font-weight:700}
+.scene-of,.explain-scene-of{color:#3D4F68;font-weight:650}
+html[data-theme="dark"] .controls.transport #btn-prev-step{background:var(--surface);color:var(--text);border-color:var(--border)}
+
+/* responsive 3/2/1 */
+@media (max-width:1100px){
+  .module-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dash-stats,.landing-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:960px){
+  .dash-two{grid-template-columns:minmax(0,1fr)}
+  .landing-hero{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wrap{padding-inline:16px}
+  .site-header{padding-inline:16px}
+  body.route-lesson .site-header{padding-inline:16px}
+}
+@media (max-width:700px){
+  .dash-stats,.landing-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .greeting-card,.landing-hero{padding:20px}
+  .greeting-main h1,.landing-hero-copy h1{font-size:30px}
+  .constellation.card,.milestone-banner{padding:20px}
+  .search-pill,.home-search{flex-basis:100%}
+  .catalog-search select{height:48px}
+}
+@media (max-width:560px){
+  .module-grid{grid-template-columns:minmax(0,1fr)}
+  .module-card{min-height:0}
+  .dash-stats,.landing-stats{grid-template-columns:minmax(0,1fr)}
+}
+
+/* 14-track topic cards + home order (2026-12-29v) */
+.bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bento .bento-stat{min-height:216px;border-radius:18px;padding:20px}
+.track-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:760px}
+.track-tab{height:36px;padding:0 14px;border-radius:999px;font-size:13px;font-weight:700}
+@media (max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track-tabs{justify-content:flex-start}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}}

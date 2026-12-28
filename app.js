@@ -188,6 +188,15 @@
     shield: '<path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     pulse: '<path d="M3 12h4l2.5-6 4 12 2.5-6H21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="18.5" cy="17.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/>',
+    code: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    gear: '<circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    tree: '<circle cx="12" cy="5" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10.8 7 7.2 16.8M13.2 7l3.6 9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-8M21 20H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    cycle: '<path d="M20 12a8 8 0 1 1-2.3-5.6M20.5 3.5v4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    globe: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9Z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8" fill="none" stroke="currentColor" stroke-width="2"/>',
+    megaphone: '<path d="M4 11v3l11 5V6L4 11ZM4 11H3a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h1m11 5v2.5a1.5 1.5 0 0 1-3 0V17" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    book: '<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4Zm0 15a1 1 0 0 1 1-1h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 13.5v7M13.5 17h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
   };
   /* Distinct small glyph per module topic (original stroke artwork in a
@@ -1272,27 +1281,20 @@
           '<div class="five-links">' + links + "</div></div></article>";
       }).join("") + "</div></section>";
   }
-  function coreSection() {
-    if (!CORE_ORDER.length) return "";
-    var doneCore = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
-    return '<section class="block core-section" id="core-section"><div class="section-head"><div>' +
-      "<h2>Start here: " + CORE_ORDER.length + " core lessons</h2>" +
-      "<p>The 28 ideas the rest of the course builds on, in order. " + doneCore + " of " + CORE_ORDER.length + " done \u2014 " +
-      (doneCore === 0 ? "Start with number 1." :
-       doneCore === CORE_ORDER.length ? "All 28 complete." :
-       "Keep going.") + "</p></div></div>" +
-      '<ol class="core-grid">' + CORE_ORDER.map(function (id, i) {
-        var l = BY_ID[id];
-        return '<li class="core-item' + (isDone(id) ? " done" : "") + '">' +
-          '<span class="core-num">' + (isDone(id) ? "\u2713" : i + 1) + "</span>" +
-          '<a class="core-title" href="#/lesson/' + esc(id) + '">' + esc(l.title) + "</a>" +
-          '<span class="core-meta">' + esc(SHORT_TRACK[l.trackName] || l.trackName) + " \u00b7 " + l.minutes + " min</span></li>";
-      }).join("") + "</ol></section>";
-  }
   /* ---------- dashboard (greeting, stats, constellation, activity) ---------- */
   var SHORT_TRACK = { "Advanced AI: Engineering, Agents & Security": "Advanced AI",
     "AI Agents & LLMs": "Agents & LLMs", "AIOps & MLOps": "AIOps & MLOps",
-    "System Design": "System Design" };
+    "System Design": "System Design",
+    "Programming: .NET, Java & Python": "Programming",
+    "DevOps & DevSecOps": "DevOps",
+    "Data Structures & Algorithms": "DSA",
+    "Project Management": "Project Mgmt",
+    "SDLC & ADLC": "SDLC & ADLC",
+    "Networking, APIs & Architecture": "Networking & APIs",
+    "Cybersecurity": "Cybersecurity",
+    "Data Engineering & Big Data": "Data Engineering",
+    "Marketing & Web Growth": "Marketing",
+    "Story Concepts": "Story Concepts" };
   function dayKey(d) {
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" +
       String(d.getDate()).padStart(2, "0");
@@ -1347,13 +1349,13 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229u" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229v" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
       '<p class="lede">' + (weekMins > 0
         ? "You have studied <b>" + fmtMins(weekMins) + "</b> in the last 7 days."
-        : "152 animated lessons on agents, LLMs and system design. Each one is a diagram that moves, with narration and a short check at the end.") + "</p>" +
+        : LESSONS.length + " animated lessons across " + TRACKS.length + " tracks — AI, programming, data, design and more. Each one is a diagram that moves, with narration and a short check at the end.") + "</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary" href="#/lesson/' + esc(next.id) + '">' +
       ((state.completed.length || state.lastLesson) ? "Continue learning" : "Start your first lesson") + "</a>" +
       '<a class="btn" href="#/lessons">Browse lessons</a>' +
@@ -1390,7 +1392,7 @@
       lines + stars + '</svg><div class="constellation-copy"><span class="eyebrow light">Your constellation</span>' +
       "<h2>" + doneIds.length + " of " + LESSONS.length + " stars lit</h2>" +
       "<p>One star per finished lesson. Free forever, no sign-up, no paywall.</p>" +
-      '<button type="button" class="btn btn-light" data-scroll-to="core-section">Continue</button></div></section>';
+      '<button type="button" class="btn btn-light" data-scroll-to="tracks-section">Continue</button></div></section>';
   }
   function activityPanel(days) {
     var max = Math.max.apply(null, days.map(function (d) { return d.mins; }).concat([10]));
@@ -1534,30 +1536,29 @@
       ["Do I need an account?", "No. There is no sign-up. Open a lesson and start; your progress is saved in this browser."],
       ["Where is my progress saved?", "In your browser's local storage, on this device. Clearing site data resets it; nothing is sent to a server."],
       ["Does it work offline?", "Yes, after the first visit. Lessons you have loaded keep working without a connection; narration uses your browser's built-in voice."],
-      ["Where should I start?", "With the " + CORE_ORDER.length + " core lessons below, in order. They cover the ideas every other lesson assumes."]
+      ["Where should I start?", "Pick a track below and open its first module. Starred core lessons are the ideas every other lesson assumes."]
     ];
     app.innerHTML = '<div class="wrap landing">' +
       '<section class="landing-hero"><div class="landing-hero-copy">' +
       '<span class="eyebrow">Free visual course \u00b7 No sign-up</span>' +
       "<h1>See how AI systems actually work.</h1>" +
-      '<p class="lede">' + LESSONS.length + " animated, narrated lessons on agents, LLMs, " +
-      "AIOps and system design. Each lesson is a diagram that moves, explained in plain words.</p>" +
+      '<p class="lede">' + LESSONS.length + " animated, narrated lessons across " + TRACKS.length + " tracks. " +
+      "Each lesson is a diagram that moves, explained in plain words.</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) +
       '">Start free</a><a class="btn btn-lg" href="#/lessons">Browse lessons</a></div>' +
       '<p class="landing-proof">Free forever \u00b7 No sign-up \u00b7 No paywall \u00b7 Progress stays in your browser</p>' +
       '</div><div class="dash-diagram landing-diagram">' + heroDiagram() +
       '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model, and the label changes as it moves.</p>' +
-      '<div class="landing-diagram-foot"><span>' + CORE_ORDER.length + ' core lessons first</span><span>Guided narration</span><span>Explain simply on every scene</span></div></div></section>' +
+      '<div class="landing-diagram-foot"><span>' + TRACKS.length + ' tracks to explore</span><span>Guided narration</span><span>Explain simply on every scene</span></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
       [[LESSONS.length, "lessons"], [TRACKS.length, "tracks"], ["~" + hours + " hours", "of guided scenes"],
-       [CORE_ORDER.length, "core lessons to start"], ["Free", "forever, no account"]].map(function (x) {
+       [CORE_ORDER.length, "core lessons, starred"], ["Free", "forever, no account"]].map(function (x) {
         return '<div class="landing-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>";
       }).join("") + "</section>" +
-      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>Four tracks</h2>' +
+      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>' + TRACKS.length + ' tracks</h2>' +
       "<p>Follow one end to end, or open the exact module you need.</p></div></div>" +
-      '<div class="bento">' + TRACKS.map(function (t, i) { return trackCard(t, i === 0); }).join("") +
+      '<div class="bento">' + TRACKS.map(function (t) { return trackCard(t, false); }).join("") +
       "</div></section>" +
-      coreSection() +
       '<section class="block"><div class="section-head"><div><h2>How a lesson works</h2>' +
       "<p>Eight scenes, one idea each. Nothing to install, nothing to configure.</p></div></div>" +
       '<div class="landing-how">' + how.map(function (h, i) {
@@ -1595,27 +1596,26 @@
       ? TRACK_BY_ID[BY_ID[state.lastLesson].trackId] : TRACKS[0];
     app.innerHTML =
       '<div class="wrap">' + dashboardHome(next) +
-      coreSection() +
-      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>Learning tracks</h2>' +
-      "<p>Four structured paths \u2014 go deep, start friendly, learn to operate, or design at scale. All " + LESSONS.length + " lessons are free, forever.</p></div></div>" +
-      '<div class="bento">' + TRACKS.map(function (t, i) { return trackCard(t, i === 0); }).join("") +
-      '<div class="card bento-stat"><b><span data-ticker="' + LESSONS.length + '">' + LESSONS.length + "</span> lessons</b><p>" + TRACKS.length +
-      " tracks \u00b7 ~" + Math.round(TOTAL_MINUTES / 60) + ' hours of guided, narrated scenes.</p>' +
-      '<a class="btn btn-sm" href="#/lessons">Browse the catalog</a></div></div></section>' +
-
-      fiveLayersSection() +
       '<section class="block"><div class="home-search search-box">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="home-q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div></section>' +
+
+      '<section class="block" id="tracks-section"><div class="section-head"><div><h2>Learning tracks</h2>' +
+      "<p>" + TRACKS.length + " structured paths \u2014 AI, programming, data, design and more. All " + LESSONS.length + " lessons are free, forever.</p></div></div>" +
+      '<div class="bento">' + TRACKS.map(function (t) { return trackCard(t, false); }).join("") +
+      '<div class="card bento-stat"><b><span data-ticker="' + LESSONS.length + '">' + LESSONS.length + "</span> lessons</b><p>" + TRACKS.length +
+      " tracks \u00b7 ~" + Math.round(TOTAL_MINUTES / 60) + ' hours of guided, narrated scenes.</p>' +
+      '<a class="btn btn-sm" href="#/lessons">Browse the catalog</a></div></div></section>' +
 
       '<section class="block"><div class="section-head"><div><h2>Modules</h2>' +
       '<p id="mod-track-name">' + esc(selTrack.name) + '</p></div><div class="track-tabs" role="tablist" aria-label="Choose track">' +
       TRACKS.map(function (t) {
         return '<button type="button" role="tab" data-track-tab="' + esc(t.id) + '" aria-selected="' +
-          (t.id === selTrack.id) + '" class="track-tab' + (t.id === selTrack.id ? " on" : "") + '">' + esc(t.name) + "</button>";
+          (t.id === selTrack.id) + '" class="track-tab' + (t.id === selTrack.id ? " on" : "") + '">' + esc(SHORT_TRACK[t.name] || t.name) + "</button>";
       }).join("") + '</div></div><div class="module-grid" id="module-grid">' +
       selTrack.modules.map(function (m, i) { return moduleCard(selTrack, m, i); }).join("") + "</div></section>" +
 
+      fiveLayersSection() +
       '<section class="block"><div class="section-head"><div><h2>Popular lessons</h2>' +
       "<p>Start with the ideas practitioners reach for most.</p></div>" +
       '<a class="btn btn-sm" href="#/lessons">Full catalog</a></div>' +
@@ -1679,6 +1679,8 @@
       '<input id="cat-q" type="search" placeholder="Search lessons" aria-label="Search lessons"><kbd>/</kbd></div></div>' +
       topicChips("", true) +
       '<p class="muted small showing-line">Showing ' + LESSONS.length + " of " + LESSONS.length + " lessons below</p></div>" +
+      '<section class="block" id="tracks-section"><div class="bento">' +
+      TRACKS.map(function (t) { return trackCard(t, false); }).join("") + "</div></section>" +
       TRACKS.map(trackSection).join("") + "</div>";
     var catQ = document.getElementById("cat-q");
     catQ.addEventListener("keydown", function (e) {
