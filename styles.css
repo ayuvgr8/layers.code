@@ -1112,24 +1112,25 @@ html[data-theme="dark"] .tile-pink{color:#f9a8d4}
 .dash-stat-body span{font-weight:750;font-size:.9rem}
 .dash-stat-body small{color:var(--faint);font-weight:600;font-size:.8rem}
 .dash-stat-body .progress-bar{margin-top:8px}
-.constellation{margin-top:16px;border-radius:24px;padding:30px;position:relative;overflow:hidden;
-  background:linear-gradient(120deg,#1b1440,#2e1a63 55%,#3b1d7a);color:#f2efff;border:none}
+.constellation.card{margin-top:16px;border-radius:24px;padding:30px;position:relative;overflow:hidden;
+  background:linear-gradient(120deg,#1b1440,#2e1a63 55%,#3b1d7a);color:#f2efff;border:none;opacity:1}
 .constellation-stars{position:absolute;inset:0;width:100%;height:100%}
 .constellation .star{fill:#c9bdf7;opacity:.45}
 .constellation .star.lit{fill:#fbbf24;opacity:1;filter:drop-shadow(0 0 5px rgba(251,191,36,.95))}
 .constellation-copy{position:relative;z-index:1;max-width:34rem}
-.constellation-copy h2{margin:8px 0 8px;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em}
+.constellation-copy h2{margin:8px 0 8px;font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.02em;color:#fff}
 .constellation-copy p{color:#d6ccff;margin:0 0 18px}
 .eyebrow.light{color:#c9bdf7}
 .btn-light{background:#fff;color:#2e1a63;border-color:#fff}
 .btn-light:hover{background:#efeaff}
-.dash-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px}
+.dash-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;margin-top:16px;align-items:start}
 .activity-card,.continue-card{padding:22px;border-radius:24px}
-.activity-chart{display:flex;align-items:flex-end;gap:10px;height:168px;padding-top:8px}
+.activity-card .section-head{margin-bottom:10px}
+.activity-chart{display:flex;align-items:flex-end;gap:10px;height:132px;padding-top:4px}
 .activity-day{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;
   justify-content:flex-end;color:var(--faint);font-size:.78rem;font-weight:700}
 .activity-mins{min-height:1em;color:var(--muted)}
-.activity-bar-wrap{width:min(38px,80%);height:118px;display:flex;align-items:flex-end;
+.activity-bar-wrap{width:min(38px,80%);height:88px;display:flex;align-items:flex-end;
   background:var(--surface2);border-radius:10px;overflow:hidden}
 .activity-bar{display:block;width:100%;background:var(--border);border-radius:10px 10px 0 0;
   transition:height .5s cubic-bezier(.22,.61,.36,1)}
@@ -1379,4 +1380,4 @@ html[data-theme="dark"] .ghost-arc-active{stroke:#818cf8}
 /* perf budget (2026-12-29g): below-fold sections skip rendering work
    until near the viewport; transform/opacity-only animation elsewhere */
 .block{content-visibility:auto;contain-intrinsic-size:auto 640px}
-.dash-two,.constellation{content-visibility:auto;contain-intrinsic-size:auto 340px}
+.dash-two{content-visibility:auto;contain-intrinsic-size:auto 340px}

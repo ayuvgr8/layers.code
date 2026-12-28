@@ -37,7 +37,7 @@
   /* ---------- state ---------- */
   var KEY = "layers-state-v1";
   var THEME_KEY = "layers-theme-v2"; /* v2: stale dark prefs from old builds are ignored; light is the default */
-  var state = { completed: [], bookmarks: [], theme: "light", lastLesson: null, quiz: {}, seen: {}, captions: true, activity: [], name: "" };
+  var state = { completed: [], bookmarks: [], theme: "light", lastLesson: null, quiz: {}, seen: {}, captions: true, guided: true, activity: [], name: "" };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* fresh start */ }
   try { state.theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
   catch (e) { state.theme = "light"; }
@@ -1149,7 +1149,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261229g" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261229h" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1635,7 +1635,7 @@
     player = { lesson: lesson, steps: steps, step: initialStep, playing: false, speed: 1,
       timer: null, raf: null, metricRaf: null, labelTimer: null, drawTimer: null,
       captionTimer: null, packetGen: 0, prevMetrics: null, speaking: false,
-      narrateAll: false, guided: true, pausedCaption: false,
+      narrateAll: false, guided: state.guided !== false, pausedCaption: false,
       camera: { x: 0, y: 0, k: 1 } };
 
     var seen = seenScenes(lesson.id);
@@ -1696,7 +1696,7 @@
       '<label class="small muted speed-label">Speed <select id="speed" aria-label="Playback speed">' +
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label></div>' +
       '<div class="controls-secondary">' +
-      '<button class="ctrl-btn chip-btn on" id="btn-guided" type="button" aria-pressed="true" title="Guided mode: narration auto-advances each scene">Guided</button>' +
+      '<button class="ctrl-btn chip-btn' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" aria-pressed="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene">Guided</button>' +
       '<button class="ctrl-btn chip-btn" id="btn-captions" type="button" aria-pressed="' + !!state.captions + '" title="Captions (CC) — independent of narration">CC Captions</button>' +
       '<button class="ctrl-btn chip-btn" id="btn-fullscreen" type="button">Fullscreen</button>' +
       '<button class="ctrl-btn chip-btn" id="btn-listen" type="button" ' + (canSpeak ? "" : "disabled") + ">" + ICON.voice + "<span>Listen to lesson</span></button>" +
@@ -1819,21 +1819,22 @@
     }, 500);
     /* Label cross-fades when the packet value changes (before -> after at
        mid-travel, after -> before on loop reset). Reduced motion: instant. */
-    function setPacketLabel(packet, transformed) {
+    function setPacketLabel(packet, transformed, instant) {
       var label = packet.querySelector("[data-packet-label]");
       if (!label) return;
       var text = packet.getAttribute(transformed ? "data-label-after" : "data-label-before");
-      if (!text || label.textContent === text) {
-        packet.classList.toggle("transformed", !!transformed); return;
-      }
-      clearTimeout(player.labelTimer);
-      if (reduced) {
+      if (!text) return; /* never blank the pill */
+      /* per-packet timer: a shared timer let one packet cancel the other's
+         label restore, leaving a blank pill travelling the connector */
+      clearTimeout(packet.__labelTimer);
+      if (instant || reduced || label.textContent === text) {
         label.textContent = text;
+        label.style.opacity = "1";
         packet.classList.toggle("transformed", !!transformed);
         return;
       }
       label.style.opacity = "0";
-      player.labelTimer = setTimeout(function () {
+      packet.__labelTimer = setTimeout(function () {
         if (!player || !document.body.contains(packet)) return;
         label.textContent = text;
         packet.classList.toggle("transformed", !!transformed);
@@ -1894,7 +1895,9 @@
         if (tp >= 0.5 && !packet.__morphed) {
           packet.__morphed = true; setPacketLabel(packet, true);
         } else if (tp < 0.2 && packet.__morphed) {
-          packet.__morphed = false; setPacketLabel(packet, false);
+          /* loop reset happens while the pill fades in at the source:
+             set the label instantly so it is never blank on spawn */
+          packet.__morphed = false; setPacketLabel(packet, false, true);
         }
         return phase * cycleMs > traverseMs - 350 / speed;
       }
@@ -2260,6 +2263,7 @@
     });
     document.getElementById("btn-guided").addEventListener("click", function () {
       player.guided = !player.guided;
+      state.guided = player.guided; save();
       this.classList.toggle("on", player.guided);
       this.setAttribute("aria-pressed", player.guided);
       if (!player.guided && player.playing) setPlaying(false);
@@ -2824,7 +2828,7 @@
     /* Stage-node entrances are CSS-owned (deterministic per scene change,
        works offline); Motion handles page-level cards/bars/rings. */
     var dashCards = Array.prototype.slice.call(
-      root.querySelectorAll(".greeting-card, .dash-stat, .constellation, .activity-card, .continue-card, .milestone-banner"))
+      root.querySelectorAll(".greeting-card, .dash-stat, .activity-card, .continue-card, .milestone-banner"))
       .filter(function (el) { return !el.dataset.motionDone; });
     dashCards.forEach(function (el, i) {
       el.dataset.motionDone = "1";
