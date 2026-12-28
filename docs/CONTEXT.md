@@ -414,3 +414,28 @@ entrance animation. Transport compact 36px throughout (pause/primary/
 icon/toggle/voice/speed). Stepper names: fixed map (Why this/Failure/
 Guards/Production/Recap), trailing stopwords stripped, labels wrap
 2 lines instead of truncating. Assets v=20261229z, not pushed at writing.
+
+## Block balance + Studio/Admin modules 5+7 (2026-12-30a)
+Ayush screenshot: 2-node blocks TOO big, detail clipped at stage top, H1 +
+stage head missing. Fix: scale map 2:1.35/3:1.24/4:1.14/5:1.04/6:0.96
+(target +0.08, spec scales capped base+0.12 so Agent Loop LLM 1.47 not
+1.7), nodes y 258 (2-node) / 232-288, processing badge -154 -> -92.
+CSS final layer: lesson-head auto height, H1 28px block, stage-head
+min-height 64 flex none, stage card height/max-height 100% desktop,
+detail/bubble top 18 max-height inside canvas.
+Module 5 AI Content Studio (#/studio): topic/track/level/minutes ->
+local template engine draft (outline objectives, 8 scenes, narration =
+scene text, 3 quiz, key idea/tip/simple/analogy/glossary), player-style
+preview (diagramSVG + caption + scene list + quiz), edit title/blurb/
+key idea, save draft, export JSON download.
+Module 7 Admin CMS (#/admin): list custom lessons, create blank /
+edit / preview / validate (clear error list) / publish / unpublish /
+delete / export / import JSON; scene + quiz structured editors
+add/remove. Records in localStorage layers-custom-lessons-v1;
+published merge into track/module at load (mergeCustomLessons before
+LESSONS build) AND live on publish (publishRecord), so catalog,
+search, track pages, outline and player include them; custom scenes/
+quiz/objectives/simple/takeaways via customContent adapters in
+lessonSteps/lessonQuiz/simpleFor/lessonTakeaways/rail objectives;
+diagram via chosen archetype. Nav Studio/Admin (main + mobile).
+Assets v=20261230a, not pushed at writing.

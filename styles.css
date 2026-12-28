@@ -3189,3 +3189,93 @@ html[data-theme="dark"] .pipe-detail .focus-detail-row{color:#E8EEF8}
   overflow-wrap:break-word;hyphens:none}
 .segments{height:96px}
 @media (max-width:760px){.segment-name{display:none}.segments{height:84px}}
+
+/* ===== block scale balance + Studio/Admin (2026-12-30a) =====
+   Ayush screenshot: 2-node blocks TOO big, detail card clipped at stage
+   top, H1 missing, stage head (SETUP/metrics) gone/clipped.
+   JS: 2-node scale 1.9 -> 1.35 (target 1.43), nodes y 232 -> 258
+   (centered lower), processing badge -154 -> -92. CSS here: H1 and
+   stage head always render inside the shell, detail/bubble fully
+   inside the canvas below the metrics row, shell fits viewport. */
+@media (min-width:1101px){
+  body.route-lesson .wrap-wide{height:calc(100dvh - 100px)}
+  body.route-lesson .lesson-head{height:auto;min-height:0;flex:none;
+    display:flex;flex-direction:column;justify-content:flex-start;gap:6px;
+    padding:0 0 12px;overflow:visible}
+  body.route-lesson .player-shell{flex:1 1 auto;min-height:0}
+  body.route-lesson .stage.card{height:100%;max-height:100%;min-height:0}
+}
+.lesson-head-main{display:block;visibility:visible}
+.lesson-head h1{display:block;font-size:28px;line-height:1.15;font-weight:800;
+  letter-spacing:-.02em;margin:0;text-align:left;color:var(--text)}
+.stage.card>.stage-head{display:flex;flex:none;min-height:64px;
+  padding:14px 20px 0;align-items:flex-start;visibility:visible}
+.stage-canvas{margin-top:10px}
+.pipe-detail{top:18px;right:18px;max-height:calc(100% - 36px);overflow:hidden}
+.pipe-bubble,.spec-pipeline .pipe-bubble{top:18px;max-height:calc(100% - 36px)}
+@media (max-width:760px){
+  .lesson-head h1{font-size:24px}
+  .pipe-detail{top:12px;right:12px}
+  .pipe-bubble,.spec-pipeline .pipe-bubble{top:12px}
+}
+
+/* Studio + Admin CMS */
+.cms-wrap{padding-bottom:72px}
+.cms-card{border-radius:18px;padding:24px;margin-top:20px;background:var(--card);
+  border:1px solid var(--border)}
+.cms-card h2{margin:0 0 16px;font-size:20px}
+.cms-card h3{margin:22px 0 10px;font-size:16px}
+.cms-form{display:flex;flex-direction:column;gap:14px}
+.cms-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;
+  font-weight:700;color:var(--text)}
+.cms-form input,.cms-form select,.cms-form textarea{font:inherit;font-weight:500;
+  padding:10px 12px;border:1px solid var(--border);border-radius:10px;
+  background:var(--surface,#fff);color:var(--text);width:100%;box-sizing:border-box}
+html[data-theme="dark"] .cms-form input,html[data-theme="dark"] .cms-form select,
+html[data-theme="dark"] .cms-form textarea{background:var(--surface)}
+.cms-form textarea{resize:vertical;line-height:1.5}
+.cms-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cms-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.cms-list-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cms-list-head h2{margin:0;margin-right:auto}
+.cms-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.cms-row{display:flex;gap:14px;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.cms-row.on{border-color:var(--primary)}
+.cms-row-main{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cms-row-main small{color:var(--muted)}
+.cms-row-actions{display:flex;gap:8px;flex-wrap:wrap}
+.cms-status{display:inline-flex;width:max-content;padding:2px 9px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  background:var(--tile-tan,#F3E8CF);color:var(--ink-tan,#92600A)}
+.cms-status.published{background:var(--tile-green,#D8F0DC);color:var(--ink-green,#177245)}
+.cms-danger{color:var(--red,#B42318)}
+.cms-scene{border:1px solid var(--border);border-radius:14px;padding:16px;
+  display:flex;flex-direction:column;gap:12px;margin:0 0 14px}
+.cms-scene legend{font-weight:800;padding:0 6px}
+.cms-errors{border:1px solid #F3C2C2;background:#FDF0F0;color:#8A1F1F;
+  border-radius:12px;padding:14px 18px;margin-top:14px}
+.cms-errors ul{margin:8px 0 0;padding-left:20px}
+.cms-ok{border:1px solid #BFE3CB;background:#EFF9F1;color:#14663C;
+  border-radius:12px;padding:12px 16px;margin-top:14px;font-weight:650}
+html[data-theme="dark"] .cms-errors{background:#3A1B1B;color:#F3B8B8;border-color:#6B2D2D}
+html[data-theme="dark"] .cms-ok{background:#123324;color:#7BD9A8;border-color:#1E5B3A}
+.cms-json{margin-top:16px}
+.cms-json pre{overflow:auto;max-height:340px;background:var(--stage-bg);
+  border:1px solid var(--border);border-radius:12px;padding:14px;font-size:12px}
+.preview-stage{position:relative;height:380px;background:var(--stage-bg);
+  border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.preview-stage .stage-pipeline{width:100%;height:100%}
+.preview-caption{max-width:760px;margin:14px auto;text-align:center;background:#16222F;
+  color:#fff;border-radius:999px;padding:9px 20px;font-size:13.5px}
+.preview-scenes{padding-left:20px;display:flex;flex-direction:column;gap:14px}
+.preview-scenes p{margin:4px 0;color:var(--muted)}
+.preview-narration span{font-weight:800;color:var(--text)}
+.preview-quiz{border:1px solid var(--border);border-radius:12px;padding:14px 18px;margin:0 0 12px}
+.preview-quiz ol{margin:8px 0;padding-left:22px}
+.preview-quiz li.correct{font-weight:800;color:var(--ink-green,#177245)}
+@media (max-width:860px){
+  .cms-grid{grid-template-columns:minmax(0,1fr)}
+  .preview-stage{height:300px}
+  .cms-card{padding:18px}
+}
