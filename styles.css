@@ -3784,3 +3784,44 @@ html[data-theme="dark"] .outline-module{background:transparent}
 .outline-lesson .core-badge,.outline-lesson .new-badge{font-size:9.5px;padding:0 5px;line-height:1.6}
 .outline-mins{font-size:11.5px;padding:0;white-space:nowrap}
 .outline-track{padding:2px 0 6px}
+
+/* ---- stepper/transport clipping fix (2026-12-30f) ----
+   Live fail: active disc + ring clipped at stepper top, transport
+   Next/restart/fullscreen clipped right, play disc overflowed bar
+   bottom, meta clock icon oversized over "8 min". */
+.segments{height:auto;min-height:118px;padding:22px 56px 12px;overflow:visible}
+.segments::before,.segments::after{top:44.5px}
+.segment-circle{margin-top:2px}
+.segment.on .segment-circle{width:48px;height:48px;margin-top:0}
+.segment.on .segment-circle svg{width:20px;height:20px}
+.segment.on .segment-circle::before{inset:-6px}
+.controls.transport{height:64px;min-height:64px;padding:0 14px;gap:6px;
+  flex-wrap:wrap;align-content:center;overflow:visible;box-sizing:border-box}
+.controls.transport .ctrl-btn{flex:0 1 auto;min-width:0}
+.controls.transport .ctrl-btn.pause-circle{width:44px;height:44px;flex:none;align-self:center}
+.controls.transport .ctrl-btn.pause-circle svg{width:18px;height:18px}
+.controls.transport .ctrl-btn.primary{flex:none;height:40px;padding:0 16px}
+.controls.transport .icon-only{flex:none}
+.controls.transport .toggle-switch,.controls.transport .voice-pill{flex:0 1 auto;min-width:0}
+.transport-spacer{flex:1 1 4px;min-width:0}
+.lesson-head-pills .chip svg,.chip svg{width:14px;height:14px;flex:none}
+.lesson-head-pills .chip{display:inline-flex;align-items:center;gap:5px}
+@media (max-width:1700px){.controls.transport .scene-count{display:none}}
+@media (max-width:1550px){
+  .controls.transport #voice-label{display:none}
+  .controls.transport .voice-pill{width:38px;padding:0;justify-content:center}
+}
+@media (max-width:1450px){
+  .controls.transport .toggle-switch{font-size:0;gap:0;padding:0 8px}
+  .controls.transport #btn-prev-step span{display:none}
+  .controls.transport #btn-prev-step{width:38px;padding:0;justify-content:center}
+}
+@media (max-width:1100px){
+  .segments{padding-inline:24px}
+  .controls.transport{height:auto;min-height:64px;padding:10px 14px}
+}
+@media (max-width:760px){
+  .segments{height:auto;min-height:96px;padding:18px 12px 10px}
+  .segments::before,.segments::after{top:36.5px}
+  .segment.on .segment-circle{width:44px;height:44px}
+}

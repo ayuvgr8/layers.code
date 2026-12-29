@@ -534,3 +534,13 @@ count (0/8) + chevron right; progress bar removed from outline;
 border subtle (border-soft, r10, margin 6, transparent bg).
 Lesson rows 36px one line, badges inline, minutes right.
 Chevron is SVG icon (was text glyph). Assets v=20261230e.
+
+## Stepper/transport clipping fix (2026-12-30f)
+Live fail: active stepper disc clipped top, transport right controls
+clipped, play disc overflowed bar, meta clock icon oversized.
+Fix: stepper padding-top 22 (min-height 118, overflow visible),
+active disc 48 (ring inset -6, seen discs margin-top 2 to centre),
+connector top 44.5; transport flex-wrap + shrink (spacer min 0,
+buttons min-width 0), play 44 fits 64 bar, labels hide earlier
+(scene-count <1700, voice <1550, Guided/Previous text <1450);
+meta chip icons 14px. Assets v=20261230f.

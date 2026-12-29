@@ -2,7 +2,7 @@
    HTML/JS/CSS: network-first (fresh after every deploy, cache only as
    offline fallback). Icons/images: cache-first. Versioned caches are
    cleaned on activate. */
-var VERSION = "layers-v20261230e";
+var VERSION = "layers-v20261230f";
 var SHELL = ["./", "index.html", "styles.css", "app.js", "data.js", "content.js",
   "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", function (e) {
