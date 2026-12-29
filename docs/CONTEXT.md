@@ -709,3 +709,12 @@ diagram (scene1 nodes x190/810, block edge ~909 < 1000). Breadcrumb:
 crumb-row width/max-width 100%, MODULE chip hidden on phones, breadcrumb
 block nowrap overflow hidden text-overflow ellipsis 11px; generic
 .breadcrumb same truncation. Assets v=20261230t, not pushed at writing.
+
+## Lesson head tablet fix (2026-12-30u)
+At ~840px breadcrumb overlapped Core badge: head grid crumb row was
+content-sized (justify-self:start) and overflowed its track into the
+pills column. Head stacks <=900 (breadcrumb ellipsis / title / meta
+rows, like mobile). Detail/speech callouts compact <=900 (detail
+min(196px,38%) max-height 46%, bubble min(176px,42%)) so they stop
+covering the Model node top; diagram fit rules extended <=900 (old
+min-width:660px clipped 761-820). Assets v=20261230u, not pushed.

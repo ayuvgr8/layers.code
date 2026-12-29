@@ -5051,3 +5051,38 @@ body.route-landing .landing-hero-copy>*:nth-child(6){animation-delay:.3s}
     display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
   .breadcrumb{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* ===== Lesson head tablet fix (2026-12-30u) =====
+   At ~840px the head grid's crumb row (justify-self:start, content-sized)
+   overflowed its minmax(0,1fr) track into the pills column, so the
+   breadcrumb ran under the Core badge. Stack head <=900: breadcrumb /
+   title / meta rows. Detail + speech callouts shrink so they stop
+   covering the Model node top on the narrow tablet stage; diagram fit
+   rules extended to <=900 (old min-width:660px clipped 761-820). */
+@media (max-width:900px){
+  body.route-lesson .lesson-head{display:flex;flex-direction:column;align-items:stretch;
+    gap:5px;height:auto;max-height:none;padding:6px 0 10px;overflow:visible}
+  body.route-lesson .lesson-head-top{display:contents}
+  body.route-lesson .lesson-crumb-row{order:1;width:100%;max-width:100%;min-width:0;overflow:hidden}
+  body.route-lesson .breadcrumb{flex:1 1 auto;min-width:0;display:block;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+  body.route-lesson .breadcrumb a,body.route-lesson .breadcrumb span{white-space:nowrap}
+  body.route-lesson .lesson-head-main{order:2;margin:0;min-width:0}
+  body.route-lesson .lesson-head h1{font-size:20px;line-height:1.25;white-space:normal;
+    overflow:visible;text-overflow:clip}
+  body.route-lesson .lesson-head-pills{order:3;display:flex;flex-wrap:wrap;gap:6px;
+    margin:2px 0 0;justify-content:flex-start}
+  body.route-lesson .lesson-head-pills .chip{height:24px;padding:0 9px;font-size:11px}
+  /* diagram fits the narrow stage, whole */
+  body.route-lesson .stage-viewport{overflow:hidden}
+  body.route-lesson #stage-diagram{width:100%;max-width:100%;min-width:0}
+  body.route-lesson .stage-pipeline{width:100%;max-width:100%;min-width:0}
+  body.route-lesson .pipeline-svg{width:100%;max-width:100%}
+  /* callouts compact, clear of node tops */
+  body.route-lesson .pipe-detail{top:8px;right:8px;width:min(196px,38%);
+    max-height:46%;overflow:hidden;padding:8px 10px;font-size:11px;line-height:1.4}
+  body.route-lesson .pipe-detail .focus-detail-title{font-size:10.5px}
+  body.route-lesson .pipe-detail.cheat-sheet{left:8px;right:auto;width:min(200px,40%)}
+  body.route-lesson .pipe-bubble,body.route-lesson .spec-pipeline .pipe-bubble{
+    top:8px;max-width:min(176px,42%);font-size:11.5px;line-height:1.35;padding:6px 9px}
+}
