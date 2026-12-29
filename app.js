@@ -177,15 +177,20 @@
     return a;
   }
   var ICON = {
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
     play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z" fill="currentColor"/></svg>',
     pause: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></svg>',
-    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    prev: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    next: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     voice: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     stop: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>',
-    clock: '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    restart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></svg>',
+    fullscreen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>'
   };
   function newBadge(l) {
     return l && l.isNew ? '<span class="new-badge sm">NEW</span>' : "";
@@ -1268,23 +1273,23 @@
   }
   function heroDiagram() {
     var nodes = [["User", "a goal", "person"], ["Agent", "plans + acts", "robot"], ["Answer", "grounded", "answer"]];
-    var pos = [[104, 196], [300, 172], [496, 196]], edges = "", boxes = "";
+    var pos = [[112, 204], [340, 176], [568, 204]], edges = "", boxes = "";
     /* packet path arcs well above the figures so the pill never overlaps them */
-    var pathD = "M104 128 Q202 62 300 104 Q398 62 496 128";
-    edges = '<path class="hd-edge" d="M150 196 Q225 150 256 182"/>' +
-      '<path class="hd-edge" d="M344 182 Q375 150 450 196"/>';
+    var pathD = "M112 126 Q226 52 340 98 Q454 52 568 126";
+    edges = '<path class="hd-edge" d="M168 204 Q252 154 292 190"/>' +
+      '<path class="hd-edge" d="M388 190 Q428 154 512 204"/>';
     nodes.forEach(function (n, i) {
       var f = KIND_FILLS[n[2]] || NODE_PASTELS[i % NODE_PASTELS.length];
-      boxes += '<g class="hd-node" transform="translate(' + pos[i][0] + " " + pos[i][1] + ')">' +
+      boxes += '<g class="hd-node" transform="translate(' + pos[i][0] + " " + pos[i][1] + ') scale(1.18)">' +
         isoBlock(n[2], f[0], f[1]) + "</g>" +
-        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 116) + '" text-anchor="middle">' + n[0] + "</text>" +
-        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 138) + '" text-anchor="middle">' + n[1] + "</text>";
+        '<text class="hd-name" x="' + pos[i][0] + '" y="' + (pos[i][1] + 132) + '" text-anchor="middle">' + n[0] + "</text>" +
+        '<text class="sub" x="' + pos[i][0] + '" y="' + (pos[i][1] + 156) + '" text-anchor="middle">' + n[1] + "</text>";
     });
     var packet = '<path id="hd-path" d="' + pathD + '" fill="none" stroke="none"/>' +
       '<g class="hd-packet-pill"><rect x="-48" y="-17" width="96" height="34" rx="17"/>' +
       '<circle cx="-31" cy="0" r="5" fill="#fff"/><text x="7" y="6" text-anchor="middle">request</text>' +
       '<animateMotion dur="5.5s" repeatCount="indefinite" rotate="0"><mpath href="#hd-path"/></animateMotion></g>';
-    return '<svg viewBox="0 0 600 348" role="img" aria-label="Diagram of a request moving from user through an agent to a grounded answer">' +
+    return '<svg viewBox="0 0 680 392" role="img" aria-label="Diagram of a request moving from user through an agent to a grounded answer">' +
       edges + boxes + packet + "</svg>";
   }
   /* ---------- views ---------- */
@@ -1385,6 +1390,7 @@
     clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     flame: '<path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.8-1.7-2.3-3C4.6 8.6 4 10.6 4 12.5 4 18 7.6 22 12 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/>',
     award: '<circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9.5 9 2 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   function statCard(icon, tile, value, label, sub, pct) {
@@ -1400,7 +1406,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230c" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230d" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1572,6 +1578,9 @@
   function viewLanding() {
     var firstCore = CORE_ORDER[0] || (LESSONS[0] && LESSONS[0].id);
     var hours = Math.round(TOTAL_MINUTES / 60);
+    var moduleCount = TRACKS.reduce(function (n, t) { return n + t.modules.length; }, 0);
+    var sceneTotal = LESSONS.reduce(function (n, l) { return n + sceneCount(l); }, 0);
+    var completedCount = state.completed.filter(function (id) { return BY_ID[id]; }).length;
     var how = [
       ["Watch the diagram move", "Each scene adds a step to the diagram. A labelled packet shows the request moving between parts.",
        '<circle cx="5" cy="19" r="2.4" /><circle cx="19" cy="5" r="2.4" /><path d="M5 16.6V9a4 4 0 0 1 4-4h7.6" /><path d="m14 2.5 2.6 2.5L14 7.5" />'],
@@ -1593,7 +1602,7 @@
     app.innerHTML = '<div class="wrap landing">' +
       '<section class="landing-hero"><div class="landing-hero-copy">' +
       '<span class="landing-badge"><i></i>Free forever \u00b7 No sign-up \u00b7 No paywall</span>' +
-      "<h1>AI systems, shown in <em>diagrams</em>.</h1>" +
+      "<h1>AI systems,<br>shown in <em>diagrams</em>.</h1>" +
       '<p class="lede">' + LESSONS.length + " animated, narrated lessons across " + TRACKS.length + " tracks \u2014 " +
       "from agent loops to system design. Each lesson uses short scenes and plain language.</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) +
@@ -1607,10 +1616,16 @@
       '<p class="hd-caption">The packet label changes as the request moves through the system.</p>' +
       '<div class="landing-diagram-foot"><span>Guided narration</span><span>Explain simply</span><span>3-question check</span></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
-      [[LESSONS.length, "animated lessons"], [TRACKS.length, "learning tracks"], ["~" + hours + " hrs", "of guided scenes"],
-       [CORE_ORDER.length, "starred core lessons"], ["\u20b90", "forever, no account"]].map(function (x) {
-        return '<div class="landing-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>";
+      [[moduleCount, "modules", "grid"], [LESSONS.length, "lessons", "book"],
+       [sceneTotal.toLocaleString("en-IN"), "animated scenes", "spark"],
+       [completedCount, "completed by you", "trophy"]].map(function (x) {
+        return '<div class="landing-stat"><span class="landing-stat-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24">' + (STAT_ICONS[x[2]] || STAT_ICONS.book) + '</svg></span>' +
+          '<span class="landing-stat-copy"><b>' + x[0] + "</b><span>" + x[1] + "</span></span></div>";
       }).join("") + "</section>" +
+      '<section class="landing-search" aria-label="Search lessons"><div class="search-box search-pill">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input id="landing-q" type="search" placeholder="Search ' + LESSONS.length + ' lessons" aria-label="Search lessons"><kbd>/</kbd></div></section>' +
       '<section class="block landing-tracks" id="tracks-section"><div class="section-head"><div>' +
       '<span class="landing-eyebrow">Curriculum</span><h2>14 tracks, in module order</h2>' +
       "<p>Start at module 1 or open the module you need.</p></div>" +
@@ -1636,6 +1651,10 @@
       "<p>How a language model predicts text. It has eight scenes and takes eight minutes. No account is needed.</p></div>" +
       '<a class="btn btn-light btn-lg" href="#/lesson/' + esc(firstCore) + '">Start learning free \u2192</a></section>' +
       "</div>";
+    var landingQ = document.getElementById("landing-q");
+    if (landingQ) landingQ.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") location.hash = "#/lessons?q=" + encodeURIComponent(landingQ.value.trim());
+    });
     app.querySelectorAll("[data-scroll-to]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var target = document.getElementById(btn.getAttribute("data-scroll-to"));
@@ -1952,7 +1971,7 @@
           esc(t.tile || "lavender") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           (TRACK_ICONS[t.icon] || TRACK_ICONS.spark) + "</svg></span><span>" + esc(t.name) + "</span>" +
           (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") +
-          '<span class="outline-chevron" aria-hidden="true">\u25be</span></span></summary>' +
+          '<span class="outline-chevron" aria-hidden="true">' + ICON.chevron + '</span></span></summary>' +
           t.modules.map(function (mod, mi) {
             var isCurrentModule = current.trackId === t.id && current.moduleTitle === mod.title;
             var modDone = mod.lessons.filter(function (l) { return isDone(l.id); }).length;
@@ -1969,7 +1988,10 @@
                   '" data-outline-title="' + esc((full.title + " " + full.moduleTitle + " " + full.trackName).toLowerCase()) + '" href="#/lesson/' + esc(l.id) + '"' +
                   (l.id === current.id ? ' aria-current="page"' : "") + ">" +
                   '<span class="check-badge sm' + (isDone(l.id) ? " done" : "") + '" aria-hidden="true">' + ICON.check + "</span>" +
-                  "<span>" + esc(full.title) + " " + coreBadge(full) + " " + newBadge(full) + '</span><span class="outline-mins">' + full.minutes + "m</span></a>";
+                  '<span class="outline-lesson-main"><span class="outline-lesson-title" title="' + esc(full.title) + '">' +
+                  esc(full.title) + '</span>' + ((coreBadge(full) || newBadge(full))
+                    ? '<span class="outline-lesson-badges">' + coreBadge(full) + newBadge(full) + "</span>" : "") +
+                  '</span><span class="outline-mins">' + full.minutes + "m</span></a>";
               }).join("") + "</details>";
           }).join("") + "</details>";
       }).join("");
@@ -1990,37 +2012,102 @@
     "SOLUTION": '<circle cx="12" cy="12" r="9" /><path d="m8 12.4 2.7 2.7L16.2 9.4" />',
     "TRADE-OFF": '<path d="M12 4v13M8 21h8" /><path d="M5 7h14" /><path d="M5 7 2.8 12a3.4 3.4 0 0 0 4.4 0Z" /><path d="M19 7l-2.2 5a3.4 3.4 0 0 0 4.4 0Z" />'
   };
-  /* Distinct glyph per scene NAME first (Think/Act/Observe must differ),
-     kind glyph as fallback. Original stroke paths. */
+  /* Distinct glyph per scene NAME first, then kind. The stepper builder
+     de-duplicates within a lesson: if two scenes want the same semantic
+     glyph (three tool scenes all wanted a bolt), later scenes take the
+     next unused glyph from the pool, so no icon repeats in one stepper. */
+  var GLYPH = {
+    message: '<path d="M4 5h16v11H9l-5 4Z" /><path d="M8 9h8M8 12.5h5" />',
+    spark: SCENE_GLYPHS.CONCEPT,
+    bulb: SCENE_GLYPHS.ANALOGY,
+    bolt: '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />',
+    eye: '<path d="M2.5 12Q12 4.5 21.5 12Q12 19.5 2.5 12Z" /><circle cx="12" cy="12" r="3" />',
+    check: SCENE_GLYPHS.SOLUTION,
+    alert: SCENE_GLYPHS["FAILURE MODES"],
+    shield: SCENE_GLYPHS.GUARDRAILS,
+    trophy: SCENE_GLYPHS.RECAP,
+    flag: SCENE_GLYPHS.SETUP,
+    route: SCENE_GLYPHS.FLOW,
+    hash: SCENE_GLYPHS.EXAMPLE,
+    scale: SCENE_GLYPHS["TRADE-OFF"],
+    plug: '<path d="M9 3v5M15 3v5M6.5 8h11v2.5a5.5 5.5 0 0 1-11 0Z" /><path d="M12 16v5" />',
+    wrench: '<path d="M14.5 6.5a4.5 4.5 0 0 1 5.6-4.4l-3 3 1.4 2.8 3.1-.7a4.5 4.5 0 0 1-5.9 4.2L7 20a2.1 2.1 0 0 1-3-3l8.6-8.6a4.5 4.5 0 0 1 1.9-1.9Z" />',
+    cloud: '<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 11a4 4 0 0 1-1 7Z" /><path d="M12 12v5M9.8 14.8 12 12.6l2.2 2.2" />',
+    sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9" /><circle cx="15" cy="7" r="2.2" /><circle cx="9" cy="17" r="2.2" />',
+    list: '<path d="M9 6h11M9 12h11M9 18h11" /><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2" />',
+    search: '<circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" />',
+    layers: '<path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 13 9 5 9-5" />',
+    chart: '<path d="M4 4v16h16" /><path d="m7 15 4-5 3 3 5-7" />',
+    target: '<circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1.2" fill="currentColor" />',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.3-5.6" /><path d="M20 3v4h-4" />',
+    database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" /><path d="M4.5 5.5v13c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8v-13" /><path d="M4.5 12c0 1.6 3.4 2.8 7.5 2.8s7.5-1.2 7.5-2.8" />',
+    key: '<circle cx="8" cy="15" r="4.5" /><path d="m11.2 11.8 8.3-8.3M16 7l3 3M13.5 9.5l2.5 2.5" />',
+    clock: '<circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" />',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /><circle cx="12" cy="15.5" r="1.2" fill="currentColor" />',
+    gauge: '<path d="M4 15a8 8 0 1 1 16 0" /><path d="m12 15 4.5-5.5" /><path d="M3 19h18" />',
+    book: '<path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1Z" /><path d="M5 19a1 1 0 0 1 1-1h13" />',
+    rocket: SCENE_GLYPHS.PRODUCTION,
+    question: SCENE_GLYPHS.PROBLEM
+  };
   var NAME_GLYPHS = [
-    [/chatbot|message|question|ask/, '<path d="M4 5h16v11H9l-5 4Z" /><path d="M8 9h8M8 12.5h5" />'],
-    [/agent|spark|model/, SCENE_GLYPHS.CONCEPT],
-    [/think|plan|reason|scratch|budget|choose|decid/, SCENE_GLYPHS.ANALOGY],
-    [/act|tool|call|run|deploy|ship|send|write|upload|transcode/, '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />'],
-    [/observe|watch|see|signal|trace|metric|log|detect/, '<path d="M2.5 12Q12 4.5 21.5 12Q12 19.5 2.5 12Z" /><circle cx="12" cy="12" r="3" />'],
-    [/finish|done|stop|answer|result|redirect|playback|serve/, SCENE_GLYPHS.SOLUTION],
-    [/runaway|fail|wrong|break|stale|poison|attack|inject|risk|spike|storm|viral|hot/, SCENE_GLYPHS["FAILURE MODES"]],
-    [/guard|permission|validate|check|defen|cap|limit|rollback|idempot|filter|tune|taming/, SCENE_GLYPHS.GUARDRAILS],
-    [/recap|engine|show|meaning|plug|later|intent|quality|retreat|needed|budget.*fresh|promises|reads|log$|live|common/, SCENE_GLYPHS.RECAP],
-    [/search|retriev|rank|find|lookup/, '<circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" />'],
-    [/cache|copy|hit|expiry|fresh/, '<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z" />'],
-    [/queue|wait|produce|consume|delivery|duplicate|fan|merge|handoff|route|connection|offline|presence/, SCENE_GLYPHS.FLOW],
-    [/scale|number|maths|cost|latency|throughput|precision|storage|users/, SCENE_GLYPHS.EXAMPLE],
-    [/memory|context|desk|bag|chunk|token|split|count|embed|vector|geometry|map|similar/, '<path d="m12 3 9 5-9 5-9-5Z" /><path d="m3 13 9 5 9-5" />'],
-    [/train|fine|habit|eval|grade|golden|regression|test|canary|shadow|compare/, '<path d="M4 4v16h16" /><path d="m7 15 4-5 3 3 5-7" />'],
-    [/attention|weight|head|layer|query|key/, '<circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /><circle cx="12" cy="12" r="1.2" fill="currentColor" />'],
-    [/temperature|random|pick|sample|guess|predict|loop|repeat/, '<path d="M20 12a8 8 0 1 1-2.3-5.6" /><path d="M20 3v4h-4" />'],
-    [/require|setup|start|first|goal|problem|why|everything|models|big|one|fast|three|custom|blank|success|repeating|direct|release|fix/, SCENE_GLYPHS.SETUP]
+    [/text only|models cannot|no tools|limits?/, "flag"],
+    [/weather|forecast/, "cloud"],
+    [/choosing|choose|picking|select|options/, "sliders"],
+    [/tool schema|schema|arguments|parameters/, "list"],
+    [/tool calling|call tools|calling|invoke/, "plug"],
+    [/bad calls|wrong|fail|runaway|break|stale|poison|attack|inject|risk|spike|storm|viral|hot/, "alert"],
+    [/validate|guard|permission|defen|cap |limit|rollback|idempot|filter/, "shield"],
+    [/recap|takeaway/, "trophy"],
+    [/chatbot|message|question|ask/, "message"],
+    [/assistant|agent|model|spark/, "spark"],
+    [/think|plan|reason|scratch|decid/, "bulb"],
+    [/act|run|deploy|ship|send|write|upload|transcode/, "bolt"],
+    [/observe|watch|see|signal|trace|metric|log|detect/, "eye"],
+    [/finish|done|stop|answer|result|redirect|playback|serve/, "check"],
+    [/search|retriev|rank|find|lookup/, "search"],
+    [/cache|copy|hit|expiry|fresh/, "refresh"],
+    [/queue|wait|produce|consume|delivery|duplicate|fan|merge|handoff|route|connection|offline|presence/, "route"],
+    [/scale|number|maths|cost|latency|throughput|precision|storage|users/, "hash"],
+    [/memory|context|desk|bag|chunk|token|split|count|embed|vector|geometry|map|similar/, "layers"],
+    [/train|fine|habit|eval|grade|golden|regression|test|canary|shadow|compare/, "chart"],
+    [/attention|weight|head|layer|query/, "target"],
+    [/temperature|random|sample|guess|predict|loop|repeat/, "refresh"],
+    [/require|setup|start|first|goal|problem|why|everything|big|one|fast|three|custom|blank|success|direct|release|fix/, "flag"]
   ];
-  function sceneGlyph(kind, st) {
-    var label = ((st && (st.name || st.title)) || "").toLowerCase();
-    var g = null;
+  var KIND_GLYPH_KEY = { "SETUP": "flag", "ANALOGY": "bulb", "FLOW": "route",
+    "EXAMPLE": "hash", "FAILURE MODES": "alert", "GUARDRAILS": "shield",
+    "PRODUCTION": "rocket", "RECAP": "trophy", "CONCEPT": "spark",
+    "PROBLEM": "question", "SOLUTION": "check", "TRADE-OFF": "scale" };
+  var GLYPH_POOL = ["flag", "bulb", "route", "hash", "eye", "layers", "search",
+    "chart", "scale", "clock", "database", "key", "list", "sliders", "cloud",
+    "wrench", "message", "spark", "bolt", "shield", "trophy", "check",
+    "alert", "plug", "book", "target", "refresh", "lock", "gauge", "rocket"];
+  function sceneGlyphKey(kind, st) {
+    var label = ((st && ((st.name || "") + " " + (st.title || ""))) || "").toLowerCase();
     for (var i = 0; i < NAME_GLYPHS.length; i++) {
-      if (NAME_GLYPHS[i][0].test(label)) { g = NAME_GLYPHS[i][1]; break; }
+      if (NAME_GLYPHS[i][0].test(label)) return NAME_GLYPHS[i][1];
     }
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+    return KIND_GLYPH_KEY[kind] || "spark";
+  }
+  function glyphSVG(key) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      (g || SCENE_GLYPHS[kind] || SCENE_GLYPHS.CONCEPT) + "</svg>";
+      (GLYPH[key] || GLYPH.spark) + "</svg>";
+  }
+  function sceneGlyph(kind, st) { return glyphSVG(sceneGlyphKey(kind, st)); }
+  /* One distinct glyph per scene in this lesson, in scene order. */
+  function sceneGlyphs(steps) {
+    var used = {};
+    return steps.map(function (st) {
+      var key = sceneGlyphKey(st.kind, st);
+      if (used[key]) {
+        for (var i = 0; i < GLYPH_POOL.length; i++) {
+          if (!used[GLYPH_POOL[i]]) { key = GLYPH_POOL[i]; break; }
+        }
+      }
+      used[key] = 1;
+      return glyphSVG(key);
+    });
   }
   /* Short scene name from the scene title: max 2 words / ~12 chars, never a
      repeated generic kind. Arrow titles name the destination node. */
@@ -2101,10 +2188,11 @@
       '<span class="step-label" id="step-label" hidden></span>' +
       '<div class="segments" id="segments" role="tablist" aria-label="Lesson scenes" style="--seg-n:' +
       steps.length + ";--seg-fill:" + (steps.length > 1 ? initialStep / (steps.length - 1) : 0) + '">' +
-      (function () { var seenNames = {}; return steps.map(function (st, i) {
-        return '<button type="button" class="segment" data-step="' + i + '" role="tab" title="' +
+      (function () { var seenNames = {}, glyphs = sceneGlyphs(steps); return steps.map(function (st, i) {
+        return '<button type="button" class="segment" data-step="' + i + '" role="tab" style="--seg-p:' +
+          (steps.length > 1 ? i / (steps.length - 1) : 1) + '" title="' +
           esc(st.title) + '" aria-label="Scene ' + (i + 1) + ": " + esc(st.title) +
-          '"><span class="segment-circle">' + sceneGlyph(st.kind, st) +
+          '"><span class="segment-circle">' + glyphs[i] +
           '<span class="segment-check">' + ICON.check + "</span></span>" +
           '<span class="segment-label"><span class="segment-num">' + (i + 1) + '</span>' +
           '<span class="segment-name">' + esc(st.name || sceneShortName(st, seenNames)) + "</span></span></button>";
@@ -2117,13 +2205,15 @@
       '<button class="ctrl-btn pause-circle" id="btn-play" type="button" aria-label="Play or pause the guided lesson">' +
       ICON.play + "</button>" +
       '<button class="toggle-switch' + (player.guided ? " on" : "") + '" id="btn-guided" type="button" role="switch" aria-checked="' + !!player.guided + '" title="Guided mode: narration auto-advances each scene"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>Guided mode</button>' +
+      '<span class="transport-divider" aria-hidden="true"></span>' +
       '<button class="ctrl-btn icon-only" id="btn-mute" type="button" aria-pressed="false" aria-label="Mute narration" title="Mute narration">' + ICON.voice + '</button>' +
-      '<button class="ctrl-btn voice-pill" id="btn-voice" type="button" aria-label="Choose narration voice" title="Choose narration voice"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="voice-label">Voice</span></button>' +
+      '<button class="ctrl-btn voice-pill" id="btn-voice" type="button" aria-label="Choose narration voice" title="Choose narration voice">' + ICON.mic + '<span id="voice-label">Voice</span></button>' +
       '<button class="toggle-switch' + (state.captions ? " on" : "") + '" id="btn-captions" type="button" role="switch" aria-checked="' + !!state.captions + '" title="Captions (CC) \u2014 independent of narration"><span class="toggle-track" aria-hidden="true"><span class="toggle-knob"></span></span>CC</button>' +
       '<label class="small muted speed-label"><span class="sr-only">Speed</span><select id="speed" aria-label="Playback speed">' +
       '<option value="0.75">0.75\u00d7</option><option value="1" selected>1\u00d7</option><option value="1.5">1.5\u00d7</option><option value="2">2\u00d7</option></select></label>' +
-      '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">\u21ba</button>' +
-      '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">\u26f6</button>' +
+      '<button class="ctrl-btn icon-only" id="btn-restart" type="button" aria-label="Restart lesson" title="Restart lesson">' + ICON.restart + '</button>' +
+      '<button class="ctrl-btn icon-only" id="btn-fullscreen" type="button" aria-label="Fullscreen" title="Fullscreen">' + ICON.fullscreen + '</button>' +
+      '<span class="transport-spacer"></span>' +
       '<button class="ctrl-btn primary" id="btn-next-step" type="button" aria-label="Next scene"><span>Next</span>' + ICON.next + "</button>" +
       (canSpeak ? "" : '<span class="voice-note">Narration is not available in this browser \u2014 captions have every step.</span>') +
       "</div></div>" +
@@ -2171,11 +2261,11 @@
       '<div class="rail-pane" data-rail-pane="explain">' +
       '<div class="tool-head"><span class="scene-eyebrow explain-chip" id="explain-eyebrow">SETUP</span>' +
       '<span class="explain-scene-of" id="explain-scene-of"></span>' +
-      '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation" title="Copy explanation">\u29c9</button></div>' +
+      '<button type="button" class="copy-btn" id="btn-copy-explain" aria-label="Copy this explanation" title="Copy explanation">' + ICON.copy + '</button></div>' +
       '<h3 class="explain-headline" id="explain-title"></h3>' +
       '<div class="explain-body" id="explain-text"></div>' +
       '<div class="key-idea" id="key-idea"><div class="key-idea-head">' +
-      '<span class="key-idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg></span>' +
+      '<span class="key-idea-icon" aria-hidden="true"><svg class="icon-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/></svg><svg class="icon-tip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>' +
       '<span id="key-idea-label">KEY IDEA</span></div><p id="key-idea-text"></p></div>' +
       '<h4 class="you-will-head">WHAT CHANGED IN THIS SCENE</h4><ul class="changed-list" id="changed-list"></ul>' +
       '<div id="rail-final" hidden>' +
@@ -2588,7 +2678,7 @@
       var keyIdea = document.getElementById("key-idea");
       keyIdea.classList.toggle("tip", isTip);
       document.getElementById("key-idea-label").innerHTML =
-        isTip ? "\u2713 TIP" : "KEY IDEA";
+        isTip ? "TIP" : "KEY IDEA";
       var fl = flagship(lesson);
       document.getElementById("key-idea-text").textContent = fl
         ? (isTip ? fl.tip : fl.keyIdea)

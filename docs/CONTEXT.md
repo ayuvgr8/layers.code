@@ -482,3 +482,45 @@ templates, archetype narration, track/module descriptions, lesson titles,
 FAQ, meta/manifest and a core-lesson sample audited. Free-forever stays as a
 product fact, stated once per surface, not repeated as filler.
 Assets v=20261230c, not pushed at writing.
+
+## Font/icon system + landing proportions (2026-12-30d)
+Ayush lesson screenshot: outline titles wrapped/clipped, stepper bolt
+repeated (tool scenes), transport clipped at viewport bottom, rail text
+clipped right, metric label wrapped (BAD CALLS), caption oversized,
+fonts inconsistent. Fix: one type scale (11/12.5/14.5/17/20/28, lesson
+H1 28, landing display 64) and one icon system (16/18/20px, 2px stroke;
+restart/fullscreen/copy/chevron/mic are SVG, no text glyphs). Outline
+rows are grid 20/minmax(0,1fr)/auto: title 2-line clamp, badges on their
+own row, minutes right nowrap. Stepper glyphs de-duplicated per lesson
+(sceneGlyphs: semantic name glyph first, later duplicates take next
+unused pool glyph; tool-calling=plug, weather=cloud, choosing=sliders,
+bad calls=alert, validate=shield, recap=trophy). Stepper proportions:
+nodes 44 pastel-filled when seen (+green check dot), active 52 blue with
+white glyph, check badge and progress-arc ring (conic mask, --seg-p),
+connector blue filled to active / grey after, labels 13px number+name
+below, dashed divider. Transport 64 dashed divider: Previous outline
+left, Scene x of y · name, Quiz, pause circle 48 center, Guided pill,
+divider, volume, CC, Voice pill, 1x, restart, fullscreen, Next primary
+right; scene-count/voice label hide <1500, Previous icon-only <1280.
+Shell: app padding 10/12, wrap 100dvh-92, stage height/max-height 100%
+min-height 0 so transport is always fully visible desktop. Rail padding
+16 + pane 16/4, overflow-x hidden, text wraps inside. Metrics min 92px,
+labels nowrap ellipsis. Caption 13px max-width 720.
+Landing proportions (original copy/branding, no sign-in/Pro): H1 64px
+two lines with accent word, sub 17, buttons 52, stat cards row
+(108 modules / 419 lessons / animated scenes total / completed by you)
+with pastel icon tiles, right diagram card 500px with large isometric
+nodes spread (heroDiagram viewBox 680x392, nodes x112/340/568 scale
+1.18), generous whitespace (hero pad 72, sections 80), centered search
+pill 640x58 below stats (Enter -> catalog search). Assets v=20261230d,
+not pushed at writing.
+Compact header/title (same v=20261230d): header 56px, nav pill 40px
+(links 32), breadcrumb + H1 24px + meta pills in one grid row, lesson
+head 64px (<=72), shell heights recomputed for 56px header
+(app 100dvh-56, wrap 100dvh-78) so the stage gains the space.
+Right rail (same v=20261230d): segmented tabs 48, tan eyebrow pill +
+Scene x/y right, heading 24, body 15/1.65 with bold highlighted terms,
+KEY IDEA lavender / TIP green card with check icon (two-icon toggle),
+what-changed list + objective number chips, dashed divider above
+Previous/Next scene buttons (44), progress + studied line, keyboard
+hints centered, overflow-x hidden / no right clip.
