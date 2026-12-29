@@ -594,3 +594,18 @@ padding-top 14. Fix final layer: .segments/.segment overflow visible,
 padding-top 28, active disc same 40px as others (blue fill), progress
 ring inset 2px inside disc, connector top 47. Mobile 36px all.
 Assets v=20261230l, not pushed at writing.
+
+## Landing ChaiCode Labs-style dark (2026-12-30m)
+Ayush: build landing like labs.chaicode.com. Style/proportions reference
+only, original Layers copy/branding/diagram. Landing only dark via
+body.route-landing (route() sets it for #/welcome + new-visitor #/;
+dashboard and all other pages unchanged): charcoal #121210, cream text,
+container 1310, hero 2-col, badge, H1 84 three lines with italic serif
+accent word (Georgia, orange), sub 20, orange pill CTA + cream outline,
+right tilted stacked diagram cards (pastel back cards, cream preview
+card with live heroDiagram), stats bar 3 cells (modules/lessons/scenes)
+with pastel icon tiles, pastel pillar cards (how it works), pastel track
+cards (3-col, 6-colour cycle, dark ink), five layers dark panels, FAQ
+hairlines, cream CTA panel with orange pill. Header dark on landing.
+Free forever / no sign-up copy kept. Assets v=20261230m, not pushed at
+writing.

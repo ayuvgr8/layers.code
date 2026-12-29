@@ -1417,6 +1417,7 @@
     flame: '<path d="M12 22c4.4 0 7-2.8 7-6.5 0-3-2-5.5-3.5-7C14 6.8 13 5 13 2c-3 2-5 4.8-5 8-1-.7-1.8-1.7-2.3-3C4.6 8.6 4 10.6 4 12.5 4 18 7.6 22 12 22Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8" fill="none" stroke="currentColor" stroke-width="2"/>',
+    spark: '<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="18.5" cy="17.5" r="2.2" fill="none" stroke="currentColor" stroke-width="2"/>',
     award: '<circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.5 14-2 8 5.5-3 5.5 3-2-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9.5 9 2 2 3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   function statCard(icon, tile, value, label, sub, pct) {
@@ -1432,7 +1433,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230l" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230m" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1606,7 +1607,6 @@
     var hours = Math.round(TOTAL_MINUTES / 60);
     var moduleCount = TRACKS.reduce(function (n, t) { return n + t.modules.length; }, 0);
     var sceneTotal = LESSONS.reduce(function (n, l) { return n + sceneCount(l); }, 0);
-    var completedCount = state.completed.filter(function (id) { return BY_ID[id]; }).length;
     var how = [
       ["Watch the diagram move", "Each scene adds a step to the diagram. A labelled packet shows the request moving between parts.",
        '<circle cx="5" cy="19" r="2.4" /><circle cx="19" cy="5" r="2.4" /><path d="M5 16.6V9a4 4 0 0 1 4-4h7.6" /><path d="m14 2.5 2.6 2.5L14 7.5" />'],
@@ -1628,23 +1628,24 @@
     app.innerHTML = '<div class="wrap landing">' +
       '<section class="landing-hero"><div class="landing-hero-copy">' +
       '<span class="landing-badge"><i></i>Free forever \u00b7 No sign-up \u00b7 No paywall</span>' +
-      "<h1>AI systems,<br>shown in <em>diagrams</em>.</h1>" +
+      "<h1>AI systems,<br>shown in<br><em>diagrams</em>.</h1>" +
       '<p class="lede">' + LESSONS.length + " animated, narrated lessons across " + TRACKS.length + " tracks \u2014 " +
       "from agent loops to system design. Each lesson uses short scenes and plain language.</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) +
       '">Start learning free <span aria-hidden="true">\u2192</span></a><a class="btn btn-lg" href="#/lessons">Browse ' + LESSONS.length + ' lessons</a></div>' +
       '<ul class="landing-proof"><li>' + check + 'No account needed</li><li>' + check +
       'Progress saved in your browser</li><li>' + check + 'Works offline after first visit</li></ul>' +
-      '</div><div class="landing-preview" aria-label="Preview of a Layers lesson">' +
+      '</div><div class="landing-stack"><div class="landing-stack-card back-a" aria-hidden="true"></div>' +
+      '<div class="landing-stack-card back-b" aria-hidden="true"></div>' +
+      '<div class="landing-preview" aria-label="Preview of a Layers lesson">' +
       '<div class="landing-preview-head"><span class="landing-preview-title">The Agent Loop</span>' +
       '<span class="landing-preview-chip">Scene 3 of 9 \u00b7 Think</span></div>' +
       '<div class="landing-preview-stage">' + heroDiagram() + '</div>' +
       '<p class="hd-caption">The packet label changes as the request moves through the system.</p>' +
-      '<div class="landing-diagram-foot"><span>Guided narration</span><span>Explain simply</span><span>3-question check</span></div></div></section>' +
+      '<div class="landing-diagram-foot"><span>Guided narration</span><span>Explain simply</span><span>3-question check</span></div></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
       [[moduleCount, "modules", "grid"], [LESSONS.length, "lessons", "book"],
-       [sceneTotal.toLocaleString("en-IN"), "animated scenes", "spark"],
-       [completedCount, "completed by you", "trophy"]].map(function (x) {
+       [sceneTotal.toLocaleString("en-IN"), "animated scenes", "spark"]].map(function (x) {
         return '<div class="landing-stat"><span class="landing-stat-icon" aria-hidden="true">' +
           '<svg viewBox="0 0 24 24">' + (STAT_ICONS[x[2]] || STAT_ICONS.book) + '</svg></span>' +
           '<span class="landing-stat-copy"><b>' + x[0] + "</b><span>" + x[1] + "</span></span></div>";
@@ -4092,7 +4093,9 @@
     var path = parts[0], params = new URLSearchParams(parts[1] || "");
     var seg = path.split("/").filter(Boolean);
     document.body.classList.toggle("route-lesson", seg[0] === "lesson");
-    if (seg.length === 0) { setNav("home"); if (hasProgress()) viewHome(); else viewLanding(); }
+    var isLanding = seg[0] === "welcome" || (seg.length === 0 && !hasProgress());
+    document.body.classList.toggle("route-landing", isLanding);
+    if (seg.length === 0) { setNav("home"); if (isLanding) viewLanding(); else viewHome(); }
     else if (seg[0] === "welcome") { setNav("home"); viewLanding(); }
     else if (seg[0] === "dashboard") { setNav("home"); viewHome(); }
     else if (seg[0] === "tracks") { setNav("tracks"); viewTracks(); }
