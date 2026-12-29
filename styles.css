@@ -4453,3 +4453,93 @@ html[data-theme="dark"] .segment.seen .segment-circle{background:#14301f;border-
 .controls.transport .toggle-switch{height:38px}
 .controls.transport .transport-divider{height:24px;margin:0 2px}
 .controls.transport .scene-count{white-space:nowrap}
+
+/* ===== Light by default, whole site (2026-12-30p) =====
+   Ayush: make this lighter version not dark, whole page lighter by
+   default. Landing + dashboard become the cream/light version of
+   the Chai style (orange accents, pastel cards); the charcoal
+   version now applies only when the theme toggle is set to dark.
+   Mechanism: the chai layers read --chai-* variables, so light
+   mode redefines them (cream text -> ink, dark panel -> warm
+   white, cream hairlines -> ink hairlines) and overrides the few
+   hardcoded dark surfaces. Theme storage bumped to v3 in app.js
+   so a stored dark preference from testing is ignored once. */
+html:not([data-theme="dark"]) body.route-landing,
+html:not([data-theme="dark"]) body.route-dashboard{
+  --chai-bg:#faf3e6; --chai-panel:#fffdf8; --chai-panel2:#f3ead9;
+  --chai-cream:#211d16; --chai-muted:rgba(33,29,22,.68);
+  --chai-faint:rgba(33,29,22,.5); --chai-line:rgba(33,29,22,.13);
+  background:
+    radial-gradient(900px 520px at 88% -8%,rgba(249,115,22,.13),transparent 62%),
+    radial-gradient(760px 460px at -12% 22%,rgba(216,208,242,.35),transparent 60%),
+    var(--chai-bg);
+  color:var(--chai-cream);
+}
+html:not([data-theme="dark"]) body.route-landing .site-header,
+html:not([data-theme="dark"]) body.route-dashboard .site-header{
+  background:rgba(250,243,230,.92)}
+html:not([data-theme="dark"]) body.route-landing .mobile-nav,
+html:not([data-theme="dark"]) body.route-dashboard .mobile-nav{background:#fff8ec}
+html:not([data-theme="dark"]) body.route-landing .site-header .main-nav a.active{
+  background:var(--chai-orange);color:var(--chai-orange-ink)}
+/* landing light details */
+html:not([data-theme="dark"]) body.route-landing .landing-badge{
+  border-color:rgba(234,88,12,.5);color:var(--chai-cream);background:rgba(255,253,248,.7)}
+html:not([data-theme="dark"]) body.route-landing .landing .landing-hero-copy h1 em{color:#ea580c}
+html:not([data-theme="dark"]) body.route-landing .landing .hero-ctas .btn:not(.btn-primary){
+  border-color:rgba(33,29,22,.3);color:var(--chai-cream);background:rgba(255,253,248,.6)}
+html:not([data-theme="dark"]) body.route-landing .landing .hero-ctas .btn:not(.btn-primary):hover{
+  border-color:var(--chai-cream);background:rgba(33,29,22,.05)}
+html:not([data-theme="dark"]) body.route-landing .landing-preview{
+  box-shadow:0 30px 70px rgba(146,84,20,.2),0 4px 14px rgba(146,84,20,.12)}
+html:not([data-theme="dark"]) body.route-landing .landing .landing-stats{
+  box-shadow:0 12px 34px rgba(146,84,20,.08)}
+html:not([data-theme="dark"]) body.route-landing .landing .section-head .btn{
+  border-color:rgba(33,29,22,.3);color:var(--chai-cream)}
+html:not([data-theme="dark"]) body.route-landing .landing .section-head .btn:hover{
+  border-color:var(--chai-cream)}
+html:not([data-theme="dark"]) body.route-landing .landing-eyebrow{color:#c2410c}
+/* CTA becomes the one dark anchor panel on the cream page */
+html:not([data-theme="dark"]) body.route-landing .landing .landing-cta{
+  background:#211d16;color:#f6efe1}
+html:not([data-theme="dark"]) body.route-landing .landing .landing-cta .landing-eyebrow{color:#ff8a3d}
+html:not([data-theme="dark"]) body.route-landing .landing .landing-cta h2{color:#f6efe1}
+html:not([data-theme="dark"]) body.route-landing .landing .landing-cta p{color:rgba(246,239,225,.72)}
+/* dashboard light details */
+html:not([data-theme="dark"]) body.route-dashboard .dash-name{color:#ea580c}
+html:not([data-theme="dark"]) body.route-dashboard .dash-name::placeholder{color:rgba(234,88,12,.45)}
+html:not([data-theme="dark"]) body.route-dashboard .dash-pill-btn{border-color:rgba(33,29,22,.3)}
+html:not([data-theme="dark"]) body.route-dashboard .dash-pill-btn:hover{border-color:var(--chai-cream)}
+html:not([data-theme="dark"]) body.route-dashboard .cal-card{
+  background:linear-gradient(180deg,#fff1dc,#fffdf8 130px);
+  box-shadow:0 14px 36px rgba(146,84,20,.1)}
+html:not([data-theme="dark"]) body.route-dashboard .cal-rings i{
+  background:linear-gradient(180deg,#efe3cb,#bfae8d);
+  box-shadow:inset 0 -3px 4px rgba(146,84,20,.25)}
+html:not([data-theme="dark"]) body.route-dashboard .cal-day.dim{color:rgba(33,29,22,.28)}
+html:not([data-theme="dark"]) body.route-dashboard .week-card,
+html:not([data-theme="dark"]) body.route-dashboard .coming-row,
+html:not([data-theme="dark"]) body.route-dashboard .continue-card2{
+  box-shadow:0 10px 30px rgba(146,84,20,.07)}
+html:not([data-theme="dark"]) body.route-dashboard .week-bar{background:#efe2cc}
+html:not([data-theme="dark"]) body.route-dashboard .continue-body .progress-bar{background:#efe2cc}
+html:not([data-theme="dark"]) body.route-dashboard .section-head .btn{border-color:rgba(33,29,22,.3)}
+html:not([data-theme="dark"]) body.route-dashboard .module-card .eyebrow{color:#c2410c}
+/* coming-up + continue titles wrap instead of ellipsising */
+body.route-dashboard .coming-main b,body.route-dashboard .coming-main small,
+body.route-dashboard .continue-body b,body.route-dashboard .continue-body small{
+  white-space:normal;overflow:visible;text-overflow:clip;line-height:1.35}
+/* search icon clip root fix: .home-search is a flex pill (border +
+   padding on the container) but the input carried its own border,
+   background and 46px left padding and the icon was absolutely
+   positioned — double outline, icon half-clipped at the edge.
+   Now icon is a normal flex item, input is bare and flexes. */
+.home-search svg{position:static;transform:none;flex:none;width:19px;height:19px;
+  color:var(--faint);pointer-events:none}
+.home-search input{flex:1 1 auto;min-width:0;width:auto;height:auto;border:none;
+  background:transparent;box-shadow:none;padding:0;color:var(--text);outline:none}
+.home-search:focus-within{border-color:var(--primary);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 18%,transparent)}
+body.route-dashboard .home-search svg{color:var(--chai-faint)}
+body.route-dashboard .home-search input{color:var(--chai-cream)}
+body.route-dashboard .home-search input::placeholder{color:var(--chai-faint)}

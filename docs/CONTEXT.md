@@ -629,3 +629,18 @@ Stepper: active disc has NO conic ring/arc/check badge (that stack
 garbled the glyph) — clean white glyph on blue; seen = 14px green
 check badge at corner, glyph kept; transport tidy one row.
 Assets v=20261230n, not pushed at writing.
+
+## Light by default, whole site (2026-12-30p)
+Ayush screenshot of dark dashboard: "Make this lighter version not dark,
+this whole page should be in lighter by default." Landing + dashboard are
+now the cream/light version of the Chai style by default (bg #faf3e6,
+warm-white panels, ink text, orange accents, pastel cards, CTA = one dark
+ink anchor panel); charcoal version applies only when theme toggle = dark.
+Mechanism: light layer redefines --chai-* variables under
+html:not([data-theme="dark"]) for route-landing/route-dashboard + overrides
+hardcoded dark surfaces (header, mobile nav, calendar, week bars).
+Theme storage bumped layers-theme-v3 so stored dark from testing is
+ignored once; light remains default everywhere. Also fixed: dashboard
+search double-outline/icon clip (home-search flex pill, icon static flex
+item, input bare) and Coming up / Continue titles wrap (no ellipsis).
+Assets v=20261230p, not pushed at writing.

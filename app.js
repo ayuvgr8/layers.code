@@ -68,7 +68,7 @@
 
   /* ---------- state ---------- */
   var KEY = "layers-state-v1";
-  var THEME_KEY = "layers-theme-v2"; /* v2: stale dark prefs from old builds are ignored; light is the default */
+  var THEME_KEY = "layers-theme-v3"; /* v3: light is the whole-site default (30p); stored dark from testing ignored once */
   var state = { completed: [], bookmarks: [], theme: "light", lastLesson: null, quiz: {}, seen: {}, captions: true, guided: true, activity: [], name: "" };
   try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) { /* fresh start */ }
   try { state.theme = localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light"; }
@@ -1433,7 +1433,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230n" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230p" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
