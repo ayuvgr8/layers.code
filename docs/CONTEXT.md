@@ -544,3 +544,16 @@ connector top 44.5; transport flex-wrap + shrink (spacer min 0,
 buttons min-width 0), play 44 fits 64 bar, labels hide earlier
 (scene-count <1700, voice <1550, Guided/Previous text <1450);
 meta chip icons 14px. Assets v=20261230f.
+
+## Stage plane + recap cheat sheet (2026-12-30g)
+Reference screenshot proportions, original content: dashed isometric plane
+(pale blue fill, dashed blue edge, module label at top vertex) under nodes in
+both spec and generated renderers, drawn first so packets/labels stay above.
+Final/recap scene: cheat-sheet card top-left replaces detail card, rows
+What/Key idea/Check/Remember from lesson blurb + takeaways + simple line,
+tan header. Metric cards top-right, caption pill bottom-center, legend
+bottom-left + hint bottom-right unchanged. Assets v=20261230g.
+
+Font scale one step down (2026-12-30h): body 14, rail body 14 / heading 20,
+lesson H1 22, stage title 15, caption 12.5, nav 13.5, outline 13,
+landing H1 54 (42/34 responsive). Assets v=20261230h.

@@ -3825,3 +3825,28 @@ html[data-theme="dark"] .outline-module{background:transparent}
   .segments::before,.segments::after{top:36.5px}
   .segment.on .segment-circle{width:44px;height:44px}
 }
+
+/* Stage plane + recap cheat sheet (2026-12-30g) */
+.stage-plane{fill:#e8effc;fill-opacity:.55;stroke:#7aa2e8;stroke-width:1.6;stroke-dasharray:7 6;stroke-linejoin:round}
+.stage-plane-label{font-size:12px;font-weight:800;letter-spacing:.12em;fill:#2456e6;text-transform:uppercase}
+html[data-theme="dark"] .stage-plane{fill:#1b2a4a;fill-opacity:.5;stroke:#4a6db3}
+.pipe-detail.cheat-sheet{left:18px;right:auto;width:min(320px,38%);background:#fffdf6}
+.pipe-detail.cheat-sheet .focus-detail-title{display:block;background:#f1e5c8;margin:-13px -16px 10px;padding:7px 16px;border-radius:12px 12px 0 0;color:#6b5518}
+.cheat-row{display:grid;grid-template-columns:74px 1fr;gap:8px;padding:4px 0;font-size:12.5px;line-height:1.45}
+.cheat-row b{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#68778a;padding-top:2px}
+@media (max-width:760px){.pipe-detail.cheat-sheet{left:12px;width:min(260px,72%)}}
+
+/* Font scale one step down (2026-12-30h) */
+:root{--fs-body:14px;--fs-small:12.5px;--fs-caption:11.5px;--fs-h2:20px;--fs-h3:16px;--fs-display:54px;--fs-lead:16px}
+body{font-size:14px;line-height:1.55}
+.main-nav a,.site-header .main-nav a{font-size:13.5px}
+body.route-lesson .lesson-head h1{font-size:22px}
+.scene-title{font-size:15px}
+.caption-bar p{font-size:12.5px}
+.rail .explain-headline{font-size:20px}
+.rail .explain-body p,.rail .key-idea p{font-size:14px;line-height:1.6}
+.outline,.outline-mod-title,.outline-lesson,.outline-lesson-title{font-size:13px}
+.landing .landing-hero-copy h1{font-size:54px}
+.landing .section-head h2{font-size:28px}
+@media (max-width:960px){.landing .landing-hero-copy h1{font-size:42px}}
+@media (max-width:640px){.landing .landing-hero-copy h1{font-size:34px}body.route-lesson .lesson-head h1{font-size:20px}}

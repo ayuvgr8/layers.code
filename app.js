@@ -1052,6 +1052,24 @@
         ? '<path d="M0 ' + (-th) + ' V' + (-th - 14) + '" stroke="#26304d" stroke-width="2.4" stroke-linecap="round"/><circle cx="0" cy="' + (-th - 18) + '" r="4.5" fill="#ea580c" ' + ink + "/>" : "") +
       topGlyph(kind, 0, 0, "#26304d");
   }
+
+  function stagePlane(label) {
+    return '<polygon class="stage-plane" points="60,402 500,178 940,402 500,508" aria-hidden="true"/>' +
+      '<text class="stage-plane-label" x="500" y="170" text-anchor="middle">' + esc(label || "") + "</text>";
+  }
+  function isRecapStep(step) {
+    return !!(step && /recap/i.test((step.kind || "") + " " + (step.title || "") + " " + (step.name || "")));
+  }
+  function cheatSheetHTML(lesson) {
+    var take = lessonTakeaways(lesson), simple = simpleFor(lesson);
+    var rows = [["What", lesson.blurb], ["Key idea", take[0]],
+      ["Check", take[1] || take[0]], ["Remember", (simple && simple.simple) || take[2] || take[0]]]
+      .filter(function (r) { return r[1]; });
+    return '<div class="pipe-detail cheat-sheet" aria-hidden="true">' +
+      '<span class="focus-detail-title">CHEAT SHEET</span>' + rows.map(function (r) {
+        return '<span class="cheat-row"><b>' + esc(r[0]) + "</b><span>" + esc(r[1]) + "</span></span>";
+      }).join("") + "</div>";
+  }
   function detailCardHTML(lesson, active) {
     var set = DETAIL_CARDS[lesson.archetype] || DETAIL_CARDS.system;
     var card = active === 0 ? set[0] : (set[Math.min(active, set.length - 1)] || set[0]);
@@ -1144,16 +1162,16 @@
     var bubble = sc.bubble
       ? '<div class="speech-bubble-html pipe-bubble" style="left:' +
         Math.round(pos[sc.active[0]][0] / 10) + '%">' + esc(sc.bubble) + "</div>" : "";
-    var detail = sc.detail
+    var detail = isRecapStep(sc) ? cheatSheetHTML(lesson) : (sc.detail
       ? '<div class="pipe-detail" aria-hidden="true"><span class="focus-detail-title">' +
         esc(sc.detail[0]) + "</span>" + sc.detail[1].map(function (r) {
           return '<span class="focus-detail-row">' + esc(r) + "</span>";
-        }).join("") + "</div>" : "";
+        }).join("") + "</div>" : "");
     return '<div class="stage-pipeline spec-pipeline" aria-label="Scene diagram: ' +
       esc(src[0]) + " hands off to " + esc(tgt[0]) + '">' + bubble + detail +
       '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Diagram: " + visible.map(function (ni) { return spec.nodes[ni][0]; }).join(", ")) + '">' +
-      edges + nodes +
+      stagePlane(lesson.moduleTitle) + edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
       packetPill(0) + packetPill(1) + "</svg></div>";
   }
@@ -1225,10 +1243,10 @@
       '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
       esc((customContent(lesson) && customContent(lesson).bubble) ||
         BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
-      detailCardHTML(lesson, active) +
+      (isRecapStep(step) ? cheatSheetHTML(lesson) : detailCardHTML(lesson, active)) +
       '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Diagram: " + a.nodes.slice(0, count).map(function (x) { return x[0]; }).join(", ")) + '">' +
-      edges + nodes +
+      stagePlane(lesson.moduleTitle) + edges + nodes +
       '<g data-trail-group="0">' + trail + '</g><g data-trail-group="1">' + trail + "</g>" +
       packetPill(0) + packetPill(1) + "</svg></div>";
   }
@@ -1406,7 +1424,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230f" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230h" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
