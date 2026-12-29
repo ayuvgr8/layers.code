@@ -5029,3 +5029,25 @@ body.route-landing .landing-hero-copy>*:nth-child(6){animation-delay:.3s}
   body.route-lesson .segment-name{display:none}
   body.route-lesson .controls.transport .scene-count{max-width:86px}
 }
+
+/* ===== Mobile diagram fit (2026-12-30t) =====
+   Verify fail: scene 1 Model offscreen right, breadcrumb clipped.
+   Root cause: the old @media (max-width:820px) rule
+   .stage-pipeline{min-width:660px} was never reset by the 30s mobile
+   layer (it set width:100% only), so the diagram rendered 660px wide
+   inside a ~340px phone viewport with overflow hidden — the target
+   node at x810/1000 sat offscreen. Initial camera is identity
+   (k=1,x=0,y=0); the fit bug was pure CSS min-width. */
+@media (max-width:760px){
+  body.route-lesson .stage-viewport{overflow:hidden}
+  body.route-lesson #stage-diagram{width:100%;max-width:100%;min-width:0;height:100%}
+  body.route-lesson .stage-pipeline{width:100%;max-width:100%;min-width:0;height:100%}
+  body.route-lesson .pipeline-svg{width:100%;max-width:100%;height:100%;display:block}
+  /* breadcrumb: one line, real ellipsis, never past the viewport.
+     MODULE chip hidden on phones (breadcrumb already names module). */
+  body.route-lesson .lesson-crumb-row{width:100%;max-width:100%;min-width:0;overflow:hidden}
+  body.route-lesson .module-chip{display:none}
+  body.route-lesson .breadcrumb{flex:1 1 auto;width:auto;max-width:100%;min-width:0;
+    display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+  .breadcrumb{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

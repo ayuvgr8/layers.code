@@ -696,3 +696,16 @@ actions > Explain > outline collapsed behind a "Course outline"
 display:contents on .player-center. Landing compact: H1 40/36, lede
 15.5, CTAs full-width 50px pills. Assets v=20261230s, not pushed at
 writing.
+
+## Mobile diagram fit (2026-12-30t)
+Verify fail: scene 1 Model offscreen right + breadcrumb clipped on phone.
+Root cause: old @media (max-width:820px) .stage-pipeline{min-width:660px}
+never reset by 30s mobile layer (width:100% only) — diagram rendered
+660px wide in ~340px viewport, overflow hidden, target node x810/1000
+offscreen. Camera initial state was identity; pure CSS min-width bug.
+Fix <=760: stage-viewport/#stage-diagram/.stage-pipeline/.pipeline-svg
+width+max-width 100%, min-width 0, so viewBox 1000x540 meet fits whole
+diagram (scene1 nodes x190/810, block edge ~909 < 1000). Breadcrumb:
+crumb-row width/max-width 100%, MODULE chip hidden on phones, breadcrumb
+block nowrap overflow hidden text-overflow ellipsis 11px; generic
+.breadcrumb same truncation. Assets v=20261230t, not pushed at writing.
