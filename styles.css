@@ -4192,3 +4192,264 @@ body.route-landing .landing .landing-cta .btn-light:hover{background:#ff8429}
   body.route-landing .landing .bento,body.route-landing .landing .landing-how{grid-template-columns:minmax(0,1fr)}
   body.route-landing .landing .landing-hero-copy h1{font-size:44px}
 }
+
+/* ===== Dark dashboard, ChaiCode Labs-style (2026-12-30n) =====
+   Style/proportions reference only; original copy. Scoped
+   body.route-dashboard (#/dashboard + returning-visitor #/).
+   Greeting name orange, spiral calendar (today orange, practised
+   days from local activity), coming up (real next/in-progress),
+   orange daily-practice card, this-week Minutes/Chapters/Checks
+   tabs with bars + streak, continue-learning cards. Below sections
+   (search/tracks/modules/five/popular/how) restyled dark to match. */
+body.route-dashboard{
+  --chai-bg:#121210; --chai-panel:#1b1b18; --chai-panel2:#22221e;
+  --chai-cream:#f6efe1; --chai-muted:rgba(246,239,225,.68);
+  --chai-faint:rgba(246,239,225,.48); --chai-line:rgba(246,239,225,.14);
+  --chai-orange:#f97316; --chai-orange-ink:#241203; --chai-ink:#211d16;
+  background:
+    radial-gradient(900px 520px at 88% -8%,rgba(249,115,22,.12),transparent 62%),
+    var(--chai-bg);
+  color:var(--chai-cream);
+}
+body.route-dashboard :focus-visible{outline-color:var(--chai-orange)}
+body.route-dashboard .site-header{background:rgba(18,18,16,.94);border-bottom:1px solid var(--chai-line);box-shadow:none}
+body.route-dashboard .brand-name{color:var(--chai-cream)}
+body.route-dashboard .count-pill{background:none;color:var(--chai-faint);border:1px solid var(--chai-line)}
+body.route-dashboard .site-header .main-nav{background:var(--chai-panel);border:1px solid var(--chai-line)}
+body.route-dashboard .site-header .main-nav a{color:var(--chai-muted)}
+body.route-dashboard .site-header .main-nav a:hover{background:var(--chai-panel2);color:var(--chai-cream)}
+body.route-dashboard .site-header .main-nav a.active{background:var(--chai-orange);color:var(--chai-orange-ink)}
+body.route-dashboard .icon-btn{background:var(--chai-panel);border:1px solid var(--chai-line);color:var(--chai-muted)}
+body.route-dashboard .icon-btn:hover{color:var(--chai-cream)}
+body.route-dashboard .kbd-hint kbd{background:var(--chai-panel);border:1px solid var(--chai-line);color:var(--chai-faint)}
+body.route-dashboard .theme-switch{background:var(--chai-panel);border-color:var(--chai-line);color:var(--chai-muted)}
+body.route-dashboard .mobile-nav{background:#161614;border-bottom:1px solid var(--chai-line);color:var(--chai-cream)}
+body.route-dashboard .mobile-nav a{color:var(--chai-muted)}
+body.route-dashboard .dash-wrap{max-width:1310px;padding:0 24px 96px}
+/* greeting */
+body.route-dashboard .dash-hero{display:flex;justify-content:space-between;align-items:flex-end;
+  gap:32px;padding:56px 0 40px;flex-wrap:wrap}
+body.route-dashboard .dash-hero h1{font-size:52px;line-height:1.04;font-weight:820;
+  letter-spacing:-.03em;margin:0;color:var(--chai-cream)}
+body.route-dashboard .dash-name{background:none;border:none;border-bottom:3px solid var(--chai-orange);
+  color:#ff8a3d;font:inherit;font-weight:820;letter-spacing:-.03em;width:7.5ch;max-width:60vw;
+  padding:0 2px;border-radius:0}
+body.route-dashboard .dash-name::placeholder{color:rgba(255,138,61,.55)}
+body.route-dashboard .dash-hero p{font-size:17px;color:var(--chai-muted);margin:14px 0 0}
+body.route-dashboard .dash-hero-side{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+body.route-dashboard .dash-hero-side span{font-size:14.5px;color:var(--chai-muted)}
+body.route-dashboard .dash-pill-btn{border:1px solid rgba(246,239,225,.38);color:var(--chai-cream);
+  border-radius:999px;padding:12px 22px;font-weight:700;font-size:14.5px;text-decoration:none}
+body.route-dashboard .dash-pill-btn:hover{border-color:var(--chai-cream)}
+body.route-dashboard .dash-pill-btn.ghost{border-color:var(--chai-line);color:var(--chai-muted)}
+/* grid: calendar / coming up / side */
+body.route-dashboard .dash-grid{display:grid;grid-template-columns:400px minmax(0,1fr) 420px;
+  gap:36px;align-items:start}
+body.route-dashboard .dash-sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+body.route-dashboard .dash-sec-head h2{font-size:28px;font-weight:800;letter-spacing:-.02em;
+  margin:0 0 18px;color:var(--chai-cream)}
+body.route-dashboard .dash-sec-head a{color:var(--chai-muted);font-size:14px;text-decoration:none;white-space:nowrap}
+body.route-dashboard .dash-sec-head a:hover{color:#ff8a3d}
+/* spiral calendar */
+body.route-dashboard .cal-card{position:relative;background:linear-gradient(180deg,#262019,#1b1b18 130px);
+  border:1px solid var(--chai-line);border-radius:26px;padding:34px 26px 20px;margin-top:14px}
+body.route-dashboard .cal-rings{position:absolute;top:-13px;left:34px;right:34px;
+  display:flex;justify-content:space-between;pointer-events:none}
+body.route-dashboard .cal-rings i{width:7px;height:26px;border-radius:4px;
+  background:linear-gradient(180deg,#d8d2c4,#8f887a);box-shadow:inset 0 -3px 4px rgba(0,0,0,.35)}
+body.route-dashboard .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+body.route-dashboard .cal-head h3{font-size:22px;font-weight:800;margin:0;color:var(--chai-cream)}
+body.route-dashboard .cal-head h3 span{color:var(--chai-faint);font-weight:600}
+body.route-dashboard .cal-nav{display:flex;gap:6px;align-items:center}
+body.route-dashboard .cal-nav button{background:var(--chai-panel2);border:1px solid var(--chai-line);
+  color:var(--chai-cream);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1}
+body.route-dashboard .cal-nav button:hover{border-color:var(--chai-orange);color:#ff8a3d}
+body.route-dashboard .cal-nav .cal-today-btn{width:auto;border-radius:999px;padding:0 14px;font-size:13px;font-weight:700}
+body.route-dashboard .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+body.route-dashboard .cal-dow span{font-size:12.5px;color:var(--chai-faint);padding:4px 0 10px;font-weight:650}
+body.route-dashboard .cal-day{position:relative;display:grid;place-items:center;height:44px;
+  font-size:15px;color:var(--chai-cream);border-radius:50%;font-variant-numeric:tabular-nums}
+body.route-dashboard .cal-day.dim{color:rgba(246,239,225,.28)}
+body.route-dashboard .cal-day.practiced::after{content:"";position:absolute;bottom:5px;left:50%;
+  transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:#ff8a3d}
+body.route-dashboard .cal-day.today{background:var(--chai-orange);color:var(--chai-orange-ink);font-weight:820}
+body.route-dashboard .cal-day.today.practiced::after{background:var(--chai-orange-ink)}
+body.route-dashboard .cal-legend{display:flex;align-items:center;gap:8px;font-size:13px;
+  color:var(--chai-faint);margin:16px 2px 0}
+body.route-dashboard .cal-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+body.route-dashboard .cal-dot.today{background:var(--chai-orange)}
+body.route-dashboard .cal-dot.practiced{background:#ff8a3d;margin-left:14px}
+/* coming up */
+body.route-dashboard .coming-row{display:flex;align-items:center;gap:16px;padding:18px 20px;
+  background:var(--chai-panel);border:1px solid var(--chai-line);border-radius:20px;
+  margin-bottom:12px;text-decoration:none;color:var(--chai-cream)}
+body.route-dashboard .coming-row:hover{border-color:rgba(249,115,22,.6)}
+body.route-dashboard .coming-tag{flex:none;font-size:11.5px;font-weight:800;letter-spacing:.06em;
+  text-transform:uppercase;color:#ff8a3d;border:1px solid rgba(249,115,22,.5);
+  border-radius:999px;padding:5px 11px}
+body.route-dashboard .coming-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+body.route-dashboard .coming-main b{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.route-dashboard .coming-main small{font-size:13.5px;color:var(--chai-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.route-dashboard .coming-arrow{color:var(--chai-faint);font-size:18px}
+/* orange challenge card */
+body.route-dashboard .challenge-card{background:linear-gradient(150deg,#f6a55c,#ef8434);
+  color:var(--chai-ink);border-radius:26px;padding:30px;margin-bottom:20px;
+  background-image:radial-gradient(rgba(33,29,22,.14) 1.2px,transparent 1.3px),
+    linear-gradient(150deg,#f6a55c,#ef8434);background-size:14px 14px,100% 100%}
+body.route-dashboard .challenge-badge{display:inline-flex;align-items:center;gap:8px;
+  background:var(--chai-cream);color:var(--chai-ink);font-size:12px;font-weight:850;
+  letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:7px 14px;
+  transform:rotate(-1.5deg);box-shadow:0 3px 0 rgba(33,29,22,.55)}
+body.route-dashboard .challenge-badge svg{width:16px;height:16px}
+body.route-dashboard .challenge-card h2{font-size:36px;line-height:1.05;font-weight:850;
+  letter-spacing:-.025em;margin:20px 0 12px}
+body.route-dashboard .challenge-card p{font-size:15.5px;line-height:1.6;color:rgba(33,29,22,.78);margin:0 0 24px}
+body.route-dashboard .challenge-btn{display:inline-block;background:var(--chai-ink);
+  color:var(--chai-cream);border-radius:999px;padding:14px 26px;font-weight:760;
+  font-size:15px;text-decoration:none}
+body.route-dashboard .challenge-btn:hover{background:#000}
+/* this week */
+body.route-dashboard .week-card{background:var(--chai-panel);border:1px solid var(--chai-line);
+  border-radius:26px;padding:28px}
+body.route-dashboard .week-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+body.route-dashboard .week-head h2{font-size:22px;font-weight:800;margin:0;color:var(--chai-cream)}
+body.route-dashboard .streak-pill{display:inline-flex;align-items:center;gap:7px;
+  background:rgba(249,115,22,.16);color:#ff8a3d;border-radius:999px;padding:7px 14px;
+  font-size:13px;font-weight:760}
+body.route-dashboard .streak-pill svg{width:15px;height:15px}
+body.route-dashboard .week-total{display:flex;align-items:baseline;gap:10px;margin:18px 0 20px}
+body.route-dashboard .week-total b{font-size:44px;font-weight:850;letter-spacing:-.03em;
+  color:var(--chai-cream);font-variant-numeric:tabular-nums}
+body.route-dashboard .week-total span{color:var(--chai-faint);font-size:14.5px}
+body.route-dashboard .week-tabs{display:flex;background:var(--chai-panel2);border-radius:999px;padding:5px;gap:4px}
+body.route-dashboard .week-tab{flex:1;background:none;border:none;color:var(--chai-muted);
+  border-radius:999px;padding:11px 0;font-size:14.5px;font-weight:720;cursor:pointer}
+body.route-dashboard .week-tab.on{background:var(--chai-orange);color:var(--chai-orange-ink)}
+body.route-dashboard .week-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;
+  margin-top:26px;align-items:end}
+body.route-dashboard .week-day{display:flex;flex-direction:column;align-items:center;gap:9px;
+  font-size:12.5px;color:var(--chai-faint);font-weight:650}
+body.route-dashboard .week-bar-wrap{display:flex;align-items:flex-end;width:100%;height:88px}
+body.route-dashboard .week-bar{display:block;width:100%;border-radius:9px;background:#2c2c28;min-height:5px}
+body.route-dashboard .week-bar.on{background:rgba(249,115,22,.55)}
+body.route-dashboard .week-bar.today{background:var(--chai-orange)}
+body.route-dashboard .week-foot{display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--chai-line);margin-top:24px;padding-top:20px;text-align:center}
+body.route-dashboard .week-foot div+div{border-left:1px solid var(--chai-line)}
+body.route-dashboard .week-foot b{display:block;font-size:26px;font-weight:820;color:var(--chai-cream);
+  font-variant-numeric:tabular-nums}
+body.route-dashboard .week-foot span{font-size:13px;color:var(--chai-faint)}
+/* continue learning cards */
+body.route-dashboard .continue-sec{margin-top:64px}
+body.route-dashboard .continue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+body.route-dashboard .continue-card2{display:flex;gap:18px;align-items:center;
+  background:var(--chai-panel);border:1px solid var(--chai-line);border-radius:22px;
+  padding:22px;text-decoration:none;color:var(--chai-cream)}
+body.route-dashboard .continue-card2:hover{border-color:rgba(249,115,22,.6)}
+body.route-dashboard .continue-tile{flex:none;width:58px;height:58px;border-radius:17px;
+  display:grid;place-items:center;color:var(--chai-ink)}
+body.route-dashboard .continue-tile svg{width:27px;height:27px}
+body.route-dashboard .continue-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+body.route-dashboard .continue-body small{font-size:13px;color:var(--chai-faint);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.route-dashboard .continue-body b{font-size:17.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.route-dashboard .continue-body .progress-bar{background:#2c2c28;margin:5px 0 2px}
+body.route-dashboard .continue-body .progress-bar>i{background:var(--chai-orange)}
+/* below sections dark */
+body.route-dashboard .block{margin-top:72px}
+body.route-dashboard .section-head h2{color:var(--chai-cream)}
+body.route-dashboard .section-head p{color:var(--chai-muted)}
+body.route-dashboard .section-head .btn{background:transparent;border:1px solid rgba(246,239,225,.38);
+  color:var(--chai-cream);border-radius:999px}
+body.route-dashboard .home-search{background:var(--chai-panel);border:1px solid var(--chai-line);color:var(--chai-cream)}
+body.route-dashboard .home-search input{background:transparent;color:var(--chai-cream)}
+body.route-dashboard .home-search input::placeholder{color:var(--chai-faint)}
+body.route-dashboard .bento{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+body.route-dashboard .track-card{border:none;border-radius:22px;padding:26px;min-height:238px;
+  color:var(--chai-ink);box-shadow:none}
+body.route-dashboard .track-card::before{height:0;background:none}
+body.route-dashboard .track-card:nth-child(6n+1){background:#f7e3c3}
+body.route-dashboard .track-card:nth-child(6n+2){background:#dcd6f7}
+body.route-dashboard .track-card:nth-child(6n+3){background:#cfe8d8}
+body.route-dashboard .track-card:nth-child(6n+4){background:#f9d5d3}
+body.route-dashboard .track-card:nth-child(6n+5){background:#cfe3f5}
+body.route-dashboard .track-card:nth-child(6n+6){background:#f5ebc8}
+body.route-dashboard .track-card h3{color:var(--chai-ink)}
+body.route-dashboard .track-card p{color:rgba(33,29,22,.68)}
+body.route-dashboard .track-card .track-tile{background:rgba(255,255,255,.55)}
+body.route-dashboard .track-card .meta-row{color:rgba(33,29,22,.6)}
+body.route-dashboard .track-card .meta-row b{color:var(--chai-ink)}
+body.route-dashboard .track-card .progress-bar{background:rgba(33,29,22,.14)}
+body.route-dashboard .track-card .progress-bar>i{background:var(--chai-ink)}
+body.route-dashboard .bento-stat{background:var(--chai-panel);border:1px solid var(--chai-line);
+  border-radius:22px;color:var(--chai-cream)}
+body.route-dashboard .bento-stat p{color:var(--chai-muted)}
+body.route-dashboard .track-tabs{background:var(--chai-panel);border:1px solid var(--chai-line)}
+body.route-dashboard .track-tab{color:var(--chai-muted)}
+body.route-dashboard .track-tab.on{background:var(--chai-orange);color:var(--chai-orange-ink)}
+body.route-dashboard .module-card{background:var(--chai-panel);border:1px solid var(--chai-line);
+  border-radius:20px;color:var(--chai-cream);box-shadow:none}
+body.route-dashboard .module-card h3{color:var(--chai-cream)}
+body.route-dashboard .module-card p{color:var(--chai-muted)}
+body.route-dashboard .module-card .eyebrow{color:#ff8a3d}
+body.route-dashboard .mod-row{color:var(--chai-cream)}
+body.route-dashboard .mod-row:hover{background:var(--chai-panel2)}
+body.route-dashboard .mod-row .mod-meta{color:var(--chai-faint)}
+body.route-dashboard .five-layer{background:var(--chai-panel);border:1px solid var(--chai-line);
+  border-left:5px solid var(--chai-orange);border-radius:20px;color:var(--chai-cream);box-shadow:none}
+body.route-dashboard .five-body h3{color:var(--chai-cream)}
+body.route-dashboard .five-body p{color:var(--chai-muted)}
+body.route-dashboard .five-breaks{color:var(--chai-faint)}
+body.route-dashboard .five-lesson{background:var(--chai-panel2);border:1px solid var(--chai-line);color:var(--chai-cream)}
+body.route-dashboard .five-lesson span{color:var(--chai-faint)}
+body.route-dashboard .lesson-card{background:var(--chai-panel);border:1px solid var(--chai-line);
+  border-radius:20px;color:var(--chai-cream);box-shadow:none}
+body.route-dashboard .lesson-card h3{color:var(--chai-cream)}
+body.route-dashboard .lesson-card p{color:var(--chai-muted)}
+body.route-dashboard .how-card{background:var(--chai-panel);border:1px solid var(--chai-line);
+  border-radius:20px;color:var(--chai-cream);box-shadow:none}
+body.route-dashboard .how-card h3{color:var(--chai-cream)}
+body.route-dashboard .how-card p{color:var(--chai-muted)}
+/* responsive */
+@media (max-width:1180px){
+  body.route-dashboard .dash-grid{grid-template-columns:360px minmax(0,1fr)}
+  body.route-dashboard .dash-col-side{grid-column:1/-1;display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+  body.route-dashboard .challenge-card{margin-bottom:0}
+}
+@media (max-width:900px){
+  body.route-dashboard .dash-grid{grid-template-columns:minmax(0,1fr)}
+  body.route-dashboard .dash-col-side{grid-template-columns:minmax(0,1fr)}
+  body.route-dashboard .continue-grid,body.route-dashboard .bento{grid-template-columns:minmax(0,1fr)}
+  body.route-dashboard .dash-hero h1{font-size:38px}
+  body.route-dashboard .dash-wrap{padding:0 18px 64px}
+}
+
+/* ===== Stepper clean glyph + small seen check (2026-12-30n) =====
+   Ayush: active icon garbled white blob, green dots too big.
+   Root cause: conic progress ring (::before) + arc (::after) +
+   check badge stacked inside the 40px active disc over the glyph.
+   Fix: no ring/badge on active — clean white glyph on blue disc;
+   seen = small 14px green check badge at corner, glyph kept. */
+.segment.on .segment-circle::before,.segment.on .segment-circle::after{content:none;display:none}
+.segment.on .segment-circle{background:var(--primary);border-color:var(--primary);color:#fff;
+  box-shadow:0 4px 12px rgba(36,86,230,.28)}
+.segment.on .segment-circle>svg{width:19px;height:19px;color:#fff;stroke:#fff;fill:none}
+.segment.on .segment-check{display:none}
+.segment.seen .segment-circle{background:#e7f6ec;border-color:#bfe3cb;color:#14663f}
+html[data-theme="dark"] .segment.seen .segment-circle{background:#14301f;border-color:#1f5136;color:#7fd6a4}
+.segment.seen .segment-circle>svg{display:block;width:18px;height:18px}
+.segment .segment-check{display:none}
+.segment.seen .segment-check{display:grid;place-items:center;position:absolute;top:-3px;right:-3px;
+  inset:auto;width:14px;height:14px;border-radius:50%;background:#22a35a;color:#fff;
+  border:1.5px solid #fff;box-shadow:none;z-index:2}
+.segment.seen .segment-check svg{display:block;width:8px;height:8px;stroke:#fff}
+.segment.on.seen .segment-check{display:none}
+/* transport tidy: one row, even heights/gaps, no crowding */
+.controls.transport{gap:8px;padding:10px 16px;align-items:center}
+.controls.transport .ctrl-btn{height:38px;border-radius:999px}
+.controls.transport .pause-circle{width:44px;height:44px;flex:none}
+.controls.transport .toggle-switch{height:38px}
+.controls.transport .transport-divider{height:24px;margin:0 2px}
+.controls.transport .scene-count{white-space:nowrap}

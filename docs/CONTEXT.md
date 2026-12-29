@@ -609,3 +609,23 @@ cards (3-col, 6-colour cycle, dark ink), five layers dark panels, FAQ
 hairlines, cream CTA panel with orange pill. Header dark on landing.
 Free forever / no sign-up copy kept. Assets v=20261230m, not pushed at
 writing.
+
+## Dark dashboard + stepper clean glyph (2026-12-30n)
+Ayush: build this type of product (ChaiCode Labs dashboard screenshot) —
+user comes and learns everything with visuals; stepper active icon
+garbled white blob, green dots too big. Dashboard dark like landing
+(body.route-dashboard for #/dashboard + returning-visitor #/; landing
+unchanged): greeting with editable name in orange, spiral-ring month
+calendar (today orange disc, practised-day dots from local activity,
+prev/next/Today), Coming up (real next + in-progress lessons), orange
+daily-practice card (next unfinished core lesson + core count),
+This week card (streak pill, Minutes/Chapters/Checks tabs, 7 bars,
+Chapters/Checks/Bookmarks footer — all from local activity/quiz/
+bookmarks; quiz completion now logs a 0-minute "check" activity so
+Checks bars are real going forward), Continue learning cards
+(progress from seen scenes). Below sections (search/tracks pastel/
+modules/five/popular/how) restyled dark to match. Original copy.
+Stepper: active disc has NO conic ring/arc/check badge (that stack
+garbled the glyph) — clean white glyph on blue; seen = 14px green
+check badge at corner, glyph kept; transport tidy one row.
+Assets v=20261230n, not pushed at writing.

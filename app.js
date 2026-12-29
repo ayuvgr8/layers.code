@@ -1384,7 +1384,7 @@
   function activityLog() { return Array.isArray(state.activity) ? state.activity : []; }
   function logActivity(lesson, minutes, type) {
     if (!Array.isArray(state.activity)) state.activity = [];
-    state.activity.push({ d: dayKey(new Date()), m: Math.max(1, Math.round(minutes * 10) / 10),
+    state.activity.push({ d: dayKey(new Date()), m: minutes > 0 ? Math.max(1, Math.round(minutes * 10) / 10) : 0,
       id: lesson.id, type: type || "scene", t: Date.now() });
     if (state.activity.length > 600) state.activity = state.activity.slice(-600);
     save();
@@ -1433,7 +1433,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230m" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230n" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1510,27 +1510,147 @@
     return '<div class="card continue-card"><div class="section-head"><div><h3>Continue learning</h3>' +
       "<p>Lessons you started but have not finished.</p></div></div>" + body + "</div>";
   }
+  /* ---------- dark dashboard (ChaiCode Labs-style, original) ---------- */
+  var calOffset = 0, weekTab = "minutes";
+  function calendarHTML() {
+    var now = new Date();
+    var view = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
+    var year = view.getFullYear(), month = view.getMonth();
+    var firstDow = (new Date(year, month, 1).getDay() + 6) % 7; /* Mon first */
+    var daysInMonth = new Date(year, month + 1, 0).getDate();
+    var prevDays = new Date(year, month, 0).getDate();
+    var practiced = {};
+    activityLog().forEach(function (a) { practiced[a.d] = 1; });
+    var cells = "", total = Math.ceil((firstDow + daysInMonth) / 7) * 7;
+    for (var i = 0; i < total; i++) {
+      var dNum = i - firstDow + 1, cls = "cal-day", label = dNum;
+      if (dNum < 1) { label = prevDays + dNum; cls += " dim"; }
+      else if (dNum > daysInMonth) { label = dNum - daysInMonth; cls += " dim"; }
+      else {
+        var key = dayKey(new Date(year, month, dNum));
+        if (practiced[key]) cls += " practiced";
+        if (calOffset === 0 && dNum === now.getDate()) cls += " today";
+      }
+      cells += '<span class="' + cls + '">' + label + "</span>";
+    }
+    var rings = "";
+    for (var r = 0; r < 9; r++) rings += "<i></i>";
+    return '<div class="cal-card"><div class="cal-rings" aria-hidden="true">' + rings + "</div>" +
+      '<div class="cal-head"><h3>' + view.toLocaleDateString("en-GB", { month: "long" }) +
+      ' <span>' + year + '</span></h3><div class="cal-nav">' +
+      (calOffset !== 0 ? '<button type="button" class="cal-today-btn" data-cal="0">Today</button>' : "") +
+      '<button type="button" data-cal="-1" aria-label="Previous month">\u2039</button>' +
+      '<button type="button" data-cal="1" aria-label="Next month">\u203a</button></div></div>' +
+      '<div class="cal-grid cal-dow"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>' +
+      "<span>Fri</span><span>Sat</span><span>Sun</span></div>" +
+      '<div class="cal-grid">' + cells + "</div>" +
+      '<p class="cal-legend"><i class="cal-dot today"></i> Today <i class="cal-dot practiced"></i> Practised</p></div>';
+  }
+  function comingUpHTML(next) {
+    var items = inProgressLessons().filter(function (l) { return l.id !== next.id; }).slice(0, 3);
+    var rows = [{ l: next, tag: "Next lesson" }].concat(items.map(function (l) {
+      return { l: l, tag: "In progress" };
+    })).map(function (it) {
+      var total = sceneCount(it.l), seen = Math.min(seenScenes(it.l.id).length, total);
+      return '<a class="coming-row" href="#/lesson/' + esc(it.l.id) + '"><span class="coming-tag">' +
+        it.tag + "</span><span class=\"coming-main\"><b>" + esc(it.l.title) + "</b><small>" +
+        esc(SHORT_TRACK[it.l.trackName] || it.l.trackName) + " \u00b7 " + esc(it.l.moduleTitle) +
+        " \u00b7 " + it.l.minutes + " min" + (seen ? " \u00b7 scene " + seen + " of " + total : "") +
+        "</small></span><span class=\"coming-arrow\" aria-hidden=\"true\">\u2192</span></a>";
+    }).join("");
+    return '<section class="coming-up"><div class="dash-sec-head"><h2>Coming up</h2>' +
+      '<a href="#/lessons">All lessons \u2197</a></div>' + rows + "</section>";
+  }
+  function challengeHTML() {
+    var core = CORE_ORDER.map(function (id) { return BY_ID[id]; }).filter(Boolean);
+    var target = core.filter(function (l) { return !isDone(l.id); })[0] || core[0];
+    var coreDone = core.filter(function (l) { return isDone(l.id); }).length;
+    return '<section class="challenge-card"><span class="challenge-badge">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true">' + STAT_ICONS.trophy + "</svg>Daily practice</span>" +
+      "<h2>One lesson,<br>seen clearly.</h2><p>Finish <b>" + esc(target.title) + "</b> and its three " +
+      "quiz questions. Core path: " + coreDone + " of " + core.length + " done.</p>" +
+      '<a class="challenge-btn" href="#/lesson/' + esc(target.id) + '">Start the lesson \u2192</a></section>';
+  }
+  function weekSeries(tab) {
+    var byDay = {};
+    activityLog().forEach(function (a) {
+      if (tab === "minutes") byDay[a.d] = (byDay[a.d] || 0) + (a.m || 0);
+      else if (tab === "chapters" && a.type === "complete") byDay[a.d] = (byDay[a.d] || 0) + 1;
+      else if (tab === "checks" && a.type === "check") byDay[a.d] = (byDay[a.d] || 0) + 1;
+    });
+    var out = [];
+    for (var i = 6; i >= 0; i--) {
+      var d = new Date(); d.setDate(d.getDate() - i);
+      out.push({ label: ["S", "M", "T", "W", "T", "F", "S"][d.getDay()],
+        value: Math.round(byDay[dayKey(d)] || 0), today: i === 0 });
+    }
+    return out;
+  }
+  function thisWeekHTML() {
+    var series = weekSeries(weekTab);
+    var total = series.reduce(function (s2, d) { return s2 + d.value; }, 0);
+    var max = Math.max.apply(null, series.map(function (d) { return d.value; }).concat([1]));
+    var bars = series.map(function (d) {
+      var h = d.value ? Math.max(12, Math.round(d.value / max * 100)) : 4;
+      return '<div class="week-day"><span class="week-bar-wrap"><i class="week-bar' +
+        (d.value ? " on" : "") + (d.today ? " today" : "") + '" style="height:' + h + '%"></i></span>' +
+        "<span>" + d.label + "</span></div>";
+    }).join("");
+    var done = state.completed.filter(function (id) { return BY_ID[id]; }).length;
+    var checksTotal = Object.keys(state.quiz || {}).reduce(function (s2, id) {
+      return s2 + (state.quiz[id] || 0);
+    }, 0);
+    var head = weekTab === "minutes"
+      ? "<b>" + fmtMins(total) + "</b><span>this week</span>"
+      : "<b>" + total + "</b><span>" + (weekTab === "chapters" ? "lessons finished" : "quiz checks") + " this week</span>";
+    var tabs = [["minutes", "Minutes"], ["chapters", "Chapters"], ["checks", "Checks"]].map(function (t) {
+      return '<button type="button" role="tab" data-week-tab="' + t[0] + '" aria-selected="' +
+        (weekTab === t[0]) + '" class="week-tab' + (weekTab === t[0] ? " on" : "") + '">' + t[1] + "</button>";
+    }).join("");
+    return '<section class="week-card"><div class="week-head"><h2>This week</h2>' +
+      '<span class="streak-pill"><svg viewBox="0 0 24 24" aria-hidden="true">' + STAT_ICONS.flame +
+      "</svg>" + dayStreak() + " day streak</span></div>" +
+      '<p class="week-total">' + head + "</p>" +
+      '<div class="week-tabs" role="tablist" aria-label="This week metric">' + tabs + "</div>" +
+      '<div class="week-chart" role="img" aria-label="Last seven days, ' + weekTab + '">' + bars + "</div>" +
+      '<div class="week-foot"><div><b>' + done + "</b><span>Chapters</span></div>" +
+      "<div><b>" + checksTotal + "</b><span>Checks</span></div>" +
+      "<div><b>" + state.bookmarks.filter(function (id) { return BY_ID[id]; }).length +
+      "</b><span>Bookmarks</span></div></div></section>";
+  }
+  function continueCardsHTML(next) {
+    var items = inProgressLessons().slice(0, 4);
+    if (!items.length) items = [next];
+    var cards = items.map(function (l) {
+      var total = sceneCount(l), seen = Math.min(seenScenes(l.id).length, total);
+      var pct = total ? Math.round(seen / total * 100) : 0;
+      return '<a class="continue-card2" href="#/lesson/' + esc(l.id) + '">' +
+        '<span class="continue-tile" style="background:' + esc(l.trackColor || "#f6dfae") + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' + STAT_ICONS.book + "</svg></span>" +
+        '<span class="continue-body"><small>' + esc(SHORT_TRACK[l.trackName] || l.trackName) +
+        " \u00b7 " + esc(l.moduleTitle) + "</small><b>" + esc(l.title) + "</b>" +
+        '<span class="progress-bar"><i style="width:' + pct + '%"></i></span>' +
+        "<small>Scene " + Math.max(1, seen) + " of " + total + " \u00b7 " + l.minutes + " min</small></span></a>";
+    }).join("");
+    return '<section class="continue-sec"><div class="dash-sec-head"><h2>Continue learning</h2>' +
+      '<a href="#/lessons">All lessons \u2197</a></div><div class="continue-grid">' + cards + "</div></section>";
+  }
   function dashboardHome(next) {
-    var done = state.completed.filter(function (id) { return BY_ID[id]; });
-    var days = last7Days();
-    var weekMins = days.reduce(function (s, d) { return s + d.mins; }, 0);
-    var coreDone = CORE_ORDER.filter(function (id) { return isDone(id); }).length;
-    var bookmarks = state.bookmarks.filter(function (id) { return BY_ID[id]; }).length;
-    var pct = LESSONS.length ? Math.round(done.length / LESSONS.length * 100) : 0;
-    var corePct = CORE_ORDER.length ? Math.round(coreDone / CORE_ORDER.length * 100) : 0;
-    return greetingCard(next, weekMins) +
-      '<section class="dash-stats" aria-label="Your progress">' +
-      statCard("book", "tile-lavender", done.length + " / " + LESSONS.length, "Lessons completed",
-        inProgressLessons().length + " in progress", pct) +
-      statCard("clock", "tile-sky", fmtMins(weekMins), "Study time", "last 7 days") +
-      statCard("flame", "tile-peach", dayStreak() + (dayStreak() === 1 ? " day" : " days"), "Day streak",
-        dayStreak() ? "study today to keep it" : "study today to start") +
-      statCard("trophy", "tile-green", coreDone + " / " + CORE_ORDER.length, "Core lessons",
-        "start-here path", corePct) +
-      statCard("award", "tile-pink", String(bookmarks), "Bookmarks", "saved for later") +
-      "</section>" +
-      constellationBanner(done) +
-      '<section class="dash-two">' + activityPanel(days) + continueList() + "</section>";
+    var now = new Date(), h = now.getHours();
+    var greet = h < 12 ? "Good morning" : (h < 17 ? "Good afternoon" : "Good evening");
+    var name = (state.name || "").trim();
+    return '<section class="dash-hero"><div><h1>' + greet + ', <input id="learner-name" ' +
+      'class="learner-name dash-name" type="text" maxlength="24" value="' + esc(name) +
+      '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
+      "<p>Pick up where you left off. One lesson today is a good day.</p></div>" +
+      '<div class="dash-hero-side"><span>Free forever \u00b7 every lesson open</span>' +
+      '<a class="dash-pill-btn" href="#/lessons">Browse lessons</a>' +
+      '<a class="dash-pill-btn ghost" href="#/welcome">View landing</a></div></section>' +
+      '<div class="dash-grid"><div class="dash-col-cal" id="dash-calendar">' + calendarHTML() + "</div>" +
+      comingUpHTML(next) +
+      '<div class="dash-col-side">' + challengeHTML() +
+      '<div id="dash-week">' + thisWeekHTML() + "</div></div></div>" +
+      continueCardsHTML(next);
   }
   /* ---------- catalog (milestone, topic chips, module grid) ---------- */
   function milestoneBanner() {
@@ -1702,7 +1822,7 @@
     var selTrack = (state.lastLesson && BY_ID[state.lastLesson])
       ? TRACK_BY_ID[BY_ID[state.lastLesson].trackId] : TRACKS[0];
     app.innerHTML =
-      '<div class="wrap">' + dashboardHome(next) +
+      '<div class="wrap dash-wrap">' + dashboardHome(next) +
       '<section class="block"><div class="home-search search-box">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
       '<input id="home-q" type="search" placeholder="Search lessons" aria-label="Search lessons"></div></section>' +
@@ -1736,6 +1856,19 @@
       howCard("Check understanding", "Each lesson ends with three questions and a progress update.",
         '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.5 2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>') +
       "</div></section></div>";
+    var calBox = document.getElementById("dash-calendar");
+    if (calBox) calBox.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-cal]"); if (!btn) return;
+      var v = parseInt(btn.getAttribute("data-cal"), 10);
+      calOffset = v === 0 ? 0 : calOffset + v;
+      calBox.innerHTML = calendarHTML();
+    });
+    var weekBox = document.getElementById("dash-week");
+    if (weekBox) weekBox.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-week-tab]"); if (!btn) return;
+      weekTab = btn.getAttribute("data-week-tab");
+      weekBox.innerHTML = thisWeekHTML();
+    });
     var nameInput = document.getElementById("learner-name");
     if (nameInput) {
       nameInput.addEventListener("change", function () {
@@ -3223,7 +3356,7 @@
           correctCount + " / " + quiz.length + (doneCount === quiz.length
             ? (correctCount === quiz.length ? " — perfect. Mark the lesson complete when ready." : " — revisit the steps above, then try the next lesson.")
             : "");
-        if (doneCount === quiz.length) { state.quiz[lesson.id] = correctCount; save(); }
+        if (doneCount === quiz.length) { state.quiz[lesson.id] = correctCount; save(); logActivity(lesson, 0, "check"); }
       });
     });
     renderStep();
@@ -4095,6 +4228,7 @@
     document.body.classList.toggle("route-lesson", seg[0] === "lesson");
     var isLanding = seg[0] === "welcome" || (seg.length === 0 && !hasProgress());
     document.body.classList.toggle("route-landing", isLanding);
+    document.body.classList.toggle("route-dashboard", seg[0] === "dashboard" || (seg.length === 0 && !isLanding));
     if (seg.length === 0) { setNav("home"); if (isLanding) viewLanding(); else viewHome(); }
     else if (seg[0] === "welcome") { setNav("home"); viewLanding(); }
     else if (seg[0] === "dashboard") { setNav("home"); viewHome(); }
