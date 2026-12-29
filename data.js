@@ -12,7 +12,7 @@ window.LAYERS_DATA = {
   {
    "id": "advanced-ai-engineering-agents-security",
    "name": "Advanced AI: Engineering, Agents & Security",
-   "description": "Go past the demo: shape models yourself, serve them fast, build agents that act safely, and prove the whole system holds up in production.",
+   "description": "Train and serve models, build agents with limits and approvals, and test the system before release.",
    "color": "#7c3aed",
    "tile": "lavender",
    "badge": "NEW",
@@ -21,12 +21,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 01",
      "title": "Advanced LLM Engineering",
-     "description": "Shape models yourself: fine-tuning, adapters, preference training, synthetic data, distillation, quantization and the GPUs underneath.",
+     "description": "Fine-tuning, adapters, preference training, synthetic data, distillation, quantization, and GPU limits.",
      "lessons": [
       {
        "id": "fine-tuning-a-model-end-to-end",
        "title": "Fine-Tuning a Model End to End",
-       "blurb": "Follow one tuning run from messy raw examples to a versioned model you can roll back: cleaning, splitting, training, scoring and release gates.",
+       "blurb": "Follow one tuning run through cleaning, splitting, training, scoring, release gates, and rollback.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "training"
@@ -49,7 +49,7 @@ window.LAYERS_DATA = {
       },
       {
        "id": "synthetic-data-pipelines",
-       "title": "Synthetic Data Without the Poison",
+       "title": "Synthetic Data Quality Checks",
        "blurb": "Use a strong teacher model to draft training examples, then filter, deduplicate and mix them so quality rises instead of collapsing.",
        "level": "Intermediate",
        "minutes": 10,
@@ -58,7 +58,7 @@ window.LAYERS_DATA = {
       {
        "id": "distillation-big-teacher-small-student",
        "title": "Distilling a Teacher into a Student",
-       "blurb": "Compress a big model's judgement into a smaller one with soft labels, and measure exactly what quality you traded for speed.",
+       "blurb": "Compress a big model's judgement into a smaller one with soft labels, and measure the quality change and speed gain.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "training"
@@ -92,12 +92,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 02",
      "title": "Multimodal AI",
-     "description": "Models that see, hear, speak and create: vision-language systems, speech, voice agents, audio, video and generation.",
+     "description": "Vision-language models, speech recognition, voice agents, audio, video, and image generation.",
      "lessons": [
       {
        "id": "multimodal-models-vision-text",
-       "title": "Vision-Language Models, Layer by Layer",
-       "blurb": "An image encoder and a projector teach a text model to see: follow pixels as they become tokens in one shared stream.",
+       "title": "Vision-Language Models",
+       "blurb": "An image encoder and projector turn image patches into tokens for a text model.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "llm"
@@ -129,7 +129,7 @@ window.LAYERS_DATA = {
       {
        "id": "audio-intelligence-and-speaker-id",
        "title": "Audio Intelligence and Speaker ID",
-       "blurb": "Who spoke, when, and is it really them? Diarization, verification and the risk of cloned voices.",
+       "blurb": "Speaker diarization, voice verification, and cloned-voice risk.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "observability"
@@ -163,11 +163,11 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 03",
      "title": "Advanced AI Application Engineering",
-     "description": "The serving layer: long context, KV cache and paged attention, speculative decoding, batching, GPU scheduling, routing and caching.",
+     "description": "Long context, KV cache, paged attention, speculative decoding, batching, GPU scheduling, routing, and caching.",
      "lessons": [
       {
        "id": "context-windows-and-their-limits",
-       "title": "Long Context: What It Really Costs",
+       "title": "Long Context Costs",
        "blurb": "Attention cost, position scaling and sparse tricks — and the point where retrieval beats a bigger window.",
        "level": "Advanced",
        "minutes": 11,
@@ -226,7 +226,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 04",
      "title": "Advanced Agentic Systems",
-     "description": "Agents that do real work: coding, browsing, long-running jobs, identity, sandboxing, handoffs and a human in the loop.",
+     "description": "Coding and browsing agents, long-running jobs, identity, sandboxing, handoffs, and human approval.",
      "lessons": [
       {
        "id": "code-generation-systems",
@@ -287,7 +287,7 @@ window.LAYERS_DATA = {
       {
        "id": "human-in-the-loop-approvals",
        "title": "Human Oversight by Design",
-       "blurb": "Decide which actions need a person in the loop, design the review queue, and measure whether reviewers actually catch errors.",
+       "blurb": "Decide which actions need a person in the loop, design the review queue, and measure reviewer error-catch rates.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "agent"
@@ -297,7 +297,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 05",
      "title": "Enterprise AI Security & Governance",
-     "description": "Defend and prove it: prompt injection, red teaming, supply chain, privacy, risk registers, provenance and regulatory readiness.",
+     "description": "Prompt injection, red teaming, supply-chain checks, privacy, risk registers, provenance, and audit evidence.",
      "lessons": [
       {
        "id": "prompt-injection-attacks",
@@ -349,8 +349,8 @@ window.LAYERS_DATA = {
       },
       {
        "id": "regulatory-readiness",
-       "title": "Regulatory Readiness Without Panic",
-       "blurb": "Map your system to the rules that actually apply, keep the evidence trail, and know what to show an auditor.",
+       "title": "Regulatory Evidence and Audits",
+       "blurb": "Map the system to applicable rules and keep evidence for auditors.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "security"
@@ -360,11 +360,11 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 06",
      "title": "AI-Native Software Engineering",
-     "description": "Build software where the model is a runtime component: structured output, fallbacks, eval-driven development and spec-driven coding.",
+     "description": "Structured output, fallbacks, evaluation-led development, and spec-driven coding with a model in the runtime.",
      "lessons": [
       {
        "id": "what-ai-native-really-means",
-       "title": "What AI-Native Really Means",
+       "title": "AI-Native Application Design",
        "blurb": "From a chat widget bolted on, to a system where the model plans, calls typed tools and chooses the screen.",
        "level": "Intermediate",
        "minutes": 9,
@@ -407,7 +407,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 07",
      "title": "AI Quality Assurance & Testing",
-     "description": "Test probabilistic systems: variance, retrieval scores, LLM judges, grounding, agent harnesses, golden sets, gates and observability.",
+     "description": "Variance, retrieval scores, LLM judges, grounding checks, agent test harnesses, golden sets, release gates, and observability.",
      "lessons": [
       {
        "id": "testing-probabilistic-systems",
@@ -427,7 +427,7 @@ window.LAYERS_DATA = {
       },
       {
        "id": "llm-as-judge-done-honestly",
-       "title": "LLM-as-Judge, Done Honestly",
+       "title": "LLM-as-Judge Evaluation",
        "blurb": "Rubrics, swapped order and human calibration so your judge model measures quality instead of its own biases.",
        "level": "Advanced",
        "minutes": 10,
@@ -444,7 +444,7 @@ window.LAYERS_DATA = {
       {
        "id": "agent-evaluation-harnesses",
        "title": "Testing Agent Trajectories",
-       "blurb": "Grade the path, not just the answer: tool precision, parameter accuracy, step efficiency and loop detection.",
+       "blurb": "Score tool choice, argument accuracy, step count, and loop detection across the full agent path.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "agent"
@@ -478,7 +478,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 08",
      "title": "Inside the Transformer",
-     "description": "What happens inside a language model: tokenizers, attention maths, positions, efficient attention, experts, state-space models and scaling.",
+     "description": "Tokenizers, attention maths, position encoding, efficient attention, mixture of experts, state-space models, and scaling.",
      "lessons": [
       {
        "id": "tokens-and-tokenizers",
@@ -558,12 +558,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 09",
      "title": "Reasoning Models & Reinforcement Learning",
-     "description": "From next-token prediction to thinking longer: verifiable rewards, policy optimization, reward models and test-time compute budgets.",
+     "description": "Next-token prediction, verifiable rewards, policy optimization, reward models, and test-time compute budgets.",
      "lessons": [
       {
        "id": "how-reasoning-models-think-longer",
        "title": "Reasoning Models: Thinking Before Answering",
-       "blurb": "What changes when a model spends thousands of tokens reasoning before it replies — where the extra compute helps, and where it just wanders.",
+       "blurb": "What changes when a model spends thousands of tokens reasoning before it replies — where extra compute improves answers and where it adds cost without gains.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "llm",
@@ -590,7 +590,7 @@ window.LAYERS_DATA = {
       {
        "id": "reward-models-and-verifiers",
        "title": "Reward Models and Verifiers",
-       "blurb": "The judge is part of the system: process vs outcome rewards, verifier gaming, and how to keep the scoring signal honest as the policy improves.",
+       "blurb": "The judge is part of the system: process vs outcome rewards, verifier gaming, and how to stop the policy gaming the score.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "training",
@@ -610,7 +610,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Advanced AI 10",
      "title": "Advanced Retrieval & Context Engineering",
-     "description": "Retrieval from the inside: vector index internals, hybrid search and reranking, chunking, GraphRAG, agentic search and context budgets.",
+     "description": "Vector index internals, hybrid search, reranking, chunking, GraphRAG, agent search, and context budgets.",
      "lessons": [
       {
        "id": "vector-indexes-inside-hnsw-and-ivf",
@@ -642,7 +642,7 @@ window.LAYERS_DATA = {
       {
        "id": "graphrag-entities-and-relationships",
        "title": "GraphRAG: Entities, Relationships, Communities",
-       "blurb": "When questions span documents, extract entities and relationships into a graph and retrieve over structure, not just similarity.",
+       "blurb": "Extract entities and relationships from documents, then retrieve connected passages from the graph.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "rag",
@@ -673,7 +673,7 @@ window.LAYERS_DATA = {
   {
    "id": "ai-agents-and-llms",
    "name": "AI Agents & LLMs",
-   "description": "The friendly on-ramp: how language models work, how to prompt them well, and how to turn them into agents that use tools, remember context and ship to real users.",
+   "description": "How language models work, how to write prompts, and how to add tools, memory, and production checks to agents.",
    "color": "#2563eb",
    "tile": "green",
    "icon": "spark",
@@ -686,7 +686,7 @@ window.LAYERS_DATA = {
       {
        "id": "how-a-language-model-predicts-text",
        "title": "How a Language Model Predicts Text",
-       "blurb": "Tokens in, probabilities out: the simple loop underneath every chatbot, made visible.",
+       "blurb": "The model scores possible next tokens, picks one, and repeats.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "llm"
@@ -720,12 +720,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 02",
      "title": "AI Agents",
-     "description": "From a chat model to a system that plans, calls tools and acts — the loop, the tool schema and the guardrails around both.",
+     "description": "Agent loops, tool schemas, planning, and action limits.",
      "lessons": [
       {
        "id": "what-makes-a-system-an-agent",
        "title": "Why Models Need Tools",
-       "blurb": "A model alone can only talk; tools let it check facts, run code and change the real world.",
+       "blurb": "Tools let a model check facts, run code, and update external systems.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "agent"
@@ -741,7 +741,7 @@ window.LAYERS_DATA = {
       {
        "id": "designing-a-tool-schema",
        "title": "Designing a Tool Schema",
-       "blurb": "Names, descriptions and typed parameters the model can actually fill in correctly the first time.",
+       "blurb": "Tool names, descriptions, and typed parameters that reduce invalid calls.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "mcp"
@@ -751,7 +751,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 03",
      "title": "Model Context Protocol",
-     "description": "How hosts, clients and servers plug tools, resources and prompts into any model through one open protocol.",
+     "description": "Hosts, clients, and servers that expose tools, resources, and prompts through MCP.",
      "lessons": [
       {
        "id": "mcp-architecture-host-client-server",
@@ -782,7 +782,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 04",
      "title": "Agent Memory",
-     "description": "Short-term and long-term memory for agents, plus retrieval that brings the right facts back at the right moment.",
+     "description": "Short-term and long-term agent memory, plus retrieval of stored facts.",
      "lessons": [
       {
        "id": "short-term-vs-long-term-memory",
@@ -805,7 +805,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 05",
      "title": "Agentic Patterns",
-     "description": "Reusable shapes for reliable agents: planning, stopping conditions, budgets and guardrails for autonomous actions.",
+     "description": "Planning, stopping conditions, budgets, and limits for agent actions.",
      "lessons": [
       {
        "id": "planning-and-task-decomposition",
@@ -826,7 +826,7 @@ window.LAYERS_DATA = {
       {
        "id": "guardrails-for-agent-actions",
        "title": "Guardrails for Autonomous Actions",
-       "blurb": "Approvals, allow-lists and spend limits around anything the agent can change in the real world.",
+       "blurb": "Approvals, allow-lists, and spend limits for agent actions in external systems.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "security"
@@ -836,7 +836,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 06",
      "title": "Azure AI Services",
-     "description": "Hosted models, AI search for grounding, and content safety — the Azure services an agent reaches for first.",
+     "description": "Azure hosted models, AI search, and content safety services.",
      "lessons": [
       {
        "id": "azure-openai-service-tour",
@@ -867,7 +867,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 07",
      "title": "Azure Platform",
-     "description": "The platform under the agent: compute choices, data services, messaging, identity and networking, tracing and cost.",
+     "description": "Azure compute, data, messaging, identity, networking, tracing, and cost controls.",
      "lessons": [
       {
        "id": "azure-compute-choices-for-ai-apps",
@@ -904,7 +904,7 @@ window.LAYERS_DATA = {
       {
        "id": "tracing-agent-runs",
        "title": "Tracing Agent Runs",
-       "blurb": "See every thought, tool call and token in one timeline so debugging stops being guesswork.",
+       "blurb": "Inspect tool calls, tokens, timing, and errors in one timeline.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "observability"
@@ -914,7 +914,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Module 08",
      "title": "Putting It Together",
-     "description": "One production agent followed end to end — every hop from user request to grounded, guarded answer.",
+     "description": "One agent request traced from user input to a cited answer with checks.",
      "lessons": [
       {
        "id": "from-demo-to-dependable",
@@ -931,7 +931,7 @@ window.LAYERS_DATA = {
   {
    "id": "aiops-and-mlops",
    "name": "AIOps & MLOps",
-   "description": "Run intelligent systems without flying blind: telemetry that explains itself, incidents that heal faster, and models that ship, drift-check and retrain like real software.",
+   "description": "Telemetry, incident response, model release, drift checks, and retraining.",
    "color": "#0f766e",
    "tile": "sky",
    "icon": "pulse",
@@ -939,7 +939,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "AIOPS 01",
      "title": "AIOPS 01 · Telemetry Foundations",
-     "description": "What AIOps gathers — metrics, logs, traces and change data — and how it cleans and correlates them before anything can be diagnosed.",
+     "description": "Metrics, logs, traces, and change data. Cleaning and correlation before diagnosis.",
      "lessons": [
       {
        "id": "signals-metrics-logs-traces",
@@ -951,7 +951,7 @@ window.LAYERS_DATA = {
       },
       {
        "id": "collecting-telemetry-without-drowning",
-       "title": "Collecting Telemetry Without Drowning",
+       "title": "Telemetry Volume and Retention",
        "blurb": "Sampling, cardinality and retention choices that keep observability affordable at production volume.",
        "level": "Intermediate",
        "minutes": 10,
@@ -970,7 +970,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "AIOPS 02",
      "title": "AIOPS 02 · Detect and Diagnose",
-     "description": "Turn an alert storm into one incident: spot trouble before it breaks and trace it back to the change that caused it.",
+     "description": "Group related alerts into one incident and trace it to the change that caused it.",
      "lessons": [
       {
        "id": "anomaly-detection-on-telemetry",
@@ -982,7 +982,7 @@ window.LAYERS_DATA = {
       },
       {
        "id": "alert-fatigue-and-triage",
-       "title": "Alert Triage Without the Fatigue",
+       "title": "Alert Triage and Routing",
        "blurb": "Rank alerts by user impact, deduplicate the storm and route each one with context attached.",
        "level": "Intermediate",
        "minutes": 9,
@@ -1001,7 +1001,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "AIOPS 03",
      "title": "AIOPS 03 · Predict, Heal, Learn",
-     "description": "Forecast failures and capacity, fix problems automatically with a human in the loop, and learn from every incident.",
+     "description": "Failure and capacity forecasts, approved automatic fixes, and incident follow-up.",
      "lessons": [
       {
        "id": "predictive-capacity-planning",
@@ -1032,7 +1032,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "MLOPS 01",
      "title": "MLOPS 01 · Build and Track Models",
-     "description": "What MLOps is, and how data, features, experiments and model versions are tracked so any result can be reproduced.",
+     "description": "Track data, features, experiments, and model versions so results can be reproduced.",
      "lessons": [
       {
        "id": "from-notebook-to-pipeline",
@@ -1053,7 +1053,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-versioning",
        "title": "Data Versioning and Lineage",
-       "blurb": "Know exactly which data trained which model, and reproduce any result on demand.",
+       "blurb": "Record the dataset and settings for each model so training can be reproduced.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -1071,12 +1071,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "MLOPS 02",
      "title": "MLOPS 02 · Ship and Run Models",
-     "description": "Continuous delivery for models: canary and shadow releases, drift detection, retraining triggers and GPU scheduling.",
+     "description": "Canary and shadow releases, drift detection, retraining triggers, and GPU scheduling.",
      "lessons": [
       {
        "id": "canary-and-shadow-deployments",
        "title": "Canary and Shadow Deployments",
-       "blurb": "Send a slice of traffic to the new model, compare honestly, and roll back in one move.",
+       "blurb": "Send a traffic slice to the new model, compare metrics, and roll back if they worsen.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "deploy"
@@ -1110,7 +1110,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "MLOPS 03",
      "title": "MLOPS 03 · Models Driving Decisions",
-     "description": "Predictive models as tools for agents, feature stores serving the same features everywhere, and feedback loops that improve the next version.",
+     "description": "Predictive models as agent tools, feature stores, and feedback data for the next version.",
      "lessons": [
       {
        "id": "feature-stores",
@@ -1143,7 +1143,7 @@ window.LAYERS_DATA = {
   {
    "id": "system-design",
    "name": "System Design",
-   "description": "Design systems that stay fast, affordable and available as usage grows — building blocks first, then complete case studies.",
+   "description": "Latency, cost, and availability as usage grows. Building blocks first, then case studies.",
    "color": "#b45309",
    "tile": "peach",
    "icon": "grid",
@@ -1151,7 +1151,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "System Design 01",
      "title": "Thinking at Scale",
-     "description": "How to start any design: requirements, back-of-the-envelope estimates, scaling paths, latency budgets and availability targets.",
+     "description": "Requirements, capacity estimates, scaling paths, latency budgets, and availability targets.",
      "lessons": [
       {
        "id": "requirements-and-estimation-at-scale",
@@ -1180,7 +1180,7 @@ window.LAYERS_DATA = {
       {
        "id": "availability-redundancy-and-failure-domains",
        "title": "Availability, Redundancy & Failure Domains",
-       "blurb": "What 99.9% really allows, how redundancy removes single points of failure, and why replicas in one rack are not a reliability strategy.",
+       "blurb": "Calculate downtime for 99.9% availability. Place replicas across failure domains.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -1190,12 +1190,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "System Design 02",
      "title": "Getting Requests In",
-     "description": "The path of a request: DNS and CDNs, load balancers, reverse proxies, API gateways and the API styles behind them.",
+     "description": "DNS, CDNs, load balancers, reverse proxies, API gateways, and API styles.",
      "lessons": [
       {
        "id": "dns-and-cdns-the-first-hop",
        "title": "DNS and CDNs: The First Hop",
-       "blurb": "How a name becomes an address, how edge caches serve content near users, and what TTLs and cache headers really control.",
+       "blurb": "How a name becomes an address, how edge caches serve content near users, and how TTLs and cache headers set expiry.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -1229,7 +1229,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "System Design 03",
      "title": "Storing Data at Scale",
-     "description": "Choosing SQL or NoSQL, how indexes work, replication and quorums, and sharding when one node is no longer enough.",
+     "description": "SQL and NoSQL choices, indexes, replication, quorums, and sharding.",
      "lessons": [
       {
        "id": "sql-vs-nosql-choosing-a-store",
@@ -1250,7 +1250,7 @@ window.LAYERS_DATA = {
       {
        "id": "replication-and-quorums",
        "title": "Replication and Quorums",
-       "blurb": "Copies of data on several nodes: leader-based and leaderless replication, quorum reads and writes, and what consistency you actually get.",
+       "blurb": "Copies of data on several nodes: leader-based and leaderless replication, quorum reads and writes, and which consistency level each read and write gets.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -1268,7 +1268,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "System Design 04",
      "title": "Caching",
-     "description": "Cache-aside, write-through and write-back, eviction and TTLs — and the invalidation problems that make caching hard.",
+     "description": "Cache-aside, write-through, write-back, eviction, TTLs, and invalidation.",
      "lessons": [
       {
        "id": "caching-strategies-where-copies-live",
@@ -1281,7 +1281,7 @@ window.LAYERS_DATA = {
       {
        "id": "cache-invalidation-and-stampedes",
        "title": "Cache Invalidation and Stampedes",
-       "blurb": "Stale data, thundering herds and hot keys: TTLs, versioned keys, request coalescing and negative caching that keep caches honest.",
+       "blurb": "Stale data, thundering herds and hot keys: TTLs, versioned keys, request coalescing and negative caching for missing keys.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -1296,7 +1296,7 @@ window.LAYERS_DATA = {
       {
        "id": "message-queues-and-delivery-guarantees",
        "title": "Message Queues and Delivery Guarantees",
-       "blurb": "At-most-once, at-least-once and the myth of exactly-once: how queues decouple producers from consumers and what acknowledgements really promise.",
+       "blurb": "At-most-once, at-least-once and the myth of exactly-once: how queues decouple producers from consumers and what each acknowledgement guarantees.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -1463,7 +1463,7 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "System Design 09",
      "title": "Design Case Studies",
-     "description": "Complete designs, step by step, with estimates and trade-offs: short links, chat, feeds, video, dispatch and notifications.",
+     "description": "Worked designs with estimates and trade-offs. Short links, chat, feeds, video, dispatch, and notifications.",
      "lessons": [
       {
        "id": "design-a-url-shortener",
@@ -1500,7 +1500,7 @@ window.LAYERS_DATA = {
       {
        "id": "design-ride-hailing-dispatch",
        "title": "Design Ride-Hailing Dispatch",
-       "blurb": "Match riders and drivers in seconds: geospatial indexing, location updates at scale, surge pricing and trip state machines.",
+       "blurb": "Match riders and drivers with geospatial indexes, location updates, surge pricing, and trip state machines.",
        "level": "Advanced",
        "minutes": 14,
        "archetype": "sysdesign"
@@ -1508,7 +1508,7 @@ window.LAYERS_DATA = {
       {
        "id": "design-a-notification-system",
        "title": "Design a Notification System",
-       "blurb": "Email, push and SMS at scale: templates, preferences, rate limits per provider, retries and deduplication so users are never spammed twice.",
+       "blurb": "Email, push, and SMS with templates, preferences, provider rate limits, retries, and deduplication.",
        "level": "Advanced",
        "minutes": 13,
        "archetype": "pipeline"
@@ -1520,7 +1520,7 @@ window.LAYERS_DATA = {
   {
    "id": "programming-dotnet-java-python",
    "name": "Programming: .NET, Java & Python",
-   "description": "Write code that stays readable as it grows: language foundations, object design, and the three ecosystems teams actually ship in.",
+   "description": "Write code that stays readable as it grows: language foundations, object design, and the .NET, Java, and Python stacks.",
    "color": "#2563eb",
    "tile": "pink",
    "icon": "code",
@@ -1528,12 +1528,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Programming 01",
      "title": "Language Foundations",
-     "description": "Types, control flow, collections and errors: the ground every language stands on.",
+     "description": "Types, control flow, collections, and errors in .NET, Java, and Python.",
      "lessons": [
       {
        "id": "types-values-and-memory",
        "title": "Types, Values and Memory",
-       "blurb": "See types, Values and Memory as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through types, values and memory in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "system"
@@ -1541,7 +1541,7 @@ window.LAYERS_DATA = {
       {
        "id": "control-flow-and-functions",
        "title": "Control Flow and Functions",
-       "blurb": "A plain-words walk through control Flow and Functions, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Use control flow and functions in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -1549,7 +1549,7 @@ window.LAYERS_DATA = {
       {
        "id": "strings-and-collections",
        "title": "Strings and Collections",
-       "blurb": "Watch strings and Collections step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Strings and Collections. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -1557,7 +1557,7 @@ window.LAYERS_DATA = {
       {
        "id": "errors-and-exceptions",
        "title": "Errors and Exceptions",
-       "blurb": "Understand errors and Exceptions by following one concrete example from start to finish.",
+       "blurb": "Work through errors and exceptions in one example. The lesson ends with limits and checks.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "system"
@@ -1565,7 +1565,7 @@ window.LAYERS_DATA = {
       {
        "id": "modules-and-packages",
        "title": "Modules and Packages",
-       "blurb": "See modules and Packages as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Modules and Packages. Follow the flow, test the edge cases, and check the result.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "system"
@@ -1575,12 +1575,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Programming 02",
      "title": "Object-Oriented Design",
-     "description": "Classes, interfaces and patterns that keep change cheap instead of scary.",
+     "description": "Classes, interfaces, and patterns that limit the cost of change.",
      "lessons": [
       {
        "id": "classes-and-objects",
        "title": "Classes and Objects",
-       "blurb": "A plain-words walk through classes and Objects, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Use classes and objects in a small example, then compare the main trade-off and the checks around it.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "system"
@@ -1588,7 +1588,7 @@ window.LAYERS_DATA = {
       {
        "id": "inheritance-vs-composition",
        "title": "Inheritance vs Composition",
-       "blurb": "Watch inheritance vs Composition step by step, then spot the failure mode most teams meet first.",
+       "blurb": "A diagram of inheritance vs composition, with inputs, outputs, and common errors labelled.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -1596,7 +1596,7 @@ window.LAYERS_DATA = {
       {
        "id": "interfaces-and-polymorphism",
        "title": "Interfaces and Polymorphism",
-       "blurb": "Understand interfaces and Polymorphism by following one concrete example from start to finish.",
+       "blurb": "Interfaces and Polymorphism, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -1604,15 +1604,15 @@ window.LAYERS_DATA = {
       {
        "id": "solid-in-practice",
        "title": "SOLID in Practice",
-       "blurb": "See sOLID in Practice as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "SOLID in Practice. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "system"
       },
       {
        "id": "design-patterns-that-earn-their-keep",
-       "title": "Design Patterns That Earn Their Keep",
-       "blurb": "A plain-words walk through design Patterns That Earn Their Keep, with the key trade-off and the checks that keep it reliable.",
+       "title": "Design Patterns in Practice",
+       "blurb": "Design Patterns in Practice in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "system"
@@ -1627,7 +1627,7 @@ window.LAYERS_DATA = {
       {
        "id": "c-essentials",
        "title": "C# Essentials",
-       "blurb": "Watch c# Essentials step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Apply c# essentials to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "system"
@@ -1635,7 +1635,7 @@ window.LAYERS_DATA = {
       {
        "id": "aspdotnet-core-request-pipeline",
        "title": "ASP.NET Core Request Pipeline",
-       "blurb": "Understand aSP.NET Core Request Pipeline by following one concrete example from start to finish.",
+       "blurb": "ASP.NET Core Request Pipeline. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "system"
@@ -1643,7 +1643,7 @@ window.LAYERS_DATA = {
       {
        "id": "dependency-injection-in-dotnet",
        "title": "Dependency Injection in .NET",
-       "blurb": "See dependency Injection in .NET as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use dependency injection in .NET in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -1651,7 +1651,7 @@ window.LAYERS_DATA = {
       {
        "id": "entity-framework-core-basics",
        "title": "Entity Framework Core Basics",
-       "blurb": "A plain-words walk through entity Framework Core Basics, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Entity Framework Core Basics in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "system"
@@ -1659,7 +1659,7 @@ window.LAYERS_DATA = {
       {
        "id": "async-and-await-in-c",
        "title": "Async and Await in C#",
-       "blurb": "Watch async and Await in C# step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Async and Await in C#, from input to result. Each scene names the part that can fail.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "system"
@@ -1674,7 +1674,7 @@ window.LAYERS_DATA = {
       {
        "id": "java-essentials",
        "title": "Java Essentials",
-       "blurb": "Understand java Essentials by following one concrete example from start to finish.",
+       "blurb": "Java Essentials, from input to result. Each scene names the part that can fail.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "system"
@@ -1682,7 +1682,7 @@ window.LAYERS_DATA = {
       {
        "id": "collections-and-generics",
        "title": "Collections and Generics",
-       "blurb": "See collections and Generics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Collections and Generics. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "system"
@@ -1690,7 +1690,7 @@ window.LAYERS_DATA = {
       {
        "id": "spring-boot-services",
        "title": "Spring Boot Services",
-       "blurb": "A plain-words walk through spring Boot Services, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of Spring boot services, with inputs, outputs, and common errors labelled.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "system"
@@ -1698,7 +1698,7 @@ window.LAYERS_DATA = {
       {
        "id": "jvm-memory-and-garbage-collection",
        "title": "JVM Memory and Garbage Collection",
-       "blurb": "Watch jVM Memory and Garbage Collection step by step, then spot the failure mode most teams meet first.",
+       "blurb": "JVM Memory and Garbage Collection. Follow the flow, test the edge cases, and check the result.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "system"
@@ -1706,7 +1706,7 @@ window.LAYERS_DATA = {
       {
        "id": "concurrency-in-java",
        "title": "Concurrency in Java",
-       "blurb": "Understand concurrency in Java by following one concrete example from start to finish.",
+       "blurb": "Concurrency in Java. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "system"
@@ -1721,7 +1721,7 @@ window.LAYERS_DATA = {
       {
        "id": "python-essentials",
        "title": "Python Essentials",
-       "blurb": "See python Essentials as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Python Essentials. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "system"
@@ -1729,7 +1729,7 @@ window.LAYERS_DATA = {
       {
        "id": "virtual-environments-and-packaging",
        "title": "Virtual Environments and Packaging",
-       "blurb": "A plain-words walk through virtual Environments and Packaging, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Virtual Environments and Packaging in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -1737,7 +1737,7 @@ window.LAYERS_DATA = {
       {
        "id": "fastapi-services",
        "title": "FastAPI Services",
-       "blurb": "Watch fastAPI Services step by step, then spot the failure mode most teams meet first.",
+       "blurb": "FastAPI Services. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "system"
@@ -1745,7 +1745,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-classes-and-typing",
        "title": "Data Classes and Typing",
-       "blurb": "Understand data Classes and Typing by following one concrete example from start to finish.",
+       "blurb": "Data Classes and Typing. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "system"
@@ -1753,7 +1753,7 @@ window.LAYERS_DATA = {
       {
        "id": "testing-python-code",
        "title": "Testing Python Code",
-       "blurb": "See testing Python Code as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply testing Python code to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "system"
@@ -1768,7 +1768,7 @@ window.LAYERS_DATA = {
       {
        "id": "rest-api-design-for-developers",
        "title": "REST API Design for Developers",
-       "blurb": "A plain-words walk through rEST API Design for Developers, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of REST API design for developers, with inputs, outputs, and common errors labelled.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "system"
@@ -1776,7 +1776,7 @@ window.LAYERS_DATA = {
       {
        "id": "sql-for-developers",
        "title": "SQL for Developers",
-       "blurb": "Watch sQL for Developers step by step, then spot the failure mode most teams meet first.",
+       "blurb": "SQL for Developers. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -1784,7 +1784,7 @@ window.LAYERS_DATA = {
       {
        "id": "orms-and-query-performance",
        "title": "ORMs and Query Performance",
-       "blurb": "Understand oRMs and Query Performance by following one concrete example from start to finish.",
+       "blurb": "ORMs and Query Performance. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -1792,7 +1792,7 @@ window.LAYERS_DATA = {
       {
        "id": "caching-in-application-code",
        "title": "Caching in Application Code",
-       "blurb": "See caching in Application Code as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Caching in Application Code, from input to result. Each scene names the part that can fail.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "system"
@@ -1800,7 +1800,7 @@ window.LAYERS_DATA = {
       {
        "id": "background-jobs-and-queues",
        "title": "Background Jobs and Queues",
-       "blurb": "A plain-words walk through background Jobs and Queues, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Background Jobs and Queues. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "system"
@@ -1814,8 +1814,8 @@ window.LAYERS_DATA = {
      "lessons": [
       {
        "id": "unit-testing-that-catches-bugs",
-       "title": "Unit Testing That Catches Bugs",
-       "blurb": "Watch unit Testing That Catches Bugs step by step, then spot the failure mode most teams meet first.",
+       "title": "Unit Testing for Regressions",
+       "blurb": "Unit Testing for Regressions, from input to result. Each scene names the part that can fail.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "system"
@@ -1823,7 +1823,7 @@ window.LAYERS_DATA = {
       {
        "id": "debugging-systematically",
        "title": "Debugging Systematically",
-       "blurb": "Understand debugging Systematically by following one concrete example from start to finish.",
+       "blurb": "Debugging Systematically, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -1831,7 +1831,7 @@ window.LAYERS_DATA = {
       {
        "id": "git-workflows-for-teams",
        "title": "Git Workflows for Teams",
-       "blurb": "See git Workflows for Teams as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through Git workflows for teams in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -1839,7 +1839,7 @@ window.LAYERS_DATA = {
       {
        "id": "code-review-habits",
        "title": "Code Review Habits",
-       "blurb": "A plain-words walk through code Review Habits, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Code Review Habits. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "system"
@@ -1847,7 +1847,7 @@ window.LAYERS_DATA = {
       {
        "id": "refactoring-safely",
        "title": "Refactoring Safely",
-       "blurb": "Watch refactoring Safely step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use refactoring safely in a small example, then compare the main trade-off and the checks around it.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "system"
@@ -1859,7 +1859,7 @@ window.LAYERS_DATA = {
   {
    "id": "devops-and-devsecops",
    "name": "DevOps & DevSecOps",
-   "description": "Ship safely and often: pipelines, containers, Kubernetes, infrastructure as code and reliability practice.",
+   "description": "Pipelines, containers, Kubernetes, infrastructure as code, and reliability checks.",
    "color": "#0f766e",
    "tile": "mint",
    "icon": "gear",
@@ -1867,12 +1867,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "DevOps 01",
      "title": "Version Control and CI",
-     "description": "Branching, continuous integration and build artifacts you can trust.",
+     "description": "Branching, continuous integration, and versioned build artifacts.",
      "lessons": [
       {
        "id": "git-branching-strategies",
        "title": "Git Branching Strategies",
-       "blurb": "See git Branching Strategies as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Git Branching Strategies. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "deploy"
@@ -1880,7 +1880,7 @@ window.LAYERS_DATA = {
       {
        "id": "continuous-integration-pipelines",
        "title": "Continuous Integration Pipelines",
-       "blurb": "A plain-words walk through continuous Integration Pipelines, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Continuous Integration Pipelines, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "deploy"
@@ -1888,7 +1888,7 @@ window.LAYERS_DATA = {
       {
        "id": "build-caching-and-artifacts",
        "title": "Build Caching and Artifacts",
-       "blurb": "Watch build Caching and Artifacts step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through build caching and artifacts in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "deploy"
@@ -1898,12 +1898,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "DevOps 02",
      "title": "Containers",
-     "description": "Images layer by layer, container networking and registry security.",
+     "description": "Docker image layers, container networking, and registry security.",
      "lessons": [
       {
        "id": "docker-images-layer-by-layer",
-       "title": "Docker Images Layer by Layer",
-       "blurb": "A plain-words walk through docker Images Layer by Layer, with the key trade-off and the checks that keep it reliable.",
+       "title": "Docker Image Layers",
+       "blurb": "Docker Image Layers. Follow the flow, test the edge cases, and check the result.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "deploy"
@@ -1911,7 +1911,7 @@ window.LAYERS_DATA = {
       {
        "id": "container-networking-basics",
        "title": "Container Networking Basics",
-       "blurb": "Watch container Networking Basics step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Container Networking Basics, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "deploy"
@@ -1919,7 +1919,7 @@ window.LAYERS_DATA = {
       {
        "id": "registries-and-image-security",
        "title": "Registries and Image Security",
-       "blurb": "Understand registries and Image Security by following one concrete example from start to finish.",
+       "blurb": "Apply registries and image security to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "deploy"
@@ -1934,7 +1934,7 @@ window.LAYERS_DATA = {
       {
        "id": "pods-deployments-and-services",
        "title": "Pods, Deployments and Services",
-       "blurb": "Watch pods, Deployments and Services step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Apply pods, deployments and services to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "deploy"
@@ -1942,7 +1942,7 @@ window.LAYERS_DATA = {
       {
        "id": "config-secrets-and-storage",
        "title": "Config, Secrets and Storage",
-       "blurb": "Understand config, Secrets and Storage by following one concrete example from start to finish.",
+       "blurb": "Config, Secrets and Storage, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "deploy"
@@ -1950,7 +1950,7 @@ window.LAYERS_DATA = {
       {
        "id": "scaling-and-self-healing",
        "title": "Scaling and Self-Healing",
-       "blurb": "See scaling and Self-Healing as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use scaling and self-Healing in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "deploy"
@@ -1965,7 +1965,7 @@ window.LAYERS_DATA = {
       {
        "id": "terraform-state-and-modules",
        "title": "Terraform State and Modules",
-       "blurb": "Understand terraform State and Modules by following one concrete example from start to finish.",
+       "blurb": "Start with Terraform state and modules. The lesson shows the flow and the points where it breaks.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "deploy"
@@ -1973,7 +1973,7 @@ window.LAYERS_DATA = {
       {
        "id": "declarative-vs-imperative-ops",
        "title": "Declarative vs Imperative Ops",
-       "blurb": "See declarative vs Imperative Ops as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Declarative vs Imperative Ops, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "deploy"
@@ -1981,7 +1981,7 @@ window.LAYERS_DATA = {
       {
        "id": "drift-detection-and-policy",
        "title": "Drift Detection and Policy",
-       "blurb": "A plain-words walk through drift Detection and Policy, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Drift Detection and Policy. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "deploy"
@@ -1996,7 +1996,7 @@ window.LAYERS_DATA = {
       {
        "id": "compute-storage-and-networks",
        "title": "Compute, Storage and Networks",
-       "blurb": "See compute, Storage and Networks as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Compute, Storage and Networks. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "deploy"
@@ -2004,7 +2004,7 @@ window.LAYERS_DATA = {
       {
        "id": "identity-and-access-basics",
        "title": "Identity and Access Basics",
-       "blurb": "A plain-words walk through identity and Access Basics, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Use identity and access basics in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "deploy"
@@ -2012,7 +2012,7 @@ window.LAYERS_DATA = {
       {
        "id": "cost-controls-and-budgets",
        "title": "Cost Controls and Budgets",
-       "blurb": "Watch cost Controls and Budgets step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Cost Controls and Budgets, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "deploy"
@@ -2022,12 +2022,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "DevOps 06",
      "title": "Release Engineering",
-     "description": "Canaries, feature flags and rollbacks without panic.",
+     "description": "Canary releases, feature flags, and rollback steps.",
      "lessons": [
       {
        "id": "blue-green-and-canary-releases",
        "title": "Blue-Green and Canary Releases",
-       "blurb": "A plain-words walk through blue-Green and Canary Releases, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through blue-Green and canary releases in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "deploy"
@@ -2035,15 +2035,15 @@ window.LAYERS_DATA = {
       {
        "id": "feature-flags-in-production",
        "title": "Feature Flags in Production",
-       "blurb": "Watch feature Flags in Production step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use feature flags in production in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "deploy"
       },
       {
        "id": "rollbacks-without-panic",
-       "title": "Rollbacks Without Panic",
-       "blurb": "Understand rollbacks Without Panic by following one concrete example from start to finish.",
+       "title": "Rollback Procedures",
+       "blurb": "Rollback Procedures. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "deploy"
@@ -2053,12 +2053,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "DevOps 07",
      "title": "Observability and Incidents",
-     "description": "Metrics, logs, traces, alerts and calm incident response.",
+     "description": "Metrics, logs, traces, alerts, and incident response.",
      "lessons": [
       {
        "id": "metrics-logs-and-traces-for-ops",
        "title": "Metrics, Logs and Traces for Ops",
-       "blurb": "Watch metrics, Logs and Traces for Ops step by step, then spot the failure mode most teams meet first.",
+       "blurb": "A diagram of metrics, logs and traces for ops, with inputs, outputs, and common errors labelled.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "deploy"
@@ -2066,7 +2066,7 @@ window.LAYERS_DATA = {
       {
        "id": "alerting-on-symptoms",
        "title": "Alerting on Symptoms",
-       "blurb": "Understand alerting on Symptoms by following one concrete example from start to finish.",
+       "blurb": "Work through alerting on symptoms in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "deploy"
@@ -2074,7 +2074,7 @@ window.LAYERS_DATA = {
       {
        "id": "incident-response-basics",
        "title": "Incident Response Basics",
-       "blurb": "See incident Response Basics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply incident response basics to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "deploy"
@@ -2089,7 +2089,7 @@ window.LAYERS_DATA = {
       {
        "id": "slis-slos-and-error-budgets",
        "title": "SLIs, SLOs and Error Budgets",
-       "blurb": "Understand sLIs, SLOs and Error Budgets by following one concrete example from start to finish.",
+       "blurb": "SLIs, SLOs and Error Budgets. The diagram shows each step, then the failure cases and checks.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "deploy"
@@ -2097,7 +2097,7 @@ window.LAYERS_DATA = {
       {
        "id": "capacity-planning",
        "title": "Capacity Planning",
-       "blurb": "See capacity Planning as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply capacity planning to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "deploy"
@@ -2109,7 +2109,7 @@ window.LAYERS_DATA = {
   {
    "id": "data-structures-and-algorithms",
    "name": "Data Structures & Algorithms",
-   "description": "The classic toolkit, visualised: arrays to graphs, sorting to dynamic programming, with the trade-offs made visible.",
+   "description": "Arrays, graphs, sorting, and dynamic programming, with time and space trade-offs.",
    "color": "#b45309",
    "tile": "lilac",
    "icon": "tree",
@@ -2122,7 +2122,7 @@ window.LAYERS_DATA = {
       {
        "id": "two-pointers",
        "title": "Two Pointers",
-       "blurb": "See two Pointers as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Start with two pointers. The lesson shows the flow and the points where it breaks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "system"
@@ -2130,7 +2130,7 @@ window.LAYERS_DATA = {
       {
        "id": "sliding-windows",
        "title": "Sliding Windows",
-       "blurb": "A plain-words walk through sliding Windows, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Use sliding Windows in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -2138,7 +2138,7 @@ window.LAYERS_DATA = {
       {
        "id": "prefix-sums",
        "title": "Prefix Sums",
-       "blurb": "Watch prefix Sums step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Prefix Sums. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -2146,7 +2146,7 @@ window.LAYERS_DATA = {
       {
        "id": "string-matching-basics",
        "title": "String Matching Basics",
-       "blurb": "Understand string Matching Basics by following one concrete example from start to finish.",
+       "blurb": "String Matching Basics. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "system"
@@ -2161,7 +2161,7 @@ window.LAYERS_DATA = {
       {
        "id": "hash-maps-inside",
        "title": "Hash Maps Inside",
-       "blurb": "A plain-words walk through hash Maps Inside, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through hash maps inside in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "system"
@@ -2169,7 +2169,7 @@ window.LAYERS_DATA = {
       {
        "id": "sets-and-frequency-counting",
        "title": "Sets and Frequency Counting",
-       "blurb": "Watch sets and Frequency Counting step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Sets and Frequency Counting in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -2177,7 +2177,7 @@ window.LAYERS_DATA = {
       {
        "id": "collision-handling",
        "title": "Collision Handling",
-       "blurb": "Understand collision Handling by following one concrete example from start to finish.",
+       "blurb": "Collision Handling. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -2185,7 +2185,7 @@ window.LAYERS_DATA = {
       {
        "id": "hashing-for-caching",
        "title": "Hashing for Caching",
-       "blurb": "See hashing for Caching as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply hashing for caching to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "system"
@@ -2200,7 +2200,7 @@ window.LAYERS_DATA = {
       {
        "id": "linked-list-operations",
        "title": "Linked List Operations",
-       "blurb": "Watch linked List Operations step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use linked list operations in a small example, then compare the main trade-off and the checks around it.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "system"
@@ -2208,7 +2208,7 @@ window.LAYERS_DATA = {
       {
        "id": "fast-and-slow-pointers",
        "title": "Fast and Slow Pointers",
-       "blurb": "Understand fast and Slow Pointers by following one concrete example from start to finish.",
+       "blurb": "Work through fast and slow pointers in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "system"
@@ -2216,7 +2216,7 @@ window.LAYERS_DATA = {
       {
        "id": "stacks-and-queues",
        "title": "Stacks and Queues",
-       "blurb": "See stacks and Queues as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use stacks and queues in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -2224,7 +2224,7 @@ window.LAYERS_DATA = {
       {
        "id": "monotonic-stacks",
        "title": "Monotonic Stacks",
-       "blurb": "A plain-words walk through monotonic Stacks, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Apply monotonic stacks to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "system"
@@ -2239,7 +2239,7 @@ window.LAYERS_DATA = {
       {
        "id": "binary-tree-traversals",
        "title": "Binary Tree Traversals",
-       "blurb": "Understand binary Tree Traversals by following one concrete example from start to finish.",
+       "blurb": "Binary Tree Traversals. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "system"
@@ -2247,7 +2247,7 @@ window.LAYERS_DATA = {
       {
        "id": "binary-search-trees",
        "title": "Binary Search Trees",
-       "blurb": "See binary Search Trees as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Binary Search Trees. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "system"
@@ -2255,7 +2255,7 @@ window.LAYERS_DATA = {
       {
        "id": "heaps-and-priority-queues",
        "title": "Heaps and Priority Queues",
-       "blurb": "A plain-words walk through heaps and Priority Queues, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Heaps and Priority Queues. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "system"
@@ -2263,7 +2263,7 @@ window.LAYERS_DATA = {
       {
        "id": "tries",
        "title": "Tries",
-       "blurb": "Watch tries step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Tries. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "system"
@@ -2278,7 +2278,7 @@ window.LAYERS_DATA = {
       {
        "id": "bfs-and-dfs",
        "title": "BFS and DFS",
-       "blurb": "See bFS and DFS as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "BFS and DFS, from input to result. Each scene names the part that can fail.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "system"
@@ -2286,7 +2286,7 @@ window.LAYERS_DATA = {
       {
        "id": "shortest-paths",
        "title": "Shortest Paths",
-       "blurb": "A plain-words walk through shortest Paths, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Shortest Paths. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -2294,7 +2294,7 @@ window.LAYERS_DATA = {
       {
        "id": "union-find",
        "title": "Union-Find",
-       "blurb": "Watch union-Find step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Union-Find. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "system"
@@ -2302,7 +2302,7 @@ window.LAYERS_DATA = {
       {
        "id": "topological-sort",
        "title": "Topological Sort",
-       "blurb": "Understand topological Sort by following one concrete example from start to finish.",
+       "blurb": "Topological Sort. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "system"
@@ -2317,7 +2317,7 @@ window.LAYERS_DATA = {
       {
        "id": "binary-search-variants",
        "title": "Binary Search Variants",
-       "blurb": "A plain-words walk through binary Search Variants, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through binary search variants in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "system"
@@ -2325,7 +2325,7 @@ window.LAYERS_DATA = {
       {
        "id": "merge-sort-and-quick-sort",
        "title": "Merge Sort and Quick Sort",
-       "blurb": "Watch merge Sort and Quick Sort step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Start with merge sort and quick sort. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -2333,7 +2333,7 @@ window.LAYERS_DATA = {
       {
        "id": "counting-sort-and-radix-sort",
        "title": "Counting Sort and Radix Sort",
-       "blurb": "Understand counting Sort and Radix Sort by following one concrete example from start to finish.",
+       "blurb": "Counting Sort and Radix Sort. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -2348,7 +2348,7 @@ window.LAYERS_DATA = {
       {
        "id": "recursion-trees",
        "title": "Recursion Trees",
-       "blurb": "Watch recursion Trees step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Recursion Trees. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "system"
@@ -2356,7 +2356,7 @@ window.LAYERS_DATA = {
       {
        "id": "subsets-and-permutations",
        "title": "Subsets and Permutations",
-       "blurb": "Understand subsets and Permutations by following one concrete example from start to finish.",
+       "blurb": "Start with subsets and permutations. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -2364,7 +2364,7 @@ window.LAYERS_DATA = {
       {
        "id": "constraint-backtracking",
        "title": "Constraint Backtracking",
-       "blurb": "See constraint Backtracking as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Constraint Backtracking. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "system"
@@ -2379,7 +2379,7 @@ window.LAYERS_DATA = {
       {
        "id": "memoisation-vs-tabulation",
        "title": "Memoisation vs Tabulation",
-       "blurb": "Understand memoisation vs Tabulation by following one concrete example from start to finish.",
+       "blurb": "Work through memoisation vs tabulation in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "system"
@@ -2387,7 +2387,7 @@ window.LAYERS_DATA = {
       {
        "id": "knapsack-patterns",
        "title": "Knapsack Patterns",
-       "blurb": "See knapsack Patterns as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Start with knapsack patterns. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "system"
@@ -2395,7 +2395,7 @@ window.LAYERS_DATA = {
       {
        "id": "sequence-dp",
        "title": "Sequence DP",
-       "blurb": "A plain-words walk through sequence DP, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Sequence DP. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "system"
@@ -2410,7 +2410,7 @@ window.LAYERS_DATA = {
       {
        "id": "interval-scheduling",
        "title": "Interval Scheduling",
-       "blurb": "See interval Scheduling as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through interval scheduling in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "system"
@@ -2418,7 +2418,7 @@ window.LAYERS_DATA = {
       {
        "id": "greedy-proofs-by-exchange",
        "title": "Greedy Proofs by Exchange",
-       "blurb": "A plain-words walk through greedy Proofs by Exchange, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Greedy Proofs by Exchange. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "system"
@@ -2426,7 +2426,7 @@ window.LAYERS_DATA = {
       {
        "id": "huffman-coding",
        "title": "Huffman Coding",
-       "blurb": "Watch huffman Coding step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through huffman coding in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "system"
@@ -2441,7 +2441,7 @@ window.LAYERS_DATA = {
       {
        "id": "segment-trees",
        "title": "Segment Trees",
-       "blurb": "A plain-words walk through segment Trees, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of segment trees, with inputs, outputs, and common errors labelled.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "system"
@@ -2449,7 +2449,7 @@ window.LAYERS_DATA = {
       {
        "id": "fenwick-trees",
        "title": "Fenwick Trees",
-       "blurb": "Watch fenwick Trees step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Fenwick Trees. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "system"
@@ -2457,7 +2457,7 @@ window.LAYERS_DATA = {
       {
        "id": "graph-algorithms-at-scale",
        "title": "Graph Algorithms at Scale",
-       "blurb": "Understand graph Algorithms at Scale by following one concrete example from start to finish.",
+       "blurb": "Graph Algorithms at Scale. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "system"
@@ -2469,7 +2469,7 @@ window.LAYERS_DATA = {
   {
    "id": "project-management",
    "name": "Project Management",
-   "description": "Plan, estimate, communicate and close: delivery practice without the theatre.",
+   "description": "Planning, estimates, status updates, risks, and project closure.",
    "color": "#be185d",
    "tile": "tan",
    "icon": "chart",
@@ -2477,12 +2477,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Project Mgmt 01",
      "title": "Foundations",
-     "description": "Scope, stakeholders and charters: starting a project on purpose.",
+     "description": "Scope, stakeholders, and project charters.",
      "lessons": [
       {
        "id": "what-project-managers-actually-do",
-       "title": "What Project Managers Actually Do",
-       "blurb": "See what Project Managers Actually Do as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "title": "Project Manager Responsibilities",
+       "blurb": "Project Manager Responsibilities. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -2490,7 +2490,7 @@ window.LAYERS_DATA = {
       {
        "id": "scope-time-and-cost",
        "title": "Scope, Time and Cost",
-       "blurb": "A plain-words walk through scope, Time and Cost, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Start with scope, time and cost. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -2498,7 +2498,7 @@ window.LAYERS_DATA = {
       {
        "id": "stakeholders-and-sponsors",
        "title": "Stakeholders and Sponsors",
-       "blurb": "Watch stakeholders and Sponsors step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use stakeholders and sponsors in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2506,7 +2506,7 @@ window.LAYERS_DATA = {
       {
        "id": "project-charters",
        "title": "Project Charters",
-       "blurb": "Understand project Charters by following one concrete example from start to finish.",
+       "blurb": "Project Charters in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2521,7 +2521,7 @@ window.LAYERS_DATA = {
       {
        "id": "work-breakdown-structures",
        "title": "Work Breakdown Structures",
-       "blurb": "A plain-words walk through work Breakdown Structures, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work Breakdown Structures. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "pipeline"
@@ -2529,7 +2529,7 @@ window.LAYERS_DATA = {
       {
        "id": "estimation-techniques",
        "title": "Estimation Techniques",
-       "blurb": "Watch estimation Techniques step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Estimation Techniques. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -2537,7 +2537,7 @@ window.LAYERS_DATA = {
       {
        "id": "schedules-and-critical-path",
        "title": "Schedules and Critical Path",
-       "blurb": "Understand schedules and Critical Path by following one concrete example from start to finish.",
+       "blurb": "Schedules and Critical Path. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -2545,7 +2545,7 @@ window.LAYERS_DATA = {
       {
        "id": "risk-registers",
        "title": "Risk Registers",
-       "blurb": "See risk Registers as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Start with risk registers. The lesson shows the flow and the points where it breaks.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2560,7 +2560,7 @@ window.LAYERS_DATA = {
       {
        "id": "scrum-roles-and-events",
        "title": "Scrum Roles and Events",
-       "blurb": "Watch scrum Roles and Events step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Scrum Roles and Events. The diagram shows each step, then the failure cases and checks.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2568,7 +2568,7 @@ window.LAYERS_DATA = {
       {
        "id": "kanban-flow",
        "title": "Kanban Flow",
-       "blurb": "Understand kanban Flow by following one concrete example from start to finish.",
+       "blurb": "Kanban Flow. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -2576,7 +2576,7 @@ window.LAYERS_DATA = {
       {
        "id": "backlog-refinement",
        "title": "Backlog Refinement",
-       "blurb": "See backlog Refinement as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Backlog Refinement, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -2586,12 +2586,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Project Mgmt 04",
      "title": "Communication",
-     "description": "Status that informs, hard conversations and decision logs.",
+     "description": "Status reports, difficult conversations, and decision logs.",
      "lessons": [
       {
        "id": "status-reporting-that-works",
-       "title": "Status Reporting That Works",
-       "blurb": "Understand status Reporting That Works by following one concrete example from start to finish.",
+       "title": "Status Reports",
+       "blurb": "Start with status reports. The lesson shows the flow and the points where it breaks.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2599,7 +2599,7 @@ window.LAYERS_DATA = {
       {
        "id": "difficult-conversations",
        "title": "Difficult Conversations",
-       "blurb": "See difficult Conversations as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Difficult Conversations. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2607,7 +2607,7 @@ window.LAYERS_DATA = {
       {
        "id": "decision-logs",
        "title": "Decision Logs",
-       "blurb": "A plain-words walk through decision Logs, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Decision Logs. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -2617,12 +2617,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Project Mgmt 05",
      "title": "Closing and Improvement",
-     "description": "Retrospectives, benefits tracking and lessons that stick.",
+     "description": "Retrospectives, benefits tracking, and follow-up actions.",
      "lessons": [
       {
        "id": "retrospectives-that-change-things",
-       "title": "Retrospectives That Change Things",
-       "blurb": "See retrospectives That Change Things as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "title": "Retrospectives and Action Items",
+       "blurb": "Retrospectives and Action Items. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "pipeline"
@@ -2630,7 +2630,7 @@ window.LAYERS_DATA = {
       {
        "id": "benefits-tracking",
        "title": "Benefits Tracking",
-       "blurb": "A plain-words walk through benefits Tracking, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of benefits tracking, with inputs, outputs, and common errors labelled.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2638,7 +2638,7 @@ window.LAYERS_DATA = {
       {
        "id": "lessons-learned",
        "title": "Lessons Learned",
-       "blurb": "Watch lessons Learned step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Lessons Learned, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2650,7 +2650,7 @@ window.LAYERS_DATA = {
   {
    "id": "sdlc-and-adlc",
    "name": "SDLC & ADLC",
-   "description": "The software lifecycle end to end, including where AI assistants now sit inside it.",
+   "description": "The software lifecycle, including AI assistants in development work.",
    "color": "#4f46e5",
    "tile": "blue",
    "icon": "cycle",
@@ -2663,7 +2663,7 @@ window.LAYERS_DATA = {
       {
        "id": "gathering-requirements",
        "title": "Gathering Requirements",
-       "blurb": "See gathering Requirements as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Gathering Requirements. Follow the flow, test the edge cases, and check the result.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -2671,7 +2671,7 @@ window.LAYERS_DATA = {
       {
        "id": "user-stories-and-acceptance-criteria",
        "title": "User Stories and Acceptance Criteria",
-       "blurb": "A plain-words walk through user Stories and Acceptance Criteria, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "User Stories and Acceptance Criteria, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -2679,7 +2679,7 @@ window.LAYERS_DATA = {
       {
        "id": "architecture-decision-records",
        "title": "Architecture Decision Records",
-       "blurb": "Watch architecture Decision Records step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use architecture decision records in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2687,7 +2687,7 @@ window.LAYERS_DATA = {
       {
        "id": "prototyping-to-learn",
        "title": "Prototyping to Learn",
-       "blurb": "Understand prototyping to Learn by following one concrete example from start to finish.",
+       "blurb": "A diagram of prototyping to learn, with inputs, outputs, and common errors labelled.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2702,7 +2702,7 @@ window.LAYERS_DATA = {
       {
        "id": "branching-and-code-review",
        "title": "Branching and Code Review",
-       "blurb": "A plain-words walk through branching and Code Review, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Apply branching and code review to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "pipeline"
@@ -2710,7 +2710,7 @@ window.LAYERS_DATA = {
       {
        "id": "coding-standards",
        "title": "Coding Standards",
-       "blurb": "Watch coding Standards step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Coding Standards. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -2718,7 +2718,7 @@ window.LAYERS_DATA = {
       {
        "id": "technical-debt-management",
        "title": "Technical Debt Management",
-       "blurb": "Understand technical Debt Management by following one concrete example from start to finish.",
+       "blurb": "Work through technical debt management in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -2726,7 +2726,7 @@ window.LAYERS_DATA = {
       {
        "id": "pairing-and-mentoring",
        "title": "Pairing and Mentoring",
-       "blurb": "See pairing and Mentoring as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply pairing and mentoring to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2741,7 +2741,7 @@ window.LAYERS_DATA = {
       {
        "id": "the-test-strategy-pyramid",
        "title": "The Test Strategy Pyramid",
-       "blurb": "Watch the Test Strategy Pyramid step by step, then spot the failure mode most teams meet first.",
+       "blurb": "The Test Strategy Pyramid. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2749,7 +2749,7 @@ window.LAYERS_DATA = {
       {
        "id": "release-checklists",
        "title": "Release Checklists",
-       "blurb": "Understand release Checklists by following one concrete example from start to finish.",
+       "blurb": "Release Checklists. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -2757,15 +2757,15 @@ window.LAYERS_DATA = {
       {
        "id": "deployment-approvals",
        "title": "Deployment Approvals",
-       "blurb": "See deployment Approvals as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through deployment approvals in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
       },
       {
        "id": "documentation-that-stays-current",
-       "title": "Documentation That Stays Current",
-       "blurb": "A plain-words walk through documentation That Stays Current, with the key trade-off and the checks that keep it reliable.",
+       "title": "Maintaining Documentation",
+       "blurb": "Maintaining Documentation in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "pipeline"
@@ -2780,7 +2780,7 @@ window.LAYERS_DATA = {
       {
        "id": "ai-in-the-development-loop",
        "title": "AI in the Development Loop",
-       "blurb": "Understand aI in the Development Loop by following one concrete example from start to finish.",
+       "blurb": "AI in the Development Loop, from input to result. Each scene names the part that can fail.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "pipeline"
@@ -2788,7 +2788,7 @@ window.LAYERS_DATA = {
       {
        "id": "reviewing-ai-generated-code",
        "title": "Reviewing AI-Generated Code",
-       "blurb": "See reviewing AI-Generated Code as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use reviewing AI-Generated code in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -2796,7 +2796,7 @@ window.LAYERS_DATA = {
       {
        "id": "guardrails-for-coding-agents",
        "title": "Guardrails for Coding Agents",
-       "blurb": "A plain-words walk through guardrails for Coding Agents, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Guardrails for Coding Agents. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -2821,7 +2821,7 @@ window.LAYERS_DATA = {
       {
        "id": "how-packets-travel",
        "title": "How Packets Travel",
-       "blurb": "See how Packets Travel as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "How Packets Travel in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -2829,7 +2829,7 @@ window.LAYERS_DATA = {
       {
        "id": "ip-addressing-and-subnets",
        "title": "IP Addressing and Subnets",
-       "blurb": "A plain-words walk through iP Addressing and Subnets, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "IP Addressing and Subnets. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -2837,7 +2837,7 @@ window.LAYERS_DATA = {
       {
        "id": "dns-resolution-step-by-step",
        "title": "DNS Resolution Step by Step",
-       "blurb": "Watch dNS Resolution Step by Step step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through DNS resolution step by step in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -2845,7 +2845,7 @@ window.LAYERS_DATA = {
       {
        "id": "tcp-vs-udp",
        "title": "TCP vs UDP",
-       "blurb": "Understand tCP vs UDP by following one concrete example from start to finish.",
+       "blurb": "TCP vs UDP in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -2853,7 +2853,7 @@ window.LAYERS_DATA = {
       {
        "id": "ports-and-sockets",
        "title": "Ports and Sockets",
-       "blurb": "See ports and Sockets as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Ports and Sockets in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -2868,7 +2868,7 @@ window.LAYERS_DATA = {
       {
        "id": "http-request-lifecycle",
        "title": "HTTP Request Lifecycle",
-       "blurb": "A plain-words walk through hTTP Request Lifecycle, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Start with HTTP request lifecycle. The lesson shows the flow and the points where it breaks.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -2876,7 +2876,7 @@ window.LAYERS_DATA = {
       {
        "id": "status-codes-and-headers",
        "title": "Status Codes and Headers",
-       "blurb": "Watch status Codes and Headers step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Status Codes and Headers. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -2884,7 +2884,7 @@ window.LAYERS_DATA = {
       {
        "id": "rest-resource-design",
        "title": "REST Resource Design",
-       "blurb": "Understand rEST Resource Design by following one concrete example from start to finish.",
+       "blurb": "Use REST resource design in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -2892,7 +2892,7 @@ window.LAYERS_DATA = {
       {
        "id": "authentication-tokens",
        "title": "Authentication Tokens",
-       "blurb": "See authentication Tokens as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Authentication Tokens in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -2900,7 +2900,7 @@ window.LAYERS_DATA = {
       {
        "id": "rate-limiting-apis",
        "title": "Rate Limiting APIs",
-       "blurb": "A plain-words walk through rate Limiting APIs, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Rate Limiting APIs. Follow the flow, test the edge cases, and check the result.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -2915,7 +2915,7 @@ window.LAYERS_DATA = {
       {
        "id": "pagination-and-filtering",
        "title": "Pagination and Filtering",
-       "blurb": "Watch pagination and Filtering step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Pagination and Filtering in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -2923,7 +2923,7 @@ window.LAYERS_DATA = {
       {
        "id": "versioning-apis",
        "title": "Versioning APIs",
-       "blurb": "Understand versioning APIs by following one concrete example from start to finish.",
+       "blurb": "Versioning APIs. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -2931,7 +2931,7 @@ window.LAYERS_DATA = {
       {
        "id": "idempotency-keys",
        "title": "Idempotency Keys",
-       "blurb": "See idempotency Keys as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Idempotency Keys. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -2939,7 +2939,7 @@ window.LAYERS_DATA = {
       {
        "id": "webhooks",
        "title": "Webhooks",
-       "blurb": "A plain-words walk through webhooks, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of webhooks, with inputs, outputs, and common errors labelled.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -2947,7 +2947,7 @@ window.LAYERS_DATA = {
       {
        "id": "graphql-vs-rest",
        "title": "GraphQL vs REST",
-       "blurb": "Watch graphQL vs REST step by step, then spot the failure mode most teams meet first.",
+       "blurb": "GraphQL vs REST. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -2962,7 +2962,7 @@ window.LAYERS_DATA = {
       {
        "id": "monolith-to-services",
        "title": "Monolith to Services",
-       "blurb": "Understand monolith to Services by following one concrete example from start to finish.",
+       "blurb": "Monolith to Services, from input to result. Each scene names the part that can fail.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -2970,7 +2970,7 @@ window.LAYERS_DATA = {
       {
        "id": "microservice-boundaries",
        "title": "Microservice Boundaries",
-       "blurb": "See microservice Boundaries as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use microservice boundaries in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -2978,7 +2978,7 @@ window.LAYERS_DATA = {
       {
        "id": "event-driven-architecture",
        "title": "Event-Driven Architecture",
-       "blurb": "A plain-words walk through event-Driven Architecture, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Event-Driven Architecture in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -2986,7 +2986,7 @@ window.LAYERS_DATA = {
       {
        "id": "cqrs-and-event-sourcing",
        "title": "CQRS and Event Sourcing",
-       "blurb": "Watch cQRS and Event Sourcing step by step, then spot the failure mode most teams meet first.",
+       "blurb": "CQRS and Event Sourcing. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -2994,7 +2994,7 @@ window.LAYERS_DATA = {
       {
        "id": "api-gateways",
        "title": "API Gateways",
-       "blurb": "Understand aPI Gateways by following one concrete example from start to finish.",
+       "blurb": "Start with API gateways. The lesson shows the flow and the points where it breaks.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -3009,7 +3009,7 @@ window.LAYERS_DATA = {
       {
        "id": "transactions-and-isolation",
        "title": "Transactions and Isolation",
-       "blurb": "See transactions and Isolation as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Transactions and Isolation. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -3017,7 +3017,7 @@ window.LAYERS_DATA = {
       {
        "id": "replication-strategies",
        "title": "Replication Strategies",
-       "blurb": "A plain-words walk through replication Strategies, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through replication strategies in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -3025,7 +3025,7 @@ window.LAYERS_DATA = {
       {
        "id": "sharding-keys",
        "title": "Sharding Keys",
-       "blurb": "Watch sharding Keys step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Sharding Keys. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -3033,7 +3033,7 @@ window.LAYERS_DATA = {
       {
        "id": "consistency-models",
        "title": "Consistency Models",
-       "blurb": "Understand consistency Models by following one concrete example from start to finish.",
+       "blurb": "Apply consistency models to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -3048,7 +3048,7 @@ window.LAYERS_DATA = {
       {
        "id": "queues-vs-streams",
        "title": "Queues vs Streams",
-       "blurb": "A plain-words walk through queues vs Streams, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Queues vs Streams. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -3056,7 +3056,7 @@ window.LAYERS_DATA = {
       {
        "id": "delivery-guarantees-in-messaging",
        "title": "Delivery Guarantees in Messaging",
-       "blurb": "Watch delivery Guarantees in Messaging step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use delivery guarantees in messaging in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -3064,7 +3064,7 @@ window.LAYERS_DATA = {
       {
        "id": "schema-evolution",
        "title": "Schema Evolution",
-       "blurb": "Understand schema Evolution by following one concrete example from start to finish.",
+       "blurb": "Apply schema evolution to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -3072,7 +3072,7 @@ window.LAYERS_DATA = {
       {
        "id": "dead-letter-queues",
        "title": "Dead Letter Queues",
-       "blurb": "See dead Letter Queues as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Dead Letter Queues, from input to result. Each scene names the part that can fail.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -3087,7 +3087,7 @@ window.LAYERS_DATA = {
       {
        "id": "the-tls-handshake",
        "title": "The TLS Handshake",
-       "blurb": "Watch the TLS Handshake step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through the TLS handshake in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -3095,7 +3095,7 @@ window.LAYERS_DATA = {
       {
        "id": "oauth-and-openid-connect",
        "title": "OAuth and OpenID Connect",
-       "blurb": "Understand oAuth and OpenID Connect by following one concrete example from start to finish.",
+       "blurb": "Start with OAuth and OpenID connect. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -3103,7 +3103,7 @@ window.LAYERS_DATA = {
       {
        "id": "cors-and-csrf",
        "title": "CORS and CSRF",
-       "blurb": "See cORS and CSRF as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "CORS and CSRF. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "sysdesign"
@@ -3111,7 +3111,7 @@ window.LAYERS_DATA = {
       {
        "id": "secrets-management",
        "title": "Secrets Management",
-       "blurb": "A plain-words walk through secrets Management, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Secrets Management. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -3126,7 +3126,7 @@ window.LAYERS_DATA = {
       {
        "id": "caching-layers",
        "title": "Caching Layers",
-       "blurb": "Understand caching Layers by following one concrete example from start to finish.",
+       "blurb": "Caching Layers. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -3134,7 +3134,7 @@ window.LAYERS_DATA = {
       {
        "id": "cdns-and-edge-caching",
        "title": "CDNs and Edge Caching",
-       "blurb": "See cDNs and Edge Caching as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply cDNs and edge caching to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -3142,7 +3142,7 @@ window.LAYERS_DATA = {
       {
        "id": "connection-pooling",
        "title": "Connection Pooling",
-       "blurb": "A plain-words walk through connection Pooling, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Connection Pooling. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "sysdesign"
@@ -3157,7 +3157,7 @@ window.LAYERS_DATA = {
       {
        "id": "timeouts-and-retries",
        "title": "Timeouts and Retries",
-       "blurb": "See timeouts and Retries as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through timeouts and retries in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "sysdesign"
@@ -3165,7 +3165,7 @@ window.LAYERS_DATA = {
       {
        "id": "circuit-breakers",
        "title": "Circuit Breakers",
-       "blurb": "A plain-words walk through circuit Breakers, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of circuit breakers, with inputs, outputs, and common errors labelled.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "sysdesign"
@@ -3173,7 +3173,7 @@ window.LAYERS_DATA = {
       {
        "id": "load-balancing",
        "title": "Load Balancing",
-       "blurb": "Watch load Balancing step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Load Balancing. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "sysdesign"
@@ -3185,7 +3185,7 @@ window.LAYERS_DATA = {
   {
    "id": "cybersecurity",
    "name": "Cybersecurity",
-   "description": "Think like an attacker, build like a defender: identity, app security, networks and operations.",
+   "description": "Identity, application security, network controls, and security operations.",
    "color": "#dc2626",
    "tile": "amber",
    "icon": "shield",
@@ -3198,7 +3198,7 @@ window.LAYERS_DATA = {
       {
        "id": "threat-modelling",
        "title": "Threat Modelling",
-       "blurb": "See threat Modelling as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Threat Modelling. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "security"
@@ -3206,7 +3206,7 @@ window.LAYERS_DATA = {
       {
        "id": "attack-surface-mapping",
        "title": "Attack Surface Mapping",
-       "blurb": "A plain-words walk through attack Surface Mapping, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through attack surface mapping in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "security"
@@ -3214,7 +3214,7 @@ window.LAYERS_DATA = {
       {
        "id": "least-privilege",
        "title": "Least Privilege",
-       "blurb": "Watch least Privilege step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Least Privilege. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "security"
@@ -3222,7 +3222,7 @@ window.LAYERS_DATA = {
       {
        "id": "security-controls",
        "title": "Security Controls",
-       "blurb": "Understand security Controls by following one concrete example from start to finish.",
+       "blurb": "Security Controls. The diagram shows each step, then the failure cases and checks.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "security"
@@ -3237,7 +3237,7 @@ window.LAYERS_DATA = {
       {
        "id": "passwords-and-mfa",
        "title": "Passwords and MFA",
-       "blurb": "A plain-words walk through passwords and MFA, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Passwords and MFA. Follow the flow, test the edge cases, and check the result.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "security"
@@ -3245,7 +3245,7 @@ window.LAYERS_DATA = {
       {
        "id": "sso-and-federation",
        "title": "SSO and Federation",
-       "blurb": "Watch sSO and Federation step by step, then spot the failure mode most teams meet first.",
+       "blurb": "SSO and Federation. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "security"
@@ -3253,7 +3253,7 @@ window.LAYERS_DATA = {
       {
        "id": "role-based-access",
        "title": "Role-Based Access",
-       "blurb": "Understand role-Based Access by following one concrete example from start to finish.",
+       "blurb": "Start with role-Based access. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "security"
@@ -3261,7 +3261,7 @@ window.LAYERS_DATA = {
       {
        "id": "privileged-access-management",
        "title": "Privileged Access Management",
-       "blurb": "See privileged Access Management as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Privileged Access Management, from input to result. Each scene names the part that can fail.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "security"
@@ -3276,7 +3276,7 @@ window.LAYERS_DATA = {
       {
        "id": "injection-attacks",
        "title": "Injection Attacks",
-       "blurb": "Watch injection Attacks step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Injection Attacks. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "security"
@@ -3284,7 +3284,7 @@ window.LAYERS_DATA = {
       {
        "id": "xss-and-csrf",
        "title": "XSS and CSRF",
-       "blurb": "Understand xSS and CSRF by following one concrete example from start to finish.",
+       "blurb": "Work through XSS and CSRF in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "security"
@@ -3292,7 +3292,7 @@ window.LAYERS_DATA = {
       {
        "id": "secure-session-handling",
        "title": "Secure Session Handling",
-       "blurb": "See secure Session Handling as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through secure session handling in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "security"
@@ -3300,7 +3300,7 @@ window.LAYERS_DATA = {
       {
        "id": "dependency-vulnerabilities",
        "title": "Dependency Vulnerabilities",
-       "blurb": "A plain-words walk through dependency Vulnerabilities, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Dependency Vulnerabilities. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "security"
@@ -3315,7 +3315,7 @@ window.LAYERS_DATA = {
       {
        "id": "firewalls-and-segmentation",
        "title": "Firewalls and Segmentation",
-       "blurb": "Understand firewalls and Segmentation by following one concrete example from start to finish.",
+       "blurb": "Use firewalls and segmentation in a small example, then compare the main trade-off and the checks around it.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "security"
@@ -3323,7 +3323,7 @@ window.LAYERS_DATA = {
       {
        "id": "vpns-and-zero-trust",
        "title": "VPNs and Zero Trust",
-       "blurb": "See vPNs and Zero Trust as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply vPNs and zero trust to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "security"
@@ -3331,7 +3331,7 @@ window.LAYERS_DATA = {
       {
        "id": "intrusion-detection",
        "title": "Intrusion Detection",
-       "blurb": "A plain-words walk through intrusion Detection, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Intrusion Detection. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "security"
@@ -3339,7 +3339,7 @@ window.LAYERS_DATA = {
       {
        "id": "ddos-mitigation",
        "title": "DDoS Mitigation",
-       "blurb": "Watch dDoS Mitigation step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Apply DDoS mitigation to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "security"
@@ -3354,7 +3354,7 @@ window.LAYERS_DATA = {
       {
        "id": "encryption-at-rest-and-in-transit",
        "title": "Encryption at Rest and in Transit",
-       "blurb": "See encryption at Rest and in Transit as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use encryption at rest and in transit in a small example, then compare the main trade-off and the checks around it.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "security"
@@ -3362,7 +3362,7 @@ window.LAYERS_DATA = {
       {
        "id": "key-management",
        "title": "Key Management",
-       "blurb": "A plain-words walk through key Management, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Key Management. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "security"
@@ -3370,7 +3370,7 @@ window.LAYERS_DATA = {
       {
        "id": "backups-and-ransomware",
        "title": "Backups and Ransomware",
-       "blurb": "Watch backups and Ransomware step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Backups and Ransomware in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "security"
@@ -3378,7 +3378,7 @@ window.LAYERS_DATA = {
       {
        "id": "privacy-by-design",
        "title": "Privacy by Design",
-       "blurb": "Understand privacy by Design by following one concrete example from start to finish.",
+       "blurb": "Apply privacy by design to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "security"
@@ -3393,7 +3393,7 @@ window.LAYERS_DATA = {
       {
        "id": "security-monitoring-and-siem",
        "title": "Security Monitoring and SIEM",
-       "blurb": "A plain-words walk through security Monitoring and SIEM, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Security Monitoring and SIEM. Follow the flow, test the edge cases, and check the result.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "security"
@@ -3401,7 +3401,7 @@ window.LAYERS_DATA = {
       {
        "id": "incident-response-playbooks",
        "title": "Incident Response Playbooks",
-       "blurb": "Watch incident Response Playbooks step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use incident response playbooks in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "security"
@@ -3409,7 +3409,7 @@ window.LAYERS_DATA = {
       {
        "id": "vulnerability-management",
        "title": "Vulnerability Management",
-       "blurb": "Understand vulnerability Management by following one concrete example from start to finish.",
+       "blurb": "Vulnerability Management in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "security"
@@ -3421,7 +3421,7 @@ window.LAYERS_DATA = {
   {
    "id": "data-engineering-and-big-data",
    "name": "Data Engineering & Big Data",
-   "description": "Pipelines that move and shape data reliably: ingestion, storage, transforms, streaming and governance.",
+   "description": "Ingestion, storage, transforms, streaming, quality checks, and governance.",
    "color": "#0e7490",
    "tile": "rose",
    "icon": "database",
@@ -3434,7 +3434,7 @@ window.LAYERS_DATA = {
       {
        "id": "oltp-vs-olap",
        "title": "OLTP vs OLAP",
-       "blurb": "See oLTP vs OLAP as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through OLTP vs OLAP in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3442,7 +3442,7 @@ window.LAYERS_DATA = {
       {
        "id": "batch-vs-streaming",
        "title": "Batch vs Streaming",
-       "blurb": "A plain-words walk through batch vs Streaming, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Batch vs Streaming. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3450,7 +3450,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-modelling-basics",
        "title": "Data Modelling Basics",
-       "blurb": "Watch data Modelling Basics step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through data modelling basics in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3458,7 +3458,7 @@ window.LAYERS_DATA = {
       {
        "id": "schemas-and-contracts",
        "title": "Schemas and Contracts",
-       "blurb": "Understand schemas and Contracts by following one concrete example from start to finish.",
+       "blurb": "Use schemas and contracts in a small example, then compare the main trade-off and the checks around it.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3473,7 +3473,7 @@ window.LAYERS_DATA = {
       {
        "id": "apis-and-file-ingestion",
        "title": "APIs and File Ingestion",
-       "blurb": "A plain-words walk through aPIs and File Ingestion, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through aPIs and file ingestion in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3481,7 +3481,7 @@ window.LAYERS_DATA = {
       {
        "id": "change-data-capture",
        "title": "Change Data Capture",
-       "blurb": "Watch change Data Capture step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Change Data Capture in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3489,7 +3489,7 @@ window.LAYERS_DATA = {
       {
        "id": "event-streaming-with-kafka",
        "title": "Event Streaming with Kafka",
-       "blurb": "Understand event Streaming with Kafka by following one concrete example from start to finish.",
+       "blurb": "Use event streaming with Kafka in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3497,7 +3497,7 @@ window.LAYERS_DATA = {
       {
        "id": "webhooks-as-sources",
        "title": "Webhooks as Sources",
-       "blurb": "See webhooks as Sources as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Webhooks as Sources, from input to result. Each scene names the part that can fail.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3512,7 +3512,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-lakes-and-warehouses",
        "title": "Data Lakes and Warehouses",
-       "blurb": "Watch data Lakes and Warehouses step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use data lakes and warehouses in a small example, then compare the main trade-off and the checks around it.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3520,7 +3520,7 @@ window.LAYERS_DATA = {
       {
        "id": "lakehouse-table-formats",
        "title": "Lakehouse Table Formats",
-       "blurb": "Understand lakehouse Table Formats by following one concrete example from start to finish.",
+       "blurb": "Lakehouse Table Formats, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3528,7 +3528,7 @@ window.LAYERS_DATA = {
       {
        "id": "partitioning-and-clustering",
        "title": "Partitioning and Clustering",
-       "blurb": "See partitioning and Clustering as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Partitioning and Clustering. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3536,7 +3536,7 @@ window.LAYERS_DATA = {
       {
        "id": "object-storage-patterns",
        "title": "Object Storage Patterns",
-       "blurb": "A plain-words walk through object Storage Patterns, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Object Storage Patterns. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3551,7 +3551,7 @@ window.LAYERS_DATA = {
       {
        "id": "etl-vs-elt",
        "title": "ETL vs ELT",
-       "blurb": "Understand eTL vs ELT by following one concrete example from start to finish.",
+       "blurb": "A diagram of ETL vs ELT, with inputs, outputs, and common errors labelled.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3559,7 +3559,7 @@ window.LAYERS_DATA = {
       {
        "id": "sql-transforms-with-dbt-style-models",
        "title": "SQL Transforms with dbt-Style Models",
-       "blurb": "See sQL Transforms with dbt-Style Models as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "SQL Transforms with dbt-Style Models. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3567,7 +3567,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-quality-checks",
        "title": "Data Quality Checks",
-       "blurb": "A plain-words walk through data Quality Checks, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Apply data quality checks to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3575,7 +3575,7 @@ window.LAYERS_DATA = {
       {
        "id": "incremental-models",
        "title": "Incremental Models",
-       "blurb": "Watch incremental Models step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Start with incremental models. The lesson shows the flow and the points where it breaks.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3590,7 +3590,7 @@ window.LAYERS_DATA = {
       {
        "id": "dags-and-schedulers",
        "title": "DAGs and Schedulers",
-       "blurb": "See dAGs and Schedulers as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply dAGs and schedulers to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3598,7 +3598,7 @@ window.LAYERS_DATA = {
       {
        "id": "retries-and-backfills",
        "title": "Retries and Backfills",
-       "blurb": "A plain-words walk through retries and Backfills, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Retries and Backfills in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3606,7 +3606,7 @@ window.LAYERS_DATA = {
       {
        "id": "idempotent-pipelines",
        "title": "Idempotent Pipelines",
-       "blurb": "Watch idempotent Pipelines step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through idempotent pipelines in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3614,7 +3614,7 @@ window.LAYERS_DATA = {
       {
        "id": "pipeline-observability",
        "title": "Pipeline Observability",
-       "blurb": "Understand pipeline Observability by following one concrete example from start to finish.",
+       "blurb": "Pipeline Observability in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3629,7 +3629,7 @@ window.LAYERS_DATA = {
       {
        "id": "stream-processing-windows",
        "title": "Stream Processing Windows",
-       "blurb": "A plain-words walk through stream Processing Windows, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through stream processing Windows in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3637,7 +3637,7 @@ window.LAYERS_DATA = {
       {
        "id": "exactly-once-semantics",
        "title": "Exactly-Once Semantics",
-       "blurb": "Watch exactly-Once Semantics step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through exactly-Once semantics in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3645,7 +3645,7 @@ window.LAYERS_DATA = {
       {
        "id": "schema-registries",
        "title": "Schema Registries",
-       "blurb": "Understand schema Registries by following one concrete example from start to finish.",
+       "blurb": "A diagram of schema registries, with inputs, outputs, and common errors labelled.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3653,7 +3653,7 @@ window.LAYERS_DATA = {
       {
        "id": "real-time-aggregations",
        "title": "Real-Time Aggregations",
-       "blurb": "See real-Time Aggregations as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Real-Time Aggregations. The diagram shows each step, then the failure cases and checks.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3668,7 +3668,7 @@ window.LAYERS_DATA = {
       {
        "id": "metrics-layers",
        "title": "Metrics Layers",
-       "blurb": "Watch metrics Layers step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Apply metrics layers to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3676,7 +3676,7 @@ window.LAYERS_DATA = {
       {
        "id": "dimensional-modelling",
        "title": "Dimensional Modelling",
-       "blurb": "Understand dimensional Modelling by following one concrete example from start to finish.",
+       "blurb": "Start with dimensional modelling. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3684,7 +3684,7 @@ window.LAYERS_DATA = {
       {
        "id": "slowly-changing-dimensions",
        "title": "Slowly Changing Dimensions",
-       "blurb": "See slowly Changing Dimensions as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Use slowly changing dimensions in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3692,7 +3692,7 @@ window.LAYERS_DATA = {
       {
        "id": "semantic-models",
        "title": "Semantic Models",
-       "blurb": "A plain-words walk through semantic Models, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Apply semantic models to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3707,7 +3707,7 @@ window.LAYERS_DATA = {
       {
        "id": "freshness-and-completeness",
        "title": "Freshness and Completeness",
-       "blurb": "Understand freshness and Completeness by following one concrete example from start to finish.",
+       "blurb": "Apply freshness and completeness to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3715,7 +3715,7 @@ window.LAYERS_DATA = {
       {
        "id": "anomaly-detection-in-data",
        "title": "Anomaly Detection in Data",
-       "blurb": "See anomaly Detection in Data as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through anomaly detection in data in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3723,7 +3723,7 @@ window.LAYERS_DATA = {
       {
        "id": "lineage-tracking",
        "title": "Lineage Tracking",
-       "blurb": "A plain-words walk through lineage Tracking, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Lineage Tracking, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3731,7 +3731,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-contracts-in-practice",
        "title": "Data Contracts in Practice",
-       "blurb": "Watch data Contracts in Practice step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Data Contracts in Practice. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3746,7 +3746,7 @@ window.LAYERS_DATA = {
       {
        "id": "catalogs-and-discovery",
        "title": "Catalogs and Discovery",
-       "blurb": "See catalogs and Discovery as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Catalogs and Discovery in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3754,7 +3754,7 @@ window.LAYERS_DATA = {
       {
        "id": "access-control-for-data",
        "title": "Access Control for Data",
-       "blurb": "A plain-words walk through access Control for Data, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Access Control for Data, from input to result. Each scene names the part that can fail.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3762,7 +3762,7 @@ window.LAYERS_DATA = {
       {
        "id": "pii-handling",
        "title": "PII Handling",
-       "blurb": "Watch pII Handling step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use PII handling in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3770,7 +3770,7 @@ window.LAYERS_DATA = {
       {
        "id": "retention-policies",
        "title": "Retention Policies",
-       "blurb": "Understand retention Policies by following one concrete example from start to finish.",
+       "blurb": "Retention Policies. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3785,7 +3785,7 @@ window.LAYERS_DATA = {
       {
        "id": "spark-execution-model",
        "title": "Spark Execution Model",
-       "blurb": "A plain-words walk through spark Execution Model, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through Spark execution model in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3793,7 +3793,7 @@ window.LAYERS_DATA = {
       {
        "id": "shuffle-and-skew",
        "title": "Shuffle and Skew",
-       "blurb": "Watch shuffle and Skew step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Use shuffle and skew in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3801,7 +3801,7 @@ window.LAYERS_DATA = {
       {
        "id": "query-optimisation",
        "title": "Query Optimisation",
-       "blurb": "Understand query Optimisation by following one concrete example from start to finish.",
+       "blurb": "Query Optimisation in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3816,7 +3816,7 @@ window.LAYERS_DATA = {
       {
        "id": "reverse-etl",
        "title": "Reverse ETL",
-       "blurb": "Watch reverse ETL step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through reverse ETL in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3824,7 +3824,7 @@ window.LAYERS_DATA = {
       {
        "id": "data-engineering-feature-stores",
        "title": "Feature Stores",
-       "blurb": "Understand feature Stores by following one concrete example from start to finish.",
+       "blurb": "Use feature stores in a small example, then compare the main trade-off and the checks around it.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3832,7 +3832,7 @@ window.LAYERS_DATA = {
       {
        "id": "caching-query-results",
        "title": "Caching Query Results",
-       "blurb": "See caching Query Results as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Caching Query Results. The diagram shows each step, then the failure cases and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3847,7 +3847,7 @@ window.LAYERS_DATA = {
       {
        "id": "training-data-pipelines",
        "title": "Training Data Pipelines",
-       "blurb": "Understand training Data Pipelines by following one concrete example from start to finish.",
+       "blurb": "Training Data Pipelines. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3855,7 +3855,7 @@ window.LAYERS_DATA = {
       {
        "id": "labelling-workflows",
        "title": "Labelling Workflows",
-       "blurb": "See labelling Workflows as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Labelling Workflows. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3863,7 +3863,7 @@ window.LAYERS_DATA = {
       {
        "id": "dataset-versioning",
        "title": "Dataset Versioning",
-       "blurb": "A plain-words walk through dataset Versioning, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Dataset Versioning in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3878,7 +3878,7 @@ window.LAYERS_DATA = {
       {
        "id": "warehouse-cost-controls",
        "title": "Warehouse Cost Controls",
-       "blurb": "See warehouse Cost Controls as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Warehouse Cost Controls. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3886,7 +3886,7 @@ window.LAYERS_DATA = {
       {
        "id": "pipeline-slas",
        "title": "Pipeline SLAs",
-       "blurb": "A plain-words walk through pipeline SLAs, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Pipeline SLAs. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3894,7 +3894,7 @@ window.LAYERS_DATA = {
       {
        "id": "disaster-recovery-for-data",
        "title": "Disaster Recovery for Data",
-       "blurb": "Watch disaster Recovery for Data step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Start with disaster recovery for data. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3906,7 +3906,7 @@ window.LAYERS_DATA = {
   {
    "id": "marketing-and-web-growth",
    "name": "Marketing & Web Growth",
-   "description": "Grow an audience honestly: positioning, content, paid acquisition, retention and experiments.",
+   "description": "Positioning, content, paid acquisition, retention, and experiments.",
    "color": "#ea580c",
    "tile": "cyan",
    "icon": "megaphone",
@@ -3919,7 +3919,7 @@ window.LAYERS_DATA = {
       {
        "id": "positioning-and-messaging",
        "title": "Positioning and Messaging",
-       "blurb": "See positioning and Messaging as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "A diagram of positioning and messaging, with inputs, outputs, and common errors labelled.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3927,7 +3927,7 @@ window.LAYERS_DATA = {
       {
        "id": "audience-research",
        "title": "Audience Research",
-       "blurb": "A plain-words walk through audience Research, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Audience Research. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3935,7 +3935,7 @@ window.LAYERS_DATA = {
       {
        "id": "funnels-and-journeys",
        "title": "Funnels and Journeys",
-       "blurb": "Watch funnels and Journeys step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Funnels and Journeys in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3943,7 +3943,7 @@ window.LAYERS_DATA = {
       {
        "id": "brand-basics",
        "title": "Brand Basics",
-       "blurb": "Understand brand Basics by following one concrete example from start to finish.",
+       "blurb": "Brand Basics. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -3951,7 +3951,7 @@ window.LAYERS_DATA = {
       {
        "id": "marketing-metrics",
        "title": "Marketing Metrics",
-       "blurb": "See marketing Metrics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply marketing metrics to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3966,7 +3966,7 @@ window.LAYERS_DATA = {
       {
        "id": "keyword-research",
        "title": "Keyword Research",
-       "blurb": "A plain-words walk through keyword Research, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Start with keyword research. The lesson shows the flow and the points where it breaks.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "pipeline"
@@ -3974,7 +3974,7 @@ window.LAYERS_DATA = {
       {
        "id": "content-planning",
        "title": "Content Planning",
-       "blurb": "Watch content Planning step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Content Planning. One example carries the idea. The quiz checks the details.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -3982,7 +3982,7 @@ window.LAYERS_DATA = {
       {
        "id": "on-page-seo",
        "title": "On-Page SEO",
-       "blurb": "Understand on-Page SEO by following one concrete example from start to finish.",
+       "blurb": "On-Page SEO. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -3990,7 +3990,7 @@ window.LAYERS_DATA = {
       {
        "id": "link-building-basics",
        "title": "Link Building Basics",
-       "blurb": "See link Building Basics as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Link Building Basics. Follow the flow, test the edge cases, and check the result.",
        "level": "Advanced",
        "minutes": 12,
        "archetype": "pipeline"
@@ -3998,7 +3998,7 @@ window.LAYERS_DATA = {
       {
        "id": "content-distribution",
        "title": "Content Distribution",
-       "blurb": "A plain-words walk through content Distribution, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "A diagram of content distribution, with inputs, outputs, and common errors labelled.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -4013,7 +4013,7 @@ window.LAYERS_DATA = {
       {
        "id": "search-ads-basics",
        "title": "Search Ads Basics",
-       "blurb": "Watch search Ads Basics step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Search Ads Basics. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "pipeline"
@@ -4021,7 +4021,7 @@ window.LAYERS_DATA = {
       {
        "id": "social-ads-targeting",
        "title": "Social Ads Targeting",
-       "blurb": "Understand social Ads Targeting by following one concrete example from start to finish.",
+       "blurb": "Social Ads Targeting. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -4029,7 +4029,7 @@ window.LAYERS_DATA = {
       {
        "id": "landing-page-conversion",
        "title": "Landing Page Conversion",
-       "blurb": "See landing Page Conversion as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply landing page conversion to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Intermediate",
        "minutes": 8,
        "archetype": "pipeline"
@@ -4037,7 +4037,7 @@ window.LAYERS_DATA = {
       {
        "id": "attribution-models",
        "title": "Attribution Models",
-       "blurb": "A plain-words walk through attribution Models, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Attribution Models. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Advanced",
        "minutes": 10,
        "archetype": "pipeline"
@@ -4052,7 +4052,7 @@ window.LAYERS_DATA = {
       {
        "id": "email-campaigns",
        "title": "Email Campaigns",
-       "blurb": "Understand email Campaigns by following one concrete example from start to finish.",
+       "blurb": "Work through email campaigns in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "pipeline"
@@ -4060,7 +4060,7 @@ window.LAYERS_DATA = {
       {
        "id": "onboarding-journeys",
        "title": "Onboarding Journeys",
-       "blurb": "See onboarding Journeys as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Work through onboarding journeys in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -4068,7 +4068,7 @@ window.LAYERS_DATA = {
       {
        "id": "churn-reduction",
        "title": "Churn Reduction",
-       "blurb": "A plain-words walk through churn Reduction, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Churn Reduction. Follow the flow, test the edge cases, and check the result.",
        "level": "Intermediate",
        "minutes": 11,
        "archetype": "pipeline"
@@ -4076,7 +4076,7 @@ window.LAYERS_DATA = {
       {
        "id": "loyalty-programmes",
        "title": "Loyalty Programmes",
-       "blurb": "Watch loyalty Programmes step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Loyalty Programmes in practice. The scenes cover the main path first, then failures and limits.",
        "level": "Advanced",
        "minutes": 8,
        "archetype": "pipeline"
@@ -4091,7 +4091,7 @@ window.LAYERS_DATA = {
       {
        "id": "social-content-systems",
        "title": "Social Content Systems",
-       "blurb": "See social Content Systems as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Social Content Systems. Follow the flow, test the edge cases, and check the result.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "pipeline"
@@ -4099,7 +4099,7 @@ window.LAYERS_DATA = {
       {
        "id": "community-building",
        "title": "Community Building",
-       "blurb": "A plain-words walk through community Building, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Work through community building in one example. The lesson ends with limits and checks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -4107,7 +4107,7 @@ window.LAYERS_DATA = {
       {
        "id": "influencer-partnerships",
        "title": "Influencer Partnerships",
-       "blurb": "Watch influencer Partnerships step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Influencer Partnerships. Inputs, decisions, outputs, and failure cases are labelled in the diagram.",
        "level": "Intermediate",
        "minutes": 9,
        "archetype": "pipeline"
@@ -4115,7 +4115,7 @@ window.LAYERS_DATA = {
       {
        "id": "user-generated-content",
        "title": "User-Generated Content",
-       "blurb": "Understand user-Generated Content by following one concrete example from start to finish.",
+       "blurb": "User-Generated Content. One example carries the idea. The quiz checks the details.",
        "level": "Advanced",
        "minutes": 11,
        "archetype": "pipeline"
@@ -4130,7 +4130,7 @@ window.LAYERS_DATA = {
       {
        "id": "experiment-design",
        "title": "Experiment Design",
-       "blurb": "A plain-words walk through experiment Design, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Experiment Design. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "pipeline"
@@ -4138,7 +4138,7 @@ window.LAYERS_DATA = {
       {
        "id": "a-b-testing-pitfalls",
        "title": "A/B Testing Pitfalls",
-       "blurb": "Watch a/B Testing Pitfalls step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Start with A/B testing pitfalls. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 10,
        "archetype": "pipeline"
@@ -4146,7 +4146,7 @@ window.LAYERS_DATA = {
       {
        "id": "cohort-analysis",
        "title": "Cohort Analysis",
-       "blurb": "Understand cohort Analysis by following one concrete example from start to finish.",
+       "blurb": "Start with cohort analysis. The lesson shows the flow and the points where it breaks.",
        "level": "Intermediate",
        "minutes": 12,
        "archetype": "pipeline"
@@ -4154,7 +4154,7 @@ window.LAYERS_DATA = {
       {
        "id": "growth-loops",
        "title": "Growth Loops",
-       "blurb": "See growth Loops as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Apply growth loops to a concrete case. The final scenes cover checks and trade-offs.",
        "level": "Advanced",
        "minutes": 9,
        "archetype": "pipeline"
@@ -4166,7 +4166,7 @@ window.LAYERS_DATA = {
   {
    "id": "story-concepts",
    "name": "Story Concepts",
-   "description": "How stories work: structure, character, conflict, dialogue, worlds, pacing and endings.",
+   "description": "Story structure, character, conflict, dialogue, world rules, pacing, and endings.",
    "color": "#9333ea",
    "tile": "violet",
    "icon": "book",
@@ -4174,12 +4174,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Story Concepts 01",
      "title": "Story Structure",
-     "description": "The shape underneath satisfying stories.",
+     "description": "Act structure, turning points, and endings.",
      "lessons": [
       {
        "id": "three-act-structure",
        "title": "Three-Act Structure",
-       "blurb": "See three-Act Structure as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Three-Act Structure. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "prompt"
@@ -4189,12 +4189,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Story Concepts 02",
      "title": "Character",
-     "description": "Arcs that change a person on the page.",
+     "description": "Character goals, choices, and change across scenes.",
      "lessons": [
       {
        "id": "building-a-character-arc",
        "title": "Building a Character Arc",
-       "blurb": "A plain-words walk through building a Character Arc, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Building a Character Arc. The scenes separate the main path from errors, limits, and recovery steps.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "prompt"
@@ -4209,7 +4209,7 @@ window.LAYERS_DATA = {
       {
        "id": "stakes-and-obstacles",
        "title": "Stakes and Obstacles",
-       "blurb": "Watch stakes and Obstacles step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Work through stakes and obstacles in one example. The lesson ends with limits and checks.",
        "level": "Beginner",
        "minutes": 9,
        "archetype": "prompt"
@@ -4219,12 +4219,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Story Concepts 04",
      "title": "Dialogue",
-     "description": "Lines that reveal character and move scenes.",
+     "description": "Dialogue that shows character and changes the scene.",
      "lessons": [
       {
        "id": "dialogue-that-moves-scenes",
        "title": "Dialogue That Moves Scenes",
-       "blurb": "Understand dialogue That Moves Scenes by following one concrete example from start to finish.",
+       "blurb": "A diagram of dialogue that moves scenes, with inputs, outputs, and common errors labelled.",
        "level": "Beginner",
        "minutes": 12,
        "archetype": "prompt"
@@ -4234,12 +4234,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Story Concepts 05",
      "title": "Worldbuilding",
-     "description": "Rules, costs and consistency in invented worlds.",
+     "description": "World rules, costs, and consistency checks.",
      "lessons": [
       {
        "id": "rules-of-a-fictional-world",
        "title": "Rules of a Fictional World",
-       "blurb": "See rules of a Fictional World as a moving diagram: the parts, the flow between them, and where it usually breaks.",
+       "blurb": "Start with rules of a fictional world. The lesson shows the flow and the points where it breaks.",
        "level": "Beginner",
        "minutes": 10,
        "archetype": "prompt"
@@ -4254,7 +4254,7 @@ window.LAYERS_DATA = {
       {
        "id": "tension-and-release",
        "title": "Tension and Release",
-       "blurb": "A plain-words walk through tension and Release, with the key trade-off and the checks that keep it reliable.",
+       "blurb": "Use tension and release in a small example, then compare the main trade-off and the checks around it.",
        "level": "Beginner",
        "minutes": 8,
        "archetype": "prompt"
@@ -4264,12 +4264,12 @@ window.LAYERS_DATA = {
     {
      "eyebrow": "Story Concepts 07",
      "title": "Endings",
-     "description": "Payoffs, callbacks and earned conclusions.",
+     "description": "Setups, callbacks, and conclusions that follow from earlier scenes.",
      "lessons": [
       {
        "id": "payoffs-and-callbacks",
        "title": "Payoffs and Callbacks",
-       "blurb": "Watch payoffs and Callbacks step by step, then spot the failure mode most teams meet first.",
+       "blurb": "Payoffs and Callbacks. One example carries the idea. The quiz checks the details.",
        "level": "Beginner",
        "minutes": 11,
        "archetype": "prompt"

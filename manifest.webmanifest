@@ -1,7 +1,7 @@
 {
   "name": "Layers \u2014 Free visual AI course",
   "short_name": "Layers",
-  "description": "Free forever. 152 animated, narrated lessons anyone can understand. No sign-up, no paywall.",
+  "description": "419 animated lessons with narration. Plain language, defined terms, no account, no charge.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -9,13 +9,13 @@
   "theme_color": "#f3f6fc",
   "icons": [
     {
-      "src": "icon.svg?v=20261230b",
+      "src": "icon.svg?v=20261230c",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     },
     {
-      "src": "icon.svg?v=20261230b",
+      "src": "icon.svg?v=20261230c",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "maskable"

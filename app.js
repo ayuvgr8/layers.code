@@ -159,8 +159,7 @@
     var a = archetypeOf(lesson), names = a.nodes.map(function (n) { return n[0]; });
     return {
       simple: lesson.blurb,
-      analogy: "Think of it as a relay: " + names[0] + " hands work to " + names[2] +
-        ", which does the hard part, and " + names[5] + " delivers the result. Each handoff is a place to check quality.",
+      analogy: "Follow the handoffs. " + names[0] + " sends work to " + names[2] + ". " + names[5] + " returns the result. Check the data at each handoff.",
       glossary: Object.keys(GLOSSARY).filter(function (t) {
         return (lesson.title + " " + lesson.blurb).toLowerCase().indexOf(t) >= 0;
       }).slice(0, 5).map(function (t) { return [t, GLOSSARY[t]]; })
@@ -355,83 +354,83 @@
      "{lesson}" is replaced with the current lesson title. */
   var ARCHETYPES = {
     llm: { nodes: [["Prompt", "your text"], ["Tokenizer", "text to tokens"], ["Embeddings", "meaning vectors"], ["Transformer", "attention layers"], ["Sampler", "next-token choice"], ["Output", "generated text"]],
-      steps: ["Your prompt for \u201c{lesson}\u201d enters as plain text. Everything the model knows about your request starts here, so wording and structure matter.",
+      steps: ["Your prompt for \u201c{lesson}\u201d enters as plain text. The prompt sets the task, limits, and output format.",
         "The tokenizer splits text into tokens — sub-word pieces the model was trained on. Token count drives cost, latency and how much fits in the context window.",
-        "Each token becomes an embedding: a vector that places it near related concepts. Position information is added so word order is not lost.",
-        "Transformer layers let every token attend to the others, building a contextual representation. This is where most of the model's \u201cunderstanding\u201d happens.",
-        "The sampler picks the next token from a probability distribution, then the loop repeats — one token at a time — until the answer is complete."] },
+        "Each token becomes an embedding vector. Position data marks where the token sits in the sequence.",
+        "Transformer layers compare tokens with attention and update each token representation.",
+        "The sampler picks the next token from a probability distribution, then repeats with the longer text until a stop token or length limit ends it."] },
     prompt: { nodes: [["Goal", "what success is"], ["Instructions", "system prompt"], ["Context", "examples + data"], ["Model", "reasoning"], ["Validator", "schema check"], ["Result", "structured output"]],
-      steps: ["Start from the goal of \u201c{lesson}\u201d: define what a correct result looks like before writing a single instruction.",
-        "Instructions set the role, rules and tone. Clear constraints here prevent whole classes of failure later.",
-        "Context supplies examples and source material. Every token you add competes for attention, so include what earns its place.",
-        "The model reasons over instructions plus context. Ambiguity here becomes variance in the output.",
-        "A validator checks the result against your schema or rules, so downstream code receives something it can trust."] },
+      steps: ["Define the correct result for \u201c{lesson}\u201d before you write instructions.",
+        "Instructions set the role, rules and tone. State the limits and output format here.",
+        "Context supplies examples and source material. Each added token uses context space. Keep the examples and source text the task needs.",
+        "The model reasons over instructions plus context. Unclear instructions produce different outputs across runs.",
+        "A validator checks the result against the schema before downstream code uses it."] },
     agent: { nodes: [["User", "a goal"], ["Agent", "the loop"], ["Planner", "next action"], ["Tool", "acts on world"], ["Memory", "observations"], ["Answer", "final result"]],
-      steps: ["The user hands over a goal for \u201c{lesson}\u201d — not step-by-step instructions. The agent must work out the path itself.",
-        "The agent loop takes stock: what is known, what is missing, and what would move the task forward.",
-        "The planner chooses the next action and its arguments. Good planning keeps tool calls few, safe and purposeful.",
-        "The tool executes against the real world — an API, a database, a file — and returns an observation, success or failure alike.",
-        "Observations land in memory, the loop repeats with fresh evidence, and the agent finishes only when the goal is met or a budget stops it."] },
+      steps: ["The user gives a goal for \u201c{lesson}\u201d. The agent chooses the steps and tools.",
+        "The agent checks what it knows, what data is missing, and which action comes next.",
+        "The planner chooses the next action and its arguments. A short plan limits tool calls, cost, and side effects.",
+        "The tool calls an API, reads a database, or opens a file. It returns a result or an error.",
+        "The agent stores each result, repeats the loop, and stops when the goal is met or a limit is reached."] },
     mcp: { nodes: [["Host App", "chat / IDE"], ["MCP Client", "protocol side"], ["MCP Server", "capabilities"], ["Tool", "one operation"], ["External System", "API / data"], ["Result", "typed response"]],
-      steps: ["The host application — a chat client or IDE — is where \u201c{lesson}\u201d begins. The model proposes; the host decides what may run.",
+      steps: ["\u201c{lesson}\u201d starts in the host app, such as a chat client or IDE. The model requests a tool. The host decides whether it runs.",
         "The MCP client speaks the protocol: it discovers what the server offers and formats requests the server can validate.",
-        "The MCP server advertises tools, resources and prompts with schemas, so the model knows exactly what each call needs.",
-        "One tool executes a single, well-scoped operation. Narrow tools with clear names are easier to call correctly and to secure.",
-        "The external system does the real work and returns a typed result the model can reason over — errors included, never hidden."] },
+        "The MCP server advertises tools, resources and prompts with schemas, so the model can send the required arguments.",
+        "Each tool does one operation. Clear names and narrow inputs reduce bad calls and limit access.",
+        "The external system returns typed data or an error. The model uses that result in the next step."] },
     rag: { nodes: [["Question", "user asks"], ["Retriever", "search"], ["Vector Index", "passages"], ["Context", "top passages"], ["Model", "grounded reply"], ["Answer", "with citations"]],
-      steps: ["A question arrives for \u201c{lesson}\u201d. Instead of trusting the model's memory, the system first goes looking for evidence.",
-        "The retriever turns the question into a search — vector similarity, keywords, or both — over your own content.",
-        "The vector index returns the closest passages. Chunking and metadata quality decide whether the right passage is even findable.",
-        "Top passages are assembled into context, ranked and trimmed so the model sees signal, not noise.",
-        "The model answers from that evidence and cites its sources, so a reader can verify every claim."] },
+      steps: ["For \u201c{lesson}\u201d, the system searches source documents before the model answers.",
+        "The retriever searches source content by vector similarity, keywords, or both.",
+        "The vector index returns the closest passages. Chunk size and metadata affect whether the matching passage appears in the results.",
+        "The system ranks the passages, removes duplicates, and puts the best matches in context.",
+        "The model answers from that evidence and cites its sources, so the reader can check each claim against its source."] },
     training: { nodes: [["Data", "curated set"], ["Pipeline", "prep + features"], ["Training", "model learns"], ["Evaluation", "quality gates"], ["Registry", "versioned model"], ["Deploy", "serving"]],
-      steps: ["Everything in \u201c{lesson}\u201d stands or falls on data: representative, labelled and versioned before any training starts.",
+      steps: ["\u201c{lesson}\u201d starts with representative, labelled, versioned data.",
         "The pipeline cleans, splits and featurizes data the same way every run, so experiments stay comparable.",
-        "Training adjusts the model against the objective. Watch loss curves, but judge by the metrics your users feel.",
-        "Evaluation gates decide whether this version is actually better — including on slices and edge cases, not just averages.",
-        "Approved models enter the registry with lineage, then deploy gradually so a bad version is caught by a canary, not by everyone."] },
+        "Training adjusts the model against the objective. Track training loss and the task metrics users see, such as accuracy and latency.",
+        "Evaluation compares versions on the full test set, user slices, and edge cases. Averages alone can hide failures.",
+        "Approved models enter the registry with lineage, then release to a small traffic slice first."] },
     azure: { nodes: [["Client", "app / user"], ["Front Door", "edge entry"], ["API Layer", "auth + routing"], ["Azure Service", "does the work"], ["Data Store", "state"], ["Response", "back to client"]],
-      steps: ["A client request starts \u201c{lesson}\u201d. Identity, region and payload shape are decided before anything else happens.",
+      steps: ["A client request starts \u201c{lesson}\u201d. The request carries identity, region, and payload data.",
         "Front Door terminates the connection at the edge, applies WAF rules and routes to a healthy backend region.",
-        "The API layer authenticates the caller — ideally with managed identity — and enforces quotas and request validation.",
-        "The Azure service does the core work. Its SKU, region and capacity choices set your latency and cost ceiling.",
-        "State is read or written in the data store, and the response travels back with telemetry attached for the next debugging session."] },
+        "The API layer authenticates the caller, preferably with managed identity. It enforces quotas and validates requests.",
+        "The Azure service handles the request. SKU, region, and capacity set latency and cost.",
+        "The service reads or writes state, then returns the response with trace data."] },
     observability: { nodes: [["Systems", "apps + infra"], ["Telemetry", "metrics/logs/traces"], ["Detection", "anomaly models"], ["Triage", "rank + route"], ["Responder", "human + copilot"], ["Resolution", "fix + learn"]],
-      steps: ["Production systems emit the raw material for \u201c{lesson}\u201d: metrics, logs and traces from every layer of the stack.",
-        "Telemetry is collected, correlated and retained. Gaps here become blind spots during the incidents that matter most.",
-        "Detection models compare live signals against learned baselines, catching slow degradations static thresholds miss.",
-        "Triage ranks alerts by user impact and routes them with context attached, fighting alert fatigue before it starts.",
-        "A responder — assisted by runbooks or an incident copilot — fixes the cause, and the postmortem feeds lessons back into detection."] },
+      steps: ["Apps and infrastructure emit metrics, logs, and traces for \u201c{lesson}\u201d.",
+        "Telemetry is collected, correlated and retained. Missing telemetry leaves gaps during incident review.",
+        "Detection compares live signals with learned baselines, including slow changes that fixed thresholds miss.",
+        "Triage ranks alerts by user impact and routes the highest-impact alert first, with context attached.",
+        "A responder fixes the cause with a runbook. The postmortem adds tests and alerts for the same failure."] },
     security: { nodes: [["Attacker", "or careless input"], ["Input Guard", "filter + classify"], ["Model / Agent", "constrained"], ["Tool Sandbox", "least privilege"], ["Audit Log", "every decision"], ["Safe Output", "checked reply"]],
-      steps: ["Threats to \u201c{lesson}\u201d arrive as ordinary-looking input: a prompt, a document, a tool result. Assume some of it is hostile.",
-        "Input guards classify and filter before the model sees anything — injection patterns, PII and policy violations are caught here.",
-        "The model or agent operates inside explicit constraints: what it may access, spend and change is decided outside the prompt.",
-        "Tools run sandboxed with least-privilege credentials, so even a successful manipulation has a small blast radius.",
-        "Every decision is written to an audit log, and the final output is checked before it reaches the user."] },
+      steps: ["Threats in \u201c{lesson}\u201d can arrive in a prompt, document, or tool result. Treat that input as untrusted.",
+        "Input guards check for injection patterns, personal data, and policy violations before the model reads the text.",
+        "Access, spend, and write permissions are set in code outside the prompt.",
+        "Tools run sandboxed with least-privilege credentials, so a manipulated agent can reach fewer systems and records.",
+        "Each decision goes to an audit log. The final output is checked before delivery."] },
     deploy: { nodes: [["Commit", "code change"], ["CI Pipeline", "build + test"], ["Artifact", "image / package"], ["Deploy", "GitOps sync"], ["Runtime", "Kubernetes"], ["Observe", "health + rollback"]],
-      steps: ["A commit kicks off \u201c{lesson}\u201d. Small, frequent changes are easier to test, review and roll back than big ones.",
-        "CI builds and tests automatically. Fast, trustworthy pipelines are what make frequent delivery possible.",
-        "The result is an immutable artifact — the exact image that was tested is the one that ships.",
-        "Deployment syncs the desired state declaratively, so what runs in production is always reviewable in git.",
-        "The runtime reports health continuously; if the new version misbehaves, rollback is a revert, not an emergency."] },
-    system: { nodes: [["Clients", "many users"], ["Gateway", "auth + limits"], ["Service", "business logic"], ["Queue / Cache", "absorb spikes"], ["Model / Data", "heavy lifting"], ["Response", "streamed back"]],
-      steps: ["Clients arrive at scale for \u201c{lesson}\u201d — bursty, global and impatient. Design for the peak, budget for the average.",
-        "The gateway authenticates, rate-limits and routes, protecting everything downstream from abuse and accidents.",
-        "The service holds business logic and stays stateless where possible, so it can scale horizontally without drama.",
-        "Queues and caches absorb spikes and repeat work, turning expensive model calls into cheap lookups when they can.",
-        "The model or data layer does the heavy lifting, and the response streams back so users see progress immediately."] },
+      steps: ["A commit starts \u201c{lesson}\u201d. Small changes are easier to test, review, and roll back.",
+        "CI builds and tests automatically. Short build and test times let teams release more often.",
+        "The pipeline stores one immutable artifact. Production runs the image that passed the tests.",
+        "Deployment syncs the declared state. Git records the version running in production.",
+        "The runtime reports health. If error rates rise, rollback restores the previous version."] },
+    system: { nodes: [["Clients", "many users"], ["Gateway", "auth + limits"], ["Service", "business logic"], ["Queue / Cache", "absorb spikes"], ["Model / Data", "model + data"], ["Response", "streamed back"]],
+      steps: ["\u201c{lesson}\u201d must handle traffic peaks from several regions. Size capacity for peak load and cost for average load.",
+        "The gateway authenticates, rate-limits and routes, before requests reach internal services.",
+        "The service holds business logic and stays stateless where possible, so new instances can share the load.",
+        "Cache hits avoid repeat model calls. Queues hold work during spikes.",
+        "The model or data layer processes the request. Streaming sends the first output before the full response is ready."] },
     sysdesign: { nodes: [["Clients", "users at scale"], ["Edge / Gateway", "auth + limits"], ["Services", "business logic"], ["Data Layer", "storage + indexes"], ["Cache / Queue", "absorb spikes"], ["Response", "fast + correct"]],
-      steps: ["Clients arrive at scale for \u201c{lesson}\u201d \u2014 bursty, global and impatient. Start from the numbers: requests per second, payload sizes and the latency users will tolerate.",
-        "The edge and gateway authenticate, rate-limit and route, so abuse and accidents are stopped before they reach anything expensive.",
-        "Services hold the business logic and stay as stateless as possible, so capacity grows by adding identical boxes, not by redesigning.",
-        "The data layer is where designs are won or lost: access patterns choose the store, indexes choose the read cost, replication chooses the failure story.",
-        "Caches and queues absorb spikes and repeat work, and the response path is budgeted hop by hop so the tail latency stays honest."] },
+      steps: ["Start \u201c{lesson}\u201d with requests per second, payload size, and latency targets.",
+        "The edge and gateway authenticate, rate-limit and route, before requests reach costly services.",
+        "Services hold the business logic and stay as stateless as possible, so capacity grows by adding instances.",
+        "Access patterns choose the store. Indexes set read cost. Replication sets behaviour when a node fails.",
+        "Caches and queues absorb spikes and repeat work. Set a latency budget for each hop and measure p95 and p99 response time."] },
     pipeline: { nodes: [["Sources", "apps + events"], ["Ingestion", "batch / stream"], ["Transform", "clean + shape"], ["Storage", "lake / warehouse"], ["Quality", "checks + contracts"], ["Consumers", "BI / ML / apps"]],
-      steps: ["Data for \u201c{lesson}\u201d originates in source systems that were never designed with your pipeline in mind.",
-        "Ingestion moves it — batch for volume, streaming for freshness — while handling late, duplicate and malformed records.",
-        "Transforms clean, join and shape raw data into models consumers can actually use, with schemas enforced early.",
-        "Storage choices — lake, warehouse, lakehouse — trade cost, query speed and governance against each other.",
-        "Quality checks and data contracts guard the boundary, so consumers trust what they read and breakage is caught at the source."] }
+      steps: ["Source systems send records for \u201c{lesson}\u201d in their own formats and schedules.",
+        "Ingestion uses batch jobs for volume or streaming for low delay. It must handle late, duplicate, and malformed records.",
+        "Transforms clean and join raw data into tables with checked schemas.",
+        "Lakes, warehouses, and lakehouses differ in cost, query speed, and access control.",
+        "Quality checks and data contracts catch bad records before consumers read them."] }
   };
   function archetypeOf(lesson) { return ARCHETYPES[lesson.archetype] || ARCHETYPES.agent; }
   function customContent(lesson) {
@@ -474,18 +473,18 @@
     });
     var extras = [
       { title: "Failure modes to design for", diagram: 2, kind: "FAILURE MODES",
-        text: "Watch the " + names[2] + " boundary first: malformed input, a slow dependency or a confident wrong answer all surface there. Decide now what the user sees in each case \u2014 a retry, a degraded answer, or an honest error." },
+        text: "Watch the " + names[2] + " boundary first: malformed input, a slow dependency or a confident wrong answer all surface there. Set the user response for each case before launch. Retry, return a reduced answer, or show an error." },
       { title: "Checks and guardrails", diagram: 3, kind: "GUARDRAILS", kind: "GUARDRAILS",
-        text: "Validate shape, permissions and budget where " + names[2] + " hands off to " + names[3] + ". A check in code, outside the model, holds even when the prompt is manipulated; a polite instruction inside the prompt does not." },
+        text: "Validate shape, permissions and budget where " + names[2] + " hands off to " + names[3] + ". Code checks still run when a prompt is manipulated. Prompt text alone cannot enforce a limit." },
       { title: "In production", diagram: 4, kind: "PRODUCTION", kind: "PRODUCTION",
-        text: "Trace every pass from " + names[0] + " to " + names[5] + " with cost and latency attached, alert on answer quality as well as errors, and keep a rollback that takes minutes, not a meeting." }
+        text: "Log cost and latency for each pass from " + names[0] + " to " + names[5] + ". Alert on errors and answer quality. Keep rollback steps tested." }
     ];
     var extraCount = lesson.archetype === "sysdesign" ? 2 + (hashCode(lesson.id) % 2) /* system design: 9-10 scenes */
       : 1 + (hashCode(lesson.id) % 3); /* 1 intro + 5 flow + 1-3 extras + recap = 8-10 scenes */
     for (var i = 0; i < extraCount; i++) steps.push(extras[i]);
     steps.push({ title: "Recap and check", diagram: 4, kind: "RECAP",
       text: names[0] + " in, " + names[5].toLowerCase() + " out \u2014 with " + names[2] + " and " + names[3] +
-        " doing the heavy lifting in between. Run the quiz below; if a question trips you, replay that scene." });
+        " handling the middle steps. Take the quiz. Replay the scene for any question you miss." });
     return steps;
   }
   function sceneCount(lesson) { return lessonSteps(lesson).length; }
@@ -496,10 +495,10 @@
     if (f) return [f.keyIdea, f.tip, f.simple];
     var a = archetypeOf(lesson), names = a.nodes.map(function (n) { return n[0]; });
     return [
-      names[2] + " is the decision point: what it accepts, rejects or transforms sets the quality ceiling for everything after it.",
-      "Validate at the " + names[1] + " \u2192 " + names[2] + " handoff. Bad shape caught there costs milliseconds; caught at " + names[5] + ", it costs trust.",
-      "Log what " + names[3] + " received and returned on every pass \u2014 without that pair, production debugging is guesswork.",
-      "Pre-decide the fallback for when " + names[4] + " is slow, wrong or down: retry, degrade, or fail honestly."
+      names[2] + " accepts, rejects, or transforms the work. Its output limits the quality of later steps.",
+      "Validate at the " + names[1] + " \u2192 " + names[2] + " handoff. Reject bad input there before later steps spend time on it.",
+      "Log what " + names[3] + " received and returned on every pass \u2014 You need both records to reproduce a failure.",
+      "Pre-decide the fallback for when " + names[4] + " is slow, wrong or down: retry, return a reduced result, or show an error."
     ];
   }
   function lessonQuiz(lesson) {
@@ -526,18 +525,18 @@
       return { question: question, options: options, answer: options.indexOf(correct), why: why };
     }
     return [
-      q("Which component does the heavy lifting in the middle of this flow?",
+      q("Which component makes the main decision in this flow?",
         nodeNames[2] + " \u2014 " + a.nodes[2][1],
         [nodeNames[0] + " \u2014 " + a.nodes[0][1], nodeNames[5] + " \u2014 " + a.nodes[5][1],
          others[0] ? others[0].title : "None of these"],
-        nodeNames[2] + " (" + a.nodes[2][1] + ") is where the key decision happens; " +
-        nodeNames[0] + " only starts the flow and " + nodeNames[5] + " only ends it.", seed + 1),
+        nodeNames[2] + " (" + a.nodes[2][1] + ") makes the main decision. " +
+        nodeNames[0] + " starts the flow. " + nodeNames[5] + " returns the result.", seed + 1),
       q("In the diagram, where does the flow begin?",
         nodeNames[0], wrongNodes,
         "The flow starts at " + nodeNames[0] + " and moves through " + nodeNames.join(", ") + ".", seed + 2),
       q("Which practice keeps this kind of system reliable in production?",
         practices[0], practices.slice(1),
-        "Boundaries are where failures enter — validate there, and keep permissions and logging outside the model's discretion.", seed + 3)
+        "Validate at component boundaries. Set permissions and logging in code, outside the model.", seed + 3)
     ];
   }
 
@@ -1302,25 +1301,25 @@
   /* Five Layers guided path: Prompt -> Context -> Harness -> Loop -> Graph.
      Original copy; each layer links to existing lessons (counts unchanged). */
   var FIVE_LAYERS = [
-    { name: "Prompt engineering", controls: "Shapes the instruction the model receives: role, constraints and what done looks like.",
-      breaks: "Without it, every run interprets the task differently and quality becomes luck.",
+    { name: "Prompt engineering", controls: "Sets the role, task, limits, and output format.",
+      breaks: "Weak prompts produce different interpretations across runs.",
       lessons: ["anatomy-of-a-strong-prompt"] },
-    { name: "Context engineering", controls: "Decides what the model can see: retrieved evidence, history, tool results \u2014 and what gets cut first.",
-      breaks: "Without it, the agent re-reads the same file four times and still misses the one fact that mattered.",
+    { name: "Context engineering", controls: "Selects retrieved evidence, history, and tool results for the context window.",
+      breaks: "Poor context selection wastes tokens and can omit the fact needed for the answer.",
       lessons: ["context-budgets-what-to-include", "context-windows-and-their-limits"] },
-    { name: "Harness engineering", controls: "Builds the machinery around the call: tool schemas, permissions, retries, limits and traces.",
-      breaks: "Without it, the demo works and production fails silently on the first odd response.",
+    { name: "Harness engineering", controls: "Adds tool schemas, permissions, retries, limits, and traces around model calls.",
+      breaks: "Without checks and traces, bad tool responses can fail without an alert.",
       lessons: ["designing-a-tool-schema", "guardrails-for-agent-actions"] },
-    { name: "Loop engineering", controls: "Makes work improve through feedback: run, check against a pass bar, correct, run again.",
-      breaks: "Without it, you are the reviewer \u2014 fixing the same class of mistake by hand, every day.",
+    { name: "Loop engineering", controls: "Runs the task, checks the result against a pass mark, fixes errors, and repeats.",
+      breaks: "Without a check step, a person must review each result and fix repeat errors.",
       lessons: ["the-agent-loop-think-act-observe", "agent-evaluation-harnesses"] },
-    { name: "Graph engineering", controls: "Coordinates many agents: what runs in parallel, what waits, and where a human still decides.",
-      breaks: "Without it, twenty agents run at once and the work is still sequential \u2014 at twenty times the cost.",
+    { name: "Graph engineering", controls: "Sets which agents run in parallel, which wait, and which actions need human approval.",
+      breaks: "Uncoordinated agents can duplicate work and raise cost while tasks still wait in sequence.",
       lessons: ["multi-agent-handoffs", "human-in-the-loop-approvals"] }
   ];
   function fiveLayersSection() {
     return '<section class="block five-layers"><div class="section-head"><div>' +
-      "<h2>The Five Layers path</h2><p>Five things you control when building an agent, from the prompt up to multi-agent coordination.</p></div></div>" +
+      "<h2>The Five Layers path</h2><p>Five control points for an agent system, from prompt text to agent coordination.</p></div></div>" +
       '<div class="five-stack">' + FIVE_LAYERS.map(function (layer, i) {
         var links = layer.lessons.map(function (id) { return BY_ID[id]; }).filter(Boolean).map(function (l) {
           return '<a class="five-lesson" href="#/lesson/' + esc(l.id) + '">' + esc(l.title) +
@@ -1401,13 +1400,13 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230b" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230c" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
       '<p class="lede">' + (weekMins > 0
         ? "You have studied <b>" + fmtMins(weekMins) + "</b> in the last 7 days."
-        : LESSONS.length + " animated lessons across " + TRACKS.length + " tracks — AI, programming, data, design and more. Each one is a diagram that moves, with narration and a short check at the end.") + "</p>" +
+        : LESSONS.length + " animated lessons across " + TRACKS.length + " tracks — AI, programming, data, design and more. Each lesson has an animated diagram, narration, and three quiz questions.") + "</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary" href="#/lesson/' + esc(next.id) + '">' +
       ((state.completed.length || state.lastLesson) ? "Continue learning" : "Start your first lesson") + "</a>" +
       '<a class="btn" href="#/lessons">Browse lessons</a>' +
@@ -1415,7 +1414,7 @@
       '<p class="muted small greeting-next">Next up: <b>' + esc(next.title) + "</b> · " + esc(next.moduleTitle) +
       " · " + next.minutes + ' min</p></div>' +
       '<div class="dash-diagram">' + heroDiagram() +
-      '<p class="hd-caption">A lesson in progress: the packet carries your prompt to the model.</p></div></section>';
+      '<p class="hd-caption">The packet shows a prompt moving to the model.</p></div></section>';
   }
   function constellationBanner(doneIds) {
     var doneSet = {};
@@ -1443,7 +1442,7 @@
     return '<section class="constellation card"><svg class="constellation-stars" viewBox="0 0 1200 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       lines + stars + '</svg><div class="constellation-copy"><span class="eyebrow light">Your constellation</span>' +
       "<h2>" + doneIds.length + " of " + LESSONS.length + " stars lit</h2>" +
-      "<p>One star per finished lesson. Free forever, no sign-up, no paywall.</p>" +
+      "<p>One star for each finished lesson.</p>" +
       '<button type="button" class="btn btn-light" data-scroll-to="tracks-section">Continue</button></div></section>';
   }
   function activityPanel(days) {
@@ -1455,7 +1454,7 @@
         "<span>" + d.label + "</span></div>";
     }).join("");
     return '<div class="card activity-card"><div class="section-head"><div><h3>Last 7 days</h3>' +
-      "<p>Study minutes from scenes you actually viewed.</p></div></div>" +
+      "<p>Minutes counted from scenes you opened.</p></div></div>" +
       '<div class="activity-chart" role="img" aria-label="Study minutes per day for the last seven days">' + bars + "</div></div>";
   }
   function continueList() {
@@ -1473,10 +1472,10 @@
         '<a class="btn btn-primary btn-sm continue-play" href="#/lesson/' + esc(l.id) + '" aria-label="Continue ' +
         esc(l.title) + '">▶</a></div>';
     }).join("")
-      : '<div class="empty"><h3>Nothing in progress yet</h3><p>Start your first lesson and it will wait for you here.</p>' +
+      : '<div class="empty"><h3>Nothing in progress yet</h3><p>Open a lesson. It will appear here until you finish it.</p>' +
         '<a class="btn btn-primary btn-sm" href="#/lesson/' + esc((CORE_ORDER[0] || LESSONS[0].id)) + '">Start your first lesson</a></div>';
     return '<div class="card continue-card"><div class="section-head"><div><h3>Continue learning</h3>' +
-      "<p>Pick up exactly where you left off.</p></div></div>" + body + "</div>";
+      "<p>Lessons you started but have not finished.</p></div></div>" + body + "</div>";
   }
   function dashboardHome(next) {
     var done = state.completed.filter(function (id) { return BY_ID[id]; });
@@ -1516,9 +1515,9 @@
       coreDone + " of " + total + '</text></svg></div>' +
       '<div class="milestone-copy"><span class="eyebrow">Core milestone</span>' +
       "<h2>The " + total + " core lessons</h2>" +
-      "<p>Start here if you are new. These are the ideas every other lesson assumes.</p>" +
+      "<p>Start here if you are new. Later lessons use these terms and ideas.</p>" +
       '<div class="progress-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<p class="muted small">Free forever: no ads, no paywall.</p></div>' +
+      '<p class="muted small">28 lessons. No account needed.</p></div>' +
       '<a class="btn btn-primary" href="#/lesson/' + esc(nextCore) + '">Keep learning</a></section>';
   }
   function topicChips(activeTrackId, asLinks) {
@@ -1574,29 +1573,29 @@
     var firstCore = CORE_ORDER[0] || (LESSONS[0] && LESSONS[0].id);
     var hours = Math.round(TOTAL_MINUTES / 60);
     var how = [
-      ["Watch the diagram move", "Every lesson is one diagram that builds scene by scene. A labelled packet travels the path, so you see the request move instead of reading about it.",
+      ["Watch the diagram move", "Each scene adds a step to the diagram. A labelled packet shows the request moving between parts.",
        '<circle cx="5" cy="19" r="2.4" /><circle cx="19" cy="5" r="2.4" /><path d="M5 16.6V9a4 4 0 0 1 4-4h7.6" /><path d="m14 2.5 2.6 2.5L14 7.5" />'],
-      ["Guided narration", "Press play and each scene is read aloud while the diagram animates. Captions carry the same words if you would rather read.",
+      ["Guided narration", "Press play to hear the scene text. Captions show the same text.",
        '<path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16.5 8.5a5 5 0 0 1 0 7" />'],
-      ["Explain simply", "Any scene can be restated in plain words, with an everyday analogy and a glossary for the jargon. No term is used before it is defined.",
+      ["Explain simply", "The Simply tab gives a short summary, an analogy, and definitions for key terms.",
        '<path d="M4 6h16M4 12h10M4 18h13" />'],
-      ["Check, then continue", "Three questions close every lesson. Progress, streaks and bookmarks are saved in your browser \u2014 no account, nothing to install.",
+      ["Check, then continue", "Each lesson ends with three questions. Progress and bookmarks stay in this browser.",
        '<circle cx="12" cy="12" r="9" /><path d="m8 12.4 2.7 2.7L16.2 9.4" />']
     ];
     var faq = [
-      ["What does it cost?", "Nothing, ever. All " + LESSONS.length + " lessons are free, with no paywall, no ads and no Pro tier."],
-      ["Do I need an account?", "No. There is no sign-up. Open a lesson and start; your progress is saved in this browser."],
-      ["Where is my progress saved?", "In your browser's local storage, on this device. Clearing site data resets it; nothing is sent to a server."],
-      ["Does it work offline?", "Yes, after the first visit. Lessons you have loaded keep working without a connection; narration uses your browser's built-in voice."],
-      ["Where should I start?", "Pick a track below and open its first module. Starred core lessons are the ideas every other lesson assumes."]
+      ["What does it cost?", "₹0. All " + LESSONS.length + " lessons are open. There are no ads or paid tiers."],
+      ["Do I need an account?", "No. Open a lesson. Progress is saved in this browser."],
+      ["Where is my progress saved?", "In local storage on this device. Clearing site data deletes it. Layers does not send progress to a server."],
+      ["Does it work offline?", "After the first visit, loaded lessons work offline. Narration uses a voice installed in your browser."],
+      ["Where should I start?", "Choose a track and open module 1. Starred lessons cover terms used in later lessons."]
     ];
     var check = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
     app.innerHTML = '<div class="wrap landing">' +
       '<section class="landing-hero"><div class="landing-hero-copy">' +
       '<span class="landing-badge"><i></i>Free forever \u00b7 No sign-up \u00b7 No paywall</span>' +
-      "<h1>See how AI systems <em>actually</em> work.</h1>" +
+      "<h1>AI systems, shown in <em>diagrams</em>.</h1>" +
       '<p class="lede">' + LESSONS.length + " animated, narrated lessons across " + TRACKS.length + " tracks \u2014 " +
-      "from agent loops to system design. Every lesson is a living diagram, explained in plain words.</p>" +
+      "from agent loops to system design. Each lesson uses short scenes and plain language.</p>" +
       '<div class="hero-ctas"><a class="btn btn-primary btn-lg" href="#/lesson/' + esc(firstCore) +
       '">Start learning free <span aria-hidden="true">\u2192</span></a><a class="btn btn-lg" href="#/lessons">Browse ' + LESSONS.length + ' lessons</a></div>' +
       '<ul class="landing-proof"><li>' + check + 'No account needed</li><li>' + check +
@@ -1605,7 +1604,7 @@
       '<div class="landing-preview-head"><span class="landing-preview-title">The Agent Loop</span>' +
       '<span class="landing-preview-chip">Scene 3 of 9 \u00b7 Think</span></div>' +
       '<div class="landing-preview-stage">' + heroDiagram() + '</div>' +
-      '<p class="hd-caption">The packet carries your request to the model \u2014 and its label changes as it moves.</p>' +
+      '<p class="hd-caption">The packet label changes as the request moves through the system.</p>' +
       '<div class="landing-diagram-foot"><span>Guided narration</span><span>Explain simply</span><span>3-question check</span></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
       [[LESSONS.length, "animated lessons"], [TRACKS.length, "learning tracks"], ["~" + hours + " hrs", "of guided scenes"],
@@ -1613,14 +1612,14 @@
         return '<div class="landing-stat"><b>' + x[0] + "</b><span>" + x[1] + "</span></div>";
       }).join("") + "</section>" +
       '<section class="block landing-tracks" id="tracks-section"><div class="section-head"><div>' +
-      '<span class="landing-eyebrow">Curriculum</span><h2>Pick a track. Follow it end to end.</h2>' +
-      "<p>Or open the exact module you need \u2014 every lesson stands on its own.</p></div>" +
+      '<span class="landing-eyebrow">Curriculum</span><h2>14 tracks, in module order</h2>' +
+      "<p>Start at module 1 or open the module you need.</p></div>" +
       '<a class="btn" href="#/tracks">All tracks \u2192</a></div>' +
       '<div class="bento">' + TRACKS.map(function (t) { return trackCard(t, false); }).join("") +
       "</div></section>" +
       '<section class="block landing-how-wrap"><div class="section-head"><div>' +
-      '<span class="landing-eyebrow">How it works</span><h2>One diagram. Eight scenes. One idea each.</h2>' +
-      "<p>Nothing to install, nothing to configure. Press play and watch the system move.</p></div></div>" +
+      '<span class="landing-eyebrow">How it works</span><h2>Each scene adds one step</h2>' +
+      "<p>Open a lesson and press play. No install or setup.</p></div></div>" +
       '<div class="landing-how">' + how.map(function (h, i) {
         return '<article class="how-step"><span class="how-step-num">' + (i + 1) + "</span>" +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
@@ -1633,8 +1632,8 @@
         return '<details class="faq-item"><summary>' + q[0] + "</summary><p>" + q[1] + "</p></details>";
       }).join("") + "</section>" +
       '<section class="landing-cta"><div><span class="landing-eyebrow light">Free forever</span>' +
-      "<h2>Start with lesson one.</h2>" +
-      "<p>How a language model predicts text \u2014 eight scenes, about nine minutes, no sign-up.</p></div>" +
+      "<h2>Start with the first core lesson</h2>" +
+      "<p>How a language model predicts text. It has eight scenes and takes eight minutes. No account is needed.</p></div>" +
       '<a class="btn btn-light btn-lg" href="#/lesson/' + esc(firstCore) + '">Start learning free \u2192</a></section>' +
       "</div>";
     app.querySelectorAll("[data-scroll-to]").forEach(function (btn) {
@@ -1679,16 +1678,16 @@
 
       fiveLayersSection() +
       '<section class="block"><div class="section-head"><div><h2>Popular lessons</h2>' +
-      "<p>Start with the ideas practitioners reach for most.</p></div>" +
+      "<p>Six lessons on agents, retrieval, attention, and system design.</p></div>" +
       '<a class="btn btn-sm" href="#/lessons">Full catalog</a></div>' +
       '<div class="grid grid-3">' + featured.map(lessonCard).join("") + "</div></section>" +
       '<section class="block" style="padding-bottom:20px"><div class="section-head"><div><h2>How Layers works</h2></div></div>' +
       '<div class="grid grid-3">' +
-      howCard("Watch the flow", "Each of the " + LESSONS.length + " lessons animates the real path a request takes through the system, one highlighted scene at a time.",
+      howCard("Watch the flow", "Each of the " + LESSONS.length + " lessons shows a request moving through the system, one scene at a time.",
         '<path d="M4 5h16v11H4zM2 20h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m10 8 5 2.5-5 2.5Z" fill="currentColor"/>') +
-      howCard("Hear each scene", "Guided narration reads every scene aloud while the diagram moves \u2014 pause, replay or read the captions instead.",
+      howCard("Hear each scene", "Narration reads each scene. Pause it, replay it, or read captions.",
         '<path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>') +
-      howCard("Check understanding", "A short quiz, key takeaways and progress tracking close every lesson, so knowledge sticks.",
+      howCard("Check understanding", "Each lesson ends with three questions and a progress update.",
         '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.5 2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>') +
       "</div></section></div>";
     var nameInput = document.getElementById("learner-name");
@@ -1734,7 +1733,7 @@
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Tracks</span></nav>' +
       "<h1>Learning tracks</h1><p>" + TRACKS.length + " tracks, " + LESSONS.length +
-      " lessons. Follow a track end to end, or dip into the exact layer you need.</p></div>" +
+      " lessons. Work through a track in order, or open one module.</p></div>" +
       continueCard() + milestoneBanner() +
       '<div class="filter-bar"><div class="catalog-search"><div class="search-box search-pill">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
@@ -1853,7 +1852,7 @@
         ? (grouped
           ? TRACKS.filter(function (t) { return !activeTrack || t.id === activeTrack; }).map(trackSection).join("")
           : '<div class="grid grid-3">' + list.map(lessonCard).join("") + "</div>")
-        : '<div class="empty"><h3>No lessons match</h3><p>Nothing fits that search and filter combination yet.</p>' +
+        : '<div class="empty"><h3>No lessons match</h3><p>Change the search text or clear a filter.</p>' +
           '<button class="btn btn-sm" id="f-clear" type="button">Clear search and filters</button></div>';
       bindViewAll(document.getElementById("f-results"));
       if (window.__layersEnhance) window.__layersEnhance(document.getElementById("f-results"));
@@ -2137,7 +2136,7 @@
       '<button class="text-link" id="btn-video-script" type="button">Download video script (JSON)</button></div>' +
 
       '<section class="card final-card" id="final-card" hidden aria-label="Lesson takeaways and up next">' +
-      '<span class="scene-eyebrow">TAKEAWAYS</span><h3>What to remember</h3><ul class="takeaway-list">' +
+      '<span class="scene-eyebrow">TAKEAWAYS</span><h3>Takeaways</h3><ul class="takeaway-list">' +
       lessonTakeaways(lesson).map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
       (next ? '<div class="up-next"><div><span class="eyebrow">Up next</span><b>' + esc(next.title) +
         "</b><small>" + esc(next.moduleTitle) + " · " + next.minutes + ' min</small></div>' +
@@ -2232,7 +2231,7 @@
           '<h4 class="you-will-head">THINK OF IT LIKE THIS</h4><p>' + glossify(sm.analogy) + "</p>" +
           gloss +
           '<h4 class="you-will-head">CHECK YOURSELF</h4>' + checks +
-          '<p class="muted small">Free forever. No account, no paywall \u2014 this panel works offline in your browser.</p>';
+          '<p class="muted small">This summary is stored with the lesson and works offline after the page loads.</p>';
       })() +
       "</div></aside></div>" +
 
@@ -3132,7 +3131,7 @@
     var last = state.lastLesson && BY_ID[state.lastLesson];
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Progress</span></nav>' +
-      "<h1>Progress</h1><p>Progress is stored only in this browser \u2014 no account needed, free forever. " +
+      "<h1>Progress</h1><p>Progress stays in this browser. No account is needed. " +
       (done.length === 0 ? "Finish one core lesson today and the ring starts moving." :
        done.length < 10 ? "Good start \u2014 small steps, real understanding." :
        done.length < LESSONS.length ? "Strong progress. Keep the streak of curiosity going." :
@@ -3155,7 +3154,7 @@
       TRACKS.map(function (t) { return trackCard(t); }).join("") + "</div></section>" +
       '<section class="block"><div class="section-head"><h2>Bookmarked lessons</h2></div>' +
       (bookmarked.length ? bookmarked.map(lessonRow).join("")
-        : '<div class="empty"><h3>No bookmarks yet</h3><p>Tap the bookmark icon on any lesson to save it here.</p>' +
+        : '<div class="empty"><h3>No bookmarks yet</h3><p>Use the bookmark button in a lesson to save it here.</p>' +
           '<a class="btn btn-sm" href="#/lessons">Browse lessons</a></div>') + "</section>" +
       '<section class="block" style="padding-bottom:16px"><div class="card"><h3 style="margin-top:0">Reset progress</h3>' +
       '<p class="muted">Clear completed lessons, bookmarks and quiz scores stored in this browser.</p>' +
@@ -3171,7 +3170,7 @@
     app.innerHTML = '<div class="wrap"><div class="page-head">' +
       '<nav class="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a> <span aria-hidden="true">\u203a</span> <span aria-current="page">Not found</span></nav>' +
       "<h1>Page not found</h1>" +
-      "<p>That page does not exist. The lesson may have moved, or the link has a typo. Everything here is free \u2014 pick a way back in:</p>" +
+      "<p>This link does not match a Layers page. Check the address or choose a section below.</p>" +
       '<p class="notfound-actions"><a class="btn btn-primary" href="#/">Back home</a> ' +
       '<a class="btn" href="#/lessons">Browse all ' + LESSONS.length + ' lessons</a> ' +
       '<a class="btn" href="#/tracks">Learning tracks</a> ' +
@@ -3306,69 +3305,66 @@
     var track = TRACK_BY_ID[trackId] || TRACKS[0];
     var sceneDefs = [
       ["SETUP", "Why " + subject + " " + matters,
-        "Start with the real problem behind " + subject + ". Before any tool or diagram, name who feels the pain, what it costs when it goes wrong, and what \"good\" looks like in one plain sentence."],
+        "State the problem behind " + subject + ". Name the user, the cost of failure, and the result that counts as success."],
       ["CONCEPT", "The core idea",
-        "The core idea of " + subject + " is a flow, not a single trick: " + names[0] + " hands work to " + names[1] + ", " + names[2] + " makes the key decision, and " + names[5] + " delivers the result. Every later detail hangs off this spine."],
+        "" + names[0] + " sends work to " + names[1] + ". " + names[2] + " makes the main decision. " + names[5] + " returns the result."],
       ["FLOW", names[0] + " \u2192 " + names[1],
-        a.steps[0].replace("{lesson}", title) + " For " + subject + ", write down exactly what enters the system here \u2014 shape, size and who is allowed to send it."],
+        a.steps[0].replace("{lesson}", title) + " For " + subject + ", list the input fields, size limits, and permitted senders."],
       ["EXAMPLE", "A concrete example",
-        "Walk one real example of " + subject + " end to end with numbers attached: one request, one decision at " + names[2] + ", one result at " + names[5] + ". If the example needs hand-waving, the design is not ready yet."],
+        "Use one example of " + subject + " with numbers. Show one request, the decision at " + names[2] + ", and the result at " + names[5] + "."],
       ["FLOW", names[2] + " \u2192 " + names[3],
-        a.steps[2].replace("{lesson}", title) + " This handoff is where quality is won or lost, so validate shape, permissions and budget here, in code."],
+        a.steps[2].replace("{lesson}", title) + " Validate input shape, permissions, and budget at this handoff in code."],
       ["FAILURE MODES", "What breaks first",
-        "With " + subject + ", expect malformed input, a slow dependency and one confident wrong answer. Decide now what the user sees in each case: a retry, a degraded answer, or an honest error."],
+        "With " + subject + ", expect malformed input, a slow dependency and one confident wrong answer. Set the response for each case. Retry, return a reduced answer, or show an error."],
       ["GUARDRAILS", "Checks that hold",
-        "Put the checks for " + subject + " outside the model: input validation at " + names[1] + ", output checks before " + names[5] + ", and a budget that stops runaway cost. A rule in code holds even when a prompt is manipulated."],
+        "Put the checks for " + subject + " outside the model: input validation at " + names[1] + ", output checks before " + names[5] + ", and a budget that stops runaway cost. Code checks run even when prompt text is manipulated."],
       ["RECAP", "Recap and next step",
-        names[0] + " in, " + names[5].toLowerCase() + " out, with " + names[2] + " deciding in the middle. You can now explain " + subject + " in one breath \u2014 then run the quiz and replay any scene that felt shaky."]
+        names[0] + " in, " + names[5].toLowerCase() + " out, with " + names[2] + " making the main decision. Take the quiz and replay any scene you missed."]
     ];
     return {
       id: newCustomId(title), title: title, topic: clean, subject: subject,
-      blurb: "Understand " + subject + " as one clear flow: what enters, where the key decision happens, what breaks, and which checks keep it safe in production.",
+      blurb: "Follow " + subject + " from input to result. The lesson covers the main decision, failure cases, and production checks.",
       trackId: track.id, moduleTitle: "Your lessons",
       level: level || "Beginner", minutes: Math.max(3, Math.min(30, +minutes || 9)),
       archetype: archKey, archetypeMatched: arch.matched,
       bubble: bubbleForTopic(subject, archKey),
       status: "draft", source: "studio",
-      keyIdea: "The key to " + subject + " is one decision point (" + names[2] +
-        "); get that handoff right and the rest is engineering.",
+      keyIdea: "" + names[2] + " makes the main decision in " + subject + ". Check its inputs and outputs first.",
       tip: "Validate at the " + names[1] + " \u2192 " + names[2] +
-        " boundary first. Bad shape caught there costs milliseconds; caught at " + names[5] + ", it costs trust.",
-      simple: "In simple words: something enters at " + names[0] +
+        " boundary first. Reject bad input there before later steps spend time on it.",
+      simple: "Input enters at " + names[0] +
         ", the decision happens at " + names[2] + ", and " + names[5] +
-        " delivers the result. That is " + subject + " in one line.",
-      analogy: "Think of " + subject + " as a relay race: " + names[0] + " starts, " + names[2] +
-        " runs the hard leg, and " + names[5] + " crosses the line. Each handoff is a place to check the baton.",
-      glossary: [[subject, "The topic of this lesson, explained as one end-to-end flow."],
+        " delivers the result. That is the full flow for " + subject + ".",
+      analogy: "Follow the handoffs in " + subject + ". " + names[0] + " starts the flow. " + names[2] + " makes the main decision. " + names[5] + " returns the result.",
+      glossary: [[subject, "The subject of this lesson."],
         ["guardrail", "A check outside the model that blocks unsafe or invalid actions."]],
       objectives: [["Why " + subject + " " + matters, 1],
         ["How the flow runs from " + names[0] + " to " + names[5], 3],
         ["What breaks and which checks hold", 6],
-        ["Explain " + subject + " in one breath", 8]],
+        ["Explain " + subject + " in two sentences", 8]],
       scenes: sceneDefs.map(function (sc) {
         return { kind: sc[0], title: sc[1], text: sc[2], narration: sc[2] };
       }),
       quiz: [
         { question: "In this lesson's flow, where does the key decision happen?",
           options: [names[2] + " \u2014 " + a.nodes[2][1], names[0] + " \u2014 " + a.nodes[0][1],
-            names[5] + " \u2014 " + a.nodes[5][1], "Nowhere \u2014 it is fully automatic"],
+            names[5] + " \u2014 " + a.nodes[5][1], "No component makes a decision"],
           answer: 0,
-          why: names[2] + " is the decision point; " + names[0] + " only starts the flow and " +
-            names[5] + " only delivers the result." },
+          why: names[2] + " makes the main decision. " + names[0] + " starts the flow. " + names[5] + " returns the result." },
         { question: "What should you decide before shipping a system for " + subject + "?",
-          options: ["What the user sees when it fails: retry, degrade, or honest error",
+          options: ["What the user sees after a failure. Retry, reduced answer, or error",
             "The exact colour of every diagram block",
             "How to hide failures so nobody notices",
-            "Nothing \u2014 failure handling can wait forever"],
+            "Failure handling can be added after launch"],
           answer: 0,
-          why: "Failure behaviour is a design decision, not an afterthought. Pre-deciding it keeps incidents boring." },
+          why: "Set failure behaviour before launch so users get a clear response during an incident." },
         { question: "Where do the strongest checks for " + subject + " live?",
           options: ["In code at the component boundaries, outside the model",
-            "Only inside the prompt, as a polite request",
-            "In the user's head \u2014 they should double-check everything",
-            "Nowhere; checks only slow things down"],
+            "Only in prompt text",
+            "With the user, who must check each result",
+            "No checks are needed"],
           answer: 0,
-          why: "A check in code holds even when a prompt is manipulated; an instruction inside the prompt does not." }
+          why: "Code checks run even when prompt text is manipulated. Prompt text alone cannot enforce a limit." }
       ],
       updatedAt: new Date().toISOString()
     };
@@ -3460,7 +3456,7 @@
       }).join("");
   }
   function validationHTML(errors) {
-    if (!errors.length) return '<p class="cms-ok" role="status">Valid \u2014 ready to publish.</p>';
+    if (!errors.length) return '<p class="cms-ok" role="status">Valid. Ready to publish.</p>';
     return '<div class="cms-errors" role="alert"><b>Fix these first:</b><ul>' +
       errors.map(function (e) { return "<li>" + esc(e) + "</li>"; }).join("") + "</ul></div>";
   }
@@ -3606,7 +3602,7 @@
         readStudioEdits();
         saveStudioAutosave(studioFormValues());
         var status = document.getElementById("studio-status");
-        if (status) status.textContent = "Autosaved in this browser \u2014 safe to reload.";
+        if (status) status.textContent = "Autosaved in this browser. You can reload the page.";
       });
     });
     saveBtn.addEventListener("click", function () {

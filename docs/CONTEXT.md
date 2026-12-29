@@ -466,3 +466,19 @@ the V flow; caption bottom 42, footer bottom 12. No ghost fade-in:
 pipe-node/metric-card/pipe-bubble/scene-title/caption-bar animation
 none, full opacity first paint (done/upcoming muting stays; packet
 motion is the show). Assets v=20261230b, not pushed at writing.
+
+## Copy finish, no-ai-slop rules (2026-12-30c)
+Ayush supplied petergyang/no-ai-slop (MIT) for a perfect finish. Rules applied
+in paraphrase, not copied text: lead with the point; active voice; concrete
+numbers and named parts; short plain sentences. Remove binary contrasts
+("not X, it's Y" / "not just"), throat-clearing, faux-insight ("the real X",
+"quality is won or lost"), colon reveals, dramatic fragments, puffery
+(pivotal/testament/honest as a virtue word), weasel attribution, synonym
+cycling, fake-profound endings, and generic phrases (layer by layer, curious
+to confident, unlock, seamless, elevate, delve, landscape). Technical
+contrasts with named mechanisms stay. Catalog template blurbs rewritten with
+correct title casing; landing/dashboard/catalog/lesson UI, Studio/Admin
+templates, archetype narration, track/module descriptions, lesson titles,
+FAQ, meta/manifest and a core-lesson sample audited. Free-forever stays as a
+product fact, stated once per surface, not repeated as filler.
+Assets v=20261230c, not pushed at writing.

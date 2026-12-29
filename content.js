@@ -12,14 +12,14 @@ window.LAYERS_CONTENT = {
   keyIdea: "The model never plans the whole answer at once; it repeats one small prediction thousands of times.",
   tip: "Use low temperature for facts and code, and higher temperature only when you want variety.",
   scenes: [
-    ["SETUP", "One guess at a time", "A language model is a program trained on huge amounts of text. It does one job: given the text so far, guess what comes next. The next piece is called a token, which is often part of a word."],
+    ["SETUP", "One guess at a time", "A language model is a program trained on large text collections. Given the text so far, it scores likely next tokens and picks one. The next piece is called a token, which is often part of a word."],
     ["ANALOGY", "Finishing a sentence", "Say: 'The cat sat on the...' You would probably guess 'mat' or 'floor'. You would not guess 'banana'. The model does the same thing, but it learned its guesses from billions of examples."],
     ["FLOW", "The prediction loop", "First, your prompt goes in. Second, the model scores every possible next token. Third, one token is picked and added to the text. Then the whole thing repeats with the longer text, until a stop token or a length limit ends it."],
     ["EXAMPLE", "Guesses with numbers", "After 'The capital of France is', the model might score ' Paris' at 0.92, ' located' at 0.03, and ' a' at 0.02. Those scores add up to about 1 across all options. Picking ' Paris' makes the next guess start from 'The capital of France is Paris'."],
     ["FLOW", "Temperature changes the pick", "Temperature is a dial for randomness. At temperature 0, the model almost always picks the top score, so answers are steady. At temperature 1, lower-scored tokens get picked more often, so answers vary more and can wander."],
     ["FAILURE MODES", "Confident but wrong", "A high score only means the text sounds likely, not that it is true. The model can write a smooth, confident sentence with a wrong date or a made-up name. This is often called a hallucination."],
     ["GUARDRAILS", "Check what matters", "For facts, give the model trusted source text and ask it to cite it. For numbers and dates, verify outside the model. Lower the temperature when the same question must give the same answer."],
-    ["RECAP", "The loop is the engine", "Predict, add, repeat: that loop writes every answer. In production, you control it with temperature, a maximum length, and stop rules, and you test it on real questions before users rely on it."]
+    ["RECAP", "Predict, add, repeat", "The model predicts a token, adds it to the text, and repeats. In production, you control it with temperature, a maximum length, and stop rules, and you test it on real questions before users rely on it."]
   ],
   quiz: [
     ["What does a language model do at each step?", ["Plans the whole answer first", "Guesses the next token, then repeats", "Searches the internet", "Copies a stored answer"], 1, "It predicts one token at a time and feeds it back in."],
@@ -38,9 +38,9 @@ window.LAYERS_CONTENT = {
     ["ANALOGY", "Common chunks, rare pieces", "Think of a phrase book. 'Hello' is one ready-made entry. A rare name has no entry, so it gets spelled from smaller pieces. Frequent text is cheap; unusual text costs more tokens."],
     ["FLOW", "How splitting works", "The tokenizer learned which chunks appear often in training text. It splits new text into the longest known chunks it can. Spaces usually attach to the next word, so ' cat' and 'cat' can be different tokens."],
     ["EXAMPLE", "Splitting a sentence", "'Tokenizers split text into pieces.' might become: 'Token', 'izers', ' split', ' text', ' into', ' pieces', '.' That is 7 tokens for 5 words. A rough rule for English is about 4 characters, or three quarters of a word, per token."],
-    ["FLOW", "Why counts matter", "Providers charge per token, for both input and output. The context window also counts tokens, so a 10,000-token limit is not 10,000 words. Long code, tables, and non-English text often use more tokens per word."],
+    ["FLOW", "Why counts matter", "Providers charge per token, for both input and output. The context window also counts tokens, so a 10,000-token limit holds fewer than 10,000 English words in typical text. Long code, tables, and non-English text often use more tokens per word."],
     ["FAILURE MODES", "Surprises in counting", "Numbers are a classic trap: '12345' may split into '123' and '45', so models can stumble on digit tasks. Rare names and mixed languages also split into many small pieces, which can hurt accuracy."],
-    ["GUARDRAILS", "Budget with real counts", "Use the provider's tokenizer or counting tool to measure before sending. Trim repeated boilerplate, and set a maximum output length so one reply cannot run up a huge bill."],
+    ["GUARDRAILS", "Budget with real counts", "Use the provider's tokenizer or counting tool to measure before sending. Trim repeated boilerplate, and set a maximum output length so one reply stays within the token budget."],
     ["RECAP", "Chunks run the show", "Tokens are the unit of reading, billing, and memory. In production, log token use per request; it is usually the first place cost and latency problems show up."]
   ],
   quiz: [
@@ -62,18 +62,18 @@ window.LAYERS_CONTENT = {
     ["EXAMPLE", "A budget with numbers", "Say the window is 32,000 tokens. System prompt: 800. Reserved answer: 2,000. Recent chat: 3,000. That leaves 26,200 for documents. Five retrieved chunks of 500 tokens each use only 2,500, leaving room and keeping the desk tidy."],
     ["FLOW", "What to include and cut", "Include the exact facts needed, recent turns, and clear instructions. Cut old small talk, duplicate chunks, and raw logs. Summarise long history into a short note instead of replaying every message."],
     ["FAILURE MODES", "Lost in the middle", "Models often use the start and end of long context better than the middle. Burying the key fact among 50 pages of filler can make the model miss it or mix it with similar facts."],
-    ["GUARDRAILS", "Order and label clearly", "Put instructions first, label each document with its source, and place the most important evidence near the question. Test with realistic long inputs, not just short demos."],
+    ["GUARDRAILS", "Order and label clearly", "Put instructions first, label each document with its source, and place the most important evidence near the question. Test with long production-like inputs as well as short examples."],
     ["RECAP", "Choose, do not dump", "Context is a budget, not a bin. In production, track tokens per part of the prompt so you can see what is crowding out the answer."]
   ],
   quiz: [
     ["What shares the context window?", ["Only the user's question", "The model's training data", "Only retrieved documents", "Instructions, history, documents, and the reply"], 3, "Everything in one request, including the answer, counts toward the limit."],
     ["Window 32,000, system 800, answer reserve 2,000, chat 3,000. How much is left for documents?", ["26,200 tokens", "32,000 tokens", "5,800 tokens", "2,500 tokens"], 0, "32,000 minus 800, 2,000, and 3,000 leaves 26,200."],
-    ["Why can a huge context dump hurt answers?", ["It makes the model faster", "Key facts get buried and cost rises", "Models refuse long text", "It deletes the system prompt"], 1, "Irrelevant text distracts the model and you pay for every token."]
+    ["Why can excess context hurt answers?", ["It makes the model faster", "Key facts get buried and cost rises", "Models refuse long text", "It deletes the system prompt"], 1, "Irrelevant text distracts the model and you pay for every token."]
   ]
 },
 "embeddings-meaning-as-geometry": {
   simple: "An embedding turns text into a list of numbers, so similar meanings end up as similar lists.",
-  analogy: "It is like placing every idea on a huge map. Ideas about dogs sit near ideas about puppies, and far from ideas about tax law.",
+  analogy: "It is like placing ideas on a map. Ideas about dogs sit near ideas about puppies, and far from ideas about tax law.",
   glossary: [["embedding", "a list of numbers that represents the meaning of text"], ["vector", "an ordered list of numbers"], ["dimension", "one number in the list; embeddings have hundreds or thousands"], ["cosine similarity", "a score for how close two vectors point, from -1 to 1"]],
   keyIdea: "Meaning becomes distance: close vectors mean similar meaning, even with different words.",
   tip: "Embed short, focused chunks; one chunk covering five topics points in no clear direction.",
@@ -132,8 +132,8 @@ window.LAYERS_CONTENT = {
     ["RECAP", "Text plus tools plus loop", "An agent is a model, tools, and code that runs them safely. In production, log every tool call; when an agent misbehaves, the log is your evidence."]
   ],
   quiz: [
-    ["Who actually runs a tool the model requests?", ["The model itself", "Your surrounding code", "The user's browser always", "The tool vendor's model"], 1, "The model emits a request; your code validates and executes it."],
-    ["What is a tool schema?", ["A strict description of inputs and types", "The tool's logo", "A database backup", "The model's training data"], 0, "The schema tells the model exactly what arguments to supply."],
+    ["Who runs a tool the model requests?", ["The model itself", "Your surrounding code", "The user's browser always", "The tool vendor's model"], 1, "The model emits a request; your code validates and executes it."],
+    ["What is a tool schema?", ["A strict description of inputs and types", "The tool's logo", "A database backup", "The model's training data"], 0, "The schema lists the arguments and types the model must supply."],
     ["Which action should need human approval?", ["Reading a public page", "Searching orders", "Deleting records or paying", "Summarising text"], 2, "Irreversible or costly actions should be confirmed by a person."]
   ]
 },
@@ -206,7 +206,7 @@ window.LAYERS_CONTENT = {
   scenes: [
     ["SETUP", "Too many custom cables", "Without a standard, every AI app needs custom code for every tool: calendar, files, database, tickets. That is slow to build and hard to maintain. MCP defines one shared way to connect."],
     ["ANALOGY", "USB for tools", "Before USB, every device had its own plug. MCP is the shared plug for AI: the host provides the port, and servers are the devices. A calendar server built once works in any host that speaks MCP."],
-    ["FLOW", "Host, client, server", "The host is the app you use, like a chat assistant. Inside it, a client manages the connection to one server. The server is a separate program that exposes capabilities and does the real work when called."],
+    ["FLOW", "Host, client, server", "The host is the app you use, like a chat assistant. Inside it, a client manages the connection to one server. The server is a separate program that exposes tools and runs them when called."],
     ["EXAMPLE", "A calendar server at work", "You ask: 'Move my 3 pm meeting to 4 pm.' The host's client asks the calendar server what tools it offers. It lists list_events and move_event. The model calls move_event with the meeting ID and new time, and the server updates your calendar and confirms."],
     ["FLOW", "Tools, resources, prompts", "Servers offer three things. Tools are actions, like move_event. Resources are data to read, like a file or a record. Prompts are reusable templates, like 'summarise this meeting'. The host decides what the model may use."],
     ["FAILURE MODES", "A server you cannot trust", "A malicious or buggy server could expose a tool that deletes files, or return text that tries to instruct the model. Connecting a server is installing code with your permissions."],
@@ -215,7 +215,7 @@ window.LAYERS_CONTENT = {
   ],
   quiz: [
     ["What problem does MCP solve?", ["Slow models", "Expensive tokens", "Custom glue code for every app and tool pair", "Small context windows"], 2, "It standardises how AI apps connect to tools and data."],
-    ["Which part does the real work, like updating a calendar?", ["The host", "The client", "The server", "The prompt"], 2, "The server exposes tools and executes them when called."],
+    ["Which part updates the calendar?", ["The host", "The client", "The server", "The prompt"], 2, "The server exposes tools and executes them when called."],
     ["What is a resource in MCP?", ["An action like sending email", "Data the host can read, like a file", "A reusable prompt template", "A user permission"], 1, "Resources are readable data; tools are actions; prompts are templates."]
   ]
 },
@@ -248,14 +248,14 @@ window.LAYERS_CONTENT = {
   keyIdea: "Small steps are checkable steps; a vague mega-task fails all at once and tells you nothing.",
   tip: "Write the plan down where the agent and the user can both see and correct it.",
   scenes: [
-    ["SETUP", "Big goals hide small jobs", "'Plan my product launch' contains research, writing, design, and scheduling. A model asked to do it in one reply will skip pieces silently. Decomposition makes each piece visible."],
+    ["SETUP", "Big goals hide small jobs", "'Plan my product launch' contains research, writing, design, and scheduling. A model asked to do it in one reply can skip pieces. Decomposition makes each piece visible."],
     ["ANALOGY", "Moving house box by box", "Nobody moves house in one lift. You pack the kitchen, then books, then clothes. If the truck is late, you adjust the order but the boxes stay packed. Plans work the same way."],
     ["FLOW", "Break it down, then order it", "List the sub-tasks, note what each needs, and order them so inputs come before use. Mark which steps need tools, which need the user, and what 'done' looks like for each."],
     ["EXAMPLE", "A report in five steps", "Goal: weekly sales report. Steps: 1) fetch this week's orders, 2) total them by region, 3) compare with last week, 4) write three bullet insights, 5) send to the team. If step 1 returns 1,240 orders, step 2 has real numbers to total."],
     ["FLOW", "ReAct: think while doing", "ReAct interleaves reasoning and action: think about the next step, act with a tool, observe the result, think again. The plan is a guide, not a script; observations can change it."],
     ["FAILURE MODES", "Plans that cannot bend", "A rigid plan fails when a file is missing or a price changed. The opposite failure is no plan at all: the agent wanders, repeats work, and never checks the goal is met."],
-    ["GUARDRAILS", "Checkpoints and replanning", "Verify each step's output before the next. When a step fails, replan the remainder instead of retrying blindly. Show the plan to the user for approval before expensive or irreversible steps."],
-    ["RECAP", "Small steps, honest checks", "Decompose, order, execute, observe, replan. In production, a visible plan with per-step status is what makes an agent debuggable instead of mysterious."]
+    ["GUARDRAILS", "Checkpoints and replanning", "Verify each step's output before the next. When a step fails, replan the remainder before retrying. Show the plan to the user for approval before expensive or irreversible steps."],
+    ["RECAP", "Small steps, checked outputs", "Decompose, order, execute, observe, replan. In production, a visible plan with per-step status lets you find which step failed."]
   ],
   quiz: [
     ["Why decompose a big goal?", ["To use more tokens", "It removes the need for tools", "Models cannot read long goals", "Small steps can be checked and fixed individually"], 3, "Visible sub-tasks fail locally instead of all at once."],
@@ -277,7 +277,7 @@ window.LAYERS_CONTENT = {
     ["FLOW", "When specialists win", "They win when tasks differ sharply, need different tools or permissions, or can run in parallel, like researching five competitors at once. Separate contexts also stop one task's clutter polluting another."],
     ["FAILURE MODES", "Coordination eats the gains", "Every handoff costs tokens, time, and a chance to drop context. Agents can loop, passing a task back and forth, or each assume the other checked the facts. More agents means more ways to fail."],
     ["GUARDRAILS", "Contracts and a conductor", "Define the handoff format and validate it. Cap total steps across all agents, not per agent. Keep one orchestrator accountable for the final answer and a shared trace of every handoff."],
-    ["RECAP", "Split with intent", "Specialists plus clean handoffs beat one overloaded agent on complex work. In production, measure whether the split actually improved quality or speed; if not, merge back."]
+    ["RECAP", "Split with intent", "Specialists plus clean handoffs beat one overloaded agent on complex work. In production, measure quality and speed before and after the split. Merge agents back if neither improves."]
   ],
   quiz: [
     ["What must a good handoff contain?", ["Goal, facts, status, and open questions", "The full raw chat only", "The agent's system prompt", "Nothing; agents share memory"], 0, "A structured contract stops context being lost between agents."],
@@ -309,7 +309,7 @@ window.LAYERS_CONTENT = {
 },
 "how-reasoning-models-think-longer": {
   simple: "Reasoning models spend extra hidden tokens working through a problem before giving the final answer.",
-  analogy: "It is the difference between answering instantly and using scratch paper. The scratch work is not the answer, but it makes the answer better.",
+  analogy: "It is the difference between answering at once and using scratch paper. The scratch work is not the answer, but it makes the answer better.",
   glossary: [["thinking tokens", "hidden tokens the model generates while working through a problem"], ["test-time compute", "extra computation spent at answer time, not training time"], ["reasoning effort", "a setting for how long the model should think"], ["latency", "the delay before the answer arrives"]],
   keyIdea: "More thinking time buys accuracy on hard problems, and you pay for it in tokens and waiting.",
   tip: "Match effort to difficulty: quick answers for chat, deep thinking for maths, code, and planning.",
@@ -321,7 +321,7 @@ window.LAYERS_CONTENT = {
     ["FLOW", "Choosing the effort", "Many providers let you set reasoning effort: low, medium, or high. Low suits classification and chat. High suits proofs, debugging, and planning. Routing easy questions to a fast model and hard ones to a reasoning model saves money."],
     ["FAILURE MODES", "Thinking longer, still wrong", "Longer thinking is not guaranteed truth; the model can reason confidently from a false fact. It can also overthink simple questions, wasting time, or talk itself out of a correct first answer."],
     ["GUARDRAILS", "Budget and verify", "Cap thinking tokens per request and set timeouts. For high-stakes answers, verify with tools, tests, or a second check. Measure accuracy gain per extra cost on your own tasks before defaulting to high effort."],
-    ["RECAP", "Time is a dial for quality", "Test-time compute trades money and latency for accuracy. In production, route by difficulty and track cost per correct answer, not just cost per request."]
+    ["RECAP", "Time is a dial for quality", "Test-time compute trades money and latency for accuracy. In production, route by difficulty and track cost per correct answer and cost per request."]
   ],
   quiz: [
     ["What are thinking tokens?", ["Tokens the user types", "Hidden tokens used to work through the problem", "Cached documents", "Error messages"], 1, "They are the model's scratch work before the final answer."],
@@ -340,7 +340,7 @@ window.LAYERS_CONTENT = {
     ["ANALOGY", "Handbook versus training course", "A handbook works if the employee reads it every time. A training course builds habits they keep. Fine-tuning is the course: slower and costlier up front, but the behaviour becomes default."],
     ["FLOW", "The end-to-end path", "Collect examples of input and ideal output. Clean and deduplicate them. Split off an evaluation set the training never sees. Train, then measure the tuned model against the base model on that held-back set."],
     ["EXAMPLE", "A worked cost example", "Say you tune on 2,000 support replies averaging 500 tokens: that is 1,000,000 training tokens per pass, and 3 passes is 3,000,000. If training costs a few dollars per million tokens, the run is cheap; collecting and cleaning 2,000 good replies is the real cost."],
-    ["FLOW", "Deciding if it is worth it", "Fine-tune when format must be exact, tone must be consistent, or prompts have grown huge and costly. A tuned model can also let a smaller, cheaper model match a bigger one on your narrow task."],
+    ["FLOW", "Deciding if it is worth it", "Fine-tune when format must be exact, tone must be consistent, or prompts have grown long and costly. A tuned model can also let a smaller, cheaper model match a bigger one on your narrow task."],
     ["FAILURE MODES", "Garbage in, habits out", "Messy or biased examples teach messy behaviour. Too little data causes overfitting: the model parrots training replies and fails on new phrasing. Fine-tuning also does not reliably teach fresh facts."],
     ["GUARDRAILS", "Evaluate before you ship", "Compare tuned versus base on held-back cases, including tricky and unsafe inputs. Keep the base model as a fallback. Re-tune and re-evaluate when your product or policy changes."],
     ["RECAP", "Habits from examples", "Fine-tuning bakes in behaviour; retrieval supplies changing facts; prompting steers day to day. In production, the dataset and the evaluation set are the assets, not the training run."]
@@ -356,7 +356,7 @@ window.LAYERS_CONTENT = {
   analogy: "It is like a bus that lets passengers hop on and off at every stop, instead of waiting until the whole bus empties before anyone new can board.",
   glossary: [["Inference","Using a trained model to answer a request, rather than training it."],["GPU","A graphics chip that is very good at doing many maths operations in parallel."],["Batch","A group of requests processed together in one pass."],["Throughput","How many requests or words the system finishes per second."],["Latency","How long one user waits for their answer."]],
   keyIdea: "Keep the expensive GPU busy with useful work at every step, without making any single user wait for strangers to finish.",
-  tip: "Measure tokens per second and time to first token together, because raising one can quietly hurt the other.",
+  tip: "Measure tokens per second and time to first token together, because raising one can reduce the other.",
   scenes: [
     ["SETUP","One GPU, many waiting users","Inference means using a trained model to answer. A language model writes one token, roughly one word-piece, at a time. If it serves users one by one, the GPU sits mostly idle between steps."],
     ["ANALOGY","The bus that never fully empties","A fixed batch is a bus that only opens its doors when everyone gets off. Continuous batching opens the doors at every stop. Finished passengers leave, new ones board, and the bus keeps moving."],
@@ -365,7 +365,7 @@ window.LAYERS_CONTENT = {
     ["FLOW","Prefill and decode compete","Prefill reads the whole prompt at once and is heavy. Decode writes one token at a time and is lighter per step. Good schedulers chunk long prefills so a 10,000-token prompt does not freeze 31 other users mid-sentence."],
     ["FAILURE MODES","A batch that is too greedy","If the batch is too large, memory for stored context runs out and requests get paused or rejected. If it is too small, you pay for a GPU and use a fraction of it. Long prompts can also starve short ones."],
     ["GUARDRAILS","Limits that keep it fair","Cap batch size, total tokens per step, and context memory. Give short interactive requests priority over bulk jobs. Reject or queue early with a clear wait estimate instead of accepting work you cannot finish in time."],
-    ["RECAP","Busy GPU, honest waits","Continuous batching swaps requests in and out every step so the GPU rarely idles. In production, tune batch limits against real prompt lengths and watch p95 latency, the wait that 95 of 100 users beat."]
+    ["RECAP","Batching and wait time","Continuous batching swaps requests in and out every step so the GPU rarely idles. In production, tune batch limits against real prompt lengths and watch p95 latency, the wait that 95 of 100 users beat."]
   ],
   quiz: [
     ["What does continuous batching change compared with a fixed batch?", ["It removes finished requests and admits new ones at each step","It trains the model while serving","It makes every answer the same length","It uses no GPU memory"], 0, "Requests join and leave continuously, so slots never sit empty waiting for the slowest member."],
@@ -398,15 +398,15 @@ window.LAYERS_CONTENT = {
 "guardrails-for-agent-actions": {
   simple: "Guardrails for agents are the permissions, approvals, budgets, and logs that stop an AI from doing more than you intended.",
   analogy: "It is like giving a new employee a badge that opens only some doors, a spending limit, and a manager who signs off on big purchases.",
-  glossary: [["Agent","An AI that can take actions through tools, not just reply with text."],["Permission","A rule about which tools and data the agent may use."],["Approval gate","A pause where a human must say yes before an action runs."],["Budget","A hard cap on money, time, or number of steps."],["Audit log","A permanent record of who or what did each action and when."]],
+  glossary: [["Agent","Software that uses a model and tools to complete tasks."],["Permission","A rule about which tools and data the agent may use."],["Approval gate","A pause where a human must say yes before an action runs."],["Budget","A hard cap on money, time, or number of steps."],["Audit log","A permanent record of who or what did each action and when."]],
   keyIdea: "Decide in advance what the agent may do alone, what needs a human yes, and what it must never do.",
   tip: "Start read-only, then grant one write permission at a time while watching the audit log.",
   scenes: [
-    ["SETUP","An agent with hands","A chatbot can only say wrong things. An agent can send email, edit records, spend money, and delete files. The same mistake is now an action in the real world, so the controls must be stronger."],
+    ["SETUP","Agent actions need limits","A chatbot reply can be wrong. An agent can send email, edit records, spend money, and delete files. A wrong instruction can change records or spend money, so controls must limit each action."],
     ["ANALOGY","Badge, limit, and sign-off","A sensible office does not give a new hire the master key and an unlimited card. It gives a badge for some rooms, a small spending limit, and a manager's signature for anything large."],
     ["FLOW","Sort actions by risk","Reading a calendar is low risk. Drafting an email is medium. Sending it, paying an invoice, or deleting data is high. Low risk runs alone, medium risk shows a preview, high risk waits for approval."],
     ["EXAMPLE","Budgets with numbers","Give a research agent 50 tool calls, 10 minutes, and 2 dollars of model spend per task. If it loops calling search, it stops at 50 calls instead of running all night and billing you 200 dollars."],
-    ["FLOW","Scoped permissions","Scope means limiting access to exactly what the task needs. An agent booking travel sees the calendar and a payment method capped at the ticket price. It does not get your full inbox or your bank login."],
+    ["FLOW","Scoped permissions","Scope limits access to the data and actions the task needs. An agent booking travel sees the calendar and a payment method capped at the ticket price. It does not get your full inbox or your bank login."],
     ["FAILURE MODES","How agents go wrong","They misread a date and book the wrong day. They retry a payment and pay twice. They follow a poisoned instruction in a document. Each failure is ordinary, which is why the controls must be automatic."],
     ["GUARDRAILS","Checks in code, not in prose","Enforce limits in the tool layer, where the model cannot talk its way past them. Make payments idempotent, meaning a repeated request charges once. Keep an audit log you can replay after any incident."],
     ["RECAP","Trust, but verify by design","Guardrails turn an unpredictable agent into a bounded worker. In production, review approval rates and audit logs weekly, and loosen limits only where the record shows it is safe."]
@@ -419,37 +419,37 @@ window.LAYERS_CONTENT = {
 },
 "eval-driven-development": {
   simple: "Eval-driven development means judging every AI change against a fixed set of test cases with a clear pass bar, before users see it.",
-  analogy: "It is like a driving test with the same route every time, so you can tell whether the new driver is actually better or just lucky.",
+  analogy: "It is like a driving test with the same route every time, so score changes are easier to compare.",
   glossary: [["Eval","A test that scores AI output against expected behaviour."],["Golden set","A trusted collection of test cases with known good answers."],["Pass bar","The minimum score a change must reach to ship."],["Regression","A change that makes previously working cases fail."],["Grader","The human or program that marks each test case."]],
   keyIdea: "If you cannot measure whether a change helped, you are guessing, so build the test set before you tune the system.",
-  tip: "Add every real failure you find in production to the golden set, so that exact mistake can never silently return.",
+  tip: "Add every real failure you find in production to the golden set, so so the same failure is caught in later runs.",
   scenes: [
-    ["SETUP","AI output is not pass or fail by eye","Change a prompt and three answers improve while five quietly break. Reading a few outputs by eye cannot catch that. You need the same test cases run the same way every time."],
+    ["SETUP","AI output is not pass or fail by eye","Change a prompt and three answers improve while five regress. Reading a few outputs by eye cannot catch that. You need the same test cases run the same way every time."],
     ["ANALOGY","The same driving-test route","Examiners use a standard route so scores mean something across candidates. A golden set is that route for your AI: fixed inputs, known good behaviour, comparable scores."],
     ["FLOW","Build the golden set","Collect real user requests, including awkward and edge cases. Write down what a good answer must contain and must never contain. Aim for 100 to 300 cases that cover your most important uses first."],
     ["EXAMPLE","A regression in numbers","Your support bot scores 92 of 100 cases correct. A prompt tweak feels better in chat, but the eval drops to 84 of 100, with refund cases falling from 18 of 20 to 11 of 20. You caught an 8-point regression before customers did."],
     ["FLOW","Grade in layers","Use exact checks where possible, like valid JSON or a correct order number. Use a model as grader for tone and completeness, but spot-check its marks against humans. Keep the grader fixed while you compare versions."],
     ["FAILURE MODES","Ways evals mislead","A tiny set of easy cases gives false confidence. Tuning to the test set makes the score rise while real quality stalls. A biased grader rewards long answers even when they are wrong."],
     ["GUARDRAILS","A pass bar that blocks shipping","Set the bar before you start, for example no drop below 90 overall and zero failures on safety cases. Wire it into your release process so a failing eval stops the deploy automatically."],
-    ["RECAP","Measure, then ship","Evals turn opinions about prompts into numbers you can compare. In production, refresh the golden set monthly from real traffic so it keeps matching what users actually ask."]
+    ["RECAP","Measure, then ship","Evals turn opinions about prompts into numbers you can compare. In production, refresh the golden set monthly from real traffic so it keeps matching current user requests."]
   ],
   quiz: [
     ["What is a golden set?", ["The most expensive test cases","A trusted set of cases with known good answers","Answers written in gold ink","The model's training data"], 1, "It is the fixed reference set every version is scored against."],
-    ["A prompt change drops the score from 92 to 84 of 100. What happened?", ["A regression","A cache hit","A canary release","Overfitting to users"], 0, "Previously passing cases now fail, which is exactly what evals exist to catch."],
-    ["Why spot-check a model grader against humans?", ["Humans are faster","The grader may reward the wrong things, like length over correctness","It saves tokens","Graders cannot read"], 1, "An unchecked grader can quietly distort every score you trust."]
+    ["A prompt change drops the score from 92 to 84 of 100. What happened?", ["A regression","A cache hit","A canary release","Overfitting to users"], 0, "Previously passing cases now fail, which the test set is meant to catch."],
+    ["Why spot-check a model grader against humans?", ["Humans are faster","The grader may reward the wrong things, like length over correctness","It saves tokens","Graders cannot read"], 1, "An unchecked grader can bias scores toward the wrong answers."]
   ]
 },
 "rerankers-the-second-pass": {
   simple: "A reranker is a second, slower model that re-scores the best search results so the most useful ones reach the AI first.",
   analogy: "It is like a librarian who first pulls 50 plausible books off the shelves quickly, then reads the covers carefully and hands you the best five.",
-  glossary: [["RAG","Retrieval-augmented generation: fetching documents, then answering from them."],["Retriever","The fast first search that finds candidate documents."],["Reranker","A slower model that scores each candidate against the question."],["Precision","Of the results you show, how many are actually relevant."],["Recall","Of all relevant documents, how many you managed to find."]],
+  glossary: [["RAG","Retrieval-augmented generation: fetching documents, then answering from them."],["Retriever","The fast first search that finds candidate documents."],["Reranker","A slower model that scores each candidate against the question."],["Precision","The share of shown results that are relevant."],["Recall","Of all relevant documents, how many you managed to find."]],
   keyIdea: "Search wide and cheap first, then spend expensive attention only on the shortlist.",
-  tip: "Rerank 30 to 100 candidates down to 5, and measure answer quality, not just search scores.",
+  tip: "Rerank 30 to 100 candidates down to 5, and measure answer quality and search scores.",
   scenes: [
-    ["SETUP","Fast search is rough search","In RAG, the retriever finds documents by rough similarity. It is fast because it compares precomputed number lists, called embeddings. But rough similarity often puts a merely related page above the page that actually answers the question."],
+    ["SETUP","Fast search is rough search","In RAG, the retriever finds documents by rough similarity. It is fast because it compares precomputed number lists, called embeddings. But rough similarity often puts a merely related page above the page that answers the question."],
     ["ANALOGY","Fifty books, then five","The librarian's first sweep is quick and generous. The careful second read is slow, so it only happens on the shortlist. A reranker is that careful second read."],
     ["FLOW","Retrieve many, rerank few","Fetch the top 50 candidates with the fast retriever. The reranker reads the question and each candidate together and scores true relevance. Keep the top 5 and give only those to the answering model."],
-    ["EXAMPLE","Precision in numbers","Without reranking, 2 of the top 5 chunks actually answer the question, so precision is 40%. After reranking 50 down to 5, 4 of 5 are useful, so precision is 80%. The answer model now reads mostly signal instead of noise."],
+    ["EXAMPLE","Precision in numbers","Without reranking, 2 of the top 5 chunks answer the question, so precision is 40%. After reranking 50 down to 5, 4 of 5 answer it, so precision is 80%. The answer model now reads fewer irrelevant chunks."],
     ["FLOW","Why reading together helps","The retriever compares summaries made in advance. The reranker sees the exact question wording next to the exact passage, so it can tell 'refund policy for flights' apart from 'refund policy for hotels'."],
     ["FAILURE MODES","When reranking cannot save you","If the right document is not in the first 50, reranking cannot invent it. That is a recall problem. Reranking also adds delay, often 100 to 300 milliseconds, which matters in live chat."],
     ["GUARDRAILS","Tune the funnel","Measure how often the correct document is in the top 50, then how often it survives into the top 5. Widen the first stage if recall is low. Cache reranker scores for repeated questions."],
@@ -474,7 +474,7 @@ window.LAYERS_CONTENT = {
     ["EXAMPLE","One incident, three signals","At 14:03 the error metric jumps from 0.2% to 9%. A trace of a failed checkout shows 4.8 of its 5 seconds spent waiting on the payments service. Logs there say 'connection pool exhausted', meaning all database connections were busy."],
     ["FLOW","Traces: one request's path","Each service records a span, its slice of the work with start and end times. Spans link into a trace. The longest span is usually where the time went, which ends arguments about whose service is slow."],
     ["FAILURE MODES","Signals that fail you","Logs without request IDs cannot be joined up. Metrics averaged over an hour hide a brutal five-minute spike. Traces sampled too rarely miss the rare failure you needed to see."],
-    ["GUARDRAILS","Make signals trustworthy","Use structured logs with consistent fields, not free-form sentences. Alarm on user-facing symptoms like error rate, not just CPU. Keep dashboards for the four basics: latency, traffic, errors, and saturation."],
+    ["GUARDRAILS","Make signals trustworthy","Use structured logs with consistent fields, not free-form sentences. Alarm on user-facing error rate and latency. Track CPU as a cause, not the only signal. Keep dashboards for the four basics: latency, traffic, errors, and saturation."],
     ["RECAP","Wrong, where, why","Metrics raise the alarm, traces locate the slow step, logs explain the cause. In production, practise reading all three during calm times so the incident version is muscle memory."]
   ],
   quiz: [
@@ -532,7 +532,7 @@ window.LAYERS_CONTENT = {
   analogy: "It is like keeping milk in your fridge instead of driving to the farm every time you make tea.",
   glossary: [["Cache","A fast store holding copies of data for reuse."],["Cache hit","The copy was found, so no slow fetch was needed."],["Hit rate","The share of requests served from cache."],["Invalidation","Removing or updating a copy when the original changes."],["Stampede","Many requests rebuilding the same expired copy at once."]],
   keyIdea: "A cache trades a little freshness for a lot of speed, so decide how stale each copy may be.",
-  tip: "Cache the expensive and the popular first; caching everything just moves the problem.",
+  tip: "Cache the expensive and the popular first; caching low-use data adds invalidation work.",
   scenes: [
     ["SETUP","Repeating expensive work","A product page runs the same database query thousands of times an hour and gets the same answer. Each run costs time and database load. A cache stores the answer and serves the copy."],
     ["ANALOGY","Milk in the fridge","The farm is the source of truth, but the trip is slow. The fridge copy is close and good enough for days. The risk is using milk that has gone off, which is the freshness trade-off."],
@@ -563,7 +563,7 @@ window.LAYERS_CONTENT = {
     ["FLOW","Delivery guarantees","At-most-once may lose messages. At-least-once never loses them but may deliver duplicates, for example when a worker crashes after sending but before acknowledging. Exactly-once is rare and costly, so most systems choose at-least-once."],
     ["FAILURE MODES","Duplicates and poison messages","A duplicate can send two receipts or charge twice. A poison message, one that always crashes the worker, can block the line forever if it keeps being retried."],
     ["GUARDRAILS","Idempotency and dead letters","Give each job a unique ID and record processed IDs, so a repeat is recognised and skipped. After a few failed retries, move the message to a dead-letter queue for human inspection. Alarm when queue age grows."],
-    ["RECAP","A buffer with honest promises","Queues absorb bursts and survive failures, at the price of possible duplicates. In production, watch queue depth and oldest-message age; they predict user-visible delay better than CPU does."]
+    ["RECAP","Queues and delivery limits","Queues absorb bursts and survive failures, at the price of possible duplicates. In production, watch queue depth and oldest-message age; they predict user-visible delay better than CPU does."]
   ],
   quiz: [
     ["At-least-once delivery means a message may be:", ["Lost sometimes","Delivered one or more times, never zero","Delivered exactly once always","Delivered before it is sent"], 1, "The guarantee prevents loss but allows duplicates."],
@@ -575,7 +575,7 @@ window.LAYERS_CONTENT = {
   simple: "A URL shortener stores a long link under a short code and redirects anyone who visits the code to the original link.",
   analogy: "It is like a coat-check ticket: a small token stands for your bulky coat, and handing over the token gets the coat back.",
   glossary: [["Redirect","Telling the browser to go to a different address."],["Short code","The few characters that identify a stored link."],["Base62","Writing numbers using 62 characters: letters and digits."],["Read-heavy","Far more lookups than new entries."],["Collision","Two different links accidentally getting the same code."]],
-  keyIdea: "The design is a tiny write path and a massive, cache-friendly read path.",
+  keyIdea: "Writes are small. Reads are frequent and served from cache.",
   tip: "Decide early whether links expire and whether users can pick custom codes, because both change the storage design.",
   scenes: [
     ["SETUP","Requirements first","Users paste a long URL and get a short one like go.example/aB3x9. Visiting it redirects to the original. Assume 100 million new links a month and 10 billion redirects, so reads outnumber writes 100 to 1."],
@@ -585,7 +585,7 @@ window.LAYERS_CONTENT = {
     ["FLOW","The redirect read path","A visit looks up the code and returns a 302 redirect, meaning 'go here, but ask again next time'. Use 301, permanent, only if the destination never changes, because browsers cache it hard."],
     ["FAILURE MODES","Hot links and abuse","One viral link can take a million hits an hour and melt a single database row's server. Shorteners also get abused for spam and phishing, so new links need scanning and a blocklist."],
     ["GUARDRAILS","Cache the hot codes","Keep popular code-to-URL pairs in a shared cache; a 95% hit rate cuts database reads twenty-fold. Rate-limit link creation, expire unused links if policy allows, and monitor redirect latency."],
-    ["RECAP","Small writes, huge reads","Generate unique base62 codes, store the mapping once, and serve redirects from cache. In production, the hard parts are abuse prevention and analytics, not the redirect itself."]
+    ["RECAP","Writes and cached reads","Generate unique base62 codes, store the mapping once, and serve redirects from cache. In production, the hard parts are abuse prevention and analytics, not the redirect itself."]
   ],
   quiz: [
     ["Why use base62 for short codes?", ["It encrypts the URL","62 characters per position gives trillions of short codes","It is required by browsers","It makes links load faster"], 1, "More characters per position means many codes in few characters."],
@@ -594,7 +594,7 @@ window.LAYERS_CONTENT = {
   ]
 },
 "design-a-real-time-chat-system": {
-  simple: "A real-time chat system keeps an open connection to each user so messages arrive instantly, in order, even after reconnects.",
+  simple: "A real-time chat system keeps an open connection to each user so messages arrive with low delay, in order, and after reconnects.",
   analogy: "It is like a phone line left open between friends, instead of mailing letters and checking the mailbox every minute.",
   glossary: [["WebSocket","A long-lived two-way connection between browser and server."],["Presence","Knowing who is online right now."],["Ordering","Guaranteeing messages appear in the sequence they were sent."],["Offline delivery","Storing messages for users who are disconnected."],["Fan-out","Delivering one message to many recipients."]],
   keyIdea: "Hold connections cheaply, store every message durably, and let clients catch up by sequence number after any disconnect.",
@@ -610,7 +610,7 @@ window.LAYERS_CONTENT = {
     ["RECAP","Connections plus a durable log","WebSockets give instant delivery, sequence numbers give order and catch-up, storage gives history. In production, most effort goes into connection management and abuse control, not sending itself."]
   ],
   quiz: [
-    ["Why use WebSockets instead of polling every few seconds?", ["They encrypt better","The server can push instantly over an open connection, with less wasted traffic","They need no servers","Polling is illegal"], 1, "An open two-way connection delivers messages the moment they exist."],
+    ["Why use WebSockets instead of polling every few seconds?", ["They encrypt better","The server can push over an open connection, with less repeated polling","They need no servers","Polling is illegal"], 1, "An open two-way connection lets the server send each message when it is created."],
     ["A client reconnects after missing messages. How does it catch up reliably?", ["It guesses","It asks for messages after the last sequence number it saw","It restarts the app","It reads presence"], 1, "Sequence numbers make gaps visible and catch-up exact."],
     ["50,000 clients reconnect at once after a restart. What softens this?", ["Faster typing","Jittered backoff, randomising reconnect delays","Deleting history","More presence updates"], 1, "Spreading reconnects over time prevents a self-inflicted overload."]
   ]
@@ -629,12 +629,12 @@ window.LAYERS_CONTENT = {
     ["FLOW","The hybrid merge","Fan out on write for ordinary accounts. For celebrities, skip the copying; at read time, fetch their recent posts and merge them into the prebuilt timeline. Ranking then scores the merged candidates by recency, relationship, and predicted interest."],
     ["FAILURE MODES","Stale and lopsided feeds","Prebuilt timelines can show deleted posts until cleaned. Pure recency buries good posts from quiet friends under noise from prolific accounts. Ranking that only rewards outrage drives engagement and regret."],
     ["GUARDRAILS","Caps and freshness checks","Cap how many posts one author can contribute to a feed page. Check deletion flags at read time for the top items. Keep a chronological option so users can escape the ranking."],
-    ["RECAP","Precompute the common case","Fan-out on write makes reads instant, fan-out on read tames celebrities, and ranking orders the merge. In production, feed quality is judged by meaningful time spent, not just clicks."]
+    ["RECAP","Precompute the common case","Fan-out on write makes reads instant, fan-out on read tames celebrities, and ranking orders the merge. In production, measure time spent, replies, hides, and reports. Clicks alone reward weak posts."]
   ],
   quiz: [
     ["Fan-out on write means:", ["Posts are copied into followers' timelines when published","Followers fetch posts when opening the feed","Posts are deleted after writing","Only celebrities can post"], 0, "The work happens at publish time so reads are a single lookup."],
     ["Why treat celebrity accounts differently?", ["They pay more","One post would force tens of millions of timeline writes","Their posts are longer","Fans dislike them"], 1, "Huge follower counts make write-time fan-out explode, so their posts merge at read time."],
-    ["What does ranking add beyond newest-first?", ["Encryption","Ordering by predicted relevance, not just time","More storage","Slower reads only"], 1, "Ranking surfaces what each user likely cares about from the candidate pool."]
+    ["What does ranking add beyond newest-first?", ["Encryption","Ordering by predicted relevance","More storage","Slower reads only"], 1, "Ranking surfaces what each user likely cares about from the candidate pool."]
   ]
 },
 "design-a-video-streaming-platform": {
@@ -642,7 +642,7 @@ window.LAYERS_CONTENT = {
   analogy: "It is like a bakery that bakes one recipe in many loaf sizes and stocks local shops, so every customer gets a fresh loaf without travelling to the main bakery.",
   glossary: [["Transcoding","Converting a video into other resolutions and bitrates."],["Bitrate","How much data per second a video stream uses."],["CDN","A network of cache servers near users that serve copies."],["Adaptive bitrate","The player switching quality up or down with network speed."],["Chunk","A short segment, often a few seconds, of a video stream."]],
   keyIdea: "Convert once into a ladder of qualities, split into chunks, and let CDNs and the player handle the rest.",
-  tip: "Spend transcoding effort on videos people actually watch; process the long tail lazily.",
+  tip: "Spend transcoding effort on videos with repeat views; process the long tail lazily.",
   scenes: [
     ["SETUP","Requirements first","Creators upload videos; viewers anywhere press play and start within seconds, on phones and TVs. Assume 500 hours uploaded every minute and billions of views a day. Uploads are heavy, but viewing dwarfs them."],
     ["ANALOGY","Many loaf sizes, local shops","One master recipe becomes small, medium, and large loaves stocked near customers. A video becomes many qualities stocked on nearby CDN servers."],
@@ -717,7 +717,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["hybrid-search-keywords-vectors"], {
 { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["cited answer", "done"], detail: ["TWO NETS", ["grounded + checkable", "log retrieved passages", "debugging starts there"]], metrics: [["CANDIDATES", 40, ""], ["IN TOP 5", 5, ""], ["RECALL", 94, "%"], ["LEAKS", 0, ""]] }
 ] } });
 Object.assign(window.LAYERS_CONTENT.lessons["what-makes-a-system-an-agent"], { objectives: [["See model limits", 1], ["Call tools via schemas", 3], ["Choose tools clearly", 5], ["Validate every call", 7]], diagram: { nodes: [["User", "gives goal", "person"], ["Model", "proposes text", "model"], ["Runtime", "validates + runs", "runtime"], ["Tools", "described actions", "wrench"], ["Service", "weather API", "services"], ["Guard", "approval gate", "guard"]], scenes: [
-{ name: "Text only", visible: [0, 1], active: [0, 1], packet: ["question", "text reply"], bubble: "“Check weather”", detail: ["CANNOT ACT ALONE", ["reads + writes text", "no browsing by itself", "your code does real work"]], metrics: [["TOOLS", 0, ""], ["CALLS", 0, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
+{ name: "Text only", visible: [0, 1], active: [0, 1], packet: ["question", "text reply"], bubble: "“Check weather”", detail: ["CANNOT ACT ALONE", ["reads + writes text", "no browsing by itself", "your code runs tools"]], metrics: [["TOOLS", 0, ""], ["CALLS", 0, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
 { name: "Assistant", visible: [0, 1, 3], active: [1, 3], packet: ["goal", "tool choice"], bubble: "“Move the picnic”", detail: ["ADVISOR VS ASSISTANT", ["advisor only talks", "assistant checks + acts", "difference: permission"]], metrics: [["TOOLS", 3, ""], ["CALLS", 0, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
 { name: "Tool calling", visible: [0, 1, 2, 3], active: [1, 2], packet: ["filled form", "validated"], detail: ["HOW CALLING WORKS", ["schema: name + inputs", "model fills the form", "code runs, returns result"]], metrics: [["TOOLS", 3, ""], ["CALLS", 1, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
 { name: "Weather call", visible: [0, 1, 2, 3, 4], active: [2, 4], packet: ["Bengaluru", "24°, rain 4pm"], detail: ["GET_WEATHER", ["city: Bengaluru", "24 degrees, rain 4 pm", "'carry an umbrella'"]], metrics: [["TOOLS", 3, ""], ["CALLS", 1, ""], ["BAD CALLS", 0, ""], ["BLOCKED", 0, ""]] },
@@ -729,7 +729,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["what-makes-a-system-an-agent"], { o
 Object.assign(window.LAYERS_CONTENT.lessons["mcp-architecture-host-client-server"], { objectives: [["See the glue-code problem", 1], ["Separate host, client, server", 3], ["Use tools and resources", 5], ["Scope server permissions", 7]], diagram: { nodes: [["User", "asks host", "person"], ["Host", "AI app", "laptop"], ["Client", "one connection", "plug"], ["Server", "calendar program", "server"], ["Calendar", "real data", "datastore"], ["Guard", "permissions", "shield"]], scenes: [
 { name: "Custom cables", visible: [1, 4], active: [1, 4], packet: ["custom code", "calendar"], bubble: "“Move my 3 pm”", detail: ["TOO MANY CABLES", ["every app × every tool", "calendar, files, tickets", "slow to build + maintain"]], metrics: [["SERVERS", 0, ""], ["TOOLS", 0, ""], ["CALLS", 0, ""], ["DENIED", 0, ""]] },
 { name: "USB plug", visible: [1, 2, 4], active: [1, 2], packet: ["shared plug", "connected"], bubble: "“One plug, please”", detail: ["USB FOR TOOLS", ["host provides the port", "servers are devices", "build once, use anywhere"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 0, ""], ["DENIED", 0, ""]] },
-{ name: "Three parts", visible: [1, 2, 3, 4], active: [2, 3], packet: ["connection", "capabilities"], detail: ["HOST · CLIENT · SERVER", ["host: app you use", "client: one connection", "server: does real work"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 1, ""], ["DENIED", 0, ""]] },
+{ name: "Three parts", visible: [1, 2, 3, 4], active: [2, 3], packet: ["connection", "capabilities"], detail: ["HOST · CLIENT · SERVER", ["host: app you use", "client: one connection", "server: runs tools"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 1, ""], ["DENIED", 0, ""]] },
 { name: "Calendar move", visible: [0, 1, 2, 3, 4], active: [3, 4], packet: ["move_event", "3 pm → 4 pm"], detail: ["CALENDAR SERVER", ["list_events offered", "move_event called", "server confirms update"]], metrics: [["SERVERS", 1, ""], ["TOOLS", 2, ""], ["CALLS", 2, ""], ["DENIED", 0, ""]] },
 { name: "Three offers", visible: [0, 1, 2, 3, 4], active: [2, 3], packet: ["capabilities", "host decides"], detail: ["TOOLS · RESOURCES · PROMPTS", ["tools: actions", "resources: data to read", "prompts: templates"]], metrics: [["SERVERS", 3, ""], ["TOOLS", 8, ""], ["CALLS", 4, ""], ["DENIED", 0, ""]] },
 { name: "Untrusted server", visible: [0, 1, 2, 3, 4, 5], active: [3, 4], packet: ["delete tool", "full access"], detail: ["TRUST FAILURE", ["tool could delete files", "text may steer model", "installing = granting access"]], metrics: [["SERVERS", 3, ""], ["TOOLS", 9, ""], ["CALLS", 6, ""], ["DENIED", 0, ""]] },
@@ -847,7 +847,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["how-reasoning-models-think-longer"]
         detail: ["BUDGET + VERIFY", ["cap thinking tokens + timeout", "verify with tools or tests", "measure gain per extra cost"]],
         metrics: [["THINK TOKENS", 4000, ""], ["ANSWER", 300, " tok"], ["COST", 20, "×"], ["LATENCY", 25, " s"]] },
       { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["answer", "done"],
-        detail: ["TIME IS A DIAL", ["money + latency buy accuracy", "track cost per CORRECT answer", "not just cost per request"]],
+        detail: ["COMPUTE BUDGET", ["money + latency buy accuracy", "track cost per correct answer", "track cost per request"]],
         metrics: [["THINK TOKENS", 2500, ""], ["ANSWER", 300, " tok"], ["COST", 13, "×"], ["LATENCY", 16, " s"]] }
     ]
   }
@@ -908,10 +908,10 @@ Object.assign(window.LAYERS_CONTENT.lessons["serving-with-continuous-batching"],
         detail: ["TOO GREEDY", ["context memory runs out", "requests paused or rejected", "long prompts starve short ones"]],
         metrics: [["BATCH", 96, ""], ["TOTAL", 940, " tok/s"], ["PER USER", 9, " tok/s"], ["GPU USE", 100, "%"]] },
       { name: "Limits", visible: [0, 1, 2, 3, 4, 5], active: [2, 4], packet: ["capped", "fair share"],
-        detail: ["KEEP IT FAIR", ["cap batch + tokens per step", "interactive before bulk jobs", "queue early, honest wait"]],
+        detail: ["KEEP IT FAIR", ["cap batch + tokens per step", "interactive before bulk jobs", "queue early, show wait time"]],
         metrics: [["BATCH", 32, ""], ["TOTAL", 900, " tok/s"], ["PER USER", 28, " tok/s"], ["GPU USE", 92, "%"]] },
       { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["tokens", "streamed"],
-        detail: ["BUSY GPU, HONEST WAITS", ["swap in/out every step", "tune to real prompt lengths", "watch p95 latency"]],
+        detail: ["BATCHING AND WAITS", ["swap in/out every step", "tune to real prompt lengths", "watch p95 latency"]],
         metrics: [["BATCH", 32, ""], ["TOTAL", 900, " tok/s"], ["PER USER", 28, " tok/s"], ["GPU USE", 92, "%"]] }
     ]
   }
@@ -986,7 +986,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["eval-driven-development"], {
     nodes: [["Change", "new prompt / model", "commit"], ["Golden Set", "trusted test cases", "datastore"], ["Runner", "same run, every time", "cipipeline"], ["Grader", "marks each case", "evaluation"], ["Score", "comparable number", "telemetry"], ["Release", "ships or stops", "rocket"]],
     scenes: [
       { name: "By eye", visible: [0, 1], active: [0, 1], packet: ["new prompt", "looks better"], bubble: "“Three answers improved!”",
-        detail: ["NOT PASS/FAIL BY EYE", ["3 answers improve", "5 quietly break", "eyeballing cannot catch it"]],
+        detail: ["NOT PASS/FAIL BY EYE", ["3 answers improve", "5 regress", "eyeballing cannot catch it"]],
         metrics: [["CASES", 3, ""], ["SCORE", 100, "/100"], ["REFUNDS", 20, "/20"], ["SAFETY FAILS", 0, ""]] },
       { name: "Test route", visible: [0, 1, 2], active: [1, 2], packet: ["same route", "same test"], bubble: "“Same route every driver.”",
         detail: ["THE DRIVING TEST", ["standard route, fair scores", "fixed inputs, known-good answers", "versions become comparable"]],
@@ -1068,7 +1068,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["signals-metrics-logs-traces"], {
         detail: ["SIGNALS THAT FAIL YOU", ["logs without IDs cannot join", "1-hour averages hide 5-min spikes", "rare traces miss rare failures"]],
         metrics: [["ERRORS", 11, "%"], ["P95", 6200, " ms"], ["TRAFFIC", 15, "k/min"], ["SATURATION", 99, "%"]] },
       { name: "Guardrails", visible: [0, 1, 2, 3, 4, 5], active: [2, 5], packet: ["symptom alarm", "paged"],
-        detail: ["MAKE SIGNALS TRUSTWORTHY", ["structured logs, consistent fields", "alarm on errors, not just CPU", "latency · traffic · errors · saturation"]],
+        detail: ["USEFUL SIGNALS", ["structured logs, consistent fields", "alarm on error rate + latency", "latency · traffic · errors · saturation"]],
         metrics: [["ERRORS", 2, "%"], ["P95", 900, " ms"], ["TRAFFIC", 14, "k/min"], ["SATURATION", 70, "%"]] },
       { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [5, 0], packet: ["fixed", "serving"],
         detail: ["WRONG, WHERE, WHY", ["metrics raise the alarm", "traces locate the slow step", "logs explain the cause"]],
@@ -1199,7 +1199,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["message-queues-and-delivery-guarant
         detail: ["IDEMPOTENCY + DEAD LETTERS", ["unique job ID; record processed IDs", "repeat recognised and skipped", "alarm when queue age grows"]],
         metrics: [["ORDERS", 5200, "/min"], ["QUEUE", 900, ""], ["DELAY", 40, " s"], ["WORKERS", 48, ""]] },
       { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 1], packet: ["depth + age", "delay forecast"],
-        detail: ["A BUFFER WITH HONEST PROMISES", ["absorbs bursts, survives failures", "price: possible duplicates", "watch depth + oldest-message age"]],
+        detail: ["QUEUE LIMITS", ["absorbs bursts, survives failures", "price: possible duplicates", "watch depth + oldest-message age"]],
         metrics: [["ORDERS", 3000, "/min"], ["QUEUE", 220, ""], ["DELAY", 12, " s"], ["WORKERS", 30, ""]] }
     ]
   }
@@ -1231,7 +1231,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["design-a-url-shortener"], {
         detail: ["CACHE THE HOT CODES", ["95% hit rate → DB reads ÷ 20", "rate-limit link creation", "blocklist + monitor redirect latency"]],
         metrics: [["USERS", 150, "M"], ["P99", 90, " ms"], ["AVAILABILITY", 99.95, "%"], ["COST", 30, "k$/mo"]] },
       { name: "Recap", visible: [0, 1, 2, 3, 4, 5], active: [4, 5], packet: ["cached pair", "302 redirect"],
-        detail: ["SMALL WRITES, HUGE READS", ["unique base62 codes, stored once", "redirects served from cache", "hard parts: abuse + analytics"]],
+        detail: ["WRITES AND READS", ["unique base62 codes, stored once", "redirects served from cache", "hard parts: abuse + analytics"]],
         metrics: [["USERS", 180, "M"], ["P99", 80, " ms"], ["AVAILABILITY", 99.99, "%"], ["COST", 32, "k$/mo"]] }
     ]
   }
@@ -1244,7 +1244,7 @@ Object.assign(window.LAYERS_CONTENT.lessons["design-a-real-time-chat-system"], {
       { name: "Requirements", visible: [0, 1], active: [0, 1], packet: ["message", "instant?"], bubble: "“Did they get it?”",
         detail: ["REQUIREMENTS FIRST", ["50M daily users × 40 messages", "2B messages/day ≈ 23,000/sec", "groups, presence, history, any device"]],
         metrics: [["USERS", 50, "M/day"], ["P99", 220, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 120, "k$/mo"]] },
-      { name: "Open line", visible: [0, 1], active: [0, 1], packet: ["anything new?", "push instantly"], bubble: "“Leave the line open.”",
+      { name: "Open line", visible: [0, 1], active: [0, 1], packet: ["anything new?", "push message"], bubble: "“Leave the line open.”",
         detail: ["AN OPEN PHONE LINE", ["polling = checking the mailbox", "WebSocket = either side speaks anytime", "no wasted 'anything new?' traffic"]],
         metrics: [["USERS", 50, "M/day"], ["P99", 160, " ms"], ["AVAILABILITY", 99.9, "%"], ["COST", 118, "k$/mo"]] },
       { name: "Routing", visible: [0, 1, 2], active: [1, 2], packet: ["find recipient", "gateway #42"],

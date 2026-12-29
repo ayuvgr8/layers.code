@@ -1,10 +1,10 @@
 # Layers
 
-**See how AI systems really work, layer by layer.**
+**Animated diagrams for AI systems and software topics.**
 
-Layers is a free visual learning app: animated diagrams show requests, tool
-calls and tokens moving between components while each scene is explained and
-narrated aloud. Light pastel design by default, with a dark theme toggle.
+Layers has 419 lessons in 14 tracks. Each lesson uses an animated diagram,
+scene text, optional browser narration, and a three-question quiz. It costs
+₹0 and needs no account.
 
 ## Curriculum — 14 tracks · 419 lessons
 
