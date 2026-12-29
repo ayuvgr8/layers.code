@@ -557,3 +557,15 @@ bottom-left + hint bottom-right unchanged. Assets v=20261230g.
 Font scale one step down (2026-12-30h): body 14, rail body 14 / heading 20,
 lesson H1 22, stage title 15, caption 12.5, nav 13.5, outline 13,
 landing H1 54 (42/34 responsive). Assets v=20261230h.
+
+## Cheat-sheet occlusion + minimalist outline (2026-12-30i)
+Recap cheat sheet hid User/LLM nodes. Fix: card narrower
+(min(272px,30%)), diagram shifted right/down + scaled on recap
+(.recap-pipeline svg translate(7.5%,6%) scale(.9); mobile 4%/9%/.86),
+speech bubble hidden on recap in both renderers. Outline minimalist:
+search pill (42px, surface2, focus ring), track eyebrow + count,
+module card pastel number tile + wrapping title + count + chevron
+(min-height 56, pad 12/14, r14), lesson rows check circle + full
+title wrapping up to 3 lines + minutes right (pad 10/12), active
+pale blue #e3ecfd, generous outline padding 18, Core/NEW/track/module
+badges removed from outline. Assets v=20261230i.

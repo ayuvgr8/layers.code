@@ -1159,7 +1159,7 @@
         '<text data-packet-label x="7" y="5" text-anchor="middle">' + esc(pair[0]) + "</text></g></g>";
     }
     var src = spec.nodes[sc.active[0]], tgt = spec.nodes[sc.active[1]];
-    var bubble = sc.bubble
+    var bubble = sc.bubble && !isRecapStep(sc)
       ? '<div class="speech-bubble-html pipe-bubble" style="left:' +
         Math.round(pos[sc.active[0]][0] / 10) + '%">' + esc(sc.bubble) + "</div>" : "";
     var detail = isRecapStep(sc) ? cheatSheetHTML(lesson) : (sc.detail
@@ -1167,7 +1167,7 @@
         esc(sc.detail[0]) + "</span>" + sc.detail[1].map(function (r) {
           return '<span class="focus-detail-row">' + esc(r) + "</span>";
         }).join("") + "</div>" : "");
-    return '<div class="stage-pipeline spec-pipeline" aria-label="Scene diagram: ' +
+    return '<div class="stage-pipeline spec-pipeline' + (isRecapStep(sc) ? " recap-pipeline" : "") + '" aria-label="Scene diagram: ' +
       esc(src[0]) + " hands off to " + esc(tgt[0]) + '">' + bubble + detail +
       '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Diagram: " + visible.map(function (ni) { return spec.nodes[ni][0]; }).join(", ")) + '">' +
@@ -1238,11 +1238,12 @@
     }
     var srcPct = Math.max(16, Math.min(84, Math.round(xs[active] / 10)));
     var shift = srcPct > 62 ? " shift-left" : "";
-    return '<div class="stage-pipeline" aria-label="Scene diagram: ' +
+    return '<div class="stage-pipeline' + (isRecapStep(step) ? " recap-pipeline" : "") + '" aria-label="Scene diagram: ' +
       esc(source[0]) + " hands off to " + esc(target[0]) + '">' +
+      (isRecapStep(step) ? "" :
       '<div class="speech-bubble-html pipe-bubble' + shift + '" style="left:' + srcPct + '%">' +
       esc((customContent(lesson) && customContent(lesson).bubble) ||
-        BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>" +
+        BUBBLE_TEXT[lesson.archetype] || "\u201cHere is the request\u201d") + "</div>") +
       (isRecapStep(step) ? cheatSheetHTML(lesson) : detailCardHTML(lesson, active)) +
       '<svg class="pipeline-svg" viewBox="0 0 1000 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' +
       esc("Diagram: " + a.nodes.slice(0, count).map(function (x) { return x[0]; }).join(", ")) + '">' +
@@ -1424,7 +1425,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230h" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230i" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1988,15 +1989,13 @@
           '<span class="outline-track-name"><span class="track-tile sm tile-' +
           esc(t.tile || "lavender") + '"><svg viewBox="0 0 24 24" aria-hidden="true">' +
           (TRACK_ICONS[t.icon] || TRACK_ICONS.spark) + "</svg></span><span>" + esc(t.name) + "</span>" +
-          (t.badge ? '<span class="new-badge">' + esc(t.badge) + "</span>" : "") +
           '<span class="outline-chevron" aria-hidden="true">' + ICON.chevron + '</span></span></summary>' +
           t.modules.map(function (mod, mi) {
             var isCurrentModule = current.trackId === t.id && current.moduleTitle === mod.title;
             var modDone = mod.lessons.filter(function (l) { return isDone(l.id); }).length;
             return '<details class="outline-module"' + (isCurrentModule ? " open" : "") + "><summary>" +
               '<span class="outline-mod-tile mod-tile-' + (mi % 6) + '">' + String(mi + 1).padStart(2, "0") + "</span>" +
-              '<span class="outline-mod-main"><span class="outline-mod-title">' + esc(mod.title) +
-              (mod.badge ? ' <span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") + "</span>" +
+              '<span class="outline-mod-main"><span class="outline-mod-title">' + esc(mod.title) + "</span>" +
               '</span><span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + '</span>' +
               '<span class="outline-chevron" aria-hidden="true">' + ICON.chevron + '</span></summary>' +
               mod.lessons.map(function (l) {
@@ -2006,9 +2005,7 @@
                   (l.id === current.id ? ' aria-current="page"' : "") + ">" +
                   '<span class="check-badge sm' + (isDone(l.id) ? " done" : "") + '" aria-hidden="true">' + ICON.check + "</span>" +
                   '<span class="outline-lesson-main"><span class="outline-lesson-title" title="' + esc(full.title) + '">' +
-                  esc(full.title) + '</span>' + ((coreBadge(full) || newBadge(full))
-                    ? '<span class="outline-lesson-badges">' + coreBadge(full) + newBadge(full) + "</span>" : "") +
-                  '</span><span class="outline-mins">' + full.minutes + "m</span></a>";
+                  esc(full.title) + '</span></span><span class="outline-mins">' + full.minutes + "m</span></a>";
               }).join("") + "</details>";
           }).join("") + "</details>";
       }).join("");
