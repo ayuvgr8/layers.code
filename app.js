@@ -1406,7 +1406,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230d" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230e" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1979,9 +1979,8 @@
               '<span class="outline-mod-tile mod-tile-' + (mi % 6) + '">' + String(mi + 1).padStart(2, "0") + "</span>" +
               '<span class="outline-mod-main"><span class="outline-mod-title">' + esc(mod.title) +
               (mod.badge ? ' <span class="new-badge sm">' + esc(mod.badge) + "</span>" : "") + "</span>" +
-              '<span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + ' complete</span>' +
-              '<span class="outline-mod-bar" aria-hidden="true"><i style="width:' +
-              (mod.lessons.length ? Math.round(modDone / mod.lessons.length * 100) : 0) + '%"></i></span></span><span class="outline-chevron" aria-hidden="true">\u25be</span></summary>' +
+              '</span><span class="outline-mod-count">' + modDone + "/" + mod.lessons.length + '</span>' +
+              '<span class="outline-chevron" aria-hidden="true">' + ICON.chevron + '</span></summary>' +
               mod.lessons.map(function (l) {
                 var full = BY_ID[l.id];
                 return '<a class="outline-lesson' + (l.id === current.id ? " current" : "") +

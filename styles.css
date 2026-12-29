@@ -3754,3 +3754,33 @@ html[data-theme="dark"] .rail .explain-nav .ctrl-btn.ghost{background:var(--surf
 .rail .kbd-hints{margin:14px 0 0;text-align:center;color:var(--faint);font-size:12.5px}
 .rail .kbd-hints kbd{font-size:11px;padding:2px 6px;border:1px solid var(--border);
   border-bottom-width:2px;border-radius:6px;background:var(--surface);color:var(--muted)}
+
+/* ---- outline compact rows (2026-12-30e) ----
+   Ayush screenshot: module cards too tall/empty, borders over-defined.
+   One line: chip + title + count + chevron, 52px. Lessons 36px. */
+.outline-module{border:1px solid var(--border-soft);border-radius:10px;
+  margin:0 0 6px;padding:0;background:transparent;overflow:hidden}
+html[data-theme="dark"] .outline-module{background:transparent}
+.outline-module[open]{border-color:var(--border)}
+.outline-module>summary{display:grid;grid-template-columns:26px minmax(0,1fr) auto 18px;
+  gap:8px;align-items:center;height:52px;min-height:52px;padding:0 10px;
+  box-sizing:border-box;cursor:pointer;list-style:none}
+.outline-module>summary:hover{background:var(--surface2)}
+.outline .outline-mod-tile{width:26px;height:26px;border-radius:7px;font-size:11px}
+.outline-mod-main{display:block;min-width:0}
+.outline-mod-title{display:block;font-size:13.5px;font-weight:700;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.outline-mod-count{font-size:11.5px;font-weight:700;color:var(--faint);
+  font-variant-numeric:tabular-nums;white-space:nowrap;padding:0}
+.outline-module .outline-chevron{width:18px;height:18px}
+.outline-lesson{display:grid;grid-template-columns:18px minmax(0,1fr) auto;
+  align-items:center;gap:8px;height:36px;min-height:36px;padding:0 10px;
+  margin:0 4px;border-radius:8px;font-size:13px;line-height:1.3;box-sizing:border-box}
+.outline-lesson .check-badge.sm{width:18px;height:18px;margin:0}
+.outline-lesson-main{display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0}
+.outline-lesson-title{display:block;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;font-size:13px;line-height:1.3;min-width:0}
+.outline-lesson-badges{display:inline-flex;gap:4px;flex:none;flex-wrap:nowrap}
+.outline-lesson .core-badge,.outline-lesson .new-badge{font-size:9.5px;padding:0 5px;line-height:1.6}
+.outline-mins{font-size:11.5px;padding:0;white-space:nowrap}
+.outline-track{padding:2px 0 6px}

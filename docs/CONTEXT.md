@@ -524,3 +524,13 @@ KEY IDEA lavender / TIP green card with check icon (two-icon toggle),
 what-changed list + objective number chips, dashed divider above
 Previous/Next scene buttons (44), progress + studied line, keyboard
 hints centered, overflow-x hidden / no right clip.
+
+## Outline compact rows (2026-12-30e)
+Ayush screenshot: outline module cards too tall/empty, borders
+over-defined ("blocks are soo defining"). Root cause: title 2-line +
+count line + progress bar stacked inside bordered r14 cards.
+Fix: module row one line 52px — number chip + title (ellipsis) +
+count (0/8) + chevron right; progress bar removed from outline;
+border subtle (border-soft, r10, margin 6, transparent bg).
+Lesson rows 36px one line, badges inline, minutes right.
+Chevron is SVG icon (was text glyph). Assets v=20261230e.
