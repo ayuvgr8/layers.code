@@ -576,3 +576,14 @@ Cheat sheet still hid User at 7.5%/.9. Now card 240px
 transform-origin 18% 50% — leftmost node clears the card, rightmost
 stays on stage (geometry-checked at 1165px stage). Mobile
 translate(12%,10%) scale(.8), card min(240px,58%). Assets v=20261230j.
+
+## Reference match + compact fonts (2026-12-30k)
+Ayush side-by-side vs reference: lesson title centred -> left under
+breadcrumb (head two rows, pills right, H1 20); diagram small -> node
+base scales x1.2 (2:1.62 ... 6:1.15) with spread pulled inward so end
+blocks stay on stage; cheat-sheet rows shortened to first sentence /
+~96 chars, card 232px; stepper active 52 -> 44 (seen 40); transport
+Next flex-none + margin-left auto, Quiz/mute hide earlier so Next never
+clips; caption 12px; outline column 272px, gap 16. Compact fonts:
+body/rail 13.5, rail heading 18, title 20, caption 12, outline 12.5,
+nav 13, spacing tightened. Assets v=20261230k, not pushed at writing.

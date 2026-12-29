@@ -1062,8 +1062,15 @@
   }
   function cheatSheetHTML(lesson) {
     var take = lessonTakeaways(lesson), simple = simpleFor(lesson);
+    function shortRow(t) {
+      t = String(t || "").trim();
+      var cut = t.search(/\.\s/);
+      if (cut > 24) t = t.slice(0, cut + 1);
+      return t.length > 96 ? t.slice(0, 93).replace(/\s+\S*$/, "") + "\u2026" : t;
+    }
     var rows = [["What", lesson.blurb], ["Key idea", take[0]],
       ["Check", take[1] || take[0]], ["Remember", (simple && simple.simple) || take[2] || take[0]]]
+      .map(function (r) { return [r[0], shortRow(r[1])]; })
       .filter(function (r) { return r[1]; });
     return '<div class="pipe-detail cheat-sheet" aria-hidden="true">' +
       '<span class="focus-detail-title">CHEAT SHEET</span>' + rows.map(function (r) {
@@ -1094,8 +1101,8 @@
   function specDiagramSVG(lesson, spec, sc) {
     var visible = sc.visible, pair = sc.packet || ["request", "result"];
     var pos = {};
-    var spread = {2:[200,800],3:[170,500,830],4:[140,380,620,860],
-      5:[120,310,500,690,880],6:[105,263,421,579,737,895]}[visible.length] ||
+    var spread = {2:[190,810],3:[165,500,835],4:[145,382,618,855],
+      5:[130,315,500,685,870],6:[125,275,425,575,725,875]}[visible.length] ||
       visible.map(function (_, vi) { return Math.round(105 + vi * (790 / Math.max(1, visible.length - 1))); });
     visible.forEach(function (ni, vi) {
       pos[ni] = [spread[vi], visible.length === 2 ? 258 : (vi % 2 ? 288 : 232)];
@@ -1129,7 +1136,7 @@
         (ni < Math.max(sc.active[0], sc.active[1]) ? "done" : "upcoming"));
       var f = KIND_FILLS[kind] || NODE_PASTELS[ni % NODE_PASTELS.length];
       if (state === "upcoming") f = ["#eef0f4", "#d9dee7"];
-      var baseScale = {2:1.35,3:1.24,4:1.14,5:1.04,6:0.96}[visible.length] || 1.05;
+      var baseScale = {2:1.62,3:1.49,4:1.37,5:1.25,6:1.15}[visible.length] || 1.05;
       var scale = sc.scales && sc.scales[vi] ? Math.min(sc.scales[vi], baseScale + 0.12) :
         baseScale + (state === "target" ? 0.08 : (state === "source" ? 0.04 : 0));
       var badge = "";
@@ -1187,10 +1194,10 @@
     var active = Math.max(0, Math.min(activeStep, n - 2));
     var source = a.nodes[active], target = a.nodes[active + 1];
     var count = Math.min(n, active + 2); /* introduced nodes only */
-    var xs = {2:[200,800],3:[170,500,830],4:[140,380,620,860],
-      5:[120,310,500,690,880],6:[105,263,421,579,737,895]}[count];
+    var xs = {2:[190,810],3:[165,500,835],4:[145,382,618,855],
+      5:[130,315,500,685,870],6:[125,275,425,575,725,875]}[count];
     var ys = xs.map(function (_, i) { return count === 2 ? 258 : (i % 2 ? 288 : 232); });
-    var baseScale = {2:1.35,3:1.24,4:1.14,5:1.04,6:0.96}[count] || 1.05;
+    var baseScale = {2:1.62,3:1.49,4:1.37,5:1.25,6:1.15}[count] || 1.05;
     function segPath(i) {
       var mx = Math.round((xs[i] + xs[i + 1]) / 2);
       var dip = Math.max(ys[i], ys[i + 1]) + (count === 2 ? 150 : 128);
@@ -1425,7 +1432,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230j" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230k" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
