@@ -658,3 +658,19 @@ orange challenge card's badge (cream bg, ink text) and button (ink bg,
 cream text) rendered ink-on-ink; both now pin explicit colours
 (#fff8ec/#211d16) in both themes, as does the landing NEW badge.
 Assets v=20261230q, not pushed at writing.
+
+## Landing modern + optimized (2026-12-30r)
+Ayush: build the landing page more optimized and more modern, currently
+not good as expected. Cream/light orange Chai proportions kept (dark only
+via toggle through --chai-* vars). Hero: H1 clamp to 92px, topic chips
+linking real lessons under the proof row. Preview is now a lesson window:
+window dots, floating Tokens/Cost metric chips on the live diagram, scene
+stepper (Chatbot/Agent/Think/Act/Observe/Finish), transport bar with play
+disc + progress. Stats 4 cells (lessons/tracks/scenes/hours). Search pill
+centered with popular-tag links. Tracks preview = 6 pastel cards + dashed
+"+8 more tracks" tile (all 14 made the page very long). Five Layers as 5
+columns on desktop, FAQ two columns with +/x markers, section H2 44px,
+eyebrow pills, CTA radius 32 with orange ring, staggered hero entrance
+(reduced-motion safe). Mobile: stepper labels hide, stats stack, five
+layers single column, CTAs full width. Assets v=20261230r, not pushed at
+writing.

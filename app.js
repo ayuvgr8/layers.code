@@ -1433,7 +1433,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230q" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230r" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -1755,30 +1755,51 @@
       '">Start learning free <span aria-hidden="true">\u2192</span></a><a class="btn btn-lg" href="#/lessons">Browse ' + LESSONS.length + ' lessons</a></div>' +
       '<ul class="landing-proof"><li>' + check + 'No account needed</li><li>' + check +
       'Progress saved in your browser</li><li>' + check + 'Works offline after first visit</li></ul>' +
+      '<nav class="landing-topics" aria-label="Popular topics">' +
+      [["Agent loops","the-agent-loop-think-act-observe"],["RAG search","hybrid-search-keywords-vectors"],
+       ["MCP","mcp-architecture-host-client-server"],["Attention","attention-step-by-step"],
+       ["System design","design-a-url-shortener"],["Guardrails","guardrails-for-agent-actions"]]
+      .filter(function (t) { return BY_ID[t[1]]; }).map(function (t) {
+        return '<a href="#/lesson/' + t[1] + '">' + t[0] + '</a>'; }).join("") + '</nav>' +
       '</div><div class="landing-stack"><div class="landing-stack-card back-a" aria-hidden="true"></div>' +
       '<div class="landing-stack-card back-b" aria-hidden="true"></div>' +
       '<div class="landing-preview" aria-label="Preview of a Layers lesson">' +
-      '<div class="landing-preview-head"><span class="landing-preview-title">The Agent Loop</span>' +
+      '<div class="landing-preview-head"><span class="landing-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>' +
+      '<span class="landing-preview-title">The Agent Loop</span>' +
       '<span class="landing-preview-chip">Scene 3 of 9 \u00b7 Think</span></div>' +
-      '<div class="landing-preview-stage">' + heroDiagram() + '</div>' +
-      '<p class="hd-caption">The packet label changes as the request moves through the system.</p>' +
+      '<div class="landing-preview-stage">' + heroDiagram() +
+      '<span class="landing-float-chip chip-a" aria-hidden="true"><small>Tokens</small><b>1,240</b></span>' +
+      '<span class="landing-float-chip chip-b" aria-hidden="true"><small>Cost</small><b>2\u00a2</b></span></div>' +
+      '<ol class="landing-stepper" aria-hidden="true">' +
+      ["Chatbot","Agent","Think","Act","Observe","Finish"].map(function (n, i) {
+        return '<li class="' + (i < 2 ? "seen" : i === 2 ? "on" : "") + '"><i>' + (i + 1) + '</i><span>' + n + '</span></li>';
+      }).join("") + '</ol>' +
+      '<div class="landing-transport" aria-hidden="true"><span class="landing-play">\u25b6</span>' +
+      '<span class="landing-progress"><i></i></span><span>Guided</span><span>CC</span><span>1\u00d7</span></div>' +
       '<div class="landing-diagram-foot"><span>Guided narration</span><span>Explain simply</span><span>3-question check</span></div></div></div></section>' +
       '<section class="landing-stats" aria-label="Course facts">' +
-      [[moduleCount, "modules", "grid"], [LESSONS.length, "lessons", "book"],
-       [sceneTotal.toLocaleString("en-IN"), "animated scenes", "spark"]].map(function (x) {
+      [[LESSONS.length, "lessons, all open", "book"], [TRACKS.length, "tracks", "grid"],
+       [sceneTotal.toLocaleString("en-IN"), "animated scenes", "spark"],
+       ["\u2248" + hours + " hrs", "of guided scenes", "clock"]].map(function (x) {
         return '<div class="landing-stat"><span class="landing-stat-icon" aria-hidden="true">' +
           '<svg viewBox="0 0 24 24">' + (STAT_ICONS[x[2]] || STAT_ICONS.book) + '</svg></span>' +
           '<span class="landing-stat-copy"><b>' + x[0] + "</b><span>" + x[1] + "</span></span></div>";
       }).join("") + "</section>" +
       '<section class="landing-search" aria-label="Search lessons"><div class="search-box search-pill">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.8-3.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '<input id="landing-q" type="search" placeholder="Search ' + LESSONS.length + ' lessons" aria-label="Search lessons"><kbd>/</kbd></div></section>' +
+      '<input id="landing-q" type="search" placeholder="Search ' + LESSONS.length + ' lessons \u2014 try \u201cagent loop\u201d" aria-label="Search lessons"><kbd>/</kbd></div>' +
+      '<div class="landing-search-tags"><span>Popular:</span>' +
+      ["embeddings","MCP","caching","queues","fine-tuning"].map(function (q) {
+        return '<a href="#/lessons?q=' + encodeURIComponent(q) + '">' + q + '</a>'; }).join("") +
+      '</div></section>' +
       '<section class="block landing-tracks" id="tracks-section"><div class="section-head"><div>' +
-      '<span class="landing-eyebrow">Curriculum</span><h2>14 tracks, in module order</h2>' +
-      "<p>Start at module 1 or open the module you need.</p></div>" +
-      '<a class="btn" href="#/tracks">All tracks \u2192</a></div>' +
-      '<div class="bento">' + TRACKS.map(function (t) { return trackCard(t, false); }).join("") +
-      "</div></section>" +
+      '<span class="landing-eyebrow">Curriculum</span><h2>Start with a track</h2>' +
+      "<p>Six of " + TRACKS.length + " tracks. Each one runs in module order, from first principles to production.</p></div>" +
+      '<a class="btn" href="#/tracks">All ' + TRACKS.length + ' tracks \u2192</a></div>' +
+      '<div class="bento">' + TRACKS.slice(0, 6).map(function (t) { return trackCard(t, false); }).join("") +
+      '<a class="landing-more-tracks" href="#/tracks"><b>+' + (TRACKS.length - 6) + ' more tracks</b>' +
+      '<span>' + TRACKS.slice(6).map(function (t) { return esc(SHORT_TRACK[t.name] || t.name); }).join(" \u00b7 ") +
+      '</span><em>Browse all tracks \u2192</em></a></div></section>' +
       '<section class="block landing-how-wrap"><div class="section-head"><div>' +
       '<span class="landing-eyebrow">How it works</span><h2>Each scene adds one step</h2>' +
       "<p>Open a lesson and press play. No install or setup.</p></div></div>" +
@@ -1790,9 +1811,9 @@
       fiveLayersSection() +
       '<section class="block landing-faq"><div class="section-head"><div>' +
       '<span class="landing-eyebrow">Questions</span><h2>Before you start</h2></div></div>' +
-      faq.map(function (q) {
+      '<div class="landing-faq-grid">' + faq.map(function (q) {
         return '<details class="faq-item"><summary>' + q[0] + "</summary><p>" + q[1] + "</p></details>";
-      }).join("") + "</section>" +
+      }).join("") + "</div></section>" +
       '<section class="landing-cta"><div><span class="landing-eyebrow light">Free forever</span>' +
       "<h2>Start with the first core lesson</h2>" +
       "<p>How a language model predicts text. It has eight scenes and takes eight minutes. No account is needed.</p></div>" +
