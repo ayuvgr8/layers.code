@@ -718,3 +718,32 @@ rows, like mobile). Detail/speech callouts compact <=900 (detail
 min(196px,38%) max-height 46%, bubble min(176px,42%)) so they stop
 covering the Model node top; diagram fit rules extended <=900 (old
 min-width:660px clipped 761-820). Assets v=20261230u, not pushed.
+
+## Mobile glow + detail card (2026-12-30v)
+Verify at 540px: orange/dark shape behind lesson title left edge +
+"ONE JOB" detail covering Model node. Root causes: body glow
+radial-gradients have explicit layer sizes but background-repeat
+defaulted to repeat, tiling glow blobs down the page behind the
+title; .pipe-detail absolute top-right sits over the target node on
+narrow stages. Fix: background-repeat:no-repeat on all body glow
+layers (light + landing/dashboard), phone glow smaller/fainter and
+shifted right/down so title left stays clean; <=760 detail card
+(incl. cheat sheet) flows below the diagram full-width (pipeline
+flex column, svg aspect-ratio 1000/540, detail static grid strip),
+caption/legend follow below. Assets v=20261230v, not pushed.
+
+## Refined palette (2026-12-30w)
+Ayush: colour palette not good — cream + harsh orange too yellow.
+Final CSS layer redefines the light system everywhere (landing,
+dashboard, tracks, lessons, progress, studio, admin, lesson):
+warm off-white #f7f6f2, ink #17202a, white cards, warm hairlines
+#e0dccf/#eae7dc, deep teal-blue primary #0e5a6d (nav active, CTAs,
+chips, stepper, transport, eyebrows, progress), soft amber accent
+sparingly (brand dot, packet #d97706, daily-practice card soft amber
+gradient, streak/practised dots, CTA ring, proof checks). Pastel
+track/pillar/stat colours muted; tiles muted gradients. Chai vars
+remapped (--chai-orange -> teal in light) so landing/dashboard
+follow. Dark toggle keeps charcoal, orange softened to amber
+#e0a458. Contrast computed: ink/bg 15.2, muted 5.9, faint 4.9,
+white/primary 7.8, amber-ink/tint 4.8. Theme-color/manifest
+#f7f6f2. Assets v=20261230w, not pushed.
