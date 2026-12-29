@@ -587,3 +587,10 @@ Next flex-none + margin-left auto, Quiz/mute hide earlier so Next never
 clips; caption 12px; outline column 272px, gap 16. Compact fonts:
 body/rail 13.5, rail heading 18, title 20, caption 12, outline 12.5,
 nav 13, spacing tightened. Assets v=20261230k, not pushed at writing.
+
+## Stepper clip root fix (2026-12-30l)
+Active stepper icon clipped top: old .segment overflow:hidden + v=k
+padding-top 14. Fix final layer: .segments/.segment overflow visible,
+padding-top 28, active disc same 40px as others (blue fill), progress
+ring inset 2px inside disc, connector top 47. Mobile 36px all.
+Assets v=20261230l, not pushed at writing.

@@ -3975,3 +3975,21 @@ body.route-lesson .lesson-head-pills{grid-column:2;grid-row:1/span 2;justify-sel
   .recap-pipeline .pipeline-svg{transform:translate(11%,8%) scale(.86);transform-origin:18% 50%}
   .segment-circle{width:36px;height:36px}.segment.on .segment-circle{width:40px;height:40px}
 }
+
+/* Stepper clip root fix (2026-12-30l): old .segment overflow:hidden +
+   v=k padding-top 14 clipped active icon/ring. Container visible,
+   padding-top 28, active same 40px as others, ring inside disc. */
+.segments{overflow:visible;height:auto;min-height:104px;padding-top:28px}
+.segment{overflow:visible}
+.segment-circle,.segment.on .segment-circle{width:40px;height:40px;margin-top:0}
+.segment.on .segment-circle{background:var(--primary);border-color:var(--primary);color:#fff}
+.segment-circle svg,.segment.on .segment-circle svg{width:18px;height:18px}
+.segment.on .segment-circle::before{inset:2px}
+.segment.on .segment-circle::after{inset:2px}
+.segment.on .segment-check{top:0;right:0}
+.segments::before,.segments::after{top:47px}
+@media (max-width:760px){
+  .segments{padding-top:24px;min-height:92px}
+  .segment-circle,.segment.on .segment-circle{width:36px;height:36px}
+  .segments::before,.segments::after{top:41px}
+}
