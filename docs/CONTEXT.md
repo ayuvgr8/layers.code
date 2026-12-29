@@ -644,3 +644,17 @@ ignored once; light remains default everywhere. Also fixed: dashboard
 search double-outline/icon clip (home-search flex pill, icon static flex
 item, input bare) and Coming up / Continue titles wrap (no ellipsis).
 Assets v=20261230p, not pushed at writing.
+
+## Cream light system, all tabs (2026-12-30q)
+Ayush, with light dashboard screenshot: "Use same for all the tabs —
+Tracks, Lessons, Progress, Studio and Admin." The cream/orange system
+is now the whole-site light default (lesson included): cream page
+#faf3e6, warm-white cards #fffdf8, ink text, orange primary/active nav/
+chips/stepper/transport, warm hairlines, pastel track colour coding
+kept; dark only via theme toggle (all rules scoped
+html:not([data-theme="dark"])). Also fixed the black pills in his
+screenshot: the 30p light layer redefines --chai-cream to ink, so the
+orange challenge card's badge (cream bg, ink text) and button (ink bg,
+cream text) rendered ink-on-ink; both now pin explicit colours
+(#fff8ec/#211d16) in both themes, as does the landing NEW badge.
+Assets v=20261230q, not pushed at writing.

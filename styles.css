@@ -4543,3 +4543,153 @@ body.route-dashboard .continue-body b,body.route-dashboard .continue-body small{
 body.route-dashboard .home-search svg{color:var(--chai-faint)}
 body.route-dashboard .home-search input{color:var(--chai-cream)}
 body.route-dashboard .home-search input::placeholder{color:var(--chai-faint)}
+
+/* ===== Cream light system, ALL tabs (2026-12-30q) =====
+   Ayush: use the same light version for Tracks, Lessons, Progress,
+   Studio, Admin (and lesson). The cream/orange dashboard system is
+   now the whole-site light default: cream page, warm-white cards,
+   ink text, orange primary/active, pastel track colour coding kept.
+   Dark remains only via the theme toggle: every rule below is
+   scoped html:not([data-theme="dark"]) except the challenge-pill
+   contrast fix, which pins explicit colours in both themes.
+   Root cause of the black pills in Ayush's screenshot: the 30p
+   light layer redefines --chai-cream to ink, so elements using it
+   as a background with ink text (challenge badge) or as text on
+   ink (challenge button, landing NEW badge) became ink-on-ink. */
+body.route-dashboard .challenge-badge{background:#fff8ec;color:#211d16}
+body.route-dashboard .challenge-btn{background:#211d16;color:#fff8ec}
+body.route-dashboard .challenge-btn:hover{background:#000;color:#fff8ec}
+html:not([data-theme="dark"]){
+  --bg:#faf3e6; --bg2:#f3ead9; --surface:#fffdf8; --surface2:#f6eedd;
+  --card:#fffdf8; --stage-bg:#fffaf0;
+  --text:#211d16; --muted:#5c5548; --faint:#7a7263;
+  --border:#e3d7c2; --border-soft:#eadfc9;
+  --primary:#c2410c; --indigo:#c2410c; --cyan:#c2410c;
+  --packet:#ea580c; --grad:linear-gradient(92deg,#f97316,#ea580c);
+  --shadow:0 10px 30px rgba(146,84,20,.08);
+}
+html:not([data-theme="dark"]) body{
+  background:
+    radial-gradient(900px 520px at 88% -8%,rgba(249,115,22,.13),transparent 62%),
+    radial-gradient(760px 460px at -12% 22%,rgba(216,208,242,.35),transparent 60%),
+    var(--bg);
+  color:var(--text)}
+html:not([data-theme="dark"]) :focus-visible{outline-color:#ea580c}
+/* header: same cream bar + white nav pill + orange active, every tab */
+html:not([data-theme="dark"]) .site-header{
+  background:rgba(250,243,230,.92);border-bottom:1px solid var(--border-soft);
+  backdrop-filter:blur(8px);box-shadow:none}
+html:not([data-theme="dark"]) .brand-name{color:var(--text)}
+html:not([data-theme="dark"]) .count-pill{background:none;color:var(--faint);
+  border:1px solid var(--border)}
+html:not([data-theme="dark"]) .site-header .main-nav{
+  background:#fffdf8;border:1px solid var(--border)}
+html:not([data-theme="dark"]) .site-header .main-nav a{color:var(--muted);
+  box-shadow:none}
+html:not([data-theme="dark"]) .site-header .main-nav a:hover{
+  background:#f6eedd;color:var(--text)}
+html:not([data-theme="dark"]) .site-header .main-nav a.active{
+  background:#f97316;color:#241203;box-shadow:none}
+html:not([data-theme="dark"]) .icon-btn,
+html:not([data-theme="dark"]) .theme-switch{
+  background:#fffdf8;border-color:var(--border);color:var(--muted)}
+html:not([data-theme="dark"]) .icon-btn:hover{color:var(--text)}
+html:not([data-theme="dark"]) .kbd-hint kbd{
+  background:#fffdf8;border:1px solid var(--border);color:var(--faint)}
+html:not([data-theme="dark"]) .mobile-nav{background:#fff8ec;
+  border-bottom:1px solid var(--border-soft);color:var(--text)}
+html:not([data-theme="dark"]) .mobile-nav a{color:var(--muted)}
+html:not([data-theme="dark"]) .mobile-nav a.active{color:#c2410c}
+/* buttons + chips: orange primary, warm secondary */
+html:not([data-theme="dark"]) .btn{background:#fffdf8;border-color:var(--border);
+  color:var(--text)}
+html:not([data-theme="dark"]) .btn:hover{border-color:#c9b892}
+html:not([data-theme="dark"]) .btn-primary{background:#f97316;
+  border-color:#f97316;color:#241203}
+html:not([data-theme="dark"]) .btn-primary:hover{background:#ff8429;
+  border-color:#ff8429;color:#241203}
+html:not([data-theme="dark"]) .chip{background:#fffdf8;border-color:var(--border);
+  color:var(--muted)}
+html:not([data-theme="dark"]) .topic-chip.on,
+html:not([data-theme="dark"]) .filter-chip.on,
+html:not([data-theme="dark"]) .track-tab.on{
+  background:#f97316;border-color:#f97316;color:#241203}
+html:not([data-theme="dark"]) .topic-chip.on .topic-count{
+  background:rgba(36,18,3,.16);color:#241203}
+html:not([data-theme="dark"]) .progress-bar{background:#efe2cc}
+html:not([data-theme="dark"]) .progress-bar>i{background:#f97316}
+html:not([data-theme="dark"]) .track-card .progress-bar>i,
+html:not([data-theme="dark"]) .module-card .progress-bar>i{
+  background:var(--track-color,#f97316)}
+/* cards + surfaces: warm white, warm hairlines, soft warm shadow */
+html:not([data-theme="dark"]) .card,
+html:not([data-theme="dark"]) .track-card,
+html:not([data-theme="dark"]) .module-card,
+html:not([data-theme="dark"]) .lesson-card,
+html:not([data-theme="dark"]) .how-card,
+html:not([data-theme="dark"]) .cms-card,
+html:not([data-theme="dark"]) .stat-card,
+html:not([data-theme="dark"]) .continue-card,
+html:not([data-theme="dark"]) .empty{
+  background:#fffdf8;border-color:var(--border-soft);
+  box-shadow:0 10px 30px rgba(146,84,20,.06)}
+html:not([data-theme="dark"]) .track-card,
+html:not([data-theme="dark"]) .module-card{
+  background:linear-gradient(160deg,
+    color-mix(in srgb,var(--track-color,#f97316) 6%,#fffdf8),#fffdf8 62%)}
+html:not([data-theme="dark"]) .filter-bar{background:rgba(250,243,230,.94)}
+html:not([data-theme="dark"]) .search-pill,
+html:not([data-theme="dark"]) .catalog-search select,
+html:not([data-theme="dark"]) .cms-form input,
+html:not([data-theme="dark"]) .cms-form select,
+html:not([data-theme="dark"]) .cms-form textarea,
+html:not([data-theme="dark"]) .cms-section-link{
+  background:#fffdf8;border-color:var(--border);color:var(--text)}
+html:not([data-theme="dark"]) .cms-section-nav{background:var(--bg)}
+html:not([data-theme="dark"]) .cms-row,
+html:not([data-theme="dark"]) .cms-scene,
+html:not([data-theme="dark"]) .preview-quiz{border-color:var(--border-soft);
+  background:#fffdf8}
+html:not([data-theme="dark"]) .page-head h1{color:var(--text)}
+html:not([data-theme="dark"]) .eyebrow{color:#c2410c}
+html:not([data-theme="dark"]) .module-card .module-eyebrow,
+html:not([data-theme="dark"]) .module-eyebrow{color:#c2410c}
+/* lesson: warm-white outline/rail/stage, cream stage canvas,
+   orange stepper/transport primary, warm current-row tint */
+html:not([data-theme="dark"]) .outline.card,
+html:not([data-theme="dark"]) .rail.card,
+html:not([data-theme="dark"]) .stage.card,
+html:not([data-theme="dark"]) .metric-card,
+html:not([data-theme="dark"]) .outline-module,
+html:not([data-theme="dark"]) .prev-next a{
+  background:#fffdf8;border-color:var(--border-soft)}
+html:not([data-theme="dark"]) .stage-canvas{background:var(--stage-bg);
+  border-color:var(--border-soft)}
+html:not([data-theme="dark"]) .outline-lesson.current{background:#fdeeda;
+  color:var(--text)}
+html:not([data-theme="dark"]) .segment.on .segment-circle{
+  background:#f97316;border-color:#ea580c;color:#241203;
+  box-shadow:0 4px 12px rgba(249,115,22,.3)}
+html:not([data-theme="dark"]) .segments::after{
+  background:linear-gradient(90deg,#f97316,#ea580c)}
+html:not([data-theme="dark"]) .controls.transport .ctrl-btn.primary,
+html:not([data-theme="dark"]) .controls.transport .pause-circle,
+html:not([data-theme="dark"]) .rail .explain-nav .ctrl-btn.primary{
+  background:#f97316;border-color:#f97316;color:#241203}
+html:not([data-theme="dark"]) .controls.transport .ctrl-btn.primary:hover,
+html:not([data-theme="dark"]) .controls.transport .pause-circle:hover{
+  background:#ff8429;border-color:#ff8429}
+html:not([data-theme="dark"]) .controls.transport #btn-prev-step,
+html:not([data-theme="dark"]) .controls.transport .quiz-btn,
+html:not([data-theme="dark"]) .controls.transport .toggle-switch,
+html:not([data-theme="dark"]) .controls.transport .voice-pill,
+html:not([data-theme="dark"]) .rail .explain-nav .ctrl-btn.ghost{
+  background:#fffdf8;border-color:var(--border);color:var(--text)}
+html:not([data-theme="dark"]) .module-chip{background:#fdeeda;color:#c2410c}
+html:not([data-theme="dark"]) .pipe-detail{background:#fffdf6;color:#211d16;
+  border-color:var(--border)}
+/* landing leftovers that flipped ink-on-ink in light */
+html:not([data-theme="dark"]) body.route-landing .landing .track-card .new-badge{
+  background:#211d16;color:#fff8ec}
+html:not([data-theme="dark"]) body.route-landing .landing .track-card .progress-bar>i{
+  background:#f97316}
