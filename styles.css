@@ -3897,3 +3897,13 @@ html[data-theme="dark"] .outline-lesson.current{background:#1d2c4d}
   white-space:normal;overflow:hidden;text-overflow:clip;font-size:13px;line-height:1.4}
 .outline-lesson.current .outline-lesson-title{font-weight:700}
 .outline-mins{font-size:11.5px;padding-top:2px;white-space:nowrap;color:var(--faint)}
+
+/* Recap shift stronger (2026-12-30j): cheat sheet still hid User.
+   Card 240px; diagram translate 16% + scale .82 about an 18% origin so
+   the leftmost node clears the card and the rightmost stays on stage. */
+.pipe-detail.cheat-sheet{width:min(240px,28%)}
+.recap-pipeline .pipeline-svg{transform:translate(16%,5%) scale(.82);transform-origin:18% 50%}
+@media (max-width:760px){
+  .pipe-detail.cheat-sheet{width:min(240px,58%)}
+  .recap-pipeline .pipeline-svg{transform:translate(12%,10%) scale(.8);transform-origin:18% 50%}
+}

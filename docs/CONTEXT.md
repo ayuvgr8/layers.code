@@ -569,3 +569,10 @@ module card pastel number tile + wrapping title + count + chevron
 title wrapping up to 3 lines + minutes right (pad 10/12), active
 pale blue #e3ecfd, generous outline padding 18, Core/NEW/track/module
 badges removed from outline. Assets v=20261230i.
+
+## Recap shift stronger (2026-12-30j)
+Cheat sheet still hid User at 7.5%/.9. Now card 240px
+(min(240px,28%)), recap diagram translate(16%,5%) scale(.82) with
+transform-origin 18% 50% — leftmost node clears the card, rightmost
+stays on stage (geometry-checked at 1165px stage). Mobile
+translate(12%,10%) scale(.8), card min(240px,58%). Assets v=20261230j.
