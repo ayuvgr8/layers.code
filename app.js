@@ -1433,7 +1433,7 @@
     var dateLine = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     var name = (state.name || "").trim();
     return '<section class="card greeting-card"><div class="greeting-main">' +
-      '<img class="hero-logo" src="icon.svg?v=20261230r" alt="" width="46" height="46">' +
+      '<img class="hero-logo" src="icon.svg?v=20261230s" alt="" width="46" height="46">' +
       '<span class="eyebrow">' + esc(dateLine) + '</span>' +
       '<h1>' + greet + ', <input id="learner-name" class="learner-name" type="text" maxlength="24" ' +
       'value="' + esc(name) + '" placeholder="learner" aria-label="Your name (stored only in this browser)"></h1>' +
@@ -2517,6 +2517,18 @@
        current lesson is visible in place */
     requestAnimationFrame(function () {
       var outline = app.querySelector(".outline"), cur = app.querySelector(".outline-lesson.current");
+      /* mobile: outline starts collapsed behind one summary row so the
+         lesson itself is the page; desktop keeps the full outline */
+      if (outline && window.innerWidth <= 760 && !outline.querySelector(".outline-collapse")) {
+        var wrap = document.createElement("details");
+        wrap.className = "outline-collapse";
+        var sum = document.createElement("summary");
+        sum.innerHTML = "Course outline<span class=\"outline-collapse-meta\">" +
+          esc(lesson.trackName) + " \u00b7 " + esc(lesson.moduleTitle) + "</span>";
+        wrap.appendChild(sum);
+        while (outline.firstChild) wrap.appendChild(outline.firstChild);
+        outline.appendChild(wrap);
+      }
       /* current track + module always expanded showing modules/lessons */
       var curTrack = app.querySelector(".outline-track.current-track");
       if (curTrack) curTrack.open = true;

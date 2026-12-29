@@ -1186,7 +1186,7 @@ html[data-theme="dark"] .milestone-ring .ring.track{stroke:rgba(255,255,255,.16)
 .module-card .mod-rows{border-top:1px solid var(--border-soft);padding-top:8px;margin-top:4px}
 .mod-row{border-radius:12px;transition:background .15s ease-out}
 .mod-row:hover{background:var(--pastel-sky)}
-.mod-row-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mod-row-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:118px}
 .module-card .view-all{align-self:flex-start;margin-top:auto;padding:8px 16px;border-radius:999px;
   border:1.5px solid var(--border);background:var(--surface);font-weight:750;cursor:pointer;color:var(--primary)}
 .module-card .view-all:hover{border-color:var(--primary);background:var(--pastel-sky)}
@@ -4846,3 +4846,186 @@ body.route-landing .landing-hero-copy>*:nth-child(6){animation-delay:.3s}
   body.route-landing .landing .landing-stats{grid-template-columns:minmax(0,1fr)}
   body.route-landing .landing .landing-stat{border-left:none}
   body.route-landing .landing-transport span:nth-child(4),body.route-landing .landing-transport span:nth-child(5){display:none}}
+
+/* ===== Mobile declutter (2026-12-30s) =====
+   Ayush iPhone screenshots: clutter. Root causes: (1) the 30d header
+   layer re-set .main-nav{display:flex} unconditionally, overriding the
+   <=860px hide, so the nav pill wrapped to a second header row and
+   Studio/Admin cut off; (2) lesson-head grid put title in a narrow
+   column beside meta pills (overlap, one word per line) and the
+   breadcrumb overflowed; (3) metrics 2x2 huge; (4) stage canvas fixed
+   min-height + absolute caption/legend, diagram clipped right and
+   caption covered the legend; (5) stepper 36px discs at 48px inset
+   overlapped, labels hidden; (6) transport wrapped to 3 rows;
+   (7) DOM order centre(prev/next inside) > outline > rail put
+   Explain last and prev/next before it. Mobile order is now
+   title > stage/stepper/transport > actions > Explain > outline
+   (collapsed <details>, JS) > prev/next once, via display:contents
+   on .player-center so its children join the shell flex order. */
+@media (max-width:860px){
+  .site-header .main-nav{display:none!important}
+  .site-header{grid-template-columns:minmax(0,1fr) auto;height:56px;min-height:56px;
+    padding:0 12px;gap:8px}
+  .menu-btn{display:grid}
+  .header-actions{gap:6px}
+  .header-actions .icon-btn{width:36px;height:36px}
+  .theme-switch{width:50px}
+  .brand-name{font-size:16px}
+}
+@media (max-width:760px){
+  .wrap,.wrap-wide{padding-inline:12px}
+  /* lesson head: breadcrumb 1 line truncated, title full width, meta below */
+  body.route-lesson .lesson-head{display:flex;flex-direction:column;align-items:stretch;
+    gap:6px;height:auto;max-height:none;padding:10px 0 12px;overflow:visible}
+  body.route-lesson .lesson-head-top{display:contents}
+  body.route-lesson .lesson-crumb-row{order:1;display:flex;align-items:center;gap:8px;
+    min-width:0;max-width:none;overflow:hidden}
+  body.route-lesson .module-chip{flex:none}
+  body.route-lesson .breadcrumb{flex:1 1 auto;min-width:0;display:block;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1.4}
+  body.route-lesson .breadcrumb a,body.route-lesson .breadcrumb span{white-space:nowrap}
+  body.route-lesson .back-to-track{display:none}
+  body.route-lesson .lesson-head-main{order:2;margin:0;min-width:0}
+  body.route-lesson .lesson-head h1{font-size:22px;line-height:1.25;white-space:normal;
+    overflow:visible;text-overflow:clip}
+  body.route-lesson .lesson-blurb{display:none}
+  body.route-lesson .lesson-head-pills{order:3;display:flex;flex-wrap:wrap;gap:6px;
+    justify-content:flex-start;margin:0}
+  body.route-lesson .lesson-head-pills .chip{height:24px;padding:0 9px;font-size:11px}
+  /* order: stage > actions > quiz > Explain > outline > prev/next once */
+  body.route-lesson .player-shell{display:flex;flex-direction:column;gap:14px;margin-top:0}
+  body.route-lesson .player-center{display:contents}
+  body.route-lesson .stage.card{order:1}
+  body.route-lesson .lesson-actions{order:2;margin:0;display:flex;flex-wrap:wrap;gap:8px;
+    align-items:center}
+  body.route-lesson .final-card{order:3;margin:0}
+  body.route-lesson .quiz-panel{order:4;margin:0}
+  body.route-lesson .player-shell>.rail{order:5}
+  body.route-lesson .player-shell>.outline{order:6}
+  body.route-lesson .prev-next-label{order:7;margin:4px 0 -6px}
+  body.route-lesson .prev-next{order:8;margin:0;grid-template-columns:minmax(0,1fr);gap:10px}
+  body.route-lesson .player-shell>.outline,body.route-lesson .player-shell>.rail{
+    position:static;height:auto;max-height:none;overflow:visible;width:100%}
+  body.route-lesson .prev-next a{height:auto;min-height:64px;padding:12px 14px}
+  body.route-lesson .prev-next a b{white-space:normal}
+  /* stage head + metrics: 4 compact in one row */
+  body.route-lesson .stage.card{height:auto;min-height:0;border-radius:16px}
+  body.route-lesson .stage.card>.stage-head{display:flex;flex-wrap:wrap;gap:10px;
+    min-height:0;padding:12px 12px 0}
+  body.route-lesson .stage-head-main{flex:1 1 100%;min-width:0}
+  body.route-lesson .scene-title{font-size:15px;margin-top:4px}
+  body.route-lesson .metric-cards{grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:6px;width:100%}
+  body.route-lesson .metric-card{min-width:0;width:auto;height:46px;padding:6px 8px;
+    border-radius:10px}
+  body.route-lesson .metric-card span{font-size:8.5px;letter-spacing:.05em}
+  body.route-lesson .metric-card b{font-size:14px}
+  /* stage canvas: diagram whole (aspect fit), caption + legend in flow below */
+  body.route-lesson .stage-canvas{margin:10px 10px 0;min-height:0;padding:6px 6px 10px;
+    display:flex;flex-direction:column;overflow:hidden}
+  body.route-lesson .stage-viewport{position:relative;inset:auto;flex:none;
+    aspect-ratio:1000/600;overflow:hidden}
+  body.route-lesson #stage-diagram,body.route-lesson .stage-pipeline{width:100%;height:100%}
+  body.route-lesson .pipeline-svg{width:100%;height:100%}
+  body.route-lesson .recap-pipeline .pipeline-svg{transform:none}
+  body.route-lesson .pipe-bubble,body.route-lesson .spec-pipeline .pipe-bubble{
+    top:8px;max-width:62%;font-size:12px;padding:7px 10px}
+  body.route-lesson .pipe-detail{top:8px;right:8px;width:min(190px,52%);
+    max-height:calc(100% - 16px);padding:9px 11px;font-size:11px}
+  body.route-lesson .pipe-detail.cheat-sheet{width:min(210px,58%)}
+  body.route-lesson .caption-bar{position:static;transform:none;width:auto;
+    max-width:none;margin:8px 2px 0;padding:8px 12px;border-radius:12px}
+  body.route-lesson .caption-bar p{font-size:12px;line-height:1.4}
+  body.route-lesson .stage-footer{position:static;display:flex;flex-wrap:wrap;
+    gap:4px 14px;padding:8px 4px 0;margin:0;font-size:11px;pointer-events:auto}
+  body.route-lesson .stage-hint{display:none}
+  body.route-lesson .legend{display:flex;flex-wrap:wrap;gap:4px 14px}
+  /* stepper: fits, no overlap, tiny labels back */
+  body.route-lesson .segments{display:flex;gap:0;height:auto;min-height:0;
+    padding:12px 6px 10px;overflow:visible}
+  body.route-lesson .segments::before,body.route-lesson .segments::after{top:26px;height:2px;
+    left:calc(6px + (100% - 12px) / (2 * var(--seg-n,8)));
+    right:calc(6px + (100% - 12px) / (2 * var(--seg-n,8)))}
+  body.route-lesson .segments::after{right:auto;
+    width:calc((100% - 12px) * (1 - 1 / var(--seg-n,8)) * var(--seg-fill,0))}
+  body.route-lesson .segment{flex:1 1 0;min-width:0;gap:4px;padding:0;overflow:visible}
+  body.route-lesson .segment-circle,body.route-lesson .segment.on .segment-circle{
+    width:29px;height:29px;margin:0}
+  body.route-lesson .segment-circle svg,body.route-lesson .segment.on .segment-circle svg{
+    width:14px;height:14px}
+  body.route-lesson .segment-label{display:flex;flex-direction:column;align-items:center;
+    gap:0;max-width:100%;line-height:1.2}
+  body.route-lesson .segment-num{font-size:9.5px}
+  body.route-lesson .segment-name{display:block;max-width:42px;font-size:9px;font-weight:600;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* transport: exactly 2 compact rows.
+     Row 1 prev/play/guided-switch/CC/Next, row 2 quiz/count/voice/speed/restart/full */
+  body.route-lesson .controls.transport{display:flex;flex-wrap:wrap;align-items:center;
+    height:auto;min-height:0;padding:10px;gap:7px}
+  body.route-lesson .controls.transport .ctrl-btn{height:36px;padding:0 10px;font-size:12.5px}
+  body.route-lesson .controls.transport #btn-prev-step{order:1;width:38px;padding:0;
+    justify-content:center}
+  body.route-lesson .controls.transport #btn-prev-step span{display:none}
+  body.route-lesson .controls.transport .pause-circle{order:2;width:42px;height:42px}
+  body.route-lesson .controls.transport #btn-guided{order:3;font-size:0;gap:0;
+    padding:0 7px;height:36px}
+  body.route-lesson .controls.transport #btn-captions{order:4;height:36px;padding:0 10px 0 6px}
+  body.route-lesson .controls.transport #btn-next-step{order:5;margin-left:auto;
+    height:38px;padding:0 16px}
+  body.route-lesson .controls.transport .transport-spacer{
+    order:6;flex:1 1 100%;height:0}
+  body.route-lesson .controls.transport .quiz-btn{order:7;display:inline-flex!important}
+  body.route-lesson .controls.transport .scene-count{order:8;font-size:11.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:118px}
+  body.route-lesson .controls.transport #btn-mute{display:none}
+  body.route-lesson .controls.transport .voice-pill{order:9;width:38px;padding:0;
+    justify-content:center}
+  body.route-lesson .controls.transport .voice-pill span{display:none}
+  body.route-lesson .controls.transport .speed-label{order:10}
+  body.route-lesson .controls.transport .speed-label select{height:36px;font-size:12.5px}
+  body.route-lesson .controls.transport #btn-restart{order:11;width:36px}
+  body.route-lesson .controls.transport #btn-fullscreen{order:12;width:36px}
+  body.route-lesson .controls.transport .transport-spacer:last-of-type{display:none}
+  body.route-lesson .controls.transport .transport-divider{display:none}
+  body.route-lesson .controls.transport .voice-note{order:13;flex:1 1 100%;font-size:11.5px}
+  /* Explain + outline compact */
+  body.route-lesson .rail.card{padding:14px;border-radius:16px}
+  body.route-lesson .rail .rail-tabs{height:44px}
+  body.route-lesson .rail .explain-headline{font-size:17px}
+  body.route-lesson .rail .explain-body p,body.route-lesson .rail .key-idea p{font-size:13.5px}
+  body.route-lesson .kbd-hints{display:none}
+  body.route-lesson .outline.card{padding:6px 14px;border-radius:16px}
+  body.route-lesson .outline-collapse>summary{list-style:none;cursor:pointer;
+    display:flex;align-items:center;gap:8px;padding:12px 2px;font-weight:780;font-size:14px}
+  body.route-lesson .outline-collapse>summary::-webkit-details-marker{display:none}
+  body.route-lesson .outline-collapse>summary .outline-collapse-meta{margin-left:auto;
+    font-size:12px;font-weight:650;color:var(--muted);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  body.route-lesson .outline-collapse[open]>summary{border-bottom:1px solid var(--border-soft);
+    margin-bottom:10px}
+  body.route-lesson .outline-search input{height:38px}
+  /* landing compact */
+  body.route-landing .landing{padding-inline:16px}
+  body.route-landing .landing .landing-hero{gap:32px;padding:28px 0 4px}
+  body.route-landing .landing .landing-hero-copy h1{font-size:40px;line-height:1.06;margin:16px 0 14px}
+  body.route-landing .landing .landing-hero-copy .lede{font-size:15.5px;line-height:1.55;
+    margin-bottom:22px}
+  body.route-landing .landing-badge{font-size:12px;padding:7px 12px}
+  body.route-landing .landing .hero-ctas{gap:10px}
+  body.route-landing .landing .hero-ctas .btn,body.route-landing .landing .hero-ctas .btn-lg{
+    flex:1 1 100%;min-height:50px;height:50px;font-size:15px;border-radius:999px}
+  body.route-landing .landing-topics{margin-top:22px;padding-top:18px;gap:7px}
+  body.route-landing .landing-topics a{padding:7px 12px;font-size:12.5px}
+  body.route-landing .landing-preview{padding:14px;border-radius:20px}
+  body.route-landing .landing-preview-stage{min-height:200px}
+  body.route-landing .landing .landing-stats{margin-top:36px}
+  body.route-landing .landing-search{margin-top:24px}
+  body.route-landing .landing-search .search-pill{height:52px}
+  body.route-landing .landing .block{margin-top:48px}
+  body.route-landing .landing .section-head h2{font-size:27px}
+}
+@media (max-width:420px){
+  body.route-landing .landing .landing-hero-copy h1{font-size:36px}
+  body.route-lesson .segment-name{display:none}
+  body.route-lesson .controls.transport .scene-count{max-width:86px}
+}

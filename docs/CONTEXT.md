@@ -674,3 +674,25 @@ eyebrow pills, CTA radius 32 with orange ring, staggered hero entrance
 (reduced-motion safe). Mobile: stepper labels hide, stats stack, five
 layers single column, CTAs full width. Assets v=20261230r, not pushed at
 writing.
+
+## Mobile declutter (2026-12-30s)
+Ayush iPhone screenshots: "Looks clutter". Root causes: 30d header layer
+re-set .main-nav{display:flex} unconditionally, overriding the <=860px
+hide — nav pill wrapped to a second header row, Studio/Admin cut off;
+lesson-head grid squeezed title beside meta pills; metrics 2x2 huge;
+stage fixed min-height + absolute caption/legend (diagram clipped right,
+caption over legend); stepper 36px discs at 48px inset overlapped with
+labels hidden; transport wrapped 3 rows; DOM order centre(prev/next
+inside) > outline > rail put Explain last. Mobile <=760 now: nav pill
+hidden (hamburger only), breadcrumb one truncated line, title full
+width with meta pills below, metrics 4 compact in one row, stage
+viewport aspect-fit (1000/600) so the whole diagram shows with caption
+and legend in flow below it, stepper 29px discs fitting width with
+number + tiny name labels, transport exactly 2 rows (prev/play/guided/
+CC/Next, then Quiz/scene-count/voice/speed/restart/fullscreen — Quiz
+visible again on mobile), order title > stage/stepper/transport >
+actions > Explain > outline collapsed behind a "Course outline"
+<details> summary (JS wraps it <=760 only) > prev/next once, via
+display:contents on .player-center. Landing compact: H1 40/36, lede
+15.5, CTAs full-width 50px pills. Assets v=20261230s, not pushed at
+writing.
