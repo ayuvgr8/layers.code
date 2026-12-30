@@ -5445,3 +5445,20 @@ html[data-theme="dark"] body.route-dashboard{
 html[data-theme="dark"] body.route-landing .landing-eyebrow,
 html[data-theme="dark"] body.route-dashboard .dash-name,
 html[data-theme="dark"] body.route-dashboard .module-card .eyebrow{color:#e8b25e}
+
+/* ===== Light background root fix (2026-12-30x) =====
+   Live check: light mode showed a black page background behind
+   off-white cards, dark text unreadable. Root cause: the html
+   element itself never got a background or color-scheme — only
+   body carried a gradient shorthand — so the canvas fell back
+   to the browser default (black under a dark-mode browser).
+   Force the light base on html + body + every route class in
+   light mode; dark stays toggle-only. */
+html:not([data-theme="dark"]){
+  background:#f7f6f2;color-scheme:light}
+html:not([data-theme="dark"]) body,
+html:not([data-theme="dark"]) body.route-landing,
+html:not([data-theme="dark"]) body.route-dashboard,
+html:not([data-theme="dark"]) body.route-lesson{
+  background-color:#f7f6f2;color:#17202a}
+html[data-theme="dark"]{background:#121210;color-scheme:dark}

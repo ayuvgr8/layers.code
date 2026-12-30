@@ -747,3 +747,11 @@ follow. Dark toggle keeps charcoal, orange softened to amber
 #e0a458. Contrast computed: ink/bg 15.2, muted 5.9, faint 4.9,
 white/primary 7.8, amber-ink/tint 4.8. Theme-color/manifest
 #f7f6f2. Assets v=20261230w, not pushed.
+
+## Light background root fix (2026-12-30x)
+Live light mode showed black page background behind off-white cards.
+Root: html had no background/color-scheme, only body gradient
+shorthand, canvas fell to browser default. Final CSS layer forces
+html + body + route-landing/dashboard/lesson background-color
+#f7f6f2, ink #17202a, color-scheme:light in light mode; dark
+toggle html #121210 color-scheme:dark. Assets v=20261230x.
